@@ -7,10 +7,9 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
   2026-11-29 : « published automatically to draft in TikTok every day at 11AM » ; « Daily while stock lasts », « From
   Mon 30 Nov », « 11:00 Paris ») : quran-reels envoie la vidéo du jour dans la boîte de réception TikTok, en brouillon,
   et **le propriétaire la publie depuis l'application TikTok**, avec la légende de la page « À publier ».
-- **Avant chaque brouillon, la vérification des droits de Meta** (règle 6 de quran-reels) : le même fichier est envoyé
-  non publié à Facebook et à Instagram, pour la vérification seulement, jamais publié là-bas ; le brouillon ne part que si
-  elle est propre. Réglages : `config/themes-tiktok.yaml` de quran-reels ; état : `themes-tiktok.json` de sa branche
-  `state`.
+- **Directement en brouillon, sans la vérification de Meta** (sa décision du 2026-11-29 : « remove the check in meta,
+  publish directly to draft TikTok » ; l'exception à la règle 6 de quran-reels, pour cette chaîne seulement). Réglages :
+  `config/themes-tiktok.yaml` de quran-reels ; état : `themes-tiktok.json` de sa branche `state`.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-tiktok.md`, mot pour mot ; ses
   fichiers : la pré-release publique `page-tiktok` (workflow `page-files`, après sa validation de chaque vidéo).
 - **Un jour sans ligne n'envoie rien.** Une vidéo n'entre ici qu'une fois validée par lui (vidéo et texte), et rendue

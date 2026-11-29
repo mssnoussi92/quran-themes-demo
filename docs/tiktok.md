@@ -95,9 +95,10 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
 4. Les vidéos validées par lui (Abou Lahab, Younous, « كنود » et leurs couvertures, le 2026-11-29 ; fichiers publics :
    `page-tiktok`). **Envoyées en brouillon TikTok chaque jour à 11 h, heure de France, tant qu'il y a du stock** (sa
    demande et ses choix du 2026-11-29) : quran-reels (`themes` avec `page: tiktok`, `config/themes-tiktok.yaml`) lit
-   `docs/retention/calendar-tiktok.md`, fait vérifier le fichier par Meta (copies non publiées sur Facebook et Instagram,
-   règle 6), puis l'envoie dans la boîte TikTok ; **il le publie depuis l'application**, avec la légende de la page « À
-   publier ». À partir du lundi 30 novembre ; un jour sans ligne n'envoie rien.
+   `docs/retention/calendar-tiktok.md` et l'envoie dans la boîte TikTok, **directement, sans la vérification de Meta**
+   (sa décision du même jour : « remove the check in meta, publish directly to draft TikTok ») ; **il le publie depuis
+   l'application**, avec la légende de la page « À publier ». À partir du lundi 30 novembre ; un jour sans ligne n'envoie
+   rien.
 5. La mesure : ses captures TikTok à 48 h et à 7 jours (skill `record-stats`), contre 1,9 à 3,8 s regardées et 0 à 2,7 %
    vues en entier. **Réussite : le temps regardé au moins doublé.** Sinon, la langue n'était pas le problème.
 
