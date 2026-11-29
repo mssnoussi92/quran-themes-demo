@@ -1,11 +1,12 @@
 # TikTok, une chaîne à part (choix du propriétaire, 2026-11-29 : docs/tiktok.md) : le pilote, des vidéos de 61 à 75 s en
 # anglais (voix Algieba), sous-titres en français, les versets récités en arabe par Tawfiq As-Sayegh, leur traduction
-# anglaise (Sahih International) en grand et française (Hamidullah) dessous. Scripts : docs/scripts/tiktok-pilot.md.
+# anglaise (Sahih International) en grand ; peu de texte, une phrase à la fois (son choix, même jour). Scripts :
+# docs/scripts/tiktok-pilot.md.
 # Une série : des vidéos qui tiennent seules, signées du nom de la page sur TikTok ; l'ordre est celui de `shorts`.
 id: tiktok
 files: tiktok                    # début du nom des vidéos livrées : tiktok-short-<n>-<id>.mp4
 title: { en: "Quran Words Daily", fr: "Quran Words Daily" }
-shorts: [lahab-en, written-en, kanud-en]
+shorts: [lahab-en, written-en, kanud-en, maryam]
 handle: "@quran.words.daily"
 platforms: [tiktok]
 publish:

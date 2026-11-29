@@ -25,6 +25,7 @@ import { MAP_LAYOUTS, MAP_OVERLAYS, MAP_PICTURES } from "./WordMap";
 import { SUAL_LAYOUTS, SUAL_OVERLAYS, SUAL_PICTURES } from "./Sual";
 import { LENS_PICTURES } from "./Lens";
 import { KAHF_PICTURES } from "./Kahf";
+import { MARYAM_PICTURES } from "./Maryam";
 import { QADAR_PICTURES } from "./Qadar";
 import { HAYYIN_PICTURES } from "./Hayyin";
 import { SAHIB_LAYOUTS, SAHIB_OVERLAYS, SAHIB_PICTURES } from "./Sahib";
@@ -488,6 +489,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...SUAL_PICTURES,
   ...LENS_PICTURES,
   ...KAHF_PICTURES,
+  ...MARYAM_PICTURES,
   ...QADAR_PICTURES,
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,

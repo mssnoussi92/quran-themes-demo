@@ -3,7 +3,7 @@
 id: written-en
 drawing: written
 lang: en                 # the voice says English (docs/tiktok.md)
-subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International, Hamidullah
+subtitles: fr            # the subtitles are French; the verses: Arabic and Sahih International
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
