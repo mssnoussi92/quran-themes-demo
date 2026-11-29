@@ -20,6 +20,7 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 | d'où vient le modèle : mesures, essais, comparaisons | `docs/retention.md` |
 | l'ancien circuit (épisodes en reels, personnages, styles, workflow `render`) : seulement pour corriger une vidéo publiée avant le modèle | `docs/history.md`, `docs/design.md`, `docs/legacy/` |
 | l'environnement cloud | `docs/cloud-environment.md` |
+| TikTok, une chaîne à part (2026-11-29) : son public, sa langue, son format, le pilote | `docs/tiktok.md` |
 
 ## Le modèle : un film et ses shorts
 
