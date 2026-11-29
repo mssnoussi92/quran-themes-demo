@@ -43,7 +43,7 @@ seule).
 
 | Temps | Ce qu'on voit et entend | Anglais (voix) | Français (sous-titre) |
 | --- | --- | --- | --- |
-| 0 s | première image : la mer de nuit, la question en grand | Trapped… in the dark… with no way out? **(nouveau)** | Pris au piège… dans le noir… sans issue ? |
+| 0 s | première image : la mer de nuit, la question en grand | Trapped in the dark… with no way out? **(nouveau)** | Pris au piège… dans le noir… sans issue ? |
 | 2,5 s | | This du'a was made at the bottom of the sea. **(nouveau)** | Ce du'a a été fait au fond de la mer. |
 | 5 s | **21:87 récité** (25,1 s) : le du'a est à la fin du verset, l'anglais en grand | — | — |
 | 31 s | la lumière qui descend | And did God hear him? **(repris)** | Et Dieu l'a-t-il entendu ? |

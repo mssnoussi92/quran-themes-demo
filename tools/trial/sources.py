@@ -111,7 +111,9 @@ def described(sid: str, part: str | None = None) -> dict:
                 "reference": f"سورة {origin['surah_ar']} · الآية {ref['ayah']}" if origin.get("surah_ar") else f"Quran {ref['surah']}:{ref['ayah']}",
                 "reference_en": f"{'Surah ' + origin['surah_en'] if origin.get('surah_en') else 'Quran'} ({ref['surah']}:{ref['ayah']})",
                 "display_ar": e["text_ar"], "display_en": e["text_en"], "translator": translator, "url": e.get("url"), "recording": None,
-                "grade_note": None}
+                "grade_note": None,
+                # the French translation (Hamidullah, `text_fr`): the subtitles of the TikTok channel (2026-11-29)
+                "display_fr": e.get("text_fr"), "translator_fr": origin.get("translator_fr")}
     if e["type"] != "hadith":
         sys.exit(f"error: {sid}: a source of type « {e['type']} » cannot be shown")
     name = COLLECTIONS.get(ref["collection"])
@@ -171,8 +173,9 @@ def verse(sid: str, out_dir: Path, digits: str | None = None) -> dict:
     wav = out_dir / f"{name_of(sid)}.wav"
     build.level(WORK / cut["file"], wav)
     return {"kind": "verse", "seconds": round(build.seconds(wav), 3), "file": f"trial/{wav.name}", "reference": d["reference"],
-            "text": d["display_ar"], "en": d["display_en"], "words": cut["words"],
-            "credit": " · ".join(x for x in (RECITERS.get(reciter, reciter), d["translator"]) if x)}
+            "text": d["display_ar"], "en": d["display_en"], "fr": d.get("display_fr"), "words": cut["words"],
+            "credit": " · ".join(x for x in (RECITERS.get(reciter, reciter), d["translator"]) if x),
+            "credit_fr": d.get("translator_fr")}
 
 
 def passage(ids: list[str], out_dir: Path, upto: int | None = None, digits: str | None = None) -> dict:
@@ -228,7 +231,7 @@ def passage(ids: list[str], out_dir: Path, upto: int | None = None, digits: str 
             texts.append(d["display_ar"])
         else:
             texts.append(f"{d['display_ar']} \u06dd{str(ref['ayah']).translate(DIGITS)}")
-        verses.append({"en": d["display_en"], "first": first, "last": position})
+        verses.append({"en": d["display_en"], "fr": d.get("display_fr") if upto is None else None, "first": first, "last": position})
     origin = entry(ids[0]).get("origin") or {}
     one = len(ids) == 1                                  # a verse cut at a pause sign (`upto`): « الآية », not « الآيات »
     span = f"{refs[0]['ayah']}" if one else f"{refs[0]['ayah']}-{refs[-1]['ayah']}"     # 1 2 3, never ١ ٢ ٣ (the owner, 2026-11-17)
@@ -236,7 +239,9 @@ def passage(ids: list[str], out_dir: Path, upto: int | None = None, digits: str 
     return {"kind": "verse", "seconds": round(build.seconds(wav), 3), "file": f"trial/{wav.name}",
             "reference": f"سورة {origin['surah_ar']} · {'الآية' if one else 'الآيات'} {span}" if origin.get("surah_ar") else f"Quran {refs[0]['surah']}:{span_en}",
             "text": " ".join(texts), "en": " ".join(d["display_en"] for d in described_), "words": words, "verses": verses,
-            "credit": " · ".join(x for x in (RECITERS.get(reciter, reciter), described_[0]["translator"]) if x)}
+            "fr": " ".join(d.get("display_fr") or "" for d in described_).strip() or None if upto is None else None,
+            "credit": " · ".join(x for x in (RECITERS.get(reciter, reciter), described_[0]["translator"]) if x),
+            "credit_fr": described_[0].get("translator_fr")}
 
 
 REPORTED_BY = {"bukhari": ("البخاري", "al-Bukhari"), "muslim": ("مسلم", "Muslim"), "tirmidhi": ("الترمذي", "at-Tirmidhi")}

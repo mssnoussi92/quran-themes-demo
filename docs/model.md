@@ -142,6 +142,15 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   lecteur qui l'ignore publie le short entier partout, comme avant. quran-reels prend `-cut.mp4` pour Facebook et
   Instagram quand la ligne en nomme un ; les textes sont les mêmes. Pour la mettre dans la release brouillon sans rien re-rendre
   de validé : workflow `film` avec `only: cut` (les seules versions courtes du film), puis `page-files`.
+- `lang: en`, `subtitles: fr`, `drawing: <short>` dans le fichier d'un short (la chaîne TikTok, choix du propriétaire du
+  2026-11-29 : `docs/tiktok.md`) : **une version dans une autre langue**. Chaque réplique a ses deux clés (`en` dit par la voix
+  et écrit en grand, `fr` en sous-titre) ; `prepare.py` fait entendre la prise en anglais à Whisper (`align.py`, `listen.py`,
+  `lang`), la chronologie garde `ar` pour ce qui est dit et `en` pour le sous-titre, et dit `lang` et `sub_lang` à
+  `Trial.tsx` : la narration de gauche à droite dans la police latine, le verset en arabe plus petit, sa traduction anglaise
+  (Sahih International) en grand et la française (Hamidullah, `text_fr` du registre) dessous. `drawing` reprend les dessins,
+  les scènes et la mise en page d'un short (ses scènes gardent leurs noms) ; le badge de la série et les étiquettes d'une
+  frise, des mots arabes, n'y sont pas. `rules.py` demande `publish.title.en` et `.fr`, et refuse six mots de suite de la
+  traduction anglaise d'un verset dans la voix. La série : `content/trial/tiktok.yaml`.
 - `opening: { word: <id d'un verset>, index: <n>, voice: <1 à 3>, validated: … }` dans le fichier d'un short (essai du
   propriétaire, revue du 2026-11-29 : les vidéos thématiques perdent plus de la moitié de leurs spectateurs dans leurs
   premières secondes, la bande-annonce s'ouvrait sur un mot) : **l'écran du mot** avant le short, environ 2,5 s. Le mot

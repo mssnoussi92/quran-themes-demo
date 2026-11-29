@@ -49,6 +49,7 @@ import script  # noqa: E402  (the estimate of the length: its constants and `spo
 
 REPO = Path(__file__).resolve().parents[2]
 QUOTE_RUN = 4                  # words in a row that make a quotation said by the voice
+EN_QUOTE_RUN = 6               # in English (an English version): common short turns (« and thus do We ») are not a quotation
 MAX_EN = 125                   # characters of an English line (two rows of subtitles)
 MAX_SHORT = 125.0              # seconds: 2:05
 MAX_FILM = 600.0               # seconds: the film lasts under 10 minutes
@@ -170,6 +171,18 @@ THUMB_ART = set(re.findall(r'^\s*"([a-z0-9-]+)":\s*[A-Z]\w*,\s*$', _ART_TSX.read
 
 
 class Repo:
+    def english_runs(self) -> dict[tuple, str]:
+        """Every run of EN_QUOTE_RUN words of the English translation of every verse of the registry (an English version
+        must not say a verse in English either), built the first time an English short is read."""
+        if self._english_runs is None:
+            self._english_runs = {}
+            for sid, src in self.sources.items():
+                if src.get("type") == "ayah" and src.get("text_en"):
+                    words = re.findall(r"[a-z']+", src["text_en"].lower())
+                    for i in range(len(words) - EN_QUOTE_RUN + 1):
+                        self._english_runs.setdefault(tuple(words[i:i + EN_QUOTE_RUN]), sid)
+        return self._english_runs
+
     def __init__(self, root: Path):
         self.root = root
         self.content = root / "content"
@@ -188,6 +201,7 @@ class Repo:
             if src.get("type") == "ayah" and src.get("text_ar"):
                 plain, spelled = words_of(src["text_ar"]), words_of(dagger_as_alef(src["text_ar"]))
                 add_runs(self.verse_runs, plain, sid, spelled if len(spelled) == len(plain) else None)
+        self._english_runs: dict[tuple, str] | None = None
         self.dialect_re = [(w, whole(f"[وف]?{fold(w)}")) for w in self.dialect]
         self.refused_re = [(r, [whole(p) for p in r["patterns"]]) for r in self.refused]
 
@@ -254,6 +268,7 @@ class Checker:
         self.repo, self.out, self.draft = repo, out, draft
         self.delivered = False                    # the file being read has videos the owner validated: its lines are settled
         self.pace = None                          # the `pace` of the short being estimated (adhkar to read)
+        self.say = "ar"                           # the language the voice says in the short being read (`lang`)
         self.unvalidated: list[str] = []          # what is quoted and not validated yet (one line per film)
 
     # -- quotes
@@ -447,6 +462,26 @@ class Checker:
             if len(en) > MAX_EN and not self.delivered:
                 self.out.warn(file, f"English line of {len(en)} characters (over {MAX_EN}): « {en} »")
 
+    def latin_lines(self, file: str, lines: list[dict], where: str, sub: str) -> None:
+        """The lines of an English version (the TikTok channel): both languages there, faces that draw them, and the
+        voice never says a verse: EN_QUOTE_RUN words in a row of a verse's English translation are refused (the meaning
+        of a hadith is said in indirect speech there, the owner's exception of 2026-11-29: its words are not checked)."""
+        runs = self.repo.english_runs()
+        for line in lines:
+            said, shown = line.get(self.say), line.get(sub)
+            if not said or not str(said).strip() or not shown or not str(shown).strip():
+                self.out.error(file, f"{where}: a narration line with an empty {self.say} or {sub}: « {said or ''} » / « {shown or ''} »")
+                continue
+            self.glyphs(file, said, "latin", f"{where}, « {said} »")
+            self.glyphs(file, shown, "latin", f"{where}, « {shown} »")
+            words = re.findall(r"[a-z']+", said.lower())
+            for i in range(len(words) - EN_QUOTE_RUN + 1):
+                sid = runs.get(tuple(words[i:i + EN_QUOTE_RUN]))
+                if sid:
+                    self.out.error(file, f"the synthetic voice says {EN_QUOTE_RUN} words in a row of {sid} in English "
+                                         f"({' '.join(words[i:i + EN_QUOTE_RUN])}) in the line « {said} »")
+                    break
+
     def said_quote(self, file: str, ar: str, quotes: dict) -> None:
         words = words_of(ar)
         for source_of in (self.repo.verse_runs, quotes):
@@ -496,7 +531,7 @@ class Checker:
             return
         rows = [l.rstrip("\n") for l in path.read_text(encoding="utf-8").splitlines()]
         said = [l.strip() for l in rows if l.strip() and not l.startswith("#")]
-        want = [str(l.get("ar", "")) for l in lines]
+        want = [str(l.get(self.say, "")) for l in lines]
         first = next((l for l in rows if l.strip()), "")
         if not first.startswith("# style:"):
             self.out.warn(file, f"voice text {name}.txt does not start with a « # style: » line")
@@ -534,10 +569,14 @@ class Checker:
     def short(self, path: Path) -> dict | None:
         file = self.repo.rel(path)
         spec = yaml.safe_load(path.read_text(encoding="utf-8"))
+        # The language said and the subtitles: Egyptian Arabic and English, or English and French (the TikTok channel,
+        # owner's choice 2026-11-29: `lang: en`, `subtitles: fr`; docs/tiktok.md).
+        self.say, sub = spec.get("lang", "ar"), spec.get("subtitles", "en")
         # A short with no voice at all (adhkar to read: every narration `silent`) has no voice text.
         voiced = any("narration" in s and not s.get("silent") for s in spec.get("segments") or [])
-        self.required(file, spec, ["id"] + (["text"] if voiced else []) + ["segments", "cover.title", "publish.title.ar", "publish.title.en",
-                                   "publish.description.ar", "publish.description.en", "publish.part"])
+        titles = (["publish.title.ar", "publish.title.en", "publish.description.ar", "publish.description.en"] if self.say == "ar"
+                  else [f"publish.title.{self.say}", f"publish.title.{sub}"])
+        self.required(file, spec, ["id"] + (["text"] if voiced else []) + ["segments", "cover.title", *titles, "publish.part"])
         if not spec.get("clip") and not spec.get("validated"):      # the script and the voice come before the pictures
             self.out.warn(file, "no `clip` yet: the pictures come after the script (tools/trial/clip.py, shown to the owner)")
         else:
@@ -587,14 +626,17 @@ class Checker:
         lines, voiced = [], []
         for seg in segments:
             if "narration" in seg:
-                self.narration_lines(file, seg.get("lines") or [], f"narration {seg['narration']}", hadiths)
+                if self.say != "ar":
+                    self.latin_lines(file, seg.get("lines") or [], f"narration {seg['narration']}", sub)
+                else:
+                    self.narration_lines(file, seg.get("lines") or [], f"narration {seg['narration']}", hadiths)
                 lines += seg.get("lines") or []
                 if not seg.get("silent"):                  # a silent line is written on screen, never said
                     voiced += seg.get("lines") or []
         self.voice_text(file, spec, voiced)
         first = next(iter(lines), None)
-        if first:
-            phrase = [p for p in script.PHRASE_CUT.split(first["ar"].strip()) if p][0]
+        if first and first.get(self.say):
+            phrase = [p for p in script.PHRASE_CUT.split(first[self.say].strip()) if p][0]
             n = len(phrase.split())
             if n < MIN_FIRST_PHRASE:
                 self.out.warn(file, f"the first phrase of the first line has {n} word(s), the first frame would show only « {phrase} »")
@@ -651,7 +693,7 @@ class Checker:
             if seg.get("part"):
                 src = script.part_view(src, seg["part"]) or {}
             return script.card_seconds(src.get("excerpt_ar") or src.get("text_ar") or "", seg.get("hold"), self.pace)
-        return max(script.spoken(seg.get("lines") or []), seg.get("hold") or 0)
+        return max(script.spoken(seg.get("lines") or [], self.say), seg.get("hold") or 0)
 
     def estimate_short(self, spec: dict) -> float:
         """What the short lasts, about; what its `drop` leaves out of every version (prepare.py) does not count."""

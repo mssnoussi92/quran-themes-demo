@@ -55,12 +55,17 @@ def letters(text: str) -> int:
     return len(re.sub(r"[^ء-ي]", "", text))
 
 
-def spoken(lines: list[dict]) -> float:
-    """Seconds a narration segment lasts, about."""
+PACES = {"en": 13.0}       # letters a second of an English narration (the TikTok channel, 2026-11-29): about 2.6 words
+
+
+def spoken(lines: list[dict], lang: str = "ar") -> float:
+    """Seconds a narration segment lasts, about; `lang`: the key of the lines the voice says (`lang` of the file)."""
     total = 0.0
     for i, line in enumerate(lines):
-        phrases = [p for p in PHRASE_CUT.split(line["ar"].strip()) if p]
-        total += letters(line["ar"]) / PACE + PAUSE * (len(phrases) - 1) + (PAUSE_LINES if i else 0)
+        text = line[lang]
+        phrases = [p for p in PHRASE_CUT.split(text.strip()) if p]
+        count = letters(text) if lang == "ar" else len(re.sub(r"[^A-Za-zÀ-ÿ]", "", text))
+        total += count / PACES.get(lang, PACE) + PAUSE * (len(phrases) - 1) + (PAUSE_LINES if i else 0)
     return total
 
 
