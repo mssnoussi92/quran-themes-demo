@@ -82,7 +82,7 @@ Tafsir Ibn Kathir · Al-Tafsir al-Muyassar · Tafsir as-Sa'di
 
 ## Vidéo 4 · Have you ever wished you could just disappear?
 
-`tiktok-short-4-maryam-tiktok.mp4`, signée `@quran.words.daily` · 1:20 (estimée : pas encore de voix) · 9:16 · TikTok · couverture : `tiktok-short-4-maryam-cover.jpg`
+tiktok-short-4-maryam-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:20 (estimée) · 9:16 · TikTok
 
 **TikTok · Titre**
 
