@@ -1047,4 +1047,11 @@ Revue de la semaine avec le propriétaire (quran-reels, `docs/insights.md` ; ses
   une question sur un mot (« أبابيل… تعرف معناها؟ »), est la seule vidéo qui a percé sur Instagram (1 304 vues). **Son choix :
   un essai d'ouverture sur 3 shorts du stock**, proposé par la session (le mot ou le verset à l'écran, une question courte),
   validé par lui avant toute requête de voix ou tout rendu.
+- **L'écran du mot, fait le même jour** : les trois écrans validés par lui (question à choix : « Je valide ces 3 écrans » :
+  «عَلَقَةً» de 23:14 devant `womb`, «لَكَنُودٌ» de 100:6 devant `kanud`, «هَلُوعًا» de 70:19 devant `haluu`, avec la question
+  « الكلمة دي… تعرف معناها؟ » de la voix D déjà validée pour les reels). L'outil : `opening` du fichier d'un short
+  (`docs/model.md`), `prepare.py`, `OpeningText` de `Trial.tsx`, la règle de `rules.py` et son test. Vu sur images de
+  brouillon : le dessin de la première scène passait sous la question (le mot « كنود » dessiné par `kanud`, le bol de
+  `womb`) : il attend que l'écran s'en aille ; Amiri dessine « » comme deux parenthèses : le mot seul. Les vidéos refaites
+  sont à valider par lui avant `page-files`.
 

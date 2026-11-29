@@ -74,7 +74,14 @@ export type Reading = {
 };
 /** A moment with no text at all (« الصاحب ساحب »: a moment played without a word): only the picture and its sounds. */
 export type Pause = { kind: "pause"; scene: string; start: number; seconds: number; file: null };
-type Segment = Narration | Verse | Reading | Pause;
+/** The word's screen before a short (`opening` of its file, owner's trial of 2026-11-29; tools/trial/prepare.py): a word
+ * of a verse of the registry, large, the question under it, and the narrator asking it (`file`, from `voice_at`); the
+ * voice never says the word. The short's own timeline comes after it. */
+export type Opening = {
+  kind: "opening"; scene: string; start: number; seconds: number; file: string | null;
+  word: string; reference: string; question: { ar: string; en: string }; voice_at: number;
+};
+type Segment = Narration | Verse | Reading | Pause | Opening;
 /** How the filmed clip sits in the frame: where it is cropped, how far down (or up) it is moved to leave the
  * text its place, how dark, the colour behind it, where its horizon is (the picture grows around it). */
 /** `veil`: how much of the dark veil behind the text is laid over the top of the clip (1 when not said; less for a
@@ -853,6 +860,31 @@ const CardCount: React.FC<{ seg: Reading; local: number; layout: Layout }> = ({ 
   );
 };
 
+/** The word's screen: there whole from the first frame (the first frame is the hook), growing a little, over the clip
+ * alone under a veil (the scene's drawing comes as the screen goes); the word in gold, the question and its English
+ * under it; it fades out as the short's first line comes. */
+export const OpeningText: React.FC<{ seg: Opening; t: number }> = ({ seg, t }) => {
+  const grow = interpolate(t, [0, seg.seconds], [0.94, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  const gone = interpolate(t, [seg.seconds - 0.35, seg.seconds + 0.1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
+  return (
+    <AbsoluteFill style={{ opacity: gone }}>
+      <AbsoluteFill style={{ background: "rgba(4,7,20,.58)" }} />
+      <div style={{ position: "absolute", top: 600, left: 90, right: 90, textAlign: "center", transform: `scale(${grow})`, transformOrigin: "50% 40%" }}>
+        {/* the word alone: Amiri and Amiri Quran both draw « » as two round brackets */}
+        <div dir="rtl" lang="ar" style={{ fontFamily: FONT.quran, fontSize: fit(240, seg.word, 8), lineHeight: 1.9, color: GOLD, textShadow: SHADOW }}>
+          {seg.word}
+        </div>
+        <div dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontWeight: 700, fontSize: 80, lineHeight: 1.4, color: "#fff", textShadow: SHADOW, marginTop: 24 }}>
+          {seg.question.ar}
+        </div>
+        <div style={{ fontFamily: ENGLISH, fontSize: 42, lineHeight: 1.35, color: "rgba(255,255,255,.88)", textShadow: SHADOW, marginTop: 18 }}>
+          {seg.question.en}
+        </div>
+      </div>
+    </AbsoluteFill>
+  );
+};
+
 export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   const frame = useCurrentFrame();
   const { fps, durationInFrames } = useVideoConfig();
@@ -868,6 +900,10 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   const Overlay = OVERLAYS[data.trial];
   const layout = layoutOf(data.trial);
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07]);
+  // The word's screen (`opening`): what the first scene draws and writes over its clip waits until the screen is gone
+  // (a scene may draw the very word asked, or something in the middle of the frame).
+  const first = data.segments[0];
+  const opened = first.kind === "opening" ? interpolate(t, [first.seconds - 0.35, first.seconds + 0.1], [1, 0], CLAMP) : 0;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const show = (id: string) => sceneOpacity(data.segments, id, t);
   const since = (id: string) => data.segments.find((s) => s.scene === id)?.start ?? 0;
@@ -881,14 +917,14 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       {/* the picture: it grows slowly around the horizon, the texts never move */}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
           <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} />
           {(PLAYED[data.trial] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} />)}
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.78 * (picture.veil ?? 1)}) 0%, rgba(4,7,20,${0.45 * (picture.veil ?? 1)}) 30%, rgba(4,7,20,.05) 52%, rgba(4,7,20,.38) 100%)` }} />
       {Overlay ? (
-        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
           <Overlay t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} />
         </svg>
       ) : null}
@@ -906,7 +942,9 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
           </Sequence>
         ) : null,
       )}
-      {current.kind === "narration" ? (
+      {current.kind === "opening" ? (
+        <OpeningText seg={current} t={t} />
+      ) : current.kind === "narration" ? (
         <NarrationText seg={current} t={t} last={current === data.segments[data.segments.length - 1]} handle={handle} layout={layout}
           low={data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse")} />
       ) : current.kind === "verse" ? (
