@@ -536,7 +536,7 @@ def main() -> None:
             return made["start"] + at
         events = [(when(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
-        effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=args.trial)
+        effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial))   # an English version counts its Arabic short's word
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})
     data = {"trial": args.trial, "voice": args.voice, "voice_name": spec["voices"][args.voice], "handle": spec["handle"],
             "handles": handles,                             # where the page has another name (TikTok): prop `platform`

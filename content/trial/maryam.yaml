@@ -8,7 +8,7 @@ subtitles: fr            # the subtitles are French; the verses: Arabic and Sahi
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 script_validated: { by: mssnoussi92, on: 2026-11-29 }   # le script du pilote (docs/scripts/tiktok-pilot.md), puis « 19:23 puis 19:26 (Recommandé) » : les répliques restent, sauf « She heard "do not grieve" » (19:24 n'est plus récité)
-validated: { by: mssnoussi92, on: 2026-11-29, what: [publish, drawing] }   # « I validate the 4 captions », « I validate the drawing », « Keep ~80 s » (questions à choix, 2026-11-29)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish, drawing, voice, montage, cover, ambience] }   # « I validate the 4 captions », « I validate the drawing », « Keep ~80 s », puis « I validate video and cover » (questions à choix, 2026-11-29 ; run 46292613871)
 text: 114-tiktok-maryam
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1330, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 90, level: -38 }

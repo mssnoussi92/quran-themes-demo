@@ -2,7 +2,7 @@
 
 Titres et descriptions **validés par le propriétaire le 2026-11-29**. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
 
-## Vidéo 1 · One sentence could have proved the Quran wrong
+## Short 1 · One sentence could have proved the Quran wrong · Une seule phrase aurait pu prouver que le Coran avait tort
 
 `tiktok-short-1-lahab-en-tiktok.mp4`, signée `@quran.words.daily` · 1:14 · 9:16 · TikTok · couverture : `tiktok-short-1-lahab-en-cover.jpg`
 
@@ -28,7 +28,7 @@ al-Bukhari 4971 · Tafsir Ibn Kathir · al-Bukhari 4280
 #AbuLahab #Quran #Islam #Muslim #QuranRecitation
 ```
 
-## Vidéo 2 · A du'a for when you feel trapped
+## Short 2 · A du'a for when you feel trapped · Un du'a pour quand tu te sens pris au piège
 
 `tiktok-short-2-written-en-tiktok.mp4`, signée `@quran.words.daily` · 1:01 · 9:16 · TikTok · couverture : `tiktok-short-2-written-en-cover.jpg`
 
@@ -54,7 +54,7 @@ at-Tirmidhi 3505 · Al-Albani: Sahih
 #Dua #Quran #Islam #Muslim #QuranRecitation
 ```
 
-## Vidéo 3 · A word in the Quran that might describe you
+## Short 3 · A word in the Quran that might describe you · Un mot du Coran qui te décrit peut-être
 
 `tiktok-short-3-kanud-en-tiktok.mp4`, signée `@quran.words.daily` · 1:01 · 9:16 · TikTok · couverture : `tiktok-short-3-kanud-en-cover.jpg`
 
@@ -80,9 +80,9 @@ Tafsir Ibn Kathir · Al-Tafsir al-Muyassar · Tafsir as-Sa'di
 #Gratitude #Quran #Islam #Muslim #QuranRecitation
 ```
 
-## Vidéo 4 · Have you ever wished you could just disappear?
+## Short 4 · Have you ever wished you could just disappear? · T'as déjà voulu juste disparaître ?
 
-tiktok-short-4-maryam-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:20 (estimée) · 9:16 · TikTok
+`tiktok-short-4-maryam-tiktok.mp4`, signée `@quran.words.daily` · 1:20 · 9:16 · TikTok · couverture : `tiktok-short-4-maryam-cover.jpg`
 
 **TikTok · Titre**
 
@@ -104,4 +104,30 @@ Tafsir as-Sa'di
 
 ```text
 #Maryam #Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 5 · "The heart" in the Quran: how many times? · « Le cœur » dans le Coran : combien de fois ?
+
+`tiktok-short-5-qalb-en-tiktok.mp4`, signée `@quran.words.daily` · 1:39 · 9:16 · TikTok · couverture : `tiktok-short-5-qalb-en-cover.jpg`
+
+**TikTok · Titre**
+
+```text
+"The heart" in the Quran: how many times?
+« Le cœur » dans le Coran : combien de fois ?
+```
+
+**TikTok · Description**
+
+```text
+Quran 2:7, 83:14, 13:28 · Tawfiq As-Sayegh · Saheeh International · Muhammad Hamidullah
+Word counts: Quranic Arabic Corpus · Al-Tafsir al-Muyassar
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (5)**
+
+```text
+#Heart #Quran #Islam #Muslim #QuranRecitation
 ```

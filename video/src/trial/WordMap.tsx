@@ -31,7 +31,7 @@ const circle = (p: P, r: number) =>
 type Place = { surah: number; ayah: number; index: number; name: string };
 type Word = {
   total: number; verses: number; lit: readonly number[]; each: readonly (readonly [number, string, number])[];
-  forms: Record<string, number>; top: readonly { surah: number; name: string; n: number }[];
+  forms: Record<string, number>; top: readonly { surah: number; name: string; name_en?: string; n: number }[];
   first: Place; last: Place; marks: readonly Place[]; particles: Record<string, Shape>;
 };
 
@@ -94,7 +94,7 @@ const ROW_Y = [905, 1030, 1155];
 const ROW_RIGHT = 845;
 const ROW_PITCH = 25;
 
-type Bar = { form: string; word: string };
+type Bar = { form: string; word: string; en?: string };   // `en`: its meaning, under it in a version in English
 type Dot = { grid: P; inBar: P | null; inRow: P | null; delay: number };
 
 const gather = (q: Word, bars: readonly Bar[]): Dot[] => {
@@ -142,7 +142,7 @@ const Gathered: React.FC<{ t: number; dots: Dot[]; forms: number | null; rows: n
   );
 };
 
-const FormLabels: React.FC<{ t: number; since: number; q: Word; bars: readonly Bar[] }> = ({ t, since, q, bars }) => (
+const FormLabels: React.FC<{ t: number; since: number; q: Word; bars: readonly Bar[]; latin?: boolean }> = ({ t, since, q, bars, latin = false }) => (
   <g>
     <line x1={130} y1={BASELINE + 16} x2={W - 130} y2={BASELINE + 16} stroke={PALE} strokeOpacity={0.25} strokeWidth={2} />
     {bars.map((b, i) => {
@@ -157,20 +157,30 @@ const FormLabels: React.FC<{ t: number; since: number; q: Word; bars: readonly B
           <text x={x} y={BASELINE + 74} textAnchor="middle" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={48} fill={PALE}>
             {`«${b.word}»`}
           </text>
+          {/* the owner, 2026-11-29: « add translation for the words for non arabic speakers » (the TikTok channel) */}
+          {latin && b.en ? (
+            <text x={x} y={BASELINE + 122} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontSize={34} fill={PALE} opacity={0.9}>
+              {b.en}
+            </text>
+          ) : null}
         </g>
       );
     })}
   </g>
 );
 
-const SurahLabels: React.FC<{ t: number; since: number; q: Word }> = ({ t, since, q }) => (
+const SurahLabels: React.FC<{ t: number; since: number; q: Word; latin?: boolean }> = ({ t, since, q, latin = false }) => (
   <g>
     {q.top.map((s, i) => {
       const on = after(t, since + 0.9 + i * 0.2, 0.5);
       const left = ROW_RIGHT - (s.n - 1) * ROW_PITCH;
       return (
         <g key={s.surah} opacity={on}>
-          <text x={1010} y={ROW_Y[i] + 15} textAnchor="end" fontFamily={FONT.arabic} fontWeight={700} fontSize={44} fill={i === 0 ? GOLD : PALE}>{s.name}</text>
+          {latin ? (   // a Latin name is longer than the Arabic one: above its row, at the end of its dots
+            <text x={ROW_RIGHT + 12} y={ROW_Y[i] - 34} textAnchor="end" fontFamily={FONT.latin} fontWeight={700} fontSize={32} fill={i === 0 ? GOLD : PALE}>{s.name_en ?? s.name}</text>
+          ) : (
+            <text x={1010} y={ROW_Y[i] + 15} textAnchor="end" fontFamily={FONT.arabic} fontWeight={700} fontSize={44} fill={i === 0 ? GOLD : PALE}>{s.name}</text>
+          )}
           <text x={left - 34} y={ROW_Y[i] + 18} textAnchor="end" fontFamily={FONT.latin} fontWeight={700} fontSize={50} fill={i === 0 ? GOLD : PALE}>{s.n}</text>
         </g>
       );
@@ -181,14 +191,14 @@ const SurahLabels: React.FC<{ t: number; since: number; q: Word }> = ({ t, since
 // ---- the first and the last time, ringed then locked or joined; a light that goes out; the verse of the answer --------
 
 /** A pill with a place in the mushaf (« البقرة 7 »), to the left of its dot, or to its right near the left edge. */
-const Tag: React.FC<{ p: P; text: string; opacity: number }> = ({ p, text, opacity }) => {
-  const w = text.length * 22 + 40;
+const Tag: React.FC<{ p: P; text: string; opacity: number; latin?: boolean }> = ({ p, text, opacity, latin = false }) => {
+  const w = text.length * (latin ? 19 : 22) + 40;
   const right = p.x - 36 - w < 40;
   const x = right ? p.x + 36 : p.x - 36 - w;
   return (
     <g opacity={opacity}>
       <rect x={x} y={p.y - 30} width={w} height={60} rx={30} fill={INK} fillOpacity={0.9} stroke={GOLD} strokeOpacity={0.7} strokeWidth={2} />
-      <text x={x + w - 20} y={p.y + 13} textAnchor="end" fontFamily={FONT.arabic} fontWeight={700} fontSize={38} fill={GOLD}>{text}</text>
+      <text x={x + w - 20} y={p.y + 13} textAnchor="end" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={latin ? 34 : 38} fill={GOLD}>{text}</text>
     </g>
   );
 };
@@ -231,7 +241,8 @@ const Calm: React.FC<{ p: P; t: number; opacity: number }> = ({ p, t, opacity })
   </g>
 );
 
-const placeOf = (s: { name: string; ayah: number }) => `${s.name} ${s.ayah}`;
+/** « البقرة 7 »; in a version in English (the TikTok channel), « Al-Baqarah 7 ». */
+const placeOf = (s: { name: string; name_en?: string; ayah: number }, latin = false) => `${latin ? s.name_en ?? s.name : s.name} ${s.ayah}`;
 
 // ---- the episodes ------------------------------------------------------------------------------------------------------
 
@@ -240,9 +251,9 @@ const placeOf = (s: { name: string; ayah: number }) => `${s.name} ${s.ayah}`;
  * `pair`, none), and `fade`: the phrase of the scene `fade` on which the light of the first time goes out. */
 type Episode = { n: string; bars: readonly Bar[]; pair?: "locks" | "rings"; fade?: number };
 const EPISODES: Record<keyof typeof MAP.words, Episode> = {
-  qalb: { n: "1", bars: [{ form: "plural", word: "قلوب" }, { form: "singular", word: "قلب" }, { form: "dual", word: "قلبين" }], pair: "locks" },
+  qalb: { n: "1", bars: [{ form: "plural", word: "قلوب", en: "hearts" }, { form: "singular", word: "قلب", en: "heart" }, { form: "dual", word: "قلبين", en: "two hearts" }], pair: "locks" },
   nur: { n: "2", bars: [], fade: 4 },
-  sadr: { n: "3", bars: [{ form: "plural", word: "صدور" }, { form: "singular", word: "صدر" }], pair: "rings" },
+  sadr: { n: "3", bars: [{ form: "plural", word: "صدور", en: "chests" }, { form: "singular", word: "صدر", en: "chest" }], pair: "rings" },
 };
 
 const makePicture = (word: keyof typeof MAP.words): Drawn => {
@@ -252,7 +263,8 @@ const makePicture = (word: keyof typeof MAP.words): Drawn => {
   const FIRST = at(q.first.index);
   const LAST = at(q.last.index);
   const REST = at(q.marks[0].index);
-  return function WordMapPicture({ t, show, since, phrase: said }) {
+  return function WordMapPicture({ t, show, since, phrase: said, lang = "ar" }) {
+    const latin = lang !== "ar";
     const phrase = said ?? ((id: string, n: number) => since(id) + n);
     const land = show("land");
     const fall = show("grid") > 0 ? after(t, since("grid") + 0.1, 1.3) : 0;
@@ -296,19 +308,19 @@ const makePicture = (word: keyof typeof MAP.words): Drawn => {
           <g opacity={gathered}>
             <rect x={60} y={760} width={W - 120} height={590} rx={26} fill={INK} opacity={0.5} />
             <Gathered t={t} dots={all} forms={ep.bars.length ? since("forms") : null} rows={show("surahs") > 0 ? since("surahs") : null} />
-            {show("forms") > 0 && ep.bars.length ? <g opacity={show("forms")}><FormLabels t={t} since={since("forms")} q={q} bars={ep.bars} /></g> : null}
-            {show("surahs") > 0 ? <g opacity={show("surahs")}><SurahLabels t={t} since={since("surahs")} q={q} /></g> : null}
+            {show("forms") > 0 && ep.bars.length ? <g opacity={show("forms")}><FormLabels t={t} since={since("forms")} q={q} bars={ep.bars} latin={latin} /></g> : null}
+            {show("surahs") > 0 ? <g opacity={show("surahs")}><SurahLabels t={t} since={since("surahs")} q={q} latin={latin} /></g> : null}
           </g>
         ) : null}
         {marks > 0 ? (
           <g opacity={marks}>
             <Ring p={FIRST} t={t} opacity={show("last") > 0.5 ? 0.55 : 1} out={show("fade") > 0 ? out : 0} />
-            <Tag p={FIRST} text={placeOf(q.first)} opacity={Math.max(show("first") * after(t, since("first") + 0.4, 0.5), show("fade"))} />
+            <Tag p={FIRST} text={placeOf(q.first, latin)} latin={latin} opacity={Math.max(show("first") * after(t, since("first") + 0.4, 0.5), show("fade"))} />
             {show("last") > 0 ? (
               <g opacity={show("last")}>
                 <line x1={FIRST.x} y1={FIRST.y} x2={moving.x} y2={moving.y} stroke={GOLD} strokeWidth={2} strokeDasharray="6 8" opacity={0.6} />
                 <Ring p={moving} t={t} opacity={1} />
-                <Tag p={LAST} text={placeOf(q.last)} opacity={after(t, since("last") + 1.5, 0.5)} />
+                <Tag p={LAST} text={placeOf(q.last, latin)} latin={latin} opacity={after(t, since("last") + 1.5, 0.5)} />
               </g>
             ) : null}
           </g>
@@ -324,15 +336,15 @@ const makePicture = (word: keyof typeof MAP.words): Drawn => {
           <g opacity={show("pair")}>
             <line x1={FIRST.x} y1={FIRST.y} x2={LAST.x} y2={LAST.y} stroke={GOLD} strokeWidth={2} strokeDasharray="6 8" opacity={0.35} />
             <Ring p={FIRST} t={t} opacity={0.45 + 0.55 * after(t, phrase("pair", 0) - 0.2, 0.4)} />
-            <Tag p={FIRST} text={placeOf(q.first)} opacity={1} />
+            <Tag p={FIRST} text={placeOf(q.first, latin)} latin={latin} opacity={1} />
             <Ring p={LAST} t={t} opacity={0.45 + 0.55 * after(t, phrase("pair", 4) - 0.2, 0.4)} />
-            <Tag p={LAST} text={placeOf(q.last)} opacity={1} />
+            <Tag p={LAST} text={placeOf(q.last, latin)} latin={latin} opacity={1} />
           </g>
         ) : null}
         {calm > 0 ? (
           <g opacity={calm}>
             <Calm p={REST} t={t} opacity={1} />
-            <Tag p={REST} text={placeOf(q.marks[0])} opacity={show("rest") * after(t, since("rest") + 0.6, 0.6)} />
+            <Tag p={REST} text={placeOf(q.marks[0], latin)} latin={latin} opacity={show("rest") * after(t, since("rest") + 0.6, 0.6)} />
           </g>
         ) : null}
       </g>
@@ -345,7 +357,7 @@ const makePicture = (word: keyof typeof MAP.words): Drawn => {
 const makeOverlay = (word: keyof typeof MAP.words): Drawn => {
   const q = MAP.words[word] as unknown as Word;
   const n = EPISODES[word].n;
-  return function WordMapOverlay({ t, show, since }) {
+  return function WordMapOverlay({ t, show, since, lang = "ar" }) {
     const counting = show("grid");
     const lit = Math.round(q.verses * after(t, since("grid"), 0.8));
     const scan = Math.max(show("scan"), show("land") * (1 - after(t, since("land") + 0.2, 0.4)));
@@ -353,7 +365,7 @@ const makeOverlay = (word: keyof typeof MAP.words): Drawn => {
     const found = q.each.filter(([k]) => rowOf(k) <= row).length;
     return (
       <>
-        <g>
+        <g opacity={lang === "ar" ? 1 : 0}>       {/* the series' Arabic name: not in a version in English */}
           <circle cx={114} cy={268} r={24} fill="none" stroke={GOLD} strokeWidth={2.5} />
           <text x={114} y={281} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={GOLD}>{n}</text>
           <text x={152} y={280} fontFamily={FONT.arabic} fontWeight={700} fontSize={34} fill={GOLD} style={{ filter: "drop-shadow(0 2px 10px rgba(4,7,20,.9))" }}>خريطة كلمة</text>
