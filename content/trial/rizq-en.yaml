@@ -1,0 +1,59 @@
+# TikTok, la chaîne à part (docs/tiktok.md) : « لاحظت الفرق؟ » 1, le rizq, en anglais, refait de `rizq` à la demande du
+# propriétaire (2026-11-29 : « use others styles » ; ses quatre choix, celui-ci le dimanche 6 décembre). 6:151 récité
+# entier (sa règle du 2026-11-19 ; l'épisode arabe l'arrêtait à un signe de pause) : 41,8 s. Sous les mots arabes de
+# chaque verset, sa proposition en anglais tirée du registre (`farq_en` : le numéro de la proposition de Sahih
+# International, jamais tapée). Script écrit par la session, à valider.
+id: rizq-en
+drawing: rizq            # the drawings, scenes and layout of `rizq` (« لاحظت الفرق؟ » 1)
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International and Hamidullah
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 117-tiktok-rizq
+farq_en: { quran.6.151: 2, quran.17.31: 1 }     # « We will provide for you and them » / « We provide for them and for you »
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1300, veil: 0.7 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -38 }
+cover: { scene: faces, title: "Two words swapped places… why?", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "Two words swapped places… why?", fr: "Deux mots ont changé de place… pourquoi ?" }
+  part: 7
+  hashtags: ["#Rizq"]
+segments:
+  - narration: open
+    scene: faces
+    lines:
+      - en: "Two verses of the Quran… almost the same words… but two words swapped places."
+        fr: "Deux versets du Coran… presque les mêmes mots… mais deux mots ont changé de place."
+      - en: "And once you know why… you'll see how God reassures you about your provision."
+        fr: "Et quand tu sauras pourquoi… tu verras comment Dieu te rassure sur ta subsistance."
+  - verse: quran.6.151    # whole (the owner's rule of 2026-11-19)
+    scene: top
+  - verse: quran.17.31
+    scene: bottom
+  - narration: swap
+    scene: swap
+    lines:
+      - en: "Did you notice? In the first… God begins with you… in the second… He begins with your children."
+        fr: "Tu as remarqué ? Dans le premier… Dieu commence par toi… dans le second… Il commence par tes enfants."
+  - narration: meaning
+    scene: meanings
+    sources: [tafsir.ibn-kathir.6.151, tafsir.ibn-kathir.17.31]
+    lines:
+      - en: "In the first: poverty is already there… so He reassures you first."
+        fr: "Dans le premier : la pauvreté est déjà là… alors Il te rassure d'abord."
+      - en: "In the second: the fear of a poverty to come… so He reassures you about them first."
+        fr: "Dans le second : la peur d'une pauvreté à venir… alors Il te rassure d'abord sur eux."
+  - narration: example
+    scene: father
+    lines:
+      - en: "Like a father waiting for a baby… counting every night: will I manage to provide for it?"
+        fr: "Comme un père qui attend un bébé… et qui compte chaque soir : est-ce que j'arriverai à subvenir à ses besoins ?"
+      - en: "The verse tells him: its provision comes before yours… and yours comes with it."
+        fr: "Le verset lui dit : sa subsistance passe avant la tienne… et la tienne vient avec."
+  - narration: close
+    scene: again
+    lines:
+      - en: "One word moved forward… so that your heart can rest."
+        fr: "Un mot est passé devant… pour que ton cœur s'apaise."
+      - en: "Follow for more."
+        fr: "Abonne-toi pour la suite."

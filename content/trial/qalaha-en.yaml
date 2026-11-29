@@ -1,0 +1,68 @@
+# TikTok, la chaîne à part (docs/tiktok.md) : le quiz « معاك 5 ثواني », « Who said it? », en anglais, refait de `qalaha`
+# à la demande du propriétaire (2026-11-29 : « use others styles » ; ses quatre choix, celui-ci le samedi 5 décembre). Le
+# quiz est le sien : ses choix et ses orateurs en anglais et en français, la phrase des deux versets en anglais tirée du
+# registre (`en: last`, la dernière phrase de Sahih International), jamais tapée. Script écrit par la session, à valider.
+id: qalaha-en
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International and Hamidullah
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 116-tiktok-qalaha
+clip: { source: pixabay, id: 190332, author: DancingSky, page: "https://pixabay.com/videos/id-190332/", position: "42% 50%", shift: -400, brightness: 0.6, ground: "#05060c", horizon: 1380, veil: 0.8 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 80, level: -36 }
+cover: { scene: ask, title: "Who said this in the Quran?", tag: "Quran Words Daily", focus: 1000 }
+quiz:
+  head: { verse: quran.59.16, from: -5, to: -1, en: last }      # « إِنِّىٓ أَخَافُ ٱللَّهَ رَبَّ ٱلْعَـٰلَمِينَ »
+  both: true
+  choices:
+    - { en: "Abel, son of Adam", fr: "Abel, fils d'Adam", right: true }
+    - { en: "Satan", fr: "Satan", right: true }
+    - { en: "Both", fr: "Les deux", right: true }
+  speakers:
+    - { ar: "هابيل ابن سيدنا آدم", en: "Abel, son of Adam", fr: "Abel, fils d'Adam", verse: quran.5.28, from: -5, to: -1 }
+    - { ar: "الشيطان", en: "Satan", fr: "Satan", verse: quran.59.16, from: -5, to: -1 }
+publish:
+  title: { en: "Who said this in the Quran?", fr: "Qui a dit cela dans le Coran ?" }
+  part: 6
+  hashtags: ["#QuranQuiz"]
+segments:
+  - narration: ask
+    silent: true
+    hold: 5.0
+    scene: ask
+    sfx: [[count, 0], [impact, 5.0]]
+    lines:
+      - en: "Who said this in the Quran?"
+        fr: "Qui a dit cela dans le Coran ?"
+  - narration: answer
+    silent: true
+    hold: 3.0
+    scene: answer
+    lines:
+      - en: "Both said it… in the very same words."
+        fr: "Les deux l'ont dit… avec les mêmes mots."
+  - verse: quran.5.28
+    scene: abel
+  - verse: quran.59.16
+    scene: satan
+  - narration: abel-meaning
+    scene: abel-meaning
+    sources: [tafsir.muyassar.5.28, tafsir.ibn-kathir.5.28, tafsir.saadi.5.28]
+    lines:
+      - en: "Abel, son of Adam… his brother threatened to kill him… he didn't raise his hand… because he feared God."
+        fr: "Abel, fils d'Adam… son frère a menacé de le tuer… il n'a pas levé la main… parce qu'il craignait Dieu."
+  - narration: satan-meaning
+    scene: satan-meaning
+    sources: [tafsir.muyassar.59.16, tafsir.saadi.59.16, tafsir.ibn-kathir.59.16, tafsir.saadi.5.28]
+    lines:
+      - en: "And Satan… said it after calling man to disbelief… and disowning him."
+        fr: "Et Satan… l'a dit après avoir appelé l'homme à mécroire… et l'avoir désavoué."
+      - en: "Real fear… stops you before the wrong… it isn't a word said after it."
+        fr: "La vraie crainte… t'arrête avant la faute… ce n'est pas un mot qu'on dit après."
+  - narration: close
+    scene: close
+    lines:
+      - en: "And you… which sentence in the Quran surprised you when you learned who said it?"
+        fr: "Et toi… quelle phrase du Coran t'a surpris quand tu as su qui l'a dite ?"
+      - en: "Follow for more."
+        fr: "Abonne-toi pour la suite."

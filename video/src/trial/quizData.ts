@@ -6,6 +6,7 @@ export const QUIZ = {
    "surah": 12,
    "ayah": 19,
    "name": "يوسف",
+   "name_en": "Yusuf",
    "first": 2,
    "last": 2,
    "words": [
@@ -43,6 +44,7 @@ export const QUIZ = {
    "surah": 5,
    "ayah": 118,
    "name": "المائدة",
+   "name_en": "Al-Ma'idah",
    "first": 5,
    "last": 9,
    "words": [
@@ -65,6 +67,7 @@ export const QUIZ = {
      "surah": 39,
      "ayah": 53,
      "name": "الزمر",
+     "name_en": "Az-Zumar",
      "first": 19,
      "last": 20,
      "words": [
@@ -84,6 +87,7 @@ export const QUIZ = {
      "surah": 5,
      "ayah": 118,
      "name": "المائدة",
+     "name_en": "Al-Ma'idah",
      "first": 10,
      "last": 11,
      "words": [
@@ -103,6 +107,7 @@ export const QUIZ = {
      "surah": 2,
      "ayah": 127,
      "name": "البقرة",
+     "name_en": "Al-Baqarah",
      "first": 13,
      "last": 14,
      "words": [
@@ -118,6 +123,7 @@ export const QUIZ = {
    "surah": 5,
    "ayah": 118,
    "name": "المائدة",
+   "name_en": "Al-Ma'idah",
    "first": 10,
    "last": 11,
    "words": [
@@ -132,6 +138,7 @@ export const QUIZ = {
    "surah": 59,
    "ayah": 16,
    "name": "الحشر",
+   "name_en": "Al-Hashr",
    "first": 13,
    "last": 17,
    "words": [
@@ -175,6 +182,7 @@ export const QUIZ = {
      "surah": 5,
      "ayah": 28,
      "name": "المائدة",
+     "name_en": "Al-Ma'idah",
      "first": 12,
      "last": 16,
      "words": [
@@ -194,6 +202,7 @@ export const QUIZ = {
      "surah": 59,
      "ayah": 16,
      "name": "الحشر",
+     "name_en": "Al-Hashr",
      "first": 13,
      "last": 17,
      "words": [
@@ -213,6 +222,7 @@ export const QUIZ = {
    "surah": 34,
    "ayah": 14,
    "name": "سبإ",
+   "name_en": "Saba",
    "first": 10,
    "last": 11,
    "words": [
@@ -254,6 +264,7 @@ export const QUIZ = {
    "surah": 12,
    "ayah": 83,
    "name": "يوسف",
+   "name_en": "Yusuf",
    "first": 7,
    "last": 8,
    "words": [
@@ -276,6 +287,7 @@ export const QUIZ = {
      "surah": 12,
      "ayah": 18,
      "name": "يوسف",
+     "name_en": "Yusuf",
      "first": 14,
      "last": 18,
      "words": [
@@ -298,6 +310,7 @@ export const QUIZ = {
      "surah": 12,
      "ayah": 83,
      "name": "يوسف",
+     "name_en": "Yusuf",
      "first": 9,
      "last": 14,
      "words": [
@@ -324,6 +337,7 @@ export const QUIZ = {
      "surah": 12,
      "ayah": 84,
      "name": "يوسف",
+     "name_en": "Yusuf",
      "first": 4,
      "last": 6,
      "words": [
@@ -340,6 +354,7 @@ export const QUIZ = {
    "surah": 12,
    "ayah": 83,
    "name": "يوسف",
+   "name_en": "Yusuf",
    "first": 9,
    "last": 14,
    "words": [
@@ -358,6 +373,7 @@ export const QUIZ = {
    "surah": 27,
    "ayah": 22,
    "name": "النمل",
+   "name_en": "An-Naml",
    "first": 5,
    "last": 9,
    "words": [
@@ -402,6 +418,7 @@ export const QUIZ = {
    "surah": 18,
    "ayah": 96,
    "name": "الكهف",
+   "name_en": "Al-Kahf",
    "first": 19,
    "last": 19,
    "words": [
@@ -442,6 +459,7 @@ export const QUIZ = {
    "surah": 31,
    "ayah": 18,
    "name": "لقمان",
+   "name_en": "Luqman",
    "first": 5,
    "last": 9,
    "words": [
@@ -467,6 +485,7 @@ export const QUIZ = {
      "surah": 17,
      "ayah": 37,
      "name": "الإسراء",
+     "name_en": "Al-Isra",
      "first": 6,
      "last": 13,
      "words": [
@@ -492,6 +511,7 @@ export const QUIZ = {
      "surah": 31,
      "ayah": 18,
      "name": "لقمان",
+     "name_en": "Luqman",
      "first": 10,
      "last": 16,
      "words": [
@@ -519,6 +539,7 @@ export const QUIZ = {
      "surah": 2,
      "ayah": 190,
      "name": "البقرة",
+     "name_en": "Al-Baqarah",
      "first": 9,
      "last": 13,
      "words": [
@@ -537,6 +558,7 @@ export const QUIZ = {
    "surah": 31,
    "ayah": 18,
    "name": "لقمان",
+   "name_en": "Luqman",
    "first": 10,
    "last": 16,
    "words": [
@@ -556,6 +578,7 @@ export const QUIZ = {
    "surah": 37,
    "ayah": 99,
    "name": "الصافات",
+   "name_en": "As-Saffat",
    "first": 2,
    "last": 6,
    "words": [
@@ -600,6 +623,7 @@ export const QUIZ = {
    "surah": 80,
    "ayah": 31,
    "name": "عبس",
+   "name_en": "'Abasa",
    "first": 2,
    "last": 2,
    "words": [
@@ -637,6 +661,7 @@ export const QUIZ = {
    "surah": 2,
    "ayah": 45,
    "name": "البقرة",
+   "name_en": "Al-Baqarah",
    "first": 1,
    "last": 3,
    "words": [
@@ -660,6 +685,7 @@ export const QUIZ = {
      "surah": 2,
      "ayah": 153,
      "name": "البقرة",
+     "name_en": "Al-Baqarah",
      "first": 7,
      "last": 10,
      "words": [
@@ -681,6 +707,7 @@ export const QUIZ = {
      "surah": 2,
      "ayah": 45,
      "name": "البقرة",
+     "name_en": "Al-Baqarah",
      "first": 4,
      "last": 8,
      "words": [
@@ -706,6 +733,7 @@ export const QUIZ = {
      "surah": 7,
      "ayah": 128,
      "name": "الأعراف",
+     "name_en": "Al-A'raf",
      "first": 7,
      "last": 9,
      "words": [
@@ -722,6 +750,7 @@ export const QUIZ = {
    "surah": 2,
    "ayah": 45,
    "name": "البقرة",
+   "name_en": "Al-Baqarah",
    "first": 4,
    "last": 8,
    "words": [
@@ -739,6 +768,7 @@ export const QUIZ = {
    "surah": 28,
    "ayah": 24,
    "name": "القصص",
+   "name_en": "Al-Qasas",
    "first": 8,
    "last": 15,
    "words": [
@@ -789,6 +819,7 @@ export const QUIZ = {
    "surah": 20,
    "ayah": 39,
    "name": "طه",
+   "name_en": "Taha",
    "first": 7,
    "last": 7,
    "words": [
@@ -822,5 +853,95 @@ export const QUIZ = {
    }
   ],
   "both": false
+ },
+ "qalaha-en": {
+  "head": {
+   "id": "quran.59.16",
+   "surah": 59,
+   "ayah": 16,
+   "name": "الحشر",
+   "name_en": "Al-Hashr",
+   "first": 13,
+   "last": 17,
+   "words": [
+    "إِنِّىٓ",
+    "أَخَافُ",
+    "ٱللَّهَ",
+    "رَبَّ",
+    "ٱلْعَـٰلَمِينَ"
+   ],
+   "en": "Indeed, I fear Allāh, Lord of the worlds."
+  },
+  "choices": [
+   {
+    "ar": null,
+    "en": "Abel, son of Adam",
+    "right": true,
+    "icon": null,
+    "note": null,
+    "fr": "Abel, fils d'Adam"
+   },
+   {
+    "ar": null,
+    "en": "Satan",
+    "right": true,
+    "icon": null,
+    "note": null,
+    "fr": "Satan"
+   },
+   {
+    "ar": null,
+    "en": "Both",
+    "right": true,
+    "icon": null,
+    "note": null,
+    "fr": "Les deux"
+   }
+  ],
+  "both": true,
+  "speakers": [
+   {
+    "ar": "هابيل ابن سيدنا آدم",
+    "en": "Abel, son of Adam",
+    "fr": "Abel, fils d'Adam",
+    "quran": {
+     "id": "quran.5.28",
+     "surah": 5,
+     "ayah": 28,
+     "name": "المائدة",
+     "name_en": "Al-Ma'idah",
+     "first": 12,
+     "last": 16,
+     "words": [
+      "إِنِّىٓ",
+      "أَخَافُ",
+      "ٱللَّهَ",
+      "رَبَّ",
+      "ٱلْعَـٰلَمِينَ"
+     ]
+    }
+   },
+   {
+    "ar": "الشيطان",
+    "en": "Satan",
+    "fr": "Satan",
+    "quran": {
+     "id": "quran.59.16",
+     "surah": 59,
+     "ayah": 16,
+     "name": "الحشر",
+     "name_en": "Al-Hashr",
+     "first": 13,
+     "last": 17,
+     "words": [
+      "إِنِّىٓ",
+      "أَخَافُ",
+      "ٱللَّهَ",
+      "رَبَّ",
+      "ٱلْعَـٰلَمِينَ"
+     ]
+    }
+   }
+  ]
  }
 } as const;
