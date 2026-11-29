@@ -1054,4 +1054,8 @@ Revue de la semaine avec le propriétaire (quran-reels, `docs/insights.md` ; ses
   brouillon : le dessin de la première scène passait sous la question (le mot « كنود » dessiné par `kanud`, le bol de
   `womb`) : il attend que l'écran s'en aille ; Amiri dessine « » comme deux parenthèses : le mot seul. Les vidéos refaites
   sont à valider par lui avant `page-files`.
+- **Les trois vidéos refaites validées par lui le 2026-11-29** (question à choix : « Je valide les 3 vidéos ») : rendues par
+  le workflow `film` (runs 46264887987 pour `womb`, 46264890278 pour `kanud` et `haluu`, avec leurs versions TikTok), l'écran
+  de 3,2 s (la voix tient sa pause sur « … » : 2,5 s annoncées, 3,2 s rendues, dit avant sa validation), −16,1 et −16,3 LUFS ;
+  `womb` 2:06, `kanud` 1:25, `haluu` 1:04 (`opening.validated` : `what: [screen, video]`), puis `page-files signs kalima`.
 
