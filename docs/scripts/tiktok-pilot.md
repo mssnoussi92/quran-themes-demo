@@ -77,25 +77,26 @@ him » repose sur la fin de 21:88 (« وكذلك ننجي المؤمنين ») ;
 Retiré : le serment des chevaux (100:1-5 : la récitation passe de 41 s à 14 s ; un verset reste toujours entier) et
 l'annonce de l'épisode suivant.
 
-## 4. Maryam sous le palmier · « Have you ever wished you could disappear? » (≈ 70 s, sujet neuf)
+## 4. Maryam sous le palmier · « Have you ever wished you could disappear? » (≈ 64 s, sujet neuf)
 
 Maryam n'est jamais dessinée, ni l'enfant, ni celui qui l'appelle (Jibril ou 'Issa selon al-Muyassar) : le tronc du
-palmier, le ruisseau, les dattes qui tombent, la nuit puis l'aube. **Sources à ajouter au registre avant toute voix** :
-19:23, 19:24, 19:25, 19:26 (texte, Sahih International, Hamidullah), la coupe de Tawfiq sur la sourate 19, et les
-passages d'al-Muyassar et d'as-Sa'di sur 19:23 à 19:26 (lus le 2026-11-29 sur l'API de quran.com : c'est sur eux que
-reposent les répliques de sens ci-dessous).
+palmier, le ruisseau, les dattes, la nuit puis l'aube. Sources au registre (proposées) : 19:23 à 19:26 (texte, Sahih
+International, Hamidullah), al-Muyassar sur 19:23 à 19:26, as-Sa'di sur 19:23, 19:24 et 19:26 ; la coupe de Tawfiq est
+faite (19:23 : 19,3 s ; 19:24 : 11,1 s ; 19:25 : 10,3 s ; 19:26 : 27,4 s). **Changé le 2026-11-29 à sa demande** (question à
+choix) : 19:23-26 récités faisaient 68 s à eux seuls ; seuls **19:23 et 19:24** sont récités, les répliques ne changent
+pas (les trois réponses reposent sur as-Sa'di sur 19:26).
 
 | Temps | Ce qu'on voit et entend | Anglais (voix) | Français (sous-titre) |
 | --- | --- | --- | --- |
 | 0 s | première image : la question en grand, le palmier dans la nuit | Have you ever wished you could just disappear? **(nouveau)** | T'as déjà voulu juste disparaître ? |
 | 3 s | | Maryam did. **(nouveau)** | Maryam aussi. |
-| 4,5 s | **19:23 récité** (≈ 10 s, coupe à faire) | — | — |
-| 15 s | *as-Sa'di* | She was in pain three times over: the pain of giving birth… alone, with no food or water… and the fear of what people would say. **(nouveau, d'après as-Sa'di sur 19:23)** | Elle souffrait trois fois : la douleur de l'accouchement… seule, sans manger ni boire… et la peur de ce que diraient les gens. |
-| 25 s | **19:24-26 récités** (≈ 28 s, coupe à faire), l'anglais en grand | — | — |
-| 53 s | *as-Sa'di* | And God answered each pain. Water and fresh dates… for her body. Her child… for her heart. **(nouveau, d'après as-Sa'di sur 19:26)** | Et Dieu a répondu à chaque douleur. L'eau et les dattes fraîches… pour son corps. Son enfant… pour son cœur. |
-| 60 s | *as-Sa'di* | And for what people would say… she didn't have to explain herself. Her child would speak for her. **(nouveau, d'après as-Sa'di sur 19:26)** | Et pour ce que diraient les gens… elle n'avait pas à se justifier. Son enfant parlerait pour elle. |
-| 66 s | | She heard "do not grieve"… at her lowest moment. **(nouveau)** | Elle a entendu « ne t'afflige pas »… au moment le plus dur. |
-| 70 s | | Follow for more. **(nouveau)** | Abonne-toi pour la suite. |
+| 4,5 s | **19:23 récité** (19,3 s) | — | — |
+| 24 s | *as-Sa'di* | She was in pain three times over: the pain of giving birth… alone, with no food or water… and the fear of what people would say. **(nouveau, d'après as-Sa'di sur 19:23)** | Elle souffrait trois fois : la douleur de l'accouchement… seule, sans manger ni boire… et la peur de ce que diraient les gens. |
+| 33 s | **19:24 récité** (11,1 s), l'anglais en grand | — | — |
+| 45 s | *as-Sa'di* | And God answered each pain. Water and fresh dates… for her body. Her child… for her heart. **(nouveau, d'après as-Sa'di sur 19:26)** | Et Dieu a répondu à chaque douleur. L'eau et les dattes fraîches… pour son corps. Son enfant… pour son cœur. |
+| 52 s | *as-Sa'di* | And for what people would say… she didn't have to explain herself. Her child would speak for her. **(nouveau, d'après as-Sa'di sur 19:26)** | Et pour ce que diraient les gens… elle n'avait pas à se justifier. Son enfant parlerait pour elle. |
+| 58 s | | She heard "do not grieve"… at her lowest moment. **(nouveau)** | Elle a entendu « ne t'afflige pas »… au moment le plus dur. |
+| 62 s | | Follow for more. **(nouveau)** | Abonne-toi pour la suite. |
 
 **À regarder par toi** : « Have you ever wished you could just disappear? » rend le vœu de 19:23 (« que je sois morte avant
 cela, totalement oubliée ») par un mot d'aujourd'hui ; c'est une question au spectateur, pas une traduction. Et « She heard
@@ -104,8 +105,8 @@ verset), la réplique devient « She was told not to grieve… at her lowest mom
 
 ## Ce qui reste à faire après ta validation
 
-1. Hamidullah au registre (une source par verset utilisé, `tools/sources/fetch.py`), 19:23-26 et leurs passages de tafsir.
-2. La coupe de 19:23-26 par Tawfiq (`tools/audio/recitation.py`).
+1. ~~Hamidullah au registre, 19:23-26 et leurs passages de tafsir~~ (fait le 2026-11-29 : `text_fr` de chaque verset).
+2. ~~La coupe de 19:23-26 par Tawfiq~~ (fait le 2026-11-29).
 3. Les réglages de langue (narration en anglais, sous-titres en français, traductions des versets) dans `prepare.py` et
    `Trial.tsx` ; les dessins de Maryam (palmier, ruisseau, dattes) et le clip de nuit, montrés avant le rendu.
 4. La voix : une requête par vidéo (quatre), Algieba en anglais.
