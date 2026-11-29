@@ -25,6 +25,7 @@ import { MAP_LAYOUTS, MAP_OVERLAYS, MAP_PICTURES } from "./WordMap";
 import { SUAL_LAYOUTS, SUAL_OVERLAYS, SUAL_PICTURES } from "./Sual";
 import { LENS_PICTURES } from "./Lens";
 import { KAHF_PICTURES } from "./Kahf";
+import { MARYAM_PICTURES } from "./Maryam";
 import { QADAR_PICTURES } from "./Qadar";
 import { HAYYIN_PICTURES } from "./Hayyin";
 import { SAHIB_LAYOUTS, SAHIB_OVERLAYS, SAHIB_PICTURES } from "./Sahib";
@@ -62,7 +63,10 @@ export type Narration = { kind: "narration"; scene: string; start: number; secon
 export type Verse = {
   kind: "verse"; scene: string; start: number; seconds: number; file: string;
   reference: string; text: string; en: string; words: WordTiming[]; credit: string;
-  verses?: { en: string; first: number; last: number }[];
+  verses?: { en: string; fr?: string | null; first: number; last: number }[];
+  /** The French translation (Hamidullah) and its translator, kept in the data; an English version (the TikTok channel)
+   * writes only the Arabic and the English during a verse, its reference (`reference_en`) and credit on its last screen. */
+  fr?: string | null; credit_fr?: string | null; reference_en?: string;
 };
 /** A hadith read by a real voice (the registry's recording); `file` is null in a draft when no reading is found yet.
  * `card`: a dhikr to read (adhkar to save): never read, no sound; `count` and `label` are our own words written with
@@ -89,6 +93,10 @@ type Segment = Narration | Verse | Reading | Pause | Opening;
 export type Picture = { position?: string; shift?: number; brightness?: number; ground?: string; horizon?: number; rate?: number; veil?: number };
 export type TrialData = {
   trial: string; voice: string; voice_name: string; handle: string; handles?: Record<string, string>;
+  /** The language said and written large, and the one of the subtitles: Egyptian Arabic and English unless the file
+   * says otherwise (the TikTok channel, 2026-11-29: `en` and `fr`). The lines keep `ar` for what is said, `en` for
+   * the subtitle. `drawing`: the short whose drawings, scenes and layout this one reuses (an English version). */
+  lang?: string; sub_lang?: string; drawing?: string;
   clip: string; clip_seconds: number; picture?: Picture; seconds: number; segments: Segment[];
   /** The ambience under the narration, as long as the video and already silent under each verse (tools/trial/ambience.py). */
   ambience?: string;
@@ -168,7 +176,9 @@ export const sceneOpacity = (segments: { scene: string; start: number }[], id: s
 /** What a short draws over its clip. `show(id)`: how much of that scene is there now; `since(id)`: when it first came. */
 /** `phrase(id, n)`: when the n-th phrase (counted over its lines) of the first narration on the scene `id` is said, in
  * seconds; a drawing that does not get it (a cover, the film) falls back on its own times. */
-export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string }>;
+/** `lang`: the language of the short (`ar`; `en`, an English version of the TikTok channel): a drawing that writes words
+ * of its own (the badge of a series, the labels of a timeline) leaves them out of a version in another language. */
+export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string; lang?: string }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -479,6 +489,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...SUAL_PICTURES,
   ...LENS_PICTURES,
   ...KAHF_PICTURES,
+  ...MARYAM_PICTURES,
   ...QADAR_PICTURES,
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
@@ -632,10 +643,10 @@ export const layoutOf = (trial: string): Layout => {
 
 /** The largest size at which the phrases of a line, each on its own row (a long one on two), stay above
  * the picture: at most 450 px of text under the top margin. A letter of the bold Arabic face is about 0.41 em wide. */
-const narrationSize = (phrases: string[], layout: Layout) => {
+const narrationSize = (phrases: string[], layout: Layout, em = 0.41) => {
   const width = layout.width - layout.left - layout.right;
   for (let size = layout.size; size > 50; size -= 2) {
-    const rows = phrases.reduce((n, text) => n + Math.ceil((text.length * 0.41 * size) / width), 0);
+    const rows = phrases.reduce((n, text) => n + Math.ceil((text.length * em * size) / width), 0);
     if (rows * size * 1.5 <= layout.height) return size;
   }
   return 50;
@@ -662,7 +673,13 @@ const captionSize = (text: string, layout: Layout, largest: number) => {
   return 40;
 };
 
-export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean; handle: string; layout?: Layout; low?: boolean }> = ({ seg, t, last, handle, layout = PORTRAIT, low = false }) => {
+export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean; handle: string; layout?: Layout; low?: boolean; lang?: string }> = ({ seg, t, last, handle, layout = PORTRAIT, low = false, lang = "ar" }) => {
+  // What the voice says, written large: Egyptian Arabic, right to left; or English (the TikTok channel), left to right
+  // in the Latin face, a little smaller (a Latin letter of Lora is about 0.5 em wide, an Arabic one of Amiri Bold 0.41).
+  const latin = lang !== "ar";
+  const said = latin
+    ? { dir: "ltr" as const, lang, fontFamily: ENGLISH, fontWeight: 600, em: 0.5, scale: 0.86 }
+    : { dir: "rtl" as const, lang: "ar", fontFamily: FONT.arabic, fontWeight: 700, em: 0.41, scale: 1 };
   const { fps } = useVideoConfig();
   const local = t - seg.start;
   const index = seg.lines.findIndex((l, i) => local < l.end || i === seg.lines.length - 1);
@@ -672,27 +689,27 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
   // The first line of the video is written on its first frame, before the voice: it is what stops the thumb.
   const opening = seg.start < 1 && index === 0;
   const show = interpolate(local, [opening ? -10 : lineStart - 0.25, opening ? -9 : lineStart - 0.05, lineEnd - 0.2, lineEnd], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
-  const size = narrationSize(line.phrases.map((p) => p.text), layout);
+  const size = Math.round(narrationSize(line.phrases.map((p) => p.text), layout, said.em) * said.scale);
   const caption = low && layout.caption && !(last && index === seg.lines.length - 1) ? layout.caption : null;
   if (caption) {
     // A subtitle: the phrases on one row after the other, each as the voice reaches it, the last one in gold.
-    const small = captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size);
+    const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size) * said.scale);
     return (
       <>
-        <div dir="rtl" lang="ar" style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: FONT.arabic, fontWeight: 700, fontSize: small, lineHeight: 1.45, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
+        <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: small, lineHeight: 1.45, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
           {line.phrases.map((phrase, i) => {
             const k = spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
             const point = line.phrases.length > 1 && i === line.phrases.length - 1;
             return <span key={i} style={{ opacity: k, color: point ? GOLD : "#fff" }}>{whole(phrase.text)}{i < line.phrases.length - 1 ? " " : ""}</span>;
           })}
         </div>
-        <div lang="en" style={{ position: "absolute", top: caption.sub, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: Math.min(38, layout.sub.size, Math.floor((2 * (layout.width - layout.sub.left - layout.sub.right) * 0.9) / (0.49 * Math.max(1, line.en.length)))), lineHeight: 1.35, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
+        <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: caption.sub, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: Math.min(38, layout.sub.size, Math.floor((2 * (layout.width - layout.sub.left - layout.sub.right) * 0.9) / (0.49 * Math.max(1, line.en.length)))), lineHeight: 1.35, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
           <English text={line.en} />
         </div>
         {seg.refs ? (
           <div style={{ position: "absolute", top: caption.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
-            <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>
-            <span style={{ fontFamily: FONT.latin }}>{`  ·  ${seg.refs.en}`}</span>
+            {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
+            <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
           </div>
         ) : null}
       </>
@@ -700,7 +717,7 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
   }
   return (
     <>
-      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: FONT.arabic, fontWeight: 700, fontSize: size, lineHeight: 1.5, color: "#fff", textShadow: SHADOW }}>
+      <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: layout.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: size, lineHeight: 1.5, color: "#fff", textShadow: SHADOW }}>
         {line.phrases.map((phrase, i) => {
           // The very first phrase of the video is on its first frame; the others come as the voice reaches them.
           const first = opening && i === 0;
@@ -719,21 +736,116 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
           </div>
         ) : null}
       </div>
-      <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: subSize(line.en, layout), lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
+      <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: subSize(line.en, layout), lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
         <English text={line.en} />
       </div>
       {/* What these lines rest on, where a verse has its credit: there for the whole segment, not line by line. */}
       {seg.refs ? (
         <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
-          <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>
-          <span style={{ fontFamily: FONT.latin }}>{`  ·  ${seg.refs.en}`}</span>
+          {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
+          <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
         </div>
       ) : null}
     </>
   );
 };
 
-export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout }> = ({ seg, t, layout = PORTRAIT }) => {
+/** An English version (the TikTok channel; the owner, 2026-11-29: « ne pas avoir beaucoup de texte », « une phrase à la
+ * fois »): one phrase of the voice at a time, large, as the voice says it, and under it its French subtitle on one row
+ * (the French line cut where the English one is, after « … , . ! ? : »: tools/trial/rules.py checks they match). Before the first verse it
+ * stands in the middle of the space above the picture; after it, where the layout puts its subtitle. What the line rests
+ * on (a hadith told in the narrator's words, a tafsir) is written small under it; the last line, the call to follow,
+ * carries the page's name and the credits of the video (its verses, the reciter, the translation). */
+const piecesOf = (text: string) => text.trim().split(/(?<=[،,….!?؟:])\s+/).filter(Boolean);    // PHRASE_CUT of prepare.py
+export const PhraseText: React.FC<{ seg: Narration; t: number; last: boolean; handle: string; layout: Layout; low: boolean; credits: string[] }> = ({ seg, t, last, handle, layout, low, credits }) => {
+  const { fps } = useVideoConfig();
+  const local = t - seg.start;
+  const index = seg.lines.findIndex((l, i) => local < l.end || i === seg.lines.length - 1);
+  const line = seg.lines[index];
+  const finale = last && index === seg.lines.length - 1;
+  const lineEnd = index === seg.lines.length - 1 ? seg.seconds + (last ? 5 : 0.25) : line.end;
+  const k = Math.max(0, line.phrases.findIndex((_, i) => i === line.phrases.length - 1 || local < line.phrases[i + 1].start - 0.05));
+  // The first line of the video is its hook: written whole on the first frame (each phrase on its row, the last in gold)
+  // and kept until the voice has said it; « One sentence… » alone would stop no thumb.
+  const hook = seg.start < 1 && index === 0;
+  const phrase = hook ? { text: line.phrases.map((p) => p.text).join(" "), start: line.phrases[0].start } : line.phrases[k];
+  const opening = hook;
+  const from = opening ? -10 : phrase.start - 0.12;
+  const until = hook || k === line.phrases.length - 1 ? lineEnd : line.phrases[k + 1].start - 0.05;
+  const show = interpolate(local, [from, from + 0.12, until - 0.1, until], [0, 1, 1, 0], CLAMP);
+  const come = opening ? 1 : spring({ frame: Math.round((local - from) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
+  const width = layout.width - layout.left - layout.right;
+  const size = hook
+    ? Math.max(58, Math.min(92, ...line.phrases.map((p) => Math.floor((2 * width * 0.9) / (0.5 * Math.max(1, p.text.length)))), Math.floor((4 * width * 0.9) / (0.5 * Math.max(1, phrase.text.length)))))
+    : Math.max(58, Math.min(92, Math.floor((2 * width * 0.9) / (0.5 * Math.max(1, phrase.text.length)))));
+  const fr = piecesOf(line.en);
+  const sub = !hook && fr.length === line.phrases.length ? fr[k] : line.en;
+  const subWidth = layout.width - layout.sub.left - layout.sub.right;
+  const subFont = Math.max(30, Math.min(40, Math.floor((subWidth * 0.94) / (0.49 * Math.max(1, sub.length)))));
+  const caption = low && layout.caption && !finale ? layout.caption : null;
+  const fade = interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], CLAMP);
+  const block = (
+    <>
+      <div style={{ opacity: show, transform: `translateY(${(1 - come) * 16}px)` }}>
+        <div dir="ltr" lang="en" style={{ fontFamily: ENGLISH, fontWeight: 600, fontSize: size, lineHeight: 1.22, color: !hook && k > 0 && k === line.phrases.length - 1 ? GOLD : "#fff", textShadow: SHADOW, textWrap: "balance" }}>
+          {hook ? line.phrases.map((p, i) => (
+            <div key={i} style={{ color: line.phrases.length > 1 && i === line.phrases.length - 1 ? GOLD : "#fff" }}><English text={whole(p.text)} /></div>
+          )) : <English text={whole(phrase.text)} />}
+        </div>
+        {sub ? (
+          <div lang="fr" style={{ marginTop: 22, fontFamily: ENGLISH, fontStyle: "italic", fontSize: subFont, lineHeight: 1.3, color: "rgba(255,255,255,.88)", textShadow: SHADOW, textWrap: "balance" }}>
+            <English text={sub} />
+          </div>
+        ) : null}
+      </div>
+      {seg.refs && !finale ? (
+        <div style={{ marginTop: 26, fontFamily: FONT.latin, fontSize: layout.credit.size, color: "rgba(255,255,255,.66)", textShadow: SHADOW, opacity: fade }}>
+          {seg.refs.en}
+        </div>
+      ) : null}
+      {finale ? (
+        <div style={{ opacity: interpolate(local, [phrase.start + 0.2, phrase.start + 0.6], [0, 1], CLAMP) }}>
+          <div dir="ltr" style={{ display: "inline-block", marginTop: 34, padding: "10px 44px", borderRadius: 999, border: `3px solid ${GOLD}`, background: "rgba(4,7,20,.55)", fontFamily: FONT.latin, fontWeight: 600, fontSize: 50, lineHeight: 1.4, color: GOLD }}>
+            {handle}
+          </div>
+          {credits.map((c, i) => (
+            <div key={i} style={{ marginTop: i === 0 ? 40 : 10, fontFamily: FONT.latin, fontSize: 30, lineHeight: 1.35, color: "rgba(255,255,255,.72)", textShadow: SHADOW, textWrap: "balance" }}>{c}</div>
+          ))}
+        </div>
+      ) : null}
+    </>
+  );
+  return caption ? (
+    <div style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center" }}>{block}</div>
+  ) : (
+    <div style={{ position: "absolute", top: layout.top, height: layout.height, left: layout.left, right: layout.right, display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center" }}>{block}</div>
+  );
+};
+
+/** The credits of an English version, on its last screen: the verses recited, the reciter and the translation, then
+ * what the narration rests on (each once, in the order they come). */
+const creditsOf = (segments: Segment[]) => {
+  const verses = segments.filter((s): s is Verse => s.kind === "verse");
+  // « Quran 21:87-88 », never « Quran 21:87, Quran 21:88 »: the verses that follow one another are joined.
+  const spans: [number, number, number][] = [];
+  for (const v of verses) {
+    const m = /^Quran (\d+):(\d+)(?:-(\d+))?$/.exec(v.reference_en ?? "");
+    if (!m) continue;
+    const [surah, a, b] = [Number(m[1]), Number(m[2]), Number(m[3] ?? m[2])];
+    const prev = spans[spans.length - 1];
+    if (prev && prev[0] === surah && prev[2] + 1 === a) prev[2] = b;
+    else spans.push([surah, a, b]);
+  }
+  const quran = spans.length ? `Quran ${spans.map(([s, a, b]) => `${s}:${a}${b > a ? `-${b}` : ""}`).join(", ")}` : "";
+  const first = [quran, ...new Set(verses.flatMap((v) => [v.credit, v.fr ? v.credit_fr ?? "" : ""]))].filter(Boolean).join(" · ");
+  const rests = [...new Set(segments.flatMap((s) => (s.kind === "narration" && s.refs ? s.refs.en.split(" · ") : [])))];
+  return [first, rests.join(" · ")].filter(Boolean);
+};
+
+export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?: string }> = ({ seg, t, layout = PORTRAIT, lang = "ar" }) => {
+  // The TikTok channel (`lang: en`, the owner, 2026-11-29): the Arabic, a little smaller, the recited word in gold, the
+  // English translation large and the French one under it; the reference and the credits go to the last screen.
+  const latin = lang !== "ar";
   const local = t - seg.start;
   const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const active = seg.words.find((w) => local >= w.start && local < w.end)?.position;
@@ -769,9 +881,9 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout }> = (
   const longestPage = Math.max(...Array.from({ length: pages }, (_, k) => tokens.filter(({ position: p }) => p !== null && pageOf(p) === k).reduce((n, x) => n + x.token.length + 1, 0)));
   // The translation in short chunks, each starting with the recited word at the same place in the verse.
   // In a passage each verse has its own translation, cut the same way among its own words.
-  const cues = (seg.verses ?? [{ en: seg.en, first: 1, last: seg.words.length }]).flatMap((verse, n) => {
+  const cuesOf = (key: "en" | "fr") => (seg.verses ?? [{ en: seg.en, fr: seg.fr, first: 1, last: seg.words.length }]).flatMap((verse, n) => {
     const words = seg.words.filter((w) => w.position >= verse.first && w.position <= verse.last);
-    const chunks = subtitleChunks(verse.en);
+    const chunks = subtitleChunks(verse[key] ?? "");
     const total = chunks.reduce((sum, c) => sum + c.length, 0) || 1;
     let done = 0;
     return chunks.map((text) => {
@@ -781,13 +893,21 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout }> = (
       return { text, start };
     });
   });
+  const cues = cuesOf("en");
   const cue = [...cues].reverse().find((c) => local >= c.start) ?? cues[0];
+  // Under the English, the French (Hamidullah), smaller: the owner asked for it back on 2026-11-29 (« add the translation
+  // of the verse in French also »), after the first renders had the English alone.
+  const cuesFr = latin && seg.fr ? cuesOf("fr") : [];
+  const cueFr = [...cuesFr].reverse().find((c) => local >= c.start) ?? cuesFr[0];
+
   return (
     <div style={{ opacity: show }}>
-      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.arabic, fontSize: 34, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
-        {seg.reference}
-      </div>
-      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop + (layout.verseGap ?? 50), left: layout.left - 6, right: layout.right - 6, textAlign: "center", opacity: turn, fontFamily: FONT.quran, fontSize: fit(layout.verseSize, "x".repeat(longestPage), layout.verseComfortable), lineHeight: 1.95, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
+      {latin ? null : (
+        <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.arabic, fontSize: 34, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
+          {seg.reference}
+        </div>
+      )}
+      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop + (layout.verseGap ?? 50), left: layout.left - 6, right: layout.right - 6, textAlign: "center", opacity: turn, fontFamily: FONT.quran, fontSize: Math.round(fit(layout.verseSize, "x".repeat(longestPage), layout.verseComfortable) * (latin ? 0.8 : 1)), lineHeight: 1.95, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
         {shown.map(({ token, position: p }, i) => (
           <Fragment key={`${page}-${i}`}>
             {i > 0 ? " " : null}
@@ -795,12 +915,27 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout }> = (
           </Fragment>
         ))}
       </div>
-      <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
-        <English text={cue.text} />
-      </div>
-      <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW }}>
-        {seg.credit}
-      </div>
+      {latin ? (
+        <div style={{ position: "absolute", top: layout.sub.top - 90, left: layout.sub.left, right: layout.sub.right, textAlign: "center", textShadow: SHADOW, textWrap: "balance" }}>
+          <div lang="en" style={{ fontFamily: ENGLISH, fontWeight: 600, fontSize: 58, lineHeight: 1.3, color: "#fff" }}>
+            <English text={cue.text} />
+          </div>
+          {cueFr ? (
+            <div lang="fr" style={{ marginTop: 16, fontFamily: ENGLISH, fontStyle: "italic", fontSize: 38, lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
+              <English text={cueFr.text} />
+            </div>
+          ) : null}
+        </div>
+      ) : (
+        <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
+          <English text={cue.text} />
+        </div>
+      )}
+      {latin ? null : (
+        <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW }}>
+          {seg.credit}
+        </div>
+      )}
     </div>
   );
 };
@@ -895,10 +1030,12 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   const t = frame / fps;
   const picture = data.picture ?? {};
   const horizon = picture.horizon ?? 1300;
-  const Drawing = PICTURES[data.trial];
-  if (!Drawing) throw new Error(`no picture is drawn for the trial « ${data.trial} »`);
-  const Overlay = OVERLAYS[data.trial];
-  const layout = layoutOf(data.trial);
+  const art = data.drawing ?? data.trial;            // an English version draws what its Arabic short draws
+  const lang = data.lang ?? "ar";
+  const Drawing = PICTURES[art];
+  if (!Drawing) throw new Error(`no picture is drawn for the trial « ${art} »`);
+  const Overlay = OVERLAYS[art];
+  const layout = layoutOf(art);
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07]);
   // The word's screen (`opening`): what the first scene draws and writes over its clip waits until the screen is gone
   // (a scene may draw the very word asked, or something in the middle of the frame).
@@ -919,13 +1056,13 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
           <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} />
-          {(PLAYED[data.trial] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} />)}
+          {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} />)}
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.78 * (picture.veil ?? 1)}) 0%, rgba(4,7,20,${0.45 * (picture.veil ?? 1)}) 30%, rgba(4,7,20,.05) 52%, rgba(4,7,20,.38) 100%)` }} />
       {Overlay ? (
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Overlay t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} />
+          <Overlay t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
         </svg>
       ) : null}
       {NAMED[data.trial] ? (
@@ -944,11 +1081,14 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       )}
       {current.kind === "opening" ? (
         <OpeningText seg={current} t={t} />
+      ) : current.kind === "narration" && lang !== "ar" ? (
+        <PhraseText seg={current} t={t} last={current === data.segments[data.segments.length - 1]} handle={handle} layout={layout} credits={creditsOf(data.segments)}
+          low={data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse")} />
       ) : current.kind === "narration" ? (
-        <NarrationText seg={current} t={t} last={current === data.segments[data.segments.length - 1]} handle={handle} layout={layout}
+        <NarrationText seg={current} t={t} last={current === data.segments[data.segments.length - 1]} handle={handle} layout={layout} lang={lang}
           low={data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse")} />
       ) : current.kind === "verse" ? (
-        <VerseText seg={current} t={t} layout={layout} />
+        <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
         <ReadingText seg={current} t={t} layout={layout} />
       ) : null}

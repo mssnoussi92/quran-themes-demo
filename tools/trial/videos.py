@@ -131,7 +131,8 @@ def listing(film_id: str, voice: str, only: str) -> tuple[list[dict], list[dict]
             name = f"{files}-short-{spec['publish']['part']}-{spec['id']}" + (f"-{cast}" if cast else "")
             props = {"trial": spec["id"], "voice": voice, "data": None, **({"cast": cast} if cast else {})}
             timeline = f"video/public/trial/{spec['id']}-{voice}.json"
-            if only not in ("tiktok", "cut"):
+            # A series for TikTok alone (the TikTok channel, 2026-11-29) has its TikTok twin only: the same video twice is not rendered.
+            if only not in ("tiktok", "cut") and platforms_of(film) != ["tiktok"]:
                 videos.append({"name": name + bed, "composition": "Trial916", "props": compact(props), "timeline": timeline, "kind": "short"})
             if only != "cut" and twins:
                 videos.append({"name": f"{name}-tiktok{bed}", "composition": "Trial916", "props": compact({**props, "platform": "tiktok"}),

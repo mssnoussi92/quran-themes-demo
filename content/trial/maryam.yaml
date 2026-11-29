@@ -1,0 +1,50 @@
+# TikTok, le pilote (docs/tiktok.md, docs/scripts/tiktok-pilot.md) : Maryam sous le palmier, un sujet neuf, en anglais.
+# Récités : 19:23 (sa douleur) puis 19:26 (les réponses), choix du propriétaire du 2026-11-29 : les trois réponses reposent
+# sur as-Sa'di à propos de 19:26, qui doit donc être récité. Personne n'est dessiné : ni Maryam, ni l'enfant, ni celui qui
+# l'appelle ; le palmier, le ruisseau, les dattes, la nuit puis l'aube (video/src/trial/Maryam.tsx).
+id: maryam
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic and Sahih International
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+script_validated: { by: mssnoussi92, on: 2026-11-29 }   # le script du pilote (docs/scripts/tiktok-pilot.md), puis « 19:23 puis 19:26 (Recommandé) » : les répliques restent, sauf « She heard "do not grieve" » (19:24 n'est plus récité)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish, drawing] }   # « I validate the 4 captions », « I validate the drawing », « Keep ~80 s » (questions à choix, 2026-11-29)
+text: 114-tiktok-maryam
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1330, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 90, level: -38 }
+cover: { scene: night, title: "Have you ever wished you could just disappear?", tag: "Quran Words Daily", focus: 1100 }
+publish:
+  title: { en: "Have you ever wished you could just disappear?", fr: "T'as déjà voulu juste disparaître ?" }
+  part: 4
+  hashtags: ["#Maryam"]
+segments:
+  - narration: open
+    scene: night
+    lines:
+    - en: "Have you ever wished you could just disappear?"
+      fr: "T'as déjà voulu juste disparaître ?"
+    - en: "Maryam did."
+      fr: "Maryam aussi."
+  - verse: quran.19.23
+    scene: night
+  - narration: pain
+    scene: pain
+    sources: [tafsir.saadi.19.23]
+    lines:
+    - en: "She was in pain three times over: the pain of giving birth… alone, with no food or water… and the fear of what people would say."
+      fr: "Elle souffrait trois fois : la douleur de l'accouchement… seule, sans manger ni boire… et la peur de ce que diraient les gens."
+  - verse: quran.19.26
+    scene: answer
+  - narration: answers
+    scene: answer
+    sources: [tafsir.saadi.19.26]
+    lines:
+    - en: "And God answered each pain. Water and fresh dates… for her body. Her child… for her heart."
+      fr: "Et Dieu a répondu à chaque douleur. L'eau et les dattes fraîches… pour son corps. Son enfant… pour son cœur."
+    - en: "And for what people would say… she didn't have to explain herself. Her child would speak for her."
+      fr: "Et pour ce que diraient les gens… elle n'avait pas à se justifier. Son enfant parlerait pour elle."
+  - narration: close
+    scene: dawn
+    lines:
+    - en: "Follow for more."
+      fr: "Abonne-toi pour la suite."

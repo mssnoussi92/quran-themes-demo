@@ -66,6 +66,7 @@ MARKS = re.compile("[ً-ْٰـ]")
 PAUSE = 0.5         # most silence kept inside a line, at a « … » (the Gemini voices hold up to 1.5 s there)
 PAUSE_LINES = 0.7   # and between two lines of the same segment
 DRAFT_PACE = 10.0   # letters a second while speaking: the Gemini voices D and E (189 letters and 12 pauses in 24 to 27 s)
+DRAFT_PACES = {"en": 13.0}   # an English narration (the TikTok channel): about 2.6 words a second
 HOOK_TEXT = "109-trial-reel-hook"   # the three questions of the word's screen, voice D (one request, validated 2026-11-23)
 OPEN_BEFORE = 0.35  # the word alone, before the voice asks
 OPEN_AFTER = 0.35   # after the question, before the short's own first second (LEAD) starts
@@ -126,7 +127,8 @@ def trim(whole: Path | None, rule: int) -> float:
     return gain
 
 
-def place(lines: list[str], whole: Path | None, by_pauses: bool = False, rule: int = 3) -> tuple[list[float], list, float]:
+def place(lines: list[str], whole: Path | None, by_pauses: bool = False, rule: int = 3,
+          lang: str = "ar") -> tuple[list[float], list, float]:
     """Where each phrase of `lines` starts in the levelled take `whole`, the pause before each one (None: none
     found, or the first phrase) and where the take ends. `whole` None: no voice yet, a draft timed from the
     length of the phrases. `rule` 2: how a pause was found until 2026-11-11 (a silence, or none); 3: when there
@@ -145,7 +147,7 @@ def place(lines: list[str], whole: Path | None, by_pauses: bool = False, rule: i
         starts, after, at = [], [], 0.1
         for i, ph in enumerate(phrases):
             starts.append(round(at, 2))
-            stop = at + max(0.5, letters(ph) / DRAFT_PACE)
+            stop = at + max(0.5, letters(ph) / DRAFT_PACES.get(lang, DRAFT_PACE))
             at = stop + (0.7 if i in line_ends else 0.45)
             after.append((round(stop, 2), round(at, 2)))
         return starts, [None] + after[:-1], after[-1][0] + 0.2
@@ -158,12 +160,12 @@ def place(lines: list[str], whole: Path | None, by_pauses: bool = False, rule: i
     # Whisper hears the take and each phrase is found by its words (tools/audio/align.py): what makes one
     # request for thirty phrases, or for a chapter, safe to cut. Kept beside the take: Whisper is slow.
     kept = whole.with_suffix(".align.json")
-    stamp = f"{min(rule, 3)}:{whole.stat().st_size}:{'|'.join(lines)}"   # 2: the pause before a phrase starts after the word before it; 3: see above (rule 4 finds the phrases as rule 3 does)
+    stamp = f"{min(rule, 3)}:{whole.stat().st_size}:{'|'.join(lines)}" + (f":{lang}" if lang != "ar" else "")   # 2: the pause before a phrase starts after the word before it; 3: see above (rule 4 finds the phrases as rule 3 does)
     if kept.is_file() and (old := json.loads(kept.read_text(encoding="utf-8"))).get("stamp") == stamp:
         return old["starts"], [tuple(g) if g else None for g in old["gaps"]], old["end"]
     sys.path.insert(0, str(ROOT / "tools" / "audio"))
     import align
-    heard = align.phrases_in_take(whole, lines, louder=rule >= 3)
+    heard = align.phrases_in_take(whole, lines, louder=rule >= 3, lang=lang)
     if [h.text for h in heard] != phrases:
         sys.exit(f"error: {whole.name}: the phrases of the take and of the text differ")
     weak = align.report(heard)
@@ -405,6 +407,11 @@ def main() -> None:
         sys.exit("error: --voice and --takes, or --draft")
 
     spec = yaml.safe_load((ROOT / "content" / "trial" / f"{args.trial}.yaml").read_text(encoding="utf-8"))
+    # The language the voice says and the one of the subtitles: Egyptian Arabic and English, or, for the TikTok
+    # channel (owner's choice, 2026-11-29: docs/tiktok.md), `lang: en` and `subtitles: fr`. Each line of the file has
+    # both keys; the timeline keeps `ar` for what is said and written large, `en` for the subtitle, whatever the language.
+    say, sub = spec.get("lang", "ar"), spec.get("subtitles", "en")
+    shown = lambda lines: [{"ar": l[say], "en": l.get(sub, "")} for l in lines]
     # Where the quotes come from: the registry (tools/trial/sources.py), or, for the first film, the old episode
     # its file names in `verses` (texts prepared by video/scripts/prepare.ts, audio built by tools/audio/build.py).
     args.episode = args.episode or spec.get("verses")
@@ -427,11 +434,11 @@ def main() -> None:
     # A `silent` narration (the fast opening of « خريطة كلمة ») is written on screen only: no voice says it, it is not
     # in the voice text, and it is timed from its length (and its `hold`), as a draft is.
     narrated = [seg for seg in spec["segments"] if "narration" in seg and not seg.get("silent")]
-    if said != [l["ar"] for seg in narrated for l in seg["lines"]]:
+    if said != [l[say] for seg in narrated for l in seg["lines"]]:
         sys.exit(f"error: {text.name if text else 'no voice text'} and the lines of the trial differ")
-    phrases = [ph for seg in narrated for l in seg["lines"] for ph in PHRASE_CUT.split(l["ar"].strip())]
+    phrases = [ph for seg in narrated for l in seg["lines"] for ph in PHRASE_CUT.split(l[say].strip())]
     whole = None if args.draft or not narrated else take_of(args.takes, args.voice, spec["text"], out_dir, args.trial)
-    starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec)) if said else ([], [], 0.0)
+    starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec), say) if said else ([], [], 0.0)
     gain = trim(whole, rule_of(spec))
     tag = f"{args.trial}-{args.voice}" + ("-cut" if args.cut else "")   # the names of the files of this version
     drop_whole, drop_lines, drop_verses = parse_drop(spec) if args.cut else left_out(spec)
@@ -439,7 +446,7 @@ def main() -> None:
     first, k = {}, 0                                        # narration id -> its first phrase in the take
     for seg in narrated:
         first[seg["narration"]] = k
-        k += sum(len(PHRASE_CUT.split(l["ar"].strip())) for l in seg["lines"])
+        k += sum(len(PHRASE_CUT.split(l[say].strip())) for l in seg["lines"])
 
     gap = float((spec.get("pace") or {}).get("gap", GAP))      # a short's `pace.gap`: a quicker passage between segments
     t, segments, pairs = LEAD, [], []             # pairs: (the segment of the file, what it made), for the sound effects
@@ -458,10 +465,10 @@ def main() -> None:
             runs = kept_runs(seg["lines"], dropped) if trimmed else [(seg["lines"], 0)]
             for n, (lines, before) in enumerate(runs):
                 if silent:
-                    made = narration(None, *place([l["ar"] for l in lines], None), 0, lines, Path("-"))
+                    made = narration(None, *place([l[say] for l in lines], None, lang=say), 0, shown(lines), Path("-"))
                 else:
                     wav = out_dir / (f"{tag}-{seg['narration']}-{n}.wav" if trimmed else f"{args.trial}-{args.voice}-{seg['narration']}.wav")
-                    made = narration(whole, starts, gaps, take_end, first[seg["narration"]] + before, lines, wav, gain)
+                    made = narration(whole, starts, gaps, take_end, first[seg["narration"]] + before, shown(lines), wav, gain)
                 if seg.get("hold") and made["seconds"] < seg["hold"]:
                     # A series with no voice (« خريطة كلمة »): its text stays the time it takes to read it and to see what
                     # it shows, not the time a voice would take to say it.
@@ -478,7 +485,7 @@ def main() -> None:
                 if seg.get("sources"):                         # what its lines rest on, written while they are said
                     if by_source is not None and not silent:
                         sys.exit("error: `sources` on a narration needs the registry (a file with no `verses`)")
-                    made["refs"] = sources.references(seg["sources"], spec.get("digits"))
+                    made["refs"] = sources.references(seg["sources"], spec.get("digits"), grades=say != "ar")
                 segments.append({**made, "scene": seg["scene"], "start": round(t, 2)})
                 pairs.append((seg if n == 0 else {**seg, "sfx": None}, segments[-1]))   # sfx on the first run only
                 t += segments[-1]["seconds"] + gap
@@ -508,7 +515,9 @@ def main() -> None:
             sys.exit(f"error: a segment that is neither a narration, a pause, a verse, a reading nor a card from the registry: {sorted(seg)}")
         pairs.append((seg, segments[-1]))
         t += segments[-1]["seconds"] + gap
-    total = round(t - gap + TAIL, 2)
+    # `tail`: the seconds kept after the last word when the file says so (TAIL otherwise): an English version holds its last
+    # screen (the page's name and the credits) long enough to read it, and so passes the minute TikTok pays for (docs/tiktok.md).
+    total = round(t - gap + float(spec.get("tail", TAIL)), 2)
     # The ambience under the narration, silent under each verse (tools/trial/ambience.py).
     bed = None
     if spec.get("ambience") and not args.no_ambience:
@@ -537,6 +546,10 @@ def main() -> None:
             "picture": {k: spec["clip"][k] for k in ("position", "shift", "brightness", "ground", "horizon", "rate", "veil") if k in spec["clip"]},
             "cover": spec.get("cover"),                     # the 9:16 cover of the short (TrialCover916)
             "seconds": total, "segments": segments}
+    if say != "ar" or sub != "en":
+        data["lang"], data["sub_lang"] = say, sub     # Trial.tsx: the direction and the faces of the texts
+    if spec.get("drawing"):
+        data["drawing"] = spec["drawing"]             # the drawings of another short, reused (an English version)
     if args.cut:
         data["version"] = "cut"
     if bed:

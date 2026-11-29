@@ -54,6 +54,21 @@ class Copy:
         return seg["lines"][index]["ar"]
 
 
+def _change_line_en(self, short: str, narration: str, index: int, new_text: str) -> str:
+    """change_line for an English version (`lang: en`): the English line, in the file and in its voice text."""
+    spec = self.load(f"content/trial/{short}.yaml")
+    seg = next(s for s in spec["segments"] if s.get("narration") == narration)
+    old = seg["lines"][index]["en"]
+    seg["lines"][index]["en"] = new_text
+    self.dump(f"content/trial/{short}.yaml", spec)
+    voice = self.root / "content" / "voice-test" / f"{spec['text']}.txt"
+    voice.write_text(voice.read_text(encoding="utf-8").replace(old, new_text), encoding="utf-8")
+    return new_text
+
+
+Copy.change_line_en = _change_line_en
+
+
 @pytest.fixture
 def copy(tmp_path: Path) -> Copy:
     shutil.copytree(REPO / "content", tmp_path / "content", ignore=shutil.ignore_patterns("audio", "takes"))
@@ -785,3 +800,25 @@ def test_the_word_of_an_opening_comes_from_a_verse_the_short_recites(copy):
     spec["opening"] = {"word": "quran.100.6", "index": -1, "voice": 4}
     copy.dump("content/trial/kanud.yaml", spec)
     refused(copy.rules("--film", "kalima"), "`voice: 4` is not a line")
+
+
+def test_an_english_version_never_says_a_verse_in_english(copy):
+    """The TikTok channel (2026-11-29): an English version's voice says no six words in a row of a verse's English
+    translation (Sahih International, from the registry), as the Egyptian voice says no four of its Arabic words."""
+    assert copy.rules("--film", "tiktok").returncode == 0
+    verse = copy.source("quran.21.88")["text_en"]
+    words = verse.split()[:8]
+    new = copy.change_line_en("written-en", "promise", 0, " ".join(words))
+    refused(copy.rules("--film", "tiktok"), "the synthetic voice says 6 words in a row of quran.")
+    assert new
+
+
+def test_an_english_version_cuts_its_subtitle_where_the_voice_cuts_its_line(copy):
+    """The TikTok channel writes one phrase at a time with its own piece of the French subtitle (the owner,
+    2026-11-29: « une phrase à la fois »): a subtitle cut in another number of pieces than its line is refused."""
+    assert copy.rules("--film", "tiktok").returncode == 0
+    spec = copy.load("content/trial/written-en.yaml")
+    seg = next(s for s in spec["segments"] if s.get("narration") == "promise")
+    seg["lines"][0]["fr"] = "Pas seulement lui, tout croyant… qui appelle comme lui."
+    copy.dump("content/trial/written-en.yaml", spec)
+    refused(copy.rules("--film", "tiktok"), "says 2 phrases and its subtitle")

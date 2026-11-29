@@ -351,7 +351,7 @@ const Badge: React.FC<{ n: string }> = ({ n }) => (
     <text x={152} y={280} fontFamily={FONT.arabic} fontWeight={700} fontSize={34} fill={GOLD} style={{ filter: "drop-shadow(0 2px 10px rgba(4,7,20,.9))" }}>كلمة من القرآن</text>
   </g>
 );
-const badge = (n: string): Drawn => function KalimaBadge() { return <Badge n={n} />; };
+const badge = (n: string): Drawn => function KalimaBadge({ lang }) { return lang && lang !== "ar" ? null : <Badge n={n} />; };
 
 // ---- the registries Trial.tsx reads ------------------------------------------------------------------------------
 

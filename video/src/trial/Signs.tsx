@@ -120,7 +120,9 @@ export const Badge: React.FC<{ n: string }> = ({ n }) => (
 );
 
 const overlay = (n: string, points: Point[]): Drawn =>
-  function SignsOverlay({ show }) {
+  function SignsOverlay({ show, lang }) {
+    // An English version (the TikTok channel): the badge and the labels of the timeline are Arabic words of the series.
+    if (lang && lang !== "ar") return null;
     return (
       <>
         <Badge n={n} />

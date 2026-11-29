@@ -1,0 +1,61 @@
+# TikTok, le pilote : le mot « كنود » en anglais, refait de `kanud` (« كلمة من القرآن » 1).
+id: kanud-en
+drawing: kanud
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic and Sahih International
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish] }   # « I validate the 4 captions (Recommended) » (question à choix, 2026-11-29)
+text: 113-tiktok-kanud
+tail: 3.0                # its last screen held 3 s: 61 s, the minute TikTok pays for (docs/tiktok.md)
+clip: { source: pixabay, id: 26085, author: TeeFarm, page: "https://pixabay.com/videos/id-26085/", take: { from: 2, seconds: 18, height: 1440, pingpong: true }, rate: 0.85, position: "50% 50%", shift: 0, brightness: 0.8, ground: "#0a0705", horizon: 1300 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -36 }
+cover: { scene: horses, title: "A word in the Quran that might describe you", tag: "Quran Words Daily", focus: 1050 }
+publish:
+  title: { en: "A word in the Quran that might describe you", fr: "Un mot du Coran qui te décrit peut-être" }
+  part: 3
+  hashtags: ["#Gratitude"]
+segments:
+  - narration: word
+    scene: word
+    sources: [tafsir.ibn-kathir.100.6]
+    lines:
+    - en: "Do you know what this word means?"
+      fr: "Tu sais ce que veut dire ce mot ?"
+    - en: "There's a word in the Quran… for the one who counts his misfortunes… and forgets the blessings."
+      fr: "Il y a un mot dans le Coran… pour celui qui compte ses malheurs… et oublie les bienfaits."
+  - verses: [quran.100.6, quran.100.7, quran.100.8]
+    scene: horses
+  - narration: meaning
+    scene: meaning
+    sources: [tafsir.muyassar.100.6, tafsir.ibn-kathir.100.6, tafsir.saadi.100.7]
+    lines:
+    - en: "This word… means: ungrateful to his Lord."
+      fr: "Ce mot… veut dire : ingrat envers son Seigneur."
+    - en: "And the next verse says: he himself is witness to it."
+      fr: "Et le verset suivant dit : il en est lui-même témoin."
+  - narration: ledger
+    scene: ledger
+    lines:
+    - en: "A misfortune… we remember it to the day and the hour."
+      fr: "Un malheur… on s'en souvient au jour et à l'heure près."
+    - en: "A blessing… we live inside it every day… and don't see it."
+      fr: "Un bienfait… on vit dedans tous les jours… sans le voir."
+  - narration: day
+    scene: day
+    lines:
+    - en: "Like a day that went well: health… food… a home. And just one thing went wrong."
+      fr: "Comme une journée qui s'est bien passée : la santé… à manger… un toit. Et une seule chose a mal tourné."
+    - en: "And at night… the only thing you talk about… is the thing that went wrong."
+      fr: "Et le soir… la seule chose dont tu parles… c'est ce qui a mal tourné."
+  - narration: count
+    scene: count
+    lines:
+    - en: "Before you count what's gone… count what's still with you."
+      fr: "Avant de compter ce qui est parti… compte ce qui est encore là."
+  - narration: next
+    scene: next
+    lines:
+    - en: "Follow for more."
+      fr: "Abonne-toi pour la suite."

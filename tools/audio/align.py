@@ -51,11 +51,12 @@ def silences(path: Path, floor: str = "-38dB", least: float = 0.12) -> list[tupl
     return [(max(0.0, a), b) for a, b in zip(starts, ends)]
 
 
-def words_of(path: Path) -> list[tuple[str, float, float]]:
-    """Every word Whisper hears in the take, with its start and end."""
+def words_of(path: Path, lang: str = "ar") -> list[tuple[str, float, float]]:
+    """Every word Whisper hears in the take, with its start and end (`lang`: the language said)."""
     import listen
     samples, _ = listen.load(str(path))
-    return [(w.word.strip(), float(w.start), float(w.end)) for seg in listen.transcribe(samples, words=True) for w in seg.words]
+    return [(w.word.strip(), float(w.start), float(w.end))
+            for seg in listen.transcribe(samples, words=True, language=lang) for w in seg.words]
 
 
 def phrases_of(lines: list[str]) -> list[str]:
@@ -65,7 +66,7 @@ def phrases_of(lines: list[str]) -> list[str]:
 def align(phrases: list[str], words: list[tuple[str, float, float]], quiet: list[tuple[float, float]],
           louder: list[list[tuple[float, float]]] | None = None, before_its_word: bool = False) -> list[Phrase]:
     import listen
-    letters = lambda text: "".join(listen.plain(text))
+    letters = lambda text: "".join(listen.plain(text)).lower()      # lower: an English take (Whisper's capitals)
     wanted, begins = "", []
     for ph in phrases:
         begins.append(len(wanted))
@@ -151,11 +152,11 @@ def align(phrases: list[str], words: list[tuple[str, float, float]], quiet: list
     return out
 
 
-def phrases_in_take(take: Path, lines: list[str], louder: bool = True) -> list[Phrase]:
+def phrases_in_take(take: Path, lines: list[str], louder: bool = True, lang: str = "ar") -> list[Phrase]:
     """`louder` False: the rule before 2026-11-11 (a pause is a silence under the usual floor, or there is none; it
     may end after the phrase's first word, and serve two phrases), for a take whose videos the owner validated
-    with it."""
-    return align(phrases_of(lines), words_of(take), silences(take), [silences(take, floor) for floor in LOUDER_FLOORS] if louder else None,
+    with it. `lang`: the language of the take (ar; en for the TikTok channel's English narration)."""
+    return align(phrases_of(lines), words_of(take, lang), silences(take), [silences(take, floor) for floor in LOUDER_FLOORS] if louder else None,
                  before_its_word=louder)
 
 

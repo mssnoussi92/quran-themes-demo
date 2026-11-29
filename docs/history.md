@@ -1067,3 +1067,14 @@ choix** : TikTok sort de la publication automatique (quran-reels PR #136) ; une 
 sous-titres en français ; un pilote de quatre vidéos (Abou Lahab, Younous et « كنود » refaits ; Maryam sous le palmier,
 neuf), de 61 à 75 s. Le plan : `docs/tiktok.md`.
 
+- **Le pilote, le même jour** : Hamidullah au registre (`text_fr` des 240 versets, `content/policy.yaml`), Maryam au registre
+  (19:23-26, al-Muyassar et as-Sa'di, proposés) et sa coupe par Tawfiq ; les versions dans une autre langue (`lang`,
+  `subtitles`, `drawing` d'un fichier : `docs/model.md`) ; la voix Algieba d'Abou Lahab, Younous et « كنود » (run
+  46282894885, 3 requêtes, répliques reconfirmées par lui, chaque phrase retrouvée) : 75,0 s, 61,2 s, 61,4 s (`tail`).
+  **Peu de texte à l'écran**, sa demande (« Il faut bien optimiser le texte écrit sur les écrans ») et son choix « une
+  phrase à la fois » : la phrase dite en grand et son morceau de sous-titre français ; pendant un verset, l'arabe et
+  l'anglais seuls ; les crédits sur le dernier écran et dans la légende. Hamidullah n'est donc plus à l'écran. Maryam :
+  **19:23 puis 19:26**, son choix (les réponses reposent sur as-Sa'di à propos de 19:26 ; la session avait d'abord proposé
+  19:23-24, ce que la règle `rests_on` refuse : son erreur, corrigée) ; un palmier à contre-jour sous la lune, le ruisseau
+  et les dattes quand 19:26 est récité, l'aube ; brouillon d'environ 81 s, sa voix un autre jour. Textes TikTok proposés
+  (`docs/retention/publication-tiktok.md`) ; le test « l'arabe d'abord » ne lit plus les textes de la chaîne en anglais.

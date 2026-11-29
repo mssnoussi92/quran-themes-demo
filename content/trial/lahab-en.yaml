@@ -1,0 +1,58 @@
+# TikTok, le pilote (docs/tiktok.md, docs/scripts/tiktok-pilot.md) : Abou Lahab en anglais, refait de `lahab`.
+id: lahab-en
+drawing: lahab           # the drawings, scenes and layout of `lahab` (« سنريهم آياتنا » 1)
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic and Sahih International
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish] }   # « I validate the 4 captions (Recommended) » (question à choix, 2026-11-29)
+text: 111-tiktok-lahab
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1300, veil: 0.7 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -36 }
+cover: { scene: hourglass, title: "One sentence could have proved the Quran wrong", tag: "Quran Words Daily", focus: 1100 }
+publish:
+  title: { en: "One sentence could have proved the Quran wrong", fr: "Une seule phrase aurait pu prouver que le Coran avait tort" }
+  part: 1
+  hashtags: ["#AbuLahab"]
+segments:
+  - narration: open
+    scene: hourglass
+    lines:
+    - en: "One sentence… could have proved the Quran wrong."
+      fr: "Une seule phrase… aurait pu prouver que le Coran avait tort."
+  - verses: [quran.111.1, quran.111.2, quran.111.3, quran.111.4, quran.111.5]
+    scene: thorns
+  - narration: story
+    scene: safa
+    sources: [hadith.bukhari.4971]
+    lines:
+    - en: "When the Prophet ﷺ called his people to Islam… his own uncle stood up in front of everyone… and cursed him."
+      fr: "Quand le Prophète ﷺ a appelé son peuple à l'islam… son propre oncle s'est levé devant tout le monde… et l'a maudit."
+  - narration: meaning
+    scene: hourglass
+    sources: [tafsir.ibn-kathir.111.5]
+    lines:
+    - en: "And a whole surah came down… naming a living man: Abu Lahab."
+      fr: "Et une sourate entière est descendue… nommant un homme vivant : Abou Lahab."
+    - en: "It said he would die a disbeliever."
+      fr: "Elle disait qu'il mourrait mécréant."
+    - en: "All he had to do… was say the shahada. Even with his tongue alone."
+      fr: "Il lui suffisait… de prononcer la shahada. Même du bout des lèvres."
+    - en: "He never said it."
+      fr: "Il ne l'a jamais prononcée."
+  - narration: enemies
+    scene: safa
+    sources: [hadith.bukhari.4280]
+    lines:
+    - en: "Many of the Prophet's ﷺ enemies became Muslims… even Abu Sufyan."
+      fr: "Beaucoup d'ennemis du Prophète ﷺ sont devenus musulmans… même Abou Soufyane."
+    - en: "Except Abu Lahab… exactly as the surah said."
+      fr: "Sauf Abou Lahab… exactement comme la sourate l'avait dit."
+  - narration: close
+    scene: empty
+    lines:
+    - en: "If the Quran was true in one sentence about one man… then its promise to you… is true."
+      fr: "Si le Coran a dit vrai en une phrase sur un seul homme… alors sa promesse envers toi… est vraie."
+    - en: "Follow for more."
+      fr: "Abonne-toi pour la suite."

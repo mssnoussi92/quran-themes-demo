@@ -288,6 +288,58 @@ def written(path: Path) -> dict[str, dict]:
     return {k: v for k, v in known.items() if "seconds" in v}
 
 
+def english_credits(data: dict) -> list[str]:
+    """The credits of an English version, as its last screen writes them (Trial.tsx, `creditsOf`): the verses recited
+    (« Quran 21:87-88 »), the reciter and the translation, then what the narration rests on."""
+    spans: list[list[int]] = []
+    for seg in data["segments"]:
+        m = re.fullmatch(r"Quran (\d+):(\d+)(?:-(\d+))?", seg.get("reference_en") or "") if seg["kind"] == "verse" else None
+        if not m:
+            continue
+        surah, a, b = int(m[1]), int(m[2]), int(m[3] or m[2])
+        if spans and spans[-1][0] == surah and spans[-1][2] + 1 == a:
+            spans[-1][2] = b
+        else:
+            spans.append([surah, a, b])
+    quran = ("Quran " + ", ".join(f"{s}:{a}" + (f"-{b}" if b > a else "") for s, a, b in spans)) if spans else ""
+    credit = list(dict.fromkeys(c for seg in data["segments"] if seg["kind"] == "verse"
+                                for c in (seg["credit"], seg.get("credit_fr") if seg.get("fr") else None) if c))
+    rests = list(dict.fromkeys(r for seg in data["segments"] if seg["kind"] == "narration" and seg.get("refs")
+                               for r in seg["refs"]["en"].split(" · ")))
+    return [x for x in (" · ".join([quran, *credit]).strip(" ·"), " · ".join(rests)) if x]
+
+
+def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, status: str, target: Path) -> list[str]:
+    """The texts of a series in English (the TikTok channel, 2026-11-29: docs/tiktok.md): one caption per short, three
+    cards: its title in English then in French, the credits (as on its last screen) and the line of the AI voice, the
+    hashtags. TikTok only: the series' `platforms`."""
+    pub = film["publish"]
+    files = film.get("files", film["id"])
+    handle = film.get("handle") or conf["handles"]["tiktok"]
+    narration = "🎙️ " + voice_line(pub["narration"]["D"])
+    out = [f"# {pub['series']['en']} · TikTok (en anglais, sous-titres en français) : textes de publication", "",
+           status + ". Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), "
+           "la voix IA déclarée, les hashtags. Chiffres en 123.", ""]
+    for spec in shorts:
+        sp = spec["publish"]
+        n = sp["part"]
+        draft = PUBLIC / "trial" / f"{spec['id']}-X.json"
+        voiced_yet = (PUBLIC / "trial" / f"{spec['id']}-D.json").is_file() or not draft.is_file()
+        data = timeline_of(spec["id"], f"short-{n}") if voiced_yet else json.loads(draft.read_text(encoding="utf-8"))
+        name = f"{files}-short-{n}-{spec['id']}"
+        heading = sp["title"]["en"] + "\n" + sp["title"]["fr"]
+        description = "\n".join(english_credits(data)) + "\n\n" + narration
+        tags = " ".join(list(dict.fromkeys([*(sp.get("hashtags") or [])[:1], *pub["hashtags"], *(sp.get("hashtags") or [])[1:]]))[:conf["model_hashtags"]["most"]["tiktok"]])
+        caption = "\n\n".join([heading, description, tags])
+        if len(caption) > conf["platforms"]["instagram_tiktok"]["max_caption"]:
+            sys.exit(f"error: {name}: the TikTok caption is {len(caption)} characters")
+        out += [f"## Vidéo {n} · {sp['title']['en']}", "",
+                f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])}"
+                + ("" if voiced_yet else " (estimée : pas encore de voix)") + f" · 9:16 · TikTok · couverture : `{name}-cover.jpg`", "",
+                *cards("TikTok", heading, description, "", tags)]
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--voice", default="D")
@@ -367,6 +419,12 @@ def main() -> None:
             return before[key]
         sys.exit(f"error: {path.relative_to(ROOT)} is missing, and {target.name} gives no duration for « {key} »")
 
+    if any(s.get("lang", "ar") != "ar" for s in shorts):       # the TikTok channel, in English (docs/tiktok.md)
+        out = english_series(film, shorts, conf, timeline_of, status, target)
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("\n".join(out), encoding="utf-8")
+        print(f"{target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}: a series in English, {len(shorts)} videos")
+        return
     short_captions = any((s.get("publish") or {}).get("hook") for s in shorts)
     out = [
         f"# {pub['series']['en']} · {pub['series']['ar']} : textes de publication",

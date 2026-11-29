@@ -86,8 +86,9 @@ def whisper():
     return _model
 
 
-def transcribe(samples, words=False, vad=False):
-    segments, _ = whisper().transcribe(samples, language="ar", beam_size=5, word_timestamps=words,
+def transcribe(samples, words=False, vad=False, language="ar"):
+    """`language`: the language said (an English narration of the TikTok channel, 2026-11-29: `lang: en`)."""
+    segments, _ = whisper().transcribe(samples, language=language, beam_size=5, word_timestamps=words,
                                        vad_filter=vad, condition_on_previous_text=not vad)
     return list(segments)
 

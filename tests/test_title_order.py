@@ -13,9 +13,27 @@ ARABIC = re.compile(r"[\u0600-\u06ff]")
 HEADING = re.compile(r"\*\*(Facebook|Instagram|TikTok|YouTube) · (Titre|Description)[^*]*\*\*")
 
 
+def english_channel() -> set[str]:
+    """The texts of a series in English (the TikTok channel, the owner's decision of 2026-11-29: « on retire l'arabe »,
+    docs/tiktok.md): their audience reads no Arabic, the rule of the Page does not apply to them."""
+    import yaml
+
+    names = set()
+    for path in (ROOT / "content" / "trial").glob("*.yaml"):
+        spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        out = (spec.get("publish") or {}).get("out") if isinstance(spec, dict) else None
+        shorts = [yaml.safe_load((ROOT / "content" / "trial" / f"{s}.yaml").read_text(encoding="utf-8")) for s in spec.get("shorts") or []] if out else []
+        if shorts and all(sh.get("lang", "ar") != "ar" for sh in shorts):
+            names.add(Path(out).name)
+    return names
+
+
 def blocks(kind: str) -> list[tuple[str, str, list[str]]]:
     found = []
+    english = english_channel()
     for path in sorted((ROOT / "docs" / "retention").glob("publication-*.md")):
+        if path.name in english:
+            continue
         lines = path.read_text(encoding="utf-8").splitlines()
         for i, line in enumerate(lines):
             match = HEADING.fullmatch(line.strip())
@@ -41,3 +59,8 @@ def test_every_description_starts_in_arabic():
     wrong = [(name, platform, body[0][:60]) for name, platform, body in blocks("Description")
              if body and not ARABIC.search(body[0].split(" ")[0])]
     assert not wrong, f"descriptions starting in English: {wrong[:5]}"
+
+
+def test_the_english_channel_is_the_only_exception():
+    """Only the TikTok channel in English is outside the rule: its series file, every short of it in English."""
+    assert english_channel() == {"publication-tiktok.md"}
