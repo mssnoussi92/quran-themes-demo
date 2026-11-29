@@ -767,7 +767,8 @@ export const PhraseText: React.FC<{ seg: Narration; t: number; last: boolean; ha
   const k = Math.max(0, line.phrases.findIndex((_, i) => i === line.phrases.length - 1 || local < line.phrases[i + 1].start - 0.05));
   // The first line of the video is its hook: written whole on the first frame (each phrase on its row, the last in gold)
   // and kept until the voice has said it; « One sentence… » alone would stop no thumb.
-  const hook = seg.start < 1 && index === 0;
+  // A silent line (the counting start of « خريطة كلمة ») is held whole on screen: there is no voice to follow.
+  const hook = (seg.start < 1 && index === 0) || !!seg.silent;
   const phrase = hook ? { text: line.phrases.map((p) => p.text).join(" "), start: line.phrases[0].start } : line.phrases[k];
   const opening = hook;
   const from = opening ? -10 : phrase.start - 0.12;
@@ -775,9 +776,12 @@ export const PhraseText: React.FC<{ seg: Narration; t: number; last: boolean; ha
   const show = interpolate(local, [from, from + 0.12, until - 0.1, until], [0, 1, 1, 0], CLAMP);
   const come = opening ? 1 : spring({ frame: Math.round((local - from) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
   const width = layout.width - layout.left - layout.right;
-  const size = hook
-    ? Math.max(58, Math.min(92, ...line.phrases.map((p) => Math.floor((2 * width * 0.9) / (0.5 * Math.max(1, p.text.length)))), Math.floor((4 * width * 0.9) / (0.5 * Math.max(1, phrase.text.length)))))
-    : Math.max(58, Math.min(92, Math.floor((2 * width * 0.9) / (0.5 * Math.max(1, phrase.text.length)))));
+  // The largest size (92 at most) at which what is written fits the space above the picture with its subtitle (the
+  // counting lines of « خريطة كلمة » are three or four rows: at 92 they went over the page's name at the top).
+  const shown = hook ? line.phrases.map((p) => p.text) : [phrase.text];
+  const rowsAt = (px: number) => shown.reduce((n, text) => n + Math.ceil((text.length * 0.5 * px) / (width * 0.92)), 0);
+  let size = 92;
+  while (size > 48 && (rowsAt(size) * size * 1.22 + 110 > layout.height || (!hook && rowsAt(size) > 2))) size -= 2;
   const fr = piecesOf(line.en);
   const sub = !hook && fr.length === line.phrases.length ? fr[k] : line.en;
   const subWidth = layout.width - layout.sub.left - layout.sub.right;
@@ -1055,7 +1059,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} />)}
         </svg>
       </AbsoluteFill>

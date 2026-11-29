@@ -13,7 +13,7 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-tiktok.md`, mot pour mot ; ses
   fichiers : la pré-release publique `page-tiktok` (workflow `page-files`, après sa validation de chaque vidéo).
 - **Un jour sans ligne n'envoie rien.** Une vidéo n'entre ici qu'une fois validée par lui (vidéo et texte), et rendue
-  publique par `page-files`. Maryam (« Short 4 ») y entrera après sa voix et sa validation.
+  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre.
 
 ## Le calendrier
 
@@ -22,3 +22,4 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 | lun. 30 nov. | Abou Lahab : « One sentence could have proved the Quran wrong » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 1 » |
 | mar. 1 déc. | Younous : « A du'a for when you feel trapped » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 2 » |
 | mer. 2 déc. | « كنود » : « A word in the Quran that might describe you » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 3 » |
+| jeu. 3 déc. | Maryam : « Have you ever wished you could just disappear? » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 4 » |

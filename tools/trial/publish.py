@@ -317,8 +317,17 @@ def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, stat
     files = film.get("files", film["id"])
     handle = film.get("handle") or conf["handles"]["tiktok"]
     narration = "🎙️ " + voice_line(pub["narration"]["D"])
+    # The status, video by video: a series in English grows one video at a time, and quran-reels reads a « pas encore
+    # validé » of the head as said of every video of the file (2026-11-29: the 5th, unvalidated, would have held back
+    # the four validated ones). The head says what is validated; a video that is not says so in its own section.
+    said = {spec["id"]: "publish" in ((spec.get("validated") or {}).get("what") or []) for spec in shorts}
+    days = sorted({str((spec.get("validated") or {}).get("on", (spec.get("validated") or {}).get(True))) for spec in shorts
+                   if said[spec["id"]]})
+    head = (f"Titres et descriptions **validés par le propriétaire le {' et le '.join(days)}**"
+            + ("" if all(said.values()) else " ; une vidéo qui ne l'est pas encore le dit dans sa section")
+            if any(said.values()) else status)
     out = [f"# {pub['series']['en']} · TikTok (en anglais, sous-titres en français) : textes de publication", "",
-           status + ". Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), "
+           head + ". Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), "
            "la voix IA déclarée, les hashtags. Chiffres en 123.", ""]
     for spec in shorts:
         sp = spec["publish"]
@@ -340,6 +349,8 @@ def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, stat
                 (f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])} · 9:16 · TikTok · couverture : `{name}-cover.jpg`"
                  if voiced_yet else
                  f"{name}-tiktok.mp4 (pas encore rendue : pas de voix), signée `{handle}` · {stamp(data['seconds'])} (estimée) · 9:16 · TikTok"), "",
+                *([] if said[spec["id"]] or not any(said.values()) else
+                  ["Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.", ""]),
                 *cards("TikTok", heading, description, "", tags)]
     return out
 

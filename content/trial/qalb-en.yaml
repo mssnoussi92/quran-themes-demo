@@ -1,0 +1,119 @@
+# TikTok, la chaîne à part (docs/tiktok.md) : « خريطة كلمة » 1, le cœur, en anglais, refait de `qalb` à la demande du
+# propriétaire (2026-11-29 : « create another video to tiktok that follows خريطة كلمة series style » ; « The heart,
+# remade (Recommended) »). Ses comptes (tools/trial/wordmap.py), ses sources et ses dessins sont ceux de `qalb` ; le début
+# muet, puis la voix anglaise (Algieba), les sous-titres français. 2:7 récité entier (sa règle du 2026-11-19), et non
+# coupé au premier arrêt comme dans l'épisode arabe. Script écrit par la session le 2026-11-29, à valider par lui.
+id: qalb-en
+drawing: qalb            # the drawings, scenes and layout of `qalb` (« خريطة كلمة » 1)
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International and Hamidullah
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 115-tiktok-qalb    # content/voice-test/<text>.txt: the lines the voice says (not those of the silent start)
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1300, veil: 0.7 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -36 }
+cover: { scene: scan, title: "\"The heart\" in the Quran… how many times?", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "\"The heart\" in the Quran: how many times?", fr: "« Le cœur » dans le Coran : combien de fois ?" }
+  part: 5
+  hashtags: ["#Heart"]
+segments:
+  # -- the silent start: the grid scanned, the counter rising with its ticks, the number falling
+  - narration: hook
+    silent: true
+    hold: 2.6
+    scene: scan
+    sfx: [[scan, 0]]
+    lines:
+      - en: "\"The heart\" in the Quran: how many times?"
+        fr: "« Le cœur » dans le Coran : combien de fois ?"
+  - narration: land
+    silent: true
+    hold: 2.2
+    scene: land
+    sources: [science.count-qalb]
+    sfx: [[impact, 0.3]]
+    lines:
+      - en: "132 times."
+        fr: "132 fois."
+  - narration: verses
+    silent: true
+    hold: 3.0
+    scene: grid
+    sources: [science.count-qalb]
+    sfx: [[whoosh, 0]]
+    lines:
+      - en: "In 124 verses… out of 6,236."
+        fr: "Dans 124 versets… sur 6 236."
+  - narration: forms
+    silent: true
+    hold: 4.2
+    scene: forms
+    sources: [science.count-qalb]
+    sfx: [[whoosh, 0], [pops, 1.05]]
+    lines:
+      - en: "112 \"hearts\"… 19 \"heart\"… and once \"two hearts\"."
+        fr: "112 « cœurs »… 19 « cœur »… et une fois « deux cœurs »."
+  - narration: surahs
+    silent: true
+    hold: 3.4
+    scene: surahs
+    sources: [science.count-qalb]
+    sfx: [[whoosh, 0], [pops, 0.95]]
+    lines:
+      - en: "Most of all in At-Tawbah… 13 times."
+        fr: "Surtout dans At-Tawbah… 13 fois."
+  # -- the voice
+  - narration: turn
+    scene: first
+    sources: [science.count-qalb]
+    sfx: [[click, 0.4]]
+    lines:
+      - en: "But the number… isn't the story."
+        fr: "Mais le nombre… n'est pas l'histoire."
+      - en: "The story… is in the first time."
+        fr: "L'histoire… est dans la première fois."
+  - verse: quran.2.7      # whole (the owner's rule of 2026-11-19), where the Arabic episode stopped at its first pause
+    scene: first
+  - narration: last
+    scene: last
+    sources: [science.count-qalb]
+    sfx: [[whoosh, 0.1]]
+    lines:
+      - en: "And the last time…"
+        fr: "Et la dernière fois…"
+  - verse: quran.83.14
+    scene: last
+  - narration: closed
+    scene: closed
+    sources: [tafsir.muyassar.2.7, tafsir.muyassar.83.14]
+    sfx: [[click, "phrase 0"], [click, "phrase 1"], [lock, "phrase 2"]]
+    lines:
+      - en: "The first time… and the last… hearts that were closed."
+        fr: "La première fois… et la dernière… des cœurs fermés."
+      - en: "And the last verse says why: many sins… covered their hearts."
+        fr: "Et le dernier verset dit pourquoi : beaucoup de péchés… ont couvert leurs cœurs."
+      - en: "So what gives the heart rest?"
+        fr: "Alors qu'est-ce qui apaise le cœur ?"
+  - verse: quran.13.28
+    scene: rest
+  - narration: meaning
+    scene: rest
+    sources: [tafsir.muyassar.13.28]
+    lines:
+      - en: "Meaning: the heart grows calm… in remembering God… and obeying Him."
+        fr: "C'est-à-dire : le cœur s'apaise… en se souvenant de Dieu… et en Lui obéissant."
+  - narration: example
+    scene: crowd
+    lines:
+      - en: "Like when you feel stifled and can't find words… and you say: Subhan Allah… Alhamdulillah…"
+        fr: "Comme quand tu étouffes et que tu ne trouves pas les mots… et que tu dis : Gloire à Allah… Louange à Allah…"
+      - en: "The world around you is the same… but your heart grows calm."
+        fr: "Le monde autour de toi est le même… mais ton cœur s'apaise."
+  - narration: close
+    scene: end
+    lines:
+      - en: "Remembering God… gives hearts rest."
+        fr: "Se souvenir de Dieu… apaise les cœurs."
+      - en: "Follow for more."
+        fr: "Abonne-toi pour la suite."

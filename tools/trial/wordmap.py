@@ -41,15 +41,19 @@ def build(words: dict, chapters: dict, lemma: str, marks: list[tuple[int, int]])
     each = [[index[k[:2]], form(next(x for x in words[k] if x[2] == lemma)[3]), k[0]] for k in found]   # verse, form, surah
     forms = collections.Counter(f for _, f, _ in each)
     by_surah = collections.Counter(s for s, _, _ in found)
-    top = [{"surah": s, "name": chapters[s]["name_arabic"], "n": n} for s, n in by_surah.most_common(3)]
+    # `name_en`: the surah's name in Latin letters (quran.com's `name_simple`), for a version in English (the TikTok channel)
+    top = [{"surah": s, "name": chapters[s]["name_arabic"], "name_en": chapters[s]["name_simple"], "n": n} for s, n in by_surah.most_common(3)]
     first, last = found[0], found[-1]
     lit = sorted({index[(s, a)] for s, a, _ in found})
     numbers = {str(len(found)), str(len(lit)), str(forms["plural"]), str(forms["singular"]), str(top[0]["n"])}
     return {
         "lemma": lemma, "total": len(found), "verses": len(lit), "lit": lit, "each": each, "forms": dict(forms), "top": top,
-        "first": {"surah": first[0], "ayah": first[1], "index": index[first[:2]], "name": chapters[first[0]]["name_arabic"]},
-        "last": {"surah": last[0], "ayah": last[1], "index": index[last[:2]], "name": chapters[last[0]]["name_arabic"]},
-        "marks": [{"surah": s, "ayah": a, "index": index[(s, a)], "name": chapters[s]["name_arabic"]} for s, a in marks
+        "first": {"surah": first[0], "ayah": first[1], "index": index[first[:2]], "name": chapters[first[0]]["name_arabic"],
+                  "name_en": chapters[first[0]]["name_simple"]},
+        "last": {"surah": last[0], "ayah": last[1], "index": index[last[:2]], "name": chapters[last[0]]["name_arabic"],
+                 "name_en": chapters[last[0]]["name_simple"]},
+        "marks": [{"surah": s, "ayah": a, "index": index[(s, a)], "name": chapters[s]["name_arabic"],
+                   "name_en": chapters[s]["name_simple"]} for s, a in marks
                   if (s, a) in {k[:2] for k in found}],
         "particles": {t: count.particles(t, 600, k + 10) for k, t in enumerate(sorted(numbers))},
     }
