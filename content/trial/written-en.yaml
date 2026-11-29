@@ -7,7 +7,7 @@ subtitles: fr            # the subtitles are French; the verses: Arabic and Sahi
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
-validated: { by: mssnoussi92, on: 2026-11-29, what: [publish] }   # « I validate the 4 captions (Recommended) » (question à choix, 2026-11-29)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [voice, montage, cover, ambience, publish] }   # « I validate the 4 captions » puis « I validate the 3 videos and covers » (questions à choix, 2026-11-29 ; second rendu, run 46287021904)
 text: 112-tiktok-written
 clip: { source: pixabay, id: 138588, author: Natures_Embrace, page: "https://pixabay.com/videos/id-138588/", take: { height: 1440 }, position: "40% 50%", brightness: 0.62, horizon: 1195, rate: 0.7, landscape: { side: left, horizon: 640, brightness: 0.6 } }
 ambience: { source: bigsoundbank, id: "1448", title: "Small waves and beach #2", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/detail-1448-small-waves-and-beach-2.html", from: 100, seconds: 80, level: -36 }

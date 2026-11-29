@@ -334,8 +334,11 @@ def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, stat
         if len(caption) > conf["platforms"]["instagram_tiktok"]["max_caption"]:
             sys.exit(f"error: {name}: the TikTok caption is {len(caption)} characters")
         out += [f"## Vidéo {n} · {sp['title']['en']}", "",
-                f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])}"
-                + ("" if voiced_yet else " (estimée : pas encore de voix)") + f" · 9:16 · TikTok · couverture : `{name}-cover.jpg`", "",
+                # A video not voiced yet has no file: its names are written without backticks, so that page-files (which
+                # copies every backticked name of this line) does not look for it.
+                (f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])} · 9:16 · TikTok · couverture : `{name}-cover.jpg`"
+                 if voiced_yet else
+                 f"{name}-tiktok.mp4 (pas encore rendue : pas de voix), signée `{handle}` · {stamp(data['seconds'])} (estimée) · 9:16 · TikTok"), "",
                 *cards("TikTok", heading, description, "", tags)]
     return out
 
