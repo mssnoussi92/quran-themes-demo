@@ -82,9 +82,12 @@ l'annonce de l'épisode suivant.
 Maryam n'est jamais dessinée, ni l'enfant, ni celui qui l'appelle (Jibril ou 'Issa selon al-Muyassar) : le tronc du
 palmier, le ruisseau, les dattes, la nuit puis l'aube. Sources au registre (proposées) : 19:23 à 19:26 (texte, Sahih
 International, Hamidullah), al-Muyassar sur 19:23 à 19:26, as-Sa'di sur 19:23, 19:24 et 19:26 ; la coupe de Tawfiq est
-faite (19:23 : 19,3 s ; 19:24 : 11,1 s ; 19:25 : 10,3 s ; 19:26 : 27,4 s). **Changé le 2026-11-29 à sa demande** (question à
-choix) : 19:23-26 récités faisaient 68 s à eux seuls ; seuls **19:23 et 19:24** sont récités, les répliques ne changent
-pas (les trois réponses reposent sur as-Sa'di sur 19:26).
+faite (19:23 : 19,3 s ; 19:24 : 11,1 s ; 19:25 : 10,3 s ; 19:26 : 27,4 s). **Changé le 2026-11-29 à sa demande** (questions à
+choix) : 19:23-26 récités faisaient 68 s à eux seuls ; d'abord 19:23 et 19:24, puis, les trois réponses reposant sur
+as-Sa'di à propos de 19:26 (une réplique de sens repose sur un verset récité), **19:23 puis 19:26** (« 19:23 puis 19:26
+(Recommandé) ») : les répliques restent, sauf « She heard "do not grieve" » (19:24 n'est plus récité). Dessin :
+`video/src/trial/Maryam.tsx` (un palmier à contre-jour sous la lune, sur une nuit générée ; le ruisseau à son pied et ses
+dattes allumées quand 19:26 est récité ; l'aube à la fin). Brouillon : environ 81 s (au-delà des 75 s annoncés).
 
 | Temps | Ce qu'on voit et entend | Anglais (voix) | Français (sous-titre) |
 | --- | --- | --- | --- |
@@ -92,11 +95,11 @@ pas (les trois réponses reposent sur as-Sa'di sur 19:26).
 | 3 s | | Maryam did. **(nouveau)** | Maryam aussi. |
 | 4,5 s | **19:23 récité** (19,3 s) | — | — |
 | 24 s | *as-Sa'di* | She was in pain three times over: the pain of giving birth… alone, with no food or water… and the fear of what people would say. **(nouveau, d'après as-Sa'di sur 19:23)** | Elle souffrait trois fois : la douleur de l'accouchement… seule, sans manger ni boire… et la peur de ce que diraient les gens. |
-| 33 s | **19:24 récité** (11,1 s), l'anglais en grand | — | — |
-| 45 s | *as-Sa'di* | And God answered each pain. Water and fresh dates… for her body. Her child… for her heart. **(nouveau, d'après as-Sa'di sur 19:26)** | Et Dieu a répondu à chaque douleur. L'eau et les dattes fraîches… pour son corps. Son enfant… pour son cœur. |
-| 52 s | *as-Sa'di* | And for what people would say… she didn't have to explain herself. Her child would speak for her. **(nouveau, d'après as-Sa'di sur 19:26)** | Et pour ce que diraient les gens… elle n'avait pas à se justifier. Son enfant parlerait pour elle. |
-| 58 s | | She heard "do not grieve"… at her lowest moment. **(nouveau)** | Elle a entendu « ne t'afflige pas »… au moment le plus dur. |
-| 62 s | | Follow for more. **(nouveau)** | Abonne-toi pour la suite. |
+| 33 s | **19:26 récité** (27,4 s), l'anglais en grand | — | — |
+| 62 s | *as-Sa'di* | And God answered each pain. Water and fresh dates… for her body. Her child… for her heart. **(nouveau, d'après as-Sa'di sur 19:26)** | Et Dieu a répondu à chaque douleur. L'eau et les dattes fraîches… pour son corps. Son enfant… pour son cœur. |
+| 70 s | *as-Sa'di* | And for what people would say… she didn't have to explain herself. Her child would speak for her. **(nouveau, d'après as-Sa'di sur 19:26)** | Et pour ce que diraient les gens… elle n'avait pas à se justifier. Son enfant parlerait pour elle. |
+| ~~58 s~~ | | ~~She heard "do not grieve"… at her lowest moment.~~ (retirée : 19:24 n'est plus récité) | |
+| 78 s | | Follow for more. **(nouveau)** | Abonne-toi pour la suite. |
 
 **À regarder par toi** : « Have you ever wished you could just disappear? » rend le vœu de 19:23 (« que je sois morte avant
 cela, totalement oubliée ») par un mot d'aujourd'hui ; c'est une question au spectateur, pas une traduction. Et « She heard
