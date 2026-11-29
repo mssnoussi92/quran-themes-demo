@@ -29,10 +29,17 @@ français ensuite et à part ; il a choisi les deux). La récitation reste en ar
 le texte arabe du verset reste à l'écran, plus petit ; la traduction du verset en anglais (Sahih International, par id du
 registre), en grand.
 
-**À trancher avant le premier rendu** : la traduction **française des versets**. Aucune traduction n'est écrite par l'IA :
-il faut une édition publiée, au registre par id, téléchargée depuis une API (comme Sahih International). Candidates à
-vérifier (licence, présence sur l'API de quran.com) : Muhammad Hamidullah, Rachid Maach, Montada Islamic Foundation. Les
-sous-titres français de **la narration** sont à nous : écrits avec le script, validés par le propriétaire.
+**La traduction française des versets : Muhammad Hamidullah** (son choix, 2026-11-29, entre les trois de l'API de quran.com :
+Hamidullah id 31, Rachid Maach id 779, Montada Islamic Foundation id 136). Aucune traduction n'est écrite par l'IA : elle
+entre au registre par id, téléchargée depuis l'API, créditée et jamais retouchée, comme Sahih International. **Licence** :
+aucune n'est écrite, ni par le Complexe du Roi Fahd (qui en a publié la révision) ni par quran.com ; QuranEnc, qui l'héberge,
+demande seulement qu'aucune publicité déplacée ne l'accompagne. Même statut que Sahih International : à revoir avant toute
+monétisation (la question juridique se traite plus tard, son choix pour ses projets). Les sous-titres français de **la
+narration** sont à nous : écrits avec le script, validés par le propriétaire.
+
+**La voix anglaise : Algieba** (étiquette `D`, notre narrateur ; son choix à l'écoute, 2026-11-29, entre Algieba, Charon et
+Sulafat : `content/voice-test/110-tiktok-voice-casting.txt`, run 46269125664 de `voice-test`, 3 requêtes). Le même narrateur
+sur toutes les chaînes.
 
 ## Le format (les leçons)
 
@@ -64,8 +71,7 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
 
 **Les étapes**, chacune avec le mot du propriétaire :
 
-1. La traduction française des versets (ci-dessus) et la voix anglaise : quelques voix Gemini sur une même phrase de la
-   narration, écoutées par lui (une requête par voix, workflow `voice-test`).
+1. ~~La traduction française des versets et la voix anglaise~~ : Hamidullah et Algieba (2026-11-29, ci-dessus).
 2. Les quatre scripts en anglais, avec leurs sous-titres français, et les sources de Maryam (19:23-26, son tafsir) : **à
    valider avant toute voix**.
 3. La voix (une requête par vidéo), le rendu en 9:16 signé `@quran.words.daily` (la langue de la narration et des
