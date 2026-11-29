@@ -894,8 +894,9 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
     return chunks.map((text, k) => {
       const word = words[Math.min(words.length - 1, Math.floor((words.length * done) / total))];
       const start = done === 0 ? (n === 0 ? 0 : (words[0]?.start ?? 0)) : (word?.start ?? 0);
+      const from = done / total;
       done += text.length;
-      return { text, start, verse: n, k, of: chunks.length };
+      return { text, start, verse: n, k, of: chunks.length, from, to: done / total };
     });
   });
   const cues = cuesOf("en");
@@ -903,18 +904,34 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
   // Under the English, the French (Hamidullah), smaller: the owner asked for it back on 2026-11-29 (« add the translation
   // of the verse in French also »), after the first renders had the English alone. It follows the English piece by piece
   // (the k-th of k pieces with the k-th): timed on its own letters, it ran ahead (2:7, « un grand châtiment » under « a veil »).
-  // When the French cuts into more pieces than the English (6:44: six against four), the English piece k holds the French
-  // pieces from k*m/n to (k+1)*m/n, shown one after the other over its time: the last French piece is never skipped.
+  // Each French piece goes under the English piece that holds most of it, measured as shares of the verse's letters
+  // (the two translations say the same things in the same order, cut at different places): a French piece with 40 % or
+  // more of its share inside the English piece's share shows under it, one after the other over its time when there are
+  // several; when none is, the French piece shown before stays (the French never runs ahead: 6:151, « forbidden [to be
+  // killed] except by [legal] right » holds 37 % of « Voilà ce qu'[Allah]… » and 28 % of « Ne tuez qu'en toute justice… »).
+  // Pairing by the pieces' numbers drifted when the two cut differently (6:151: « Ne tuez pas vos enfants… » under « We
+  // will provide for you and them »); timing the French on its own letters ran ahead (2:7).
   const cuesFr = latin && seg.fr ? cuesOf("fr") : [];
-  const sameVerse = cuesFr.filter((c) => c.verse === cue?.verse);
+  type Cue = (typeof cues)[number];
+  const overlap = (en: Cue, fr: Cue) => Math.max(0, Math.min(en.to, fr.to) - Math.max(en.from, fr.from));
+  const frenchUnder = (en: Cue): Cue[] => {
+    const same = cuesFr.filter((c) => c.verse === en.verse);
+    if (!same.length) return [];
+    const under = same.filter((c) => overlap(en, c) >= 0.4 * (c.to - c.from));
+    if (under.length) return under;
+    const before = cues.find((c) => c.verse === en.verse && c.k === en.k - 1);
+    const held = before ? frenchUnder(before).slice(-1) : [];
+    return held.length ? held : [same.reduce((best, c) => (overlap(en, c) > overlap(en, best) ? c : best))];
+  };
   const cueFr = (() => {
-    if (!cue || !sameVerse.length) return undefined;
-    const m = sameVerse.length;
-    const from = Math.floor((cue.k * m) / cue.of);
-    const span = Math.max(1, Math.floor(((cue.k + 1) * m) / cue.of) - from);
+    if (!cue) return undefined;
+    const under = frenchUnder(cue);
+    if (!under.length) return undefined;
     const next = cues.find((c) => c.start > cue.start)?.start ?? seg.seconds;
     const progress = Math.max(0, Math.min(0.999, (local - cue.start) / Math.max(0.1, next - cue.start)));
-    return sameVerse[Math.min(m - 1, from + Math.floor(progress * span))];
+    const weight = under.reduce((sum, c) => sum + overlap(cue, c), 0) || 1;
+    let reached = 0;
+    return under.find((c) => (reached += (overlap(cue, c) || weight / under.length) / weight) > progress) ?? under[under.length - 1];
   })();
 
   return (
