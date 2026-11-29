@@ -1059,3 +1059,11 @@ Revue de la semaine avec le propriétaire (quran-reels, `docs/insights.md` ; ses
   de 3,2 s (la voix tient sa pause sur « … » : 2,5 s annoncées, 3,2 s rendues, dit avant sa validation), −16,1 et −16,3 LUFS ;
   `womb` 2:06, `kanud` 1:25, `haluu` 1:04 (`opening.validated` : `what: [screen, video]`), puis `page-files signs kalima`.
 
+## TikTok, une chaîne à part (2026-11-29)
+
+À la revue, sur ses captures TikTok : le public est celui de la région du compte (l'Europe, des musulmanes de 18 à 34 ans
+qui ne comprennent pas l'arabe), qui aime à la première seconde et part après 2 à 4 s, quelle que soit la langue. **Ses
+choix** : TikTok sort de la publication automatique (quran-reels PR #136) ; une chaîne à part, narration en anglais et
+sous-titres en français ; un pilote de quatre vidéos (Abou Lahab, Younous et « كنود » refaits ; Maryam sous le palmier,
+neuf), de 61 à 75 s. Le plan : `docs/tiktok.md`.
+
