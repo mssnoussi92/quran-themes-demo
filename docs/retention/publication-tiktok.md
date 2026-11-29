@@ -134,7 +134,7 @@ Word counts: Quranic Arabic Corpus · Al-Tafsir al-Muyassar
 
 ## Short 6 · Who said this in the Quran? · Qui a dit cela dans le Coran ?
 
-tiktok-short-6-qalaha-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:22 (estimée) · 9:16 · TikTok
+`tiktok-short-6-qalaha-en-tiktok.mp4`, signée `@quran.words.daily` · 1:20 · 9:16 · TikTok · couverture : `tiktok-short-6-qalaha-en-cover.jpg`
 
 Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
@@ -162,7 +162,7 @@ Al-Tafsir al-Muyassar · Tafsir Ibn Kathir · Tafsir as-Sa'di
 
 ## Short 7 · Two words swapped places… why? · Deux mots ont changé de place… pourquoi ?
 
-tiktok-short-7-rizq-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:50 (estimée) · 9:16 · TikTok
+`tiktok-short-7-rizq-en-tiktok.mp4`, signée `@quran.words.daily` · 1:49 · 9:16 · TikTok · couverture : `tiktok-short-7-rizq-en-cover.jpg`
 
 Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
