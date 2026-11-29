@@ -811,3 +811,14 @@ def test_an_english_version_never_says_a_verse_in_english(copy):
     new = copy.change_line_en("written-en", "promise", 0, " ".join(words))
     refused(copy.rules("--film", "tiktok"), "the synthetic voice says 6 words in a row of quran.")
     assert new
+
+
+def test_an_english_version_cuts_its_subtitle_where_the_voice_cuts_its_line(copy):
+    """The TikTok channel writes one phrase at a time with its own piece of the French subtitle (the owner,
+    2026-11-29: « une phrase à la fois »): a subtitle cut in another number of pieces than its line is refused."""
+    assert copy.rules("--film", "tiktok").returncode == 0
+    spec = copy.load("content/trial/written-en.yaml")
+    seg = next(s for s in spec["segments"] if s.get("narration") == "promise")
+    seg["lines"][0]["fr"] = "Pas seulement lui, tout croyant… qui appelle comme lui."
+    copy.dump("content/trial/written-en.yaml", spec)
+    refused(copy.rules("--film", "tiktok"), "says 2 phrases and its subtitle")

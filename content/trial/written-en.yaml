@@ -19,7 +19,7 @@ segments:
     scene: deep
     lines:
     - en: "Trapped in the dark… with no way out?"
-      fr: "Pris au piège… dans le noir… sans issue ?"
+      fr: "Pris au piège dans le noir… sans issue ?"
     - en: "This du'a was made at the bottom of the sea."
       fr: "Ce du'a a été fait au fond de la mer."
   - verse: quran.21.87
@@ -41,7 +41,7 @@ segments:
     sources: [hadith.tirmidhi.3505]
     lines:
     - en: "The Prophet ﷺ told us that… no Muslim makes this du'a, for anything… except that God answers him."
-      fr: "Le Prophète ﷺ nous a appris qu'aucun musulman ne fait ce du'a, pour quoi que ce soit… sans qu'Allah ne lui réponde."
+      fr: "Le Prophète ﷺ nous a appris que… aucun musulman ne fait ce du'a, pour quoi que ce soit… sans qu'Allah ne lui réponde."
   - narration: close
     scene: light
     lines:

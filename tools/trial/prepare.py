@@ -485,7 +485,7 @@ def main() -> None:
                 if seg.get("sources"):                         # what its lines rest on, written while they are said
                     if by_source is not None and not silent:
                         sys.exit("error: `sources` on a narration needs the registry (a file with no `verses`)")
-                    made["refs"] = sources.references(seg["sources"], spec.get("digits"))
+                    made["refs"] = sources.references(seg["sources"], spec.get("digits"), grades=say != "ar")
                 segments.append({**made, "scene": seg["scene"], "start": round(t, 2)})
                 pairs.append((seg if n == 0 else {**seg, "sfx": None}, segments[-1]))   # sfx on the first run only
                 t += segments[-1]["seconds"] + gap
@@ -515,7 +515,9 @@ def main() -> None:
             sys.exit(f"error: a segment that is neither a narration, a pause, a verse, a reading nor a card from the registry: {sorted(seg)}")
         pairs.append((seg, segments[-1]))
         t += segments[-1]["seconds"] + gap
-    total = round(t - gap + TAIL, 2)
+    # `tail`: the seconds kept after the last word when the file says so (TAIL otherwise): an English version holds its last
+    # screen (the page's name and the credits) long enough to read it, and so passes the minute TikTok pays for (docs/tiktok.md).
+    total = round(t - gap + float(spec.get("tail", TAIL)), 2)
     # The ambience under the narration, silent under each verse (tools/trial/ambience.py).
     bed = None
     if spec.get("ambience") and not args.no_ambience:

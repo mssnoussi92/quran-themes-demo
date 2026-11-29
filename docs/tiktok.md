@@ -71,7 +71,7 @@ Quatre vidéos, mesurées deux semaines :
 | Abou Lahab | `lahab` (« سنريهم آياتنا » 1), refait | « One sentence could have disproved the Quran » : sa meilleure vidéo thématique sur YouTube (918 vues à 48 h, 62 % regardé) |
 | Younous | `written` (le du'a 2), refait | « Inside the whale: who heard him? » : le du'a de la détresse |
 | Le mot « كنود » | `kanud` (« كلمة من القرآن » 1), refait | « A word for people who count their losses and forget their blessings » |
-| Maryam sous le palmier | neuf | 19:23-26 : « j'aurais voulu mourir avant cela », puis le ruisseau, les dattes, « mange, bois et que ton œil se réjouisse » ; Maryam n'est jamais dessinée (le palmier, le ruisseau, la nuit) |
+| Maryam sous le palmier | neuf | 19:23 (« j'aurais voulu mourir avant cela ») puis 19:26 (« mange, bois et que ton œil se réjouisse », le jeûne de la parole) ; Maryam n'est jamais dessinée (le palmier, le ruisseau, la nuit) |
 
 Refaire une vidéo validée : ses sources, son clip et ses dessins restent ; le script est réécrit en anglais pour TikTok
 selon les leçons, et redevient à valider (une réplique changée redevient à valider).
@@ -82,7 +82,13 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
 2. ~~Les quatre scripts en anglais, avec leurs sous-titres français~~ : `docs/scripts/tiktok-pilot.md`, validés par lui
    le 2026-11-29 (à reconfirmer avant la voix) ; les sources de Maryam (19:23-26, son tafsir) restent à mettre au registre.
 3. La voix (une requête par vidéo), le rendu en 9:16 signé `@quran.words.daily` (la langue de la narration et des
-   sous-titres devient un réglage du fichier : à faire dans `prepare.py` et `Trial.tsx`), le contrôle sur planches.
+   sous-titres, un réglage du fichier : `docs/model.md`), le contrôle sur planches. **Fait pour Abou Lahab, Younous et
+   « كنود » le 2026-11-29** : voix Algieba (run 46282894885 de `voice-test`, 3 requêtes, répliques reconfirmées par lui),
+   chaque phrase retrouvée dans sa prise ; 75,0 s, 61,2 s et 61,4 s (`kanud-en` tient son dernier écran 3 s). **Peu de
+   texte à l'écran** (son choix du même jour, « une phrase à la fois ») : une phrase de la voix à la fois en grand, son
+   sous-titre français sur une ligne ; pendant un verset, l'arabe et l'anglais seuls ; les crédits sur le dernier écran
+   et dans la légende. La traduction de Hamidullah n'est donc plus à l'écran (elle reste au registre). Maryam : 19:23 puis
+   19:26 (son choix, même jour : les réponses reposent sur as-Sa'di à propos de 19:26), sa voix plus tard.
 4. Les vidéos validées par lui, publiées par lui sur TikTok (rien d'automatique pour l'instant).
 5. La mesure : ses captures TikTok à 48 h et à 7 jours (skill `record-stats`), contre 1,9 à 3,8 s regardées et 0 à 2,7 %
    vues en entier. **Réussite : le temps regardé au moins doublé.** Sinon, la langue n'était pas le problème.

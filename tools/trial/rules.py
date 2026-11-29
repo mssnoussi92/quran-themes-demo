@@ -49,6 +49,7 @@ import script  # noqa: E402  (the estimate of the length: its constants and `spo
 
 REPO = Path(__file__).resolve().parents[2]
 QUOTE_RUN = 4                  # words in a row that make a quotation said by the voice
+SUB_CUT = re.compile(r"(?<=[،,….!?؟:])\s+")   # where a line is cut into phrases (prepare.py, PHRASE_CUT)
 EN_QUOTE_RUN = 6               # in English (an English version): common short turns (« and thus do We ») are not a quotation
 MAX_EN = 125                   # characters of an English line (two rows of subtitles)
 MAX_SHORT = 125.0              # seconds: 2:05
@@ -474,6 +475,12 @@ class Checker:
                 continue
             self.glyphs(file, said, "latin", f"{where}, « {said} »")
             self.glyphs(file, shown, "latin", f"{where}, « {shown} »")
+            # The screen writes one phrase at a time with its own piece of the subtitle (the owner, 2026-11-29: « une
+            # phrase à la fois »): the subtitle is cut where the line is, after « … , . ! ? : » (Trial.tsx, PhraseText).
+            pieces = [x for x in SUB_CUT.split(str(said).strip()) if x], [x for x in SUB_CUT.split(str(shown).strip()) if x]
+            if len(pieces[0]) != len(pieces[1]):
+                self.out.error(file, f"{where}: « {said} » says {len(pieces[0])} phrases and its subtitle « {shown} » has "
+                                     f"{len(pieces[1])}: cut the subtitle after the same marks (… , . ! ? :), one piece per phrase")
             words = re.findall(r"[a-z']+", said.lower())
             for i in range(len(words) - EN_QUOTE_RUN + 1):
                 sid = runs.get(tuple(words[i:i + EN_QUOTE_RUN]))
@@ -711,7 +718,7 @@ class Checker:
                 continue
             t += self.seconds_of(seg) + script.gap_of(spec)
         self.pace = None
-        return t - script.gap_of(spec) + script.TAIL
+        return t - script.gap_of(spec) + float(spec.get("tail", script.TAIL))
 
     # -- a series: shorts that stand alone, no film
     def series(self, path: Path, spec: dict) -> tuple[dict, dict]:

@@ -310,7 +310,7 @@ def main() -> None:
                 recited += seconds if "verse" in seg else 0
                 read += seconds if "reading" in seg else 0
             t += seconds + gap_of(spec)
-        total = t - gap_of(spec) + TAIL
+        total = t - gap_of(spec) + float(spec.get("tail", TAIL))
         lengths[name] = total
         cover = spec.get("cover") or {}
         head = [f"## Short {n} · `{name}`" + (f" · {cover['title']}" if cover.get("title") else ""), "",
