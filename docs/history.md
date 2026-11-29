@@ -1031,3 +1031,20 @@ et qui attire ». L'avis de la session, donné avant : la page de la chaîne pè
   `index.html` est envoyé, et quatorze médias sont retirés (Dhul-Qarnayn, le short 1 de « سنريهم آياتنا », le quiz 1),
   soit 39 Mio libérés.
 
+## La revue du 29 novembre : versions courtes et page test arrêtées, un essai d'ouverture (2026-11-29)
+
+Revue de la semaine avec le propriétaire (quran-reels, `docs/insights.md` ; ses choix par questions à choix) :
+
+- **Versions courtes** (Dhul-Qarnayn, 24 au 26 novembre) : aucun gain. Facebook 203 vues à 48 h contre 207 pour les shorts
+  entiers, Instagram 115 contre 130 ; YouTube regardé à 26-36 % contre 55 %. La question la plus forte placée en tête
+  (`open_with`) n'a pas fait passer plus de monde les 3 premières secondes. **Son choix : le short entier partout**, plus de
+  `cut` pour le stock.
+- **Page test « معاك 5 ثواني »** : ses 9 quiz font les mêmes chiffres que les shorts de la Page (Instagram 123 contre 125,
+  Facebook 210 contre 207). **Son choix : une seule Page**, plus rien produit pour la page test (sa tâche de publication est
+  désactivée côté quran-reels).
+- **Le point faible est l'ouverture** : sur Facebook, au début de la courbe, une vidéo thématique garde 40 % de ses
+  spectateurs contre 82 % pour un reel récité ; sur YouTube, 35 % sont partis au premier quart. La bande-annonce, ouverte sur
+  une question sur un mot (« أبابيل… تعرف معناها؟ »), est la seule vidéo qui a percé sur Instagram (1 304 vues). **Son choix :
+  un essai d'ouverture sur 3 shorts du stock**, proposé par la session (le mot ou le verset à l'écran, une question courte),
+  validé par lui avant toute requête de voix ou tout rendu.
+
