@@ -6,7 +6,7 @@ subtitles: fr            # the subtitles are French; the verses: Arabic and Sahi
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
-validated: { by: mssnoussi92, on: 2026-11-29, what: [voice, montage, cover, ambience, publish] }   # « I validate the 4 captions » puis « I validate the 3 videos and covers » (questions à choix, 2026-11-29 ; second rendu, run 46287021904)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [voice, montage, cover, ambience, publish] }   # « I validate the 4 captions » puis « I validate the 3 videos and covers » (questions à choix, 2026-11-29 ; second rendu, run 46287021904) ; puis « I validate both » sur le troisième rendu, le français du verset au pas de l'anglais (run 46301503212)
 text: 113-tiktok-kanud
 tail: 3.0                # its last screen held 3 s: 61 s, the minute TikTok pays for (docs/tiktok.md)
 clip: { source: pixabay, id: 26085, author: TeeFarm, page: "https://pixabay.com/videos/id-26085/", take: { from: 2, seconds: 18, height: 1440, pingpong: true }, rate: 0.85, position: "50% 50%", shift: 0, brightness: 0.8, ground: "#0a0705", horizon: 1300 }
