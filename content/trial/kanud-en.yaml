@@ -14,6 +14,7 @@ cover: { scene: horses, title: "A word in the Quran that might describe you", ta
 publish:
   title: { en: "A word in the Quran that might describe you", fr: "Un mot du Coran qui te décrit peut-être" }
   part: 3
+  hashtags: ["#Gratitude"]
 segments:
   - narration: word
     scene: word

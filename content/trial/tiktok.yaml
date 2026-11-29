@@ -12,5 +12,5 @@ platforms: [tiktok]
 publish:
   out: docs/retention/publication-tiktok.md
   series: { en: "Quran Words Daily", fr: "Quran Words Daily" }
-  hashtags: ["#Quran", "#Islam", "#Muslim"]
+  hashtags: ["#Quran", "#Islam", "#Muslim", "#QuranRecitation"]
   narration: { D: "Narration: AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA" }

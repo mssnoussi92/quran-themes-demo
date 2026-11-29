@@ -14,6 +14,7 @@ cover: { scene: deep, title: "A du'a for when you feel trapped", tag: "Quran Wor
 publish:
   title: { en: "A du'a for when you feel trapped", fr: "Un du'a pour quand tu te sens pris au piège" }
   part: 2
+  hashtags: ["#Dua"]
 segments:
   - narration: open
     scene: deep

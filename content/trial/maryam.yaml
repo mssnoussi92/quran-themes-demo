@@ -15,6 +15,7 @@ cover: { scene: night, title: "Have you ever wished you could just disappear?", 
 publish:
   title: { en: "Have you ever wished you could just disappear?", fr: "T'as déjà voulu juste disparaître ?" }
   part: 4
+  hashtags: ["#Maryam"]
 segments:
   - narration: open
     scene: night

@@ -13,6 +13,7 @@ cover: { scene: hourglass, title: "One sentence could have proved the Quran wron
 publish:
   title: { en: "One sentence could have proved the Quran wrong", fr: "Une seule phrase aurait pu prouver que le Coran avait tort" }
   part: 1
+  hashtags: ["#AbuLahab"]
 segments:
   - narration: open
     scene: hourglass
