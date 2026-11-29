@@ -1,6 +1,6 @@
 # Quran Words Daily · TikTok (en anglais, sous-titres en français) : textes de publication
 
-Titres et descriptions **validés par le propriétaire le 2026-11-29** ; une vidéo qui ne l'est pas encore le dit dans sa section. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
+Titres et descriptions **validés par le propriétaire le 2026-11-29**. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
 
 ## Short 1 · One sentence could have proved the Quran wrong · Une seule phrase aurait pu prouver que le Coran avait tort
 
@@ -108,9 +108,7 @@ Tafsir as-Sa'di
 
 ## Short 5 · "The heart" in the Quran: how many times? · « Le cœur » dans le Coran : combien de fois ?
 
-tiktok-short-5-qalb-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:40 (estimée) · 9:16 · TikTok
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+`tiktok-short-5-qalb-en-tiktok.mp4`, signée `@quran.words.daily` · 1:39 · 9:16 · TikTok · couverture : `tiktok-short-5-qalb-en-cover.jpg`
 
 **TikTok · Titre**
 

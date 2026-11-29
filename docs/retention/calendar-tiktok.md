@@ -23,3 +23,4 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 | mar. 1 déc. | Younous : « A du'a for when you feel trapped » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 2 » |
 | mer. 2 déc. | « كنود » : « A word in the Quran that might describe you » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 3 » |
 | jeu. 3 déc. | Maryam : « Have you ever wished you could just disappear? » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 4 » |
+| ven. 4 déc. | « The heart » : « "The heart" in the Quran: how many times? » (« خريطة كلمة » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 5 » |
