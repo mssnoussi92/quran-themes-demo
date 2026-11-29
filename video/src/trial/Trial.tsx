@@ -890,19 +890,21 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
     const chunks = subtitleChunks(verse[key] ?? "");
     const total = chunks.reduce((sum, c) => sum + c.length, 0) || 1;
     let done = 0;
-    return chunks.map((text) => {
+    return chunks.map((text, k) => {
       const word = words[Math.min(words.length - 1, Math.floor((words.length * done) / total))];
       const start = done === 0 ? (n === 0 ? 0 : (words[0]?.start ?? 0)) : (word?.start ?? 0);
       done += text.length;
-      return { text, start };
+      return { text, start, verse: n, k, of: chunks.length };
     });
   });
   const cues = cuesOf("en");
   const cue = [...cues].reverse().find((c) => local >= c.start) ?? cues[0];
   // Under the English, the French (Hamidullah), smaller: the owner asked for it back on 2026-11-29 (« add the translation
-  // of the verse in French also »), after the first renders had the English alone.
+  // of the verse in French also »), after the first renders had the English alone. It follows the English piece by piece
+  // (the k-th of k pieces with the k-th): timed on its own letters, it ran ahead (2:7, « un grand châtiment » under « a veil »).
   const cuesFr = latin && seg.fr ? cuesOf("fr") : [];
-  const cueFr = [...cuesFr].reverse().find((c) => local >= c.start) ?? cuesFr[0];
+  const sameVerse = cuesFr.filter((c) => c.verse === cue?.verse);
+  const cueFr = cue && sameVerse.length ? sameVerse[Math.min(sameVerse.length - 1, Math.floor((cue.k * sameVerse.length) / cue.of))] : undefined;
 
   return (
     <div style={{ opacity: show }}>
