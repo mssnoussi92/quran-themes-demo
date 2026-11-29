@@ -62,7 +62,26 @@ def piece(sources: dict, sid: str, first: str, last: str) -> dict:
     i = next(k for k, w in enumerate(words) if bare(w) == first)
     j = next(k for k in range(i, len(words)) if bare(words[k]) == last)
     return {"id": sid, "surah": src["ref"]["surah"], "ayah": src["ref"]["ayah"], "name": src["origin"]["surah_ar"],
-            "words": words[i:j + 1]}
+            "name_en": src["origin"].get("surah_en"), "words": words[i:j + 1]}
+
+
+def clause(sources: dict, sid: str, n: int) -> str:
+    """The n-th clause (from 0) of a verse's English translation in the registry, cut at « ; » and « . »: what an English
+    version writes under the words of a piece (the TikTok channel, 2026-11-29), never typed."""
+    parts = [x.strip() for x in re.split(r"[;.]\s*", sources[sid]["text_en"]) if x.strip()]
+    return parts[n].strip('"“” ')
+
+
+def english(sources: dict, out: dict) -> None:
+    """The English versions of the series (`farq_en` of their file: a verse id and the number of its clause): the clause
+    of each short piece, under its Arabic words."""
+    for path in sorted((ROOT / "content" / "trial").glob("*-en.yaml")):
+        spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+        ep = spec.get("drawing")
+        if ep in out and spec.get("farq_en"):
+            for p in out[ep]["short"]:
+                if p["id"] in spec["farq_en"]:
+                    p["en"] = clause(sources, p["id"], int(spec["farq_en"][p["id"]]))
 
 
 def differ(a: list[str], b: list[str]) -> tuple[list[int], list[int]]:
@@ -105,6 +124,7 @@ def build(sources: dict) -> dict:
             went.append({"from": i, "to": j, "colour": colour})
         made["went"] = went
         out[ep] = made
+    english(sources, out)
     return out
 
 

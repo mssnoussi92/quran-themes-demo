@@ -7,6 +7,7 @@ export const FARQ = {
     "surah": 6,
     "ayah": 151,
     "name": "الأنعام",
+    "name_en": "Al-An'am",
     "words": [
      "وَلَا",
      "تَقْتُلُوٓا۟",
@@ -28,6 +29,7 @@ export const FARQ = {
     "surah": 17,
     "ayah": 31,
     "name": "الإسراء",
+    "name_en": "Al-Isra",
     "words": [
      "وَلَا",
      "تَقْتُلُوٓا۟",
@@ -51,6 +53,7 @@ export const FARQ = {
     "surah": 6,
     "ayah": 151,
     "name": "الأنعام",
+    "name_en": "Al-An'am",
     "words": [
      "نَّحْنُ",
      "نَرْزُقُكُمْ",
@@ -59,13 +62,15 @@ export const FARQ = {
     "gold": [
      1,
      2
-    ]
+    ],
+    "en": "We will provide for you and them"
    },
    {
     "id": "quran.17.31",
     "surah": 17,
     "ayah": 31,
     "name": "الإسراء",
+    "name_en": "Al-Isra",
     "words": [
      "نَّحْنُ",
      "نَرْزُقُهُمْ",
@@ -74,7 +79,8 @@ export const FARQ = {
     "gold": [
      1,
      2
-    ]
+    ],
+    "en": "We provide for them and for you"
    }
   ],
   "went": [
@@ -97,6 +103,7 @@ export const FARQ = {
     "surah": 18,
     "ayah": 79,
     "name": "الكهف",
+    "name_en": "Al-Kahf",
     "words": [
      "فَأَرَدتُّ",
      "أَنْ",
@@ -111,6 +118,7 @@ export const FARQ = {
     "surah": 18,
     "ayah": 82,
     "name": "الكهف",
+    "name_en": "Al-Kahf",
     "words": [
      "فَأَرَادَ",
      "رَبُّكَ",
@@ -130,6 +138,7 @@ export const FARQ = {
     "surah": 18,
     "ayah": 79,
     "name": "الكهف",
+    "name_en": "Al-Kahf",
     "words": [
      "فَأَرَدتُّ",
      "أَنْ",
@@ -144,6 +153,7 @@ export const FARQ = {
     "surah": 18,
     "ayah": 82,
     "name": "الكهف",
+    "name_en": "Al-Kahf",
     "words": [
      "فَأَرَادَ",
      "رَبُّكَ"
@@ -163,6 +173,7 @@ export const FARQ = {
     "surah": 4,
     "ayah": 135,
     "name": "النساء",
+    "name_en": "An-Nisa",
     "words": [
      "كُونُوا۟",
      "قَوَّٰمِينَ",
@@ -180,6 +191,7 @@ export const FARQ = {
     "surah": 5,
     "ayah": 8,
     "name": "المائدة",
+    "name_en": "Al-Ma'idah",
     "words": [
      "كُونُوا۟",
      "قَوَّٰمِينَ",
@@ -199,6 +211,7 @@ export const FARQ = {
     "surah": 4,
     "ayah": 135,
     "name": "النساء",
+    "name_en": "An-Nisa",
     "words": [
      "قَوَّٰمِينَ",
      "بِٱلْقِسْطِ",
@@ -215,6 +228,7 @@ export const FARQ = {
     "surah": 5,
     "ayah": 8,
     "name": "المائدة",
+    "name_en": "Al-Ma'idah",
     "words": [
      "قَوَّٰمِينَ",
      "لِلَّهِ",

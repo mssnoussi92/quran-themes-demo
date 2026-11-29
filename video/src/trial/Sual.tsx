@@ -64,7 +64,7 @@ const IconShape: React.FC<{ icon: Icon; x: number; y: number; on: number }> = ({
 };
 
 /** The question as a card: dashed, a « ؟ » on its corner, the things it names appearing with the phrases that say them. */
-const QuestionCard: React.FC<{ t: number; icons: readonly Icon[]; at: number[]; opacity: number }> = ({ t, icons, at, opacity }) => {
+const QuestionCard: React.FC<{ t: number; icons: readonly Icon[]; at: number[]; opacity: number; latin?: boolean }> = ({ t, icons, at, opacity, latin = false }) => {
   if (opacity <= 0) return null;
   const sway = Math.sin(t * 0.9) * 0.7;
   const xs = icons.length === 2 ? [700, 380] : [760, 540, 320];
@@ -76,7 +76,7 @@ const QuestionCard: React.FC<{ t: number; icons: readonly Icon[]; at: number[]; 
       </g>
       <g transform={`translate(918 800) rotate(12) scale(${1 + 0.05 * Math.sin(t * 5)})`}>
         <circle r={66} fill={INK} stroke={GOLD} strokeWidth={5} />
-        <text y={36} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={104} fill={GOLD}>؟</text>
+        <text y={36} textAnchor="middle" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={104} fill={GOLD}>{latin ? "?" : "؟"}</text>
       </g>
     </g>
   );
@@ -131,7 +131,7 @@ const CalmWindow: React.FC<{ t: number; glow: number }> = ({ t, glow }) => (
 
 // ---- the two verses face to face -----------------------------------------------------------------------------------
 
-type Piece = { surah: number; ayah: number; name: string; words: readonly string[] };
+type Piece = { surah: number; ayah: number; name: string; words: readonly string[]; name_en?: string | null; en?: string };
 const rows = (words: readonly string[]) => {
   const per = words.length > 6 ? Math.ceil(words.length / 2) : words.length;
   const out: string[] = [];
@@ -139,36 +139,68 @@ const rows = (words: readonly string[]) => {
   return out;
 };
 
-const Panel: React.FC<{ piece: Piece; y: number; colour: string; on: number; label: string }> = ({ piece, y, colour, on, label }) => {
+/** The English words of a piece (an English version: the registry's Sahih International, sualData.ts), in lines of about
+ * 60 characters, under its Arabic words. An English version's panels are tighter (a lower head, smaller Arabic): both
+ * must end above the verse's English subtitle (about 1290). */
+const enRows = (text: string, max = 60) => {
+  const out: string[] = [];
+  for (const word of text.split(" ")) {
+    const last = out.length - 1;
+    if (last >= 0 && (out[last] + " " + word).length <= max) out[last] += " " + word;
+    else out.push(word);
+  }
+  return out;
+};
+const EN_LINE = 40;
+const panelHead = (latin: boolean) => (latin ? 80 : 96);
+const panelSize = (piece: Piece, latin: boolean) => {
   const lines = rows(piece.words);
   const size = lines.length > 1 ? 54 : piece.words.length > 4 ? 60 : 72;
-  const h = 96 + lines.length * size * 1.35;
+  return latin ? Math.round(size * 0.76) : size;
+};
+const panelHeight = (piece: Piece, latin: boolean) => {
+  const english = latin && piece.en ? enRows(`“${piece.en}”`).length * EN_LINE + 20 : 0;
+  return panelHead(latin) + rows(piece.words).length * panelSize(piece, latin) * 1.35 + english;
+};
+
+const Panel: React.FC<{ piece: Piece; y: number; colour: string; on: number; label: string; latin?: boolean }> = ({ piece, y, colour, on, label, latin = false }) => {
+  const lines = rows(piece.words);
+  const size = panelSize(piece, latin);
+  const h = panelHeight(piece, latin);
+  const head = panelHead(latin);
+  const below = y + head + lines.length * size * 1.35;         // where the English words start
   return (
     <g opacity={on}>
       <rect x={60} y={y} width={W - 120} height={h} rx={26} fill={INK} fillOpacity={0.9} stroke={colour} strokeOpacity={0.6} strokeWidth={3} />
-      <text x={W - 94} y={y + 44} textAnchor="end" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={colour} opacity={0.9}>{`${piece.name} · ${AR(piece.ayah)}`}</text>
-      <text x={94} y={y + 44} textAnchor="start" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={colour} opacity={0.75}>{label}</text>
+      <text x={W - 94} y={y + 44} textAnchor="end" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={latin ? 28 : 30} fill={colour} opacity={0.9}>
+        {latin ? `${piece.name_en ?? piece.name} ${piece.ayah}` : `${piece.name} · ${AR(piece.ayah)}`}
+      </text>
+      <text x={94} y={y + 44} textAnchor="start" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={latin ? 28 : 30} fill={colour} opacity={0.75}>{label}</text>
       {lines.map((line, k) => (
-        <text key={k} x={W / 2} y={y + 96 + (k + 0.8) * size * 1.3} textAnchor="middle" direction="rtl" fontFamily={FONT.quran} fontSize={size} fill={colour}>{line}</text>
+        <text key={k} x={W / 2} y={y + head + (k + 0.8) * size * 1.3} textAnchor="middle" direction="rtl" fontFamily={FONT.quran} fontSize={size} fill={colour}>{line}</text>
       ))}
+      {latin && piece.en ? enRows(`“${piece.en}”`).map((line, k) => (
+        <text key={`en-${k}`} x={W / 2} y={below + 8 + (k + 0.75) * EN_LINE} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontWeight={600} fontSize={30} fill={PALE} opacity={0.92}>{line}</text>
+      )) : null}
     </g>
   );
 };
 
-const Facing: React.FC<{ t: number; ep: keyof typeof SUAL; since: number; answer: number | null }> = ({ t, ep, since, answer }) => {
+const Facing: React.FC<{ t: number; ep: keyof typeof SUAL; since: number; answer: number | null; latin?: boolean }> = ({ t, ep, since, answer, latin = false }) => {
   const [ask, reply] = SUAL[ep] as unknown as [Piece, Piece];
-  const top = 740;
-  const bottom = 1040;
+  // an English version: each panel holds its English words too, so the first stands higher and the second follows it
+  const top = latin ? 700 : 740;
+  const bottom = latin ? Math.round(top + panelHeight(ask, true) + 58) : 1040;
   const shown = answer === null ? 0 : after(t, answer - 0.1, 0.6);
   return (
     <g>
-      <Panel piece={ask} y={top} colour={PALE} on={after(t, since, 0.5)} label="السؤال" />
+      <Panel piece={ask} y={top} colour={PALE} on={after(t, since, 0.5)} label={latin ? "The question" : "السؤال"} latin={latin} />
       <g opacity={after(t, since + 0.3, 0.5) * (1 - shown)}>
         <rect x={60} y={bottom} width={W - 120} height={200} rx={26} fill={INK} fillOpacity={0.7} stroke={GOLD} strokeOpacity={0.4} strokeWidth={3} strokeDasharray="12 9" />
-        <text x={W / 2} y={bottom + 136} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={110} fill={GOLD} opacity={0.6 + 0.4 * Math.sin(t * 4) ** 2}>؟</text>
+        <text x={W / 2} y={bottom + 136} textAnchor="middle" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={110} fill={GOLD} opacity={0.6 + 0.4 * Math.sin(t * 4) ** 2}>{latin ? "?" : "؟"}</text>
       </g>
       <path d={`M 540 ${bottom - 52} V ${bottom - 12} M 520 ${bottom - 34} L 540 ${bottom - 12} L 560 ${bottom - 34}`} stroke={GOLD} strokeWidth={5} fill="none" strokeLinecap="round" opacity={after(t, since + 0.3, 0.5)} />
-      <Panel piece={reply} y={bottom} colour={GOLD} on={shown} label="الرد" />
+      <Panel piece={reply} y={bottom} colour={GOLD} on={shown} label={latin ? "The answer" : "الرد"} latin={latin} />
     </g>
   );
 };
@@ -244,7 +276,8 @@ const EPISODES: Record<keyof typeof SUAL, Episode> = {
 
 const makePicture = (ep: keyof typeof SUAL): Drawn => {
   const e = EPISODES[ep];
-  return function SualPicture({ t, show, since, phrase: said }) {
+  return function SualPicture({ t, show, since, phrase: said, lang = "ar" }) {
+    const latin = lang !== "ar";
     const phrase: Phrase = said ?? ((id, n) => since(id) + n);
     const play = show("listen") > 0 ? after(t, since("listen") - 0.2, 0.4) : 0;     // a cover keeps the pause
     const pause = Math.max(show("pause"), show("listen") * (1 - after(t, since("listen") + 0.5, 0.8)));
@@ -252,7 +285,7 @@ const makePicture = (ep: keyof typeof SUAL): Drawn => {
     return (
       <g>
         <PauseMark t={t} play={play} opacity={pause} />
-        <QuestionCard t={t} icons={e.icons} at={e.iconPhrases.map((k) => phrase("ask", k))} opacity={show("ask")} />
+        <QuestionCard t={t} icons={e.icons} at={e.iconPhrases.map((k) => phrase("ask", k))} opacity={show("ask")} latin={latin} />
         {show("inside") > 0 && e.inside === "house" ? (
           <g opacity={show("inside")}>
             <LitHouse t={t} lens={after(t, phrase("inside", e.lens ?? 0) - 0.2, 0.6)} knot={after(t, phrase("inside", e.knot ?? 0) - 0.1, 1.6)} />
@@ -261,7 +294,7 @@ const makePicture = (ep: keyof typeof SUAL): Drawn => {
         {show("inside") > 0 && e.inside === "window" ? (
           <g opacity={show("inside")}><CalmWindow t={t} glow={after(t, phrase("inside", e.glow ?? 0) - 0.2, 0.8)} /></g>
         ) : null}
-        {facing > 0 ? <g opacity={facing}><Facing t={t} ep={ep} since={since("facing")} answer={show("answer") > 0 ? since("answer") : null} /></g> : null}
+        {facing > 0 ? <g opacity={facing}><Facing t={t} ep={ep} since={since("facing")} answer={show("answer") > 0 ? since("answer") : null} latin={latin} /></g> : null}
         {show("example") > 0 ? (
           <g opacity={show("example")}>
             {e.example === "doors" ? <Doors t={t} since={since("example")} /> : e.example === "exam" ? <Exam t={t} since={since("example")} /> : <Tomorrow t={t} since={since("example")} />}
@@ -275,7 +308,8 @@ const makePicture = (ep: keyof typeof SUAL): Drawn => {
 
 /** The name of the series and the number of the episode in a ring, above the veil, still. */
 const badge = (n: string): Drawn =>
-  function SualBadge() {
+  function SualBadge({ lang = "ar" }) {
+    if (lang !== "ar") return <g>{/* a version in English: no Arabic series name */}</g>;
     return (
       <g>
         <circle cx={114} cy={268} r={24} fill="none" stroke={GOLD} strokeWidth={2.5} />

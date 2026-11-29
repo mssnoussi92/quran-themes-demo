@@ -946,7 +946,7 @@ export const SharePlayed: Played = ({ u, at }) => {
  * chaise »), his wardrobe and his plate as they are named; he tosses, his hand on his chest, a dark scribble over his head
  * that grows. `ex` « زي واحد كل حاجة ماشية معاه… وهو بعيد عن ربنا… فيقول:
  * أكيد أنا كويس. النعمة مع البعد… مش علامة إنك كويس. »: he shows his things, pleased with himself; then his smile falls. */
-export const RichPlayed: Played = ({ u, t, at, variant }) => {
+export const RichPlayed: Played = ({ u, t, at, variant, lang = "ar" }) => {
   const x = 420;
   const night = variant === "inside";
   const worry = night ? Math.max(0.65, ramp(u, at(7), at(8) + 0.6)) : 0;
@@ -1026,7 +1026,7 @@ export const RichPlayed: Played = ({ u, t, at, variant }) => {
           <g transform={`translate(${x - 250} ${headY - 120}) scale(2.2)`} opacity={pop(3)}><Coin x={0} y={0} /><Coin x={10} y={-8} /><Coin x={-8} y={-14} /></g>
           <g transform={`translate(${x - 250} ${headY + 60})`} opacity={pop(4)}><path d="M -40 30 L -40 -10 L 0 -40 L 40 -10 L 40 30 Z" fill="#d9a873" stroke={INK} strokeWidth={5} strokeLinejoin="round" /></g>
           <g transform={`translate(${x - 250} ${headY + 230})`} opacity={pop(5)}>{bag(-30)}{bag(30)}</g>
-          <g opacity={pop(6)}><Bubble x={x + 150} y={headY - 200} text="؟" k={pop(6)} tail={-1} size={80} /></g>
+          <g opacity={pop(6)}><Bubble x={x + 150} y={headY - 200} text={lang === "ar" ? "؟" : "?"} k={pop(6)} tail={-1} size={80} /></g>
         </g>
       ) : null}
     </g>

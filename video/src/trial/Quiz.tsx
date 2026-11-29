@@ -36,12 +36,12 @@ const letters = (text: string) => text.replace(/[ً-ٰٟۖ-ۭـ]/g, "").length;
 /** The largest size, up to `most`, at which `text` stays within `width` (a letter of Amiri Quran is about 0.42 em). */
 const fitQuran = (text: string, most: number, width = 900) => Math.min(most, Math.floor(width / (0.42 * Math.max(1, letters(text)))));
 
-type Piece = { surah: number; ayah: number; name: string; first: number; last: number; words: readonly string[] };
+type Piece = { surah: number; ayah: number; name: string; first: number; last: number; words: readonly string[] ; name_en?: string | null; en?: string };
 /** `note`: a wrong choice that is true elsewhere (a real meaning in another verse, real words said another time): at the
  * answer it is not struck through, it fades and its reference is written under it instead of its English. */
 type Note = { ar: string; en: string };
-type Choice = { ar: string | null; en: string; right: boolean; icon: string | null; note?: Note | null; quran?: Piece };
-type Quiz = { head: Piece; choices: readonly Choice[]; both: boolean; blank?: Piece; speakers?: readonly { ar: string; en: string; quran: Piece }[] };
+type Choice = { ar: string | null; en: string; fr?: string; right: boolean; icon: string | null; note?: Note | null; quran?: Piece };
+type Quiz = { head: Piece; choices: readonly Choice[]; both: boolean; blank?: Piece; speakers?: readonly { ar: string; en: string; fr?: string; quran: Piece }[] };
 type Id = keyof typeof QUIZ;
 const data = (id: Id) => QUIZ[id] as unknown as Quiz;
 /** The scenes where the question's words stay above the lines of the voice (not over a verse being recited). */
@@ -93,7 +93,7 @@ const Icon: React.FC<{ icon: string; x: number; y: number; colour: string }> = (
 
 /** One choice: a pill with its words (an Egyptian phrase, or names taken from a verse) and the English under them.
  * Before the answer it breathes; at the answer a right one turns gold, a wrong one is struck through and fades. */
-const ChoicePill: React.FC<{ choice: Choice; y: number; t: number; k: number; answer: number; both: boolean; last: boolean }> = ({ choice, y, t, k, answer, both, last }) => {
+const ChoicePill: React.FC<{ choice: Choice; y: number; t: number; k: number; answer: number; both: boolean; last: boolean; latin?: boolean }> = ({ choice, y, t, k, answer, both, last, latin = false }) => {
   const shown = after(t, answer, 0.35);
   const right = choice.right;
   const breath = 1 + 0.012 * Math.sin(t * 2.4 + k * 1.3) * (1 - shown);
@@ -113,9 +113,13 @@ const ChoicePill: React.FC<{ choice: Choice; y: number; t: number; k: number; an
       <rect x={x0} y={y - h / 2} width={w} height={h} rx={h / 2} fill={right && shown > 0 ? GOLD : INK} fillOpacity={right && shown > 0 ? 0.2 : 0.8}
             stroke={colour} strokeOpacity={right && shown > 0 ? 1 : 0.55} strokeWidth={right && shown > 0 ? (both && last ? 7 : 5) : 3} />
       {choice.icon ? <Icon icon={choice.icon} x={x0 + 86} y={y - 4} colour={colour} /> : null}
-      <text x={textX} y={quran ? y - 2 : y + 8} textAnchor="middle" direction="rtl" fontFamily={quran ? FONT.quran : FONT.arabic} fontWeight={quran ? 400 : 700}
-            fontSize={quran ? fitQuran(text, 52, 700) : 52} fill={colour}>{RTL(text)}</text>
-      <text x={textX} y={y + 48} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontSize={24} fill={DIM} opacity={note ? 1 - shown : 1}>{choice.en}</text>
+      {latin && !quran ? (   // a version in English (the TikTok channel): the English large, the French under it
+        <text x={textX} y={y + 6} textAnchor="middle" fontFamily={FONT.latin} fontWeight={600} fontSize={Math.min(50, Math.floor(1300 / Math.max(1, choice.en.length)))} fill={colour}>{choice.en}</text>
+      ) : (
+        <text x={textX} y={quran ? y - 2 : y + 8} textAnchor="middle" direction="rtl" fontFamily={quran ? FONT.quran : FONT.arabic} fontWeight={quran ? 400 : 700}
+              fontSize={quran ? fitQuran(text, 52, 700) : 52} fill={colour}>{RTL(text)}</text>
+      )}
+      <text x={textX} y={y + 48} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontSize={24} fill={DIM} opacity={note ? 1 - shown : 1}>{latin && !quran ? choice.fr ?? "" : choice.en}</text>
       {note && shown > 0 ? (
         <text x={textX} y={y + 50} textAnchor="middle" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={28} fill={GOLD} opacity={shown}>{RTL(note.ar)}</text>
       ) : null}
@@ -131,10 +135,11 @@ const DESCENDS = /[جحخعغمنقيىلسشصض]/;
 
 /** The Quranic words of the question, in gold between « », with their reference; the verse to finish has a blank
  * after them, which only the right end fills, at the answer. */
-const Head: React.FC<{ quiz: Quiz; t: number; answer: number; opacity: number }> = ({ quiz, t, answer, opacity }) => {
+const Head: React.FC<{ quiz: Quiz; t: number; answer: number; opacity: number; latin?: boolean }> = ({ quiz, t, answer, opacity, latin = false }) => {
   if (opacity <= 0) return null;
   const head = quiz.head.words.join(" ");
-  const ref = `${quiz.head.name} · ${NUM(quiz.head.ayah)}`;
+  const ref = latin ? `${quiz.head.name_en ?? quiz.head.name} ${NUM(quiz.head.ayah)}` : `${quiz.head.name} · ${NUM(quiz.head.ayah)}`;
+  const refFont = latin ? FONT.latin : FONT.arabic;
   if (!quiz.blank) {
     const short = quiz.head.words.length <= 2;              // a word or two: written large
     const size = fitQuran(`«${head}»`, quiz.head.words.length === 1 ? 128 : short ? 112 : 70);
@@ -146,7 +151,12 @@ const Head: React.FC<{ quiz: Quiz; t: number; answer: number; opacity: number }>
       <g opacity={opacity}>
         <text x={540} y={(short ? 470 : 450) - 18 * tail} textAnchor="middle" direction="rtl" fontFamily={FONT.quran} fontSize={size} fill={GOLD}
               style={{ filter: "drop-shadow(0 2px 14px rgba(4,7,20,.9))" }}>{RTL(`«${head}»`)}</text>
-        <text x={540} y={(short ? 528 : 512) + 48 * tail} textAnchor="middle" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={PALE} opacity={0.7}>{RTL(ref)}</text>
+        {/* a version in English: the words in English (the registry's translation), between the words and the reference */}
+        {latin && quiz.head.en ? (
+          <text x={540} y={(short ? 530 : 516) + 48 * tail} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontWeight={600} fontSize={38} fill={PALE}
+                style={{ filter: "drop-shadow(0 2px 10px rgba(4,7,20,.9))" }}>{`“${quiz.head.en}”`}</text>
+        ) : null}
+        <text x={540} y={(short ? 528 : 512) + 48 * tail + (latin && quiz.head.en ? 50 : 0)} textAnchor="middle" direction={latin ? "ltr" : "rtl"} fontFamily={refFont} fontWeight={700} fontSize={30} fill={PALE} opacity={0.7}>{latin ? ref : RTL(ref)}</text>
       </g>
     );
   }
@@ -169,15 +179,25 @@ const Head: React.FC<{ quiz: Quiz; t: number; answer: number; opacity: number }>
 
 // ---- who said it: the two speakers face to face --------------------------------------------------------------------
 
-const Speaker: React.FC<{ s: { ar: string; en: string; quran: Piece }; y: number; lit: number }> = ({ s, y, lit }) => {
+const Speaker: React.FC<{ s: { ar: string; en: string; fr?: string; quran: Piece }; y: number; lit: number; latin?: boolean }> = ({ s, y, lit, latin = false }) => {
   const colour = lit > 0.5 ? GOLD : PALE;
   const words = s.quran.words.join(" ");
   return (
     <g opacity={0.35 + 0.65 * lit}>
       <rect x={70} y={y} width={W - 140} height={178} rx={26} fill={INK} fillOpacity={0.86} stroke={colour} strokeOpacity={0.4 + 0.6 * lit} strokeWidth={3 + 2 * lit} />
-      <text x={W - 104} y={y + 56} textAnchor="start" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={44} fill={colour}>{RTL(s.ar)}</text>
-      <text x={104} y={y + 52} textAnchor="end" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={28} fill={colour} opacity={0.8}>{RTL(`${s.quran.name} · ${NUM(s.quran.ayah)}`)}</text>
-      <text x={104} y={y + 86} textAnchor="start" fontFamily={FONT.latin} fontStyle="italic" fontSize={24} fill={DIM}>{s.en}</text>
+      {latin ? (   // a version in English: who, in English (the French under it), where, in Latin letters
+        <>
+          <text x={104} y={y + 56} textAnchor="start" fontFamily={FONT.latin} fontWeight={600} fontSize={40} fill={colour}>{s.en}</text>
+          <text x={W - 104} y={y + 52} textAnchor="end" fontFamily={FONT.latin} fontWeight={700} fontSize={28} fill={colour} opacity={0.8}>{`${s.quran.name_en ?? s.quran.name} ${NUM(s.quran.ayah)}`}</text>
+          <text x={104} y={y + 88} textAnchor="start" fontFamily={FONT.latin} fontStyle="italic" fontSize={24} fill={DIM}>{s.fr ?? ""}</text>
+        </>
+      ) : (
+        <>
+          <text x={W - 104} y={y + 56} textAnchor="start" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={44} fill={colour}>{RTL(s.ar)}</text>
+          <text x={104} y={y + 52} textAnchor="end" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={28} fill={colour} opacity={0.8}>{RTL(`${s.quran.name} · ${NUM(s.quran.ayah)}`)}</text>
+          <text x={104} y={y + 86} textAnchor="start" fontFamily={FONT.latin} fontStyle="italic" fontSize={24} fill={DIM}>{s.en}</text>
+        </>
+      )}
       <text x={540} y={y + 148} textAnchor="middle" direction="rtl" fontFamily={FONT.quran} fontSize={fitQuran(`«${words}»`, 56, 860)} fill={colour}>{RTL(`«${words}»`)}</text>
     </g>
   );
@@ -189,7 +209,8 @@ const PILLS = [1050, 1185, 1320];
 
 const makeOverlay = (id: Id): Drawn => {
   const quiz = data(id);
-  return function QuizOverlay({ t, show, since }) {
+  return function QuizOverlay({ t, show, since, lang = "ar" }) {
+    const latin = lang !== "ar";
     const start = since("ask");
     const answer = start + SECONDS;
     const asking = show("ask");
@@ -209,20 +230,20 @@ const makeOverlay = (id: Id): Drawn => {
           <circle cx={114} cy={270} r={22} fill="none" stroke={GOLD} strokeWidth={2.5} />
           <rect x={108} y={240} width={12} height={6} rx={2} fill={GOLD} />
           <path d="M 114 270 L 114 256 M 114 270 L 123 276" stroke={GOLD} strokeWidth={2.5} strokeLinecap="round" />
-          <text x={152} y={280} fontFamily={FONT.arabic} fontWeight={700} fontSize={34} fill={GOLD} style={{ filter: "drop-shadow(0 2px 10px rgba(4,7,20,.9))" }}>معاك 5 ثواني</text>
+          <text x={152} y={280} fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={latin ? 30 : 34} fill={GOLD} style={{ filter: "drop-shadow(0 2px 10px rgba(4,7,20,.9))" }}>{latin ? "You have 5 seconds" : "معاك 5 ثواني"}</text>
         </g>
-        <Head quiz={quiz} t={t} answer={answer} opacity={head} />
+        <Head quiz={quiz} t={t} answer={answer} opacity={head} latin={latin} />
         <Countdown t={t} start={start} opacity={asking * (1 - after(t, answer + 0.1, 0.4))} cy={900} />
         {choices > 0 ? (
           <g opacity={choices}>
             {quiz.choices.map((c, k) => (
-              <ChoicePill key={k} choice={c} y={PILLS[k]} t={t} k={k} answer={answer} both={quiz.both} last={k === quiz.choices.length - 1} />
+              <ChoicePill key={k} choice={c} y={PILLS[k]} t={t} k={k} answer={answer} both={quiz.both} last={k === quiz.choices.length - 1} latin={latin} />
             ))}
           </g>
         ) : null}
         {quiz.speakers && speakers > 0 ? (
           <g opacity={speakers}>
-            {quiz.speakers.map((s, k) => <Speaker key={k} s={s} y={990 + k * 205} lit={lit(k)} />)}
+            {quiz.speakers.map((s, k) => <Speaker key={k} s={s} y={990 + k * 205} lit={lit(k)} latin={latin} />)}
           </g>
         ) : null}
       </g>
@@ -716,7 +737,7 @@ const YammPicture: Drawn = ({ t, show, since, horizon }) => {
 
 const IDS = Object.keys(QUIZ) as Id[];
 export const QUIZ_PICTURES: Record<string, Drawn> = {
-  sayyara: SayyaraPicture, khatima: KhatimaPicture, qalaha: QalahaPicture, dabba: DabbaPicture, sabr: SabrPicture, hudhud: HudhudPicture,
+  sayyara: SayyaraPicture, khatima: KhatimaPicture, qalaha: QalahaPicture, "qalaha-en": QalahaPicture, dabba: DabbaPicture, sabr: SabrPicture, hudhud: HudhudPicture,
   qitr: QitrPicture, marah: MarahPicture, dhahib: DhahibPicture, abb: AbbPicture, khashi: KhashiPicture, faqir: FaqirPicture, yamm: YammPicture,
 };
 export const QUIZ_OVERLAYS: Record<string, Drawn> = Object.fromEntries(IDS.map((id) => [id, makeOverlay(id)]));

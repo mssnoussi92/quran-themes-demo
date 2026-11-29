@@ -22,7 +22,7 @@ const ease = (x: number) => {
 };
 const after = (t: number, from: number, seconds: number) => ease((t - from) / seconds);
 
-type Piece = { surah: number; ayah: number; name: string; words: readonly string[]; gold: readonly number[] };
+type Piece = { surah: number; ayah: number; name: string; words: readonly string[]; gold: readonly number[]; name_en?: string | null; en?: string };
 type Went = { from: number; to: number; colour: string };
 type Episode = { long: readonly Piece[]; short: readonly Piece[]; went: readonly Went[] };
 const DATA = FARQ as unknown as Record<string, Episode>;
@@ -35,7 +35,7 @@ const colourOf = (ep: Episode, side: 0 | 1, k: number) => {
 };
 
 /** A card: the reference, then the words of the piece in rows (right to left), the words that differ lit. */
-const Card: React.FC<{ piece: Piece; y: number; size: number; lit: number; dx?: number; opacity?: number; perRow?: number; colours?: (k: number) => string; label?: string; labelOn?: number }> = ({ piece, y, size, lit, dx = 0, opacity = 1, perRow = 5, colours, label, labelOn = 0 }) => {
+const Card: React.FC<{ piece: Piece; y: number; size: number; lit: number; dx?: number; opacity?: number; perRow?: number; colours?: (k: number) => string; label?: string; labelOn?: number; latin?: boolean }> = ({ piece, y, size, lit, dx = 0, opacity = 1, perRow = 5, colours, label, labelOn = 0, latin = false }) => {
   // Rows of words that fit the card: a letter of the Quran's face is about 0.42 em wide (marks take no room).
   const room = (W - 200) / (0.42 * size);
   const rows: number[][] = [[]];
@@ -54,8 +54,8 @@ const Card: React.FC<{ piece: Piece; y: number; size: number; lit: number; dx?: 
   return (
     <g opacity={opacity} transform={`translate(${dx} 0)`}>
       <rect x={60} y={y} width={W - 120} height={h} rx={26} fill="#060a18" fillOpacity={0.86} stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} />
-      <text x={W / 2} y={y + 44} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={GOLD} opacity={0.85}>
-        {`${piece.name} · ${AR(piece.ayah)}`}
+      <text x={W / 2} y={y + 44} textAnchor="middle" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={latin ? 28 : 30} fill={GOLD} opacity={0.85}>
+        {latin ? `${piece.name_en ?? piece.name} ${piece.ayah}` : `${piece.name} · ${AR(piece.ayah)}`}
       </text>
       {rows.map((row, r) => (
         <text key={r} x={W / 2} y={y + 70 + (r + 0.78) * size * 1.55} textAnchor="middle" direction="rtl" fontFamily={FONT.quran} fontSize={size}>
@@ -84,7 +84,7 @@ const TOP_PANEL = 815;     // under the longest line of narration (seven phrases
 const BOTTOM_PANEL = 1110;
 /** The two short pieces face to face; each word that changed place travels from under its place in the upper verse to
  * above its place in the lower one (`travel`), leaving its trace; `labels`: what each verse means, in the session's words. */
-const FaceToFace: React.FC<{ ep: Episode; t: number; since: number; travel: number; labels?: readonly string[]; labelsOn?: number }> = ({ ep, t, since, travel, labels, labelsOn = 0 }) => {
+const FaceToFace: React.FC<{ ep: Episode; t: number; since: number; travel: number; labels?: readonly string[]; labelsOn?: number; latin?: boolean }> = ({ ep, t, since, travel, labels, labelsOn = 0, latin = false }) => {
   const [top, bottom] = ep.short;
   const size = Math.max(top.words.length, bottom.words.length) <= 3 ? 84 : 70;
   const xsTop = slots(top.words.length);
@@ -92,15 +92,21 @@ const FaceToFace: React.FC<{ ep: Episode; t: number; since: number; travel: numb
   const glow = after(t, since + 0.2, 0.6);
   const panel = (piece: Piece, side: 0 | 1, y0: number, xs: number[], label?: string) => (
     <g>
-      <rect x={50} y={y0} width={W - 100} height={PANEL} rx={26} fill="#060a18" fillOpacity={0.86} stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} />
-      <text x={W - 84} y={y0 + 36} textAnchor="end" fontFamily={FONT.arabic} fontWeight={700} fontSize={28} fill={GOLD} opacity={0.8}>{`${piece.name} · ${AR(piece.ayah)}`}</text>
+      <rect x={50} y={y0} width={W - 100} height={PANEL + (latin ? 10 : 0)} rx={26} fill="#060a18" fillOpacity={0.86} stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} />
+      <text x={W - 84} y={y0 + 36} textAnchor="end" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={28} fill={GOLD} opacity={0.8}>{latin ? `${piece.name_en ?? piece.name} ${piece.ayah}` : `${piece.name} · ${AR(piece.ayah)}`}</text>
       {piece.words.map((word, k) => (
-        <text key={k} x={xs[k]} y={y0 + 126} textAnchor="middle" fontFamily={FONT.quran} fontSize={size}
+        <text key={k} x={xs[k]} y={y0 + (latin ? 114 : 126)} textAnchor="middle" fontFamily={FONT.quran} fontSize={latin ? Math.round(size * 0.84) : size}
               fill={piece.gold.includes(k) && glow > 0 ? colourOf(ep, side, k) : DIM} opacity={piece.gold.includes(k) ? 0.4 + 0.6 * glow : 1}>
           {word}
         </text>
       ))}
-      {label ? <text x={W / 2} y={y0 + PANEL - 22} textAnchor="middle" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={38} fill={MINT} opacity={labelsOn}>{label}</text> : null}
+      {/* a version in English (the TikTok channel, the owner's request: « add translation for the words for non arabic
+          speakers »): the clause of the registry's translation under the words, the label in English under it */}
+      {latin && piece.en ? (
+        <text x={W / 2} y={y0 + 188} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontWeight={600} fontSize={34} fill={PALE} opacity={0.4 + 0.6 * glow}>{`“${piece.en}”`}</text>
+      ) : null}
+      {/* in English the labels are not written: the voice says them, large (the owner: « not much text on screen ») */}
+      {label && !latin ? <text x={W / 2} y={y0 + PANEL - 22} textAnchor="middle" direction="rtl" fontFamily={FONT.arabic} fontWeight={700} fontSize={38} fill={MINT} opacity={labelsOn}>{label}</text> : null}
     </g>
   );
   return (
@@ -111,7 +117,7 @@ const FaceToFace: React.FC<{ ep: Episode; t: number; since: number; travel: numb
         const colour = w.colour === "mint" ? MINT : GOLD;
         const x1 = xsTop[w.from];
         const x2 = xsBottom[w.to];
-        const y1 = TOP_PANEL + PANEL + 8;
+        const y1 = TOP_PANEL + PANEL + 8 + (latin ? 10 : 0);
         const y2 = BOTTOM_PANEL - 12;
         const p = ease(clamp(travel * 1.6 - i * 0.6));          // the second word leaves a little after the first
         const my = (y1 + y2) / 2;
@@ -237,9 +243,10 @@ const MEANINGS: Record<string, readonly string[]> = {
   qist: ["حتى على نفسك… واللي بتحبهم", "حتى مع اللي بتكرهه"],
 };
 
+
 /** The two long pieces face to face: the upper one comes from the right, the lower one from the left, unless the scene
  * opens the video (its first frame shows them in place, the first line over them). */
-const Faces: React.FC<{ ep: Episode; t: number; since: number; arrive: boolean }> = ({ ep, t, since, arrive }) => {
+const Faces: React.FC<{ ep: Episode; t: number; since: number; arrive: boolean; latin?: boolean }> = ({ ep, t, since, arrive, latin = false }) => {
   const [top, bottom] = ep.long;
   const come = arrive ? after(t, since, 0.9) : 1;
   const lit = arrive ? after(t, since + 0.9, 0.6) : 1;
@@ -254,14 +261,15 @@ const Faces: React.FC<{ ep: Episode; t: number; since: number; arrive: boolean }
   const size = Math.max(top.words.length, bottom.words.length) > 6 ? 56 : 62;
   return (
     <g>
-      <Card piece={top} y={815} size={size} lit={lit} dx={(1 - come) * 700} opacity={come} colours={colours(0)} perRow={5} />
-      <Card piece={bottom} y={1075} size={size} lit={lit} dx={-(1 - come) * 700} opacity={come} colours={colours(1)} perRow={5} />
+      <Card piece={top} y={815} size={size} lit={lit} dx={(1 - come) * 700} opacity={come} colours={colours(0)} perRow={5} latin={latin} />
+      <Card piece={bottom} y={1075} size={size} lit={lit} dx={-(1 - come) * 700} opacity={come} colours={colours(1)} perRow={5} latin={latin} />
     </g>
   );
 };
 
 const makePicture = (id: string): Drawn =>
-  function FarqPicture({ t, show, since }) {
+  function FarqPicture({ t, show, since, lang = "ar" }) {
+    const latin = lang !== "ar";
     const ep = DATA[id];
     const top = ep.long[0];
     const faces = show("faces");
@@ -272,20 +280,20 @@ const makePicture = (id: string): Drawn =>
       <g>
         <FarqDefs />
         <Stars n={120} opacity={0.6} salt={700} />
-        {faces > 0 ? <g opacity={faces}><Faces ep={ep} t={t} since={since("faces")} arrive={false} /></g> : null}
-        {again > 0 ? <g opacity={again}><Faces ep={ep} t={t} since={since("again")} arrive /></g> : null}
+        {faces > 0 ? <g opacity={faces}><Faces ep={ep} t={t} since={since("faces")} arrive={false} latin={latin} /></g> : null}
+        {again > 0 ? <g opacity={again}><Faces ep={ep} t={t} since={since("again")} arrive latin={latin} /></g> : null}
         {/* While the first verse is recited, the place of the second waits empty; while the second is, the first faces it. */}
         {show("top") > 0 ? (
           <g opacity={show("top")}>
             <rect x={60} y={1030} width={W - 120} height={230} rx={26} fill="none" stroke={GOLD} strokeOpacity={0.35} strokeWidth={2} strokeDasharray="10 8" />
-            <text x={W / 2} y={1180} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={96} fill={GOLD} opacity={0.5}>؟</text>
+            <text x={W / 2} y={1180} textAnchor="middle" fontFamily={latin ? FONT.latin : FONT.arabic} fontWeight={700} fontSize={96} fill={GOLD} opacity={0.5}>{latin ? "?" : "؟"}</text>
           </g>
         ) : null}
-        {show("bottom") > 0 ? <g opacity={show("bottom")}><Card piece={top} y={1000} size={50} lit={1} opacity={0.9} perRow={5} colours={() => GOLD} /></g> : null}
+        {show("bottom") > 0 ? <g opacity={show("bottom")}><Card piece={top} y={1000} size={50} lit={1} opacity={0.9} perRow={5} colours={() => GOLD} latin={latin} /></g> : null}
         {swap > 0 ? (
           <g opacity={swap}>
             <FaceToFace ep={ep} t={t} since={since("swap") || since("meanings")} travel={meanings > 0.5 ? 1 : after(t, since("swap") + 0.6, 2.6)}
-                        labels={MEANINGS[id]} labelsOn={meanings > 0 ? after(t, since("meanings") + 0.3, 0.8) * meanings : 0} />
+                        labels={latin ? undefined : MEANINGS[id]} labelsOn={meanings > 0 ? after(t, since("meanings") + 0.3, 0.8) * meanings : 0} latin={latin} />
           </g>
         ) : null}
         {show("boat") > 0 ? <g opacity={show("boat")}><Boat t={t} /></g> : null}
@@ -299,7 +307,8 @@ const makePicture = (id: string): Drawn =>
 
 /** The name of the series and the number of the episode in a ring, above the veil, still. */
 const badge = (n: string): Drawn =>
-  function FarqBadge() {
+  function FarqBadge({ lang = "ar" }) {
+    if (lang !== "ar") return <g>{/* a version in English: no Arabic series name */}</g>;
     return (
       <g>
         <circle cx={114} cy={268} r={24} fill="none" stroke={GOLD} strokeWidth={2.5} />

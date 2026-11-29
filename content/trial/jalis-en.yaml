@@ -1,0 +1,73 @@
+# TikTok, la chaîne à part (docs/tiktok.md) : « الصاحب ساحب » 1, الجليس, en anglais, refait de `jalis` à la demande du
+# propriétaire (2026-11-29 : « use others styles » ; ses quatre choix, celui-ci le mardi 8 décembre). Les six moments
+# joués sans un mot, comme l'épisode arabe (leurs étiquettes en anglais, le français dessous) ; puis, au lieu de la lecture
+# de Bukhari 5534 en arabe, le narrateur en dit le sens au discours indirect (l'exception TikTok du 2026-11-29 : « seul le
+# verset du quran reste récité en arabe » ; la référence sous la réplique) ; 43:67 récité en entier par Tawfiq As-Sayegh.
+# Script écrit par la session, à valider.
+id: jalis-en
+drawing: jalis           # the set, the moments and the layout of `jalis` (« الصاحب ساحب » 1)
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verse: Arabic, Sahih International and Hamidullah
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+script_validated: { by: mssnoussi92, on: 2026-11-29 }   # « I validate the 4 scripts (Recommended) » (question à choix nommant docs/scripts/tiktok-styles.md : les quatre scripts tels qu'écrits, lignes anglaises et françaises, titres de couverture, durées avec les versets entiers)
+text: 119-tiktok-jalis
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#132623", horizon: 1400, veil: 0.45 }
+ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 110, level: -36 }
+cover: { scene: j-bad-1, title: "Who do you sit with?", tag: "Quran Words Daily", focus: 1100 }
+publish:
+  title: { en: "The one you sit with: musk… or sparks?", fr: "Celui avec qui tu t'assois : musc… ou étincelles ?" }
+  part: 9
+  hashtags: ["#Friendship"]
+segments:
+  # -- three moments, each played twice, without a word
+  - pause: 6
+    scene: j-bad-1
+    sfx: [[sizzle, 2.4]]
+  - pause: 6
+    scene: j-good-1
+    sfx: [[shimmer, 2.6]]
+  - pause: 6
+    scene: j-bad-2
+    sfx: [[puff, 3.2]]
+  - pause: 6
+    scene: j-good-2
+    sfx: [[shimmer, 3.4]]
+  - pause: 6
+    scene: j-bad-3
+    sfx: [[puff, 3.6]]
+  - pause: 6
+    scene: j-good-3
+    sfx: [[shimmer, 3.6]]
+  # -- the question, then the answer
+  - narration: end
+    scene: j-end
+    sfx: [[impact, 0.2]]
+    lines:
+      - en: "And you… who do you sit with?"
+        fr: "Et toi… tu t'assois avec qui ?"
+  - narration: hadith
+    scene: j-read
+    sources: [hadith.bukhari.5534]
+    lines:
+      - en: "The Prophet ﷺ told us that… a good companion is like someone carrying musk… and a bad one… like someone working a blacksmith's bellows."
+        fr: "Le Prophète ﷺ nous a appris que… le bon compagnon est comme celui qui porte du musc… et le mauvais… comme celui qui actionne le soufflet du forgeron."
+      - en: "The one with musk… either gives you some… or sells you some… or you come away with a good smell."
+        fr: "Celui qui porte le musc… soit t'en offre… soit t'en vend… soit tu repars avec une bonne odeur."
+      - en: "The one at the bellows… either burns your clothes… or you come away with a bad smell."
+        fr: "Celui du soufflet… soit brûle tes vêtements… soit tu repars avec une mauvaise odeur."
+  - verse: quran.43.67
+    scene: j-night
+  - narration: meaning
+    scene: j-night
+    sources: [tafsir.muyassar.43.67]
+    lines:
+      - en: "Friends in wrongdoing will be enemies on the Day of Resurrection… except those whose friendship was in fear of God."
+        fr: "Les amis dans le mal seront ennemis au Jour de la Résurrection… sauf ceux dont l'amitié était dans la crainte de Dieu."
+  - narration: share
+    scene: j-share
+    lines:
+      - en: "Send this to your good companion."
+        fr: "Envoie-la à ton bon compagnon."
+      - en: "Follow for more."
+        fr: "Abonne-toi pour la suite."

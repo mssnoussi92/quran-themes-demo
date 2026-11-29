@@ -13,7 +13,7 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-tiktok.md`, mot pour mot ; ses
   fichiers : la pré-release publique `page-tiktok` (workflow `page-files`, après sa validation de chaque vidéo).
 - **Un jour sans ligne n'envoie rien.** Une vidéo n'entre ici qu'une fois validée par lui (vidéo et texte), et rendue
-  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre.
+  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre. Le quiz et « Did you notice? » (« Short 6 » et « 7 ») validés par lui le 2026-11-29 (« I validate both »), les 5 et 6 décembre ; « Hard question » et les deux amis, les 7 et 8, une fois leur voix faite et validés.
 
 ## Le calendrier
 
@@ -24,3 +24,5 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 | mer. 2 déc. | « كنود » : « A word in the Quran that might describe you » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 3 » |
 | jeu. 3 déc. | Maryam : « Have you ever wished you could just disappear? » | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 4 » |
 | ven. 4 déc. | « The heart » : « "The heart" in the Quran: how many times? » (« خريطة كلمة » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 5 » |
+| sam. 5 déc. | Le quiz « Who said it? » : « Who said this in the Quran? » (« معاك 5 ثواني » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 6 » |
+| dim. 6 déc. | « Did you notice? » : « Two words swapped places… why? » (« لاحظت الفرق؟ » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 7 » |

@@ -36,7 +36,7 @@ const Scene: React.FC<{ data: TrialData; scene: string; cast?: string }> = ({ da
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
       </Sequence>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-        <Drawing t={2} show={(id) => (id === scene ? 1 : 0)} since={() => 0} horizon={picture.horizon ?? 1300} cast={cast} />
+        <Drawing t={2} show={(id) => (id === scene ? 1 : 0)} since={() => 0} horizon={picture.horizon ?? 1300} cast={cast} lang={data.lang ?? "ar"} />
       </svg>
     </AbsoluteFill>
   );
@@ -73,7 +73,7 @@ export const TrialCover: React.FC<CoverProps> = ({ data, cast, platform }) => {
     <AbsoluteFill style={{ background: "#04070f" }}>
       <Scene data={data} scene={scene} cast={cast} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.82 * veil}) 0%, rgba(4,7,20,${0.62 * veil}) 34%, rgba(4,7,20,.06) 56%, rgba(4,7,20,.45) 100%)` }} />
-      <div style={{ position: "absolute", top: 450, left: 50, right: 50, textAlign: "center" }}>
+      <div style={{ position: "absolute", top: data.cover.top ?? 450, left: 50, right: 50, textAlign: "center" }}>
         {latin ? (
           <div style={{ display: "inline-block", padding: "8px 30px 12px", borderRadius: 18, background: GOLD, color: "#141006", fontFamily: FONT.latin, fontWeight: 600, fontSize: 44, lineHeight: 1.3 }}>{tag}</div>
         ) : <Tag text={tag} size={50} />}

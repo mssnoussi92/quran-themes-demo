@@ -26,7 +26,8 @@ export const lp = (a: P2, b: P2, k: number): P2 => [lerp(a[0], b[0], k), lerp(a[
 const frac = (v: number) => v - Math.floor(v);
 export const chance = (i: number, salt = 0) => frac(Math.sin(i * 127.1 + salt * 311.7) * 43758.5453);
 
-export type Played = React.FC<{ u: number; t: number; at: (n: number) => number; variant?: string }>;
+/** `lang`: the language of the short (`en`: an English version of the TikTok channel), for the few signs a set writes. */
+export type Played = React.FC<{ u: number; t: number; at: (n: number) => number; variant?: string; lang?: string }>;
 
 /** A figure that walks from `a` to `b` between `u0` and `u1`, its legs in step while it moves. */
 export const walking = (u: number, u0: number, u1: number, a: number, b: number, rest: Pose = POSES.stand) => {
