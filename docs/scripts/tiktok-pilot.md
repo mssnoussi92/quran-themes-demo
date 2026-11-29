@@ -1,4 +1,9 @@
-# TikTok, le pilote : quatre scripts (à valider)
+# TikTok, le pilote : quatre scripts
+
+**Validés par le propriétaire le 2026-11-29** (question à choix ; sa réponse : « Oui exception pour tiktok et la version
+anglophone, seul le verset du quran reste récité en arabe » ; lue comme : l'exception et les quatre scripts tels quels, « She
+heard "do not grieve" » compris ; **à reconfirmer avant la première requête de voix**). Sa correction du même jour : sur
+TikTok, le sens d'un hadith est dit par le narrateur, au discours indirect, au lieu de la lecture en arabe (Younous).
 
 La chaîne TikTok à part (`docs/tiktok.md`) : narration en anglais par Algieba, sous-titres en français ; la récitation en
 arabe par Tawfiq As-Sayegh ; à l'écran, la traduction anglaise du verset (Sahih International) en grand et la française
@@ -7,8 +12,9 @@ requête par vidéo).
 
 Les leçons appliquées : la première image est une question ou un fait lisible d'un coup, en anglais ; **la récitation
 arrive vers 4 s** (ils aiment le Coran à la première seconde) ; plus de narration égyptienne ; une seule idée par vidéo ;
-la fin est la phrase à retenir, puis l'appel à suivre. La narration ne dit jamais un verset ni une parole du Prophète ﷺ
-(un hadith est lu par une vraie voix, son texte anglais à l'écran).
+la fin est la phrase à retenir, puis l'appel à suivre. La narration ne dit jamais un verset ; un hadith, **sur TikTok**, est
+dit par son sens au discours indirect (« The Prophet ﷺ told us that… »), sa référence et son texte anglais publié à
+l'écran (l'exception du 2026-11-29, `docs/tiktok.md`).
 
 Repères : **(repris)** une réplique anglaise déjà validée (le sous-titre de la vidéo égyptienne), parfois resserrée ;
 **(nouveau)** une réplique à nous, à valider. Les durées sont estimées (2,6 mots par seconde, les pauses comprises) ;
@@ -43,8 +49,7 @@ seule).
 | 31 s | la lumière qui descend | And did God hear him? **(repris)** | Et Dieu l'a-t-il entendu ? |
 | 33 s | **21:88 récité** (9,4 s) : « …and thus do We save the believers » | — | — |
 | 43 s | le rivage ; la fin de 21:88 reste écrite à l'écran | Not only him… every believer who calls like him. **(nouveau)** | Pas seulement lui… tout croyant qui appelle comme lui. |
-| 47 s | | And the Prophet ﷺ told us about this du'a: **(repris)** | Et le Prophète ﷺ nous a parlé de ce du'a : |
-| 49 s | **Tirmidhi 3505 lu par une vraie voix**, son texte anglais à l'écran (avec la translittération de la traduction publiée), le jugement d'al-Albani dessous | — | — |
+| 47 s | *Tirmidhi 3505* et le jugement d'al-Albani écrits dessous ; le texte anglais publié du hadith à l'écran (avec sa translittération) | The Prophet ﷺ told us that… no Muslim makes this du'a, for anything… except that God answers him. **(nouveau : le sens du hadith au discours indirect, l'exception TikTok du 2026-11-29)** | Le Prophète ﷺ nous a appris qu'aucun musulman ne fait ce du'a, pour quoi que ce soit… sans qu'Allah ne lui réponde. |
 | 57 s | | Save it… for the night you need it. **(nouveau)** | Garde-le… pour la nuit où tu en auras besoin. |
 | 61 s | | Follow for more. **(nouveau)** | Abonne-toi pour la suite. |
 
