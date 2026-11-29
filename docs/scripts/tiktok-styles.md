@@ -5,7 +5,7 @@ jour : les quatre styles, du samedi 5 au mardi 8 décembre. Chacun est refait d'
 ses scènes et sa mise en page ; ce qui change : la narration en anglais (Algieba), les sous-titres en français, les étiquettes
 et les références en anglais, les mots des versets en anglais sous l'arabe (tirés du registre, jamais tapés).
 
-**À valider : les quatre scripts ci-dessous, avant toute requête de voix** (quatre requêtes, une par vidéo). Les durées sont
+**Validés par le propriétaire le 2026-11-29** (« I validate the 4 scripts (Recommended) », question à choix nommant cette page ; voix : deux ce soir, quiz et rizq, les deux autres le lendemain, son choix). Quatre requêtes de voix, une par vidéo. Les durées sont
 celles des brouillons (rythme estimé, récitation mesurée sur les coupes de Tawfiq As-Sayegh) ; les planches :
 `qalaha-en`, `rizq-en`, `dank-en`, `jalis-en` (envoyées dans la conversation).
 

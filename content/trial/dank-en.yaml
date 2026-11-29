@@ -10,6 +10,7 @@ lang: en                 # the voice says English (docs/tiktok.md)
 subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International and Hamidullah
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+script_validated: { by: mssnoussi92, on: 2026-11-29 }   # « I validate the 4 scripts (Recommended) » (question à choix nommant docs/scripts/tiktok-styles.md : les quatre scripts tels qu'écrits, lignes anglaises et françaises, titres de couverture, durées avec les versets entiers)
 text: 118-tiktok-dank
 sual_en: { quran.20.124: [0, 16], quran.6.44: [11, 20] }   # « And whoever turns away… a depressed [i.e., difficult] life » / « We opened to them the doors of every [good] thing »
 clip: { source: pixabay, id: 296958, author: engrahmad2653, page: "https://pixabay.com/videos/id-296958/", take: { from: 2, seconds: 18, height: 1920, pingpong: true }, rate: 0.8, position: "50% 50%", shift: 0, brightness: 0.7, ground: "#05070f", horizon: 1300, landscape: { side: left, horizon: 700, brightness: 0.7 } }      # Dubaï au crépuscule, celui de `dank`
