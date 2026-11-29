@@ -103,7 +103,8 @@ export type TrialData = {
   /** The sound effects (tools/trial/sfx.py): ticks, a knock, a breath of air, clicks; never under a verse. */
   sfx?: string;
   /** The 9:16 cover of the short: the scene it shows, its title in large, a tag above it. */
-  cover?: { scene: string; title: string; tag: string; focus?: number; at?: number } | null;
+  /** `top`: where the tag and the title start (450): higher when a title in two lines would cover what is drawn. */
+  cover?: { scene: string; title: string; tag: string; focus?: number; at?: number; top?: number } | null;
 };
 /** `platform`: where the page has another name (TikTok: content/publish.yaml, `handles`), the video is signed with it. */
 /** `cast`: for a series drawn twice (content/trial/<series>.yaml, `casts`), which drawing: `pov` or `figure`. */
@@ -532,7 +533,7 @@ export const PLAYED: Record<string, PlayedAt[]> = {
   qist: [{ scene: "scales", set: JusticePlayed }],
 };
 
-export const PlayedLayer: React.FC<{ p: PlayedAt; t: number; segments: Segment[]; show: (id: string) => number; since: (id: string) => number; phrase: (id: string, n: number) => number }> = ({ p, t, segments, show, since, phrase }) => {
+export const PlayedLayer: React.FC<{ p: PlayedAt; t: number; segments: Segment[]; show: (id: string) => number; since: (id: string) => number; phrase: (id: string, n: number) => number; lang?: string }> = ({ p, t, segments, show, since, phrase, lang = "ar" }) => {
   let o: number;
   let origin: number;
   if (p.from !== undefined) {
@@ -547,7 +548,7 @@ export const PlayedLayer: React.FC<{ p: PlayedAt; t: number; segments: Segment[]
   }
   if (o <= 0.001) return null;
   const Set = p.set;
-  const drawn = <Set u={t - origin} t={t} at={(n) => phrase(p.scene, n) - origin} variant={p.variant} />;
+  const drawn = <Set u={t - origin} t={t} at={(n) => phrase(p.scene, n) - origin} variant={p.variant} lang={lang} />;
   if (!p.card) return <g opacity={o}>{drawn}</g>;
   // An annonce plays in a card under the opening's large text (which ends near 790) and above the translation (1490):
   // the part of the set where its figures stand (x 40 to 1040, y 690 to 1357), at nine tenths, framed in gold.
@@ -902,9 +903,19 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
   // Under the English, the French (Hamidullah), smaller: the owner asked for it back on 2026-11-29 (« add the translation
   // of the verse in French also »), after the first renders had the English alone. It follows the English piece by piece
   // (the k-th of k pieces with the k-th): timed on its own letters, it ran ahead (2:7, « un grand châtiment » under « a veil »).
+  // When the French cuts into more pieces than the English (6:44: six against four), the English piece k holds the French
+  // pieces from k*m/n to (k+1)*m/n, shown one after the other over its time: the last French piece is never skipped.
   const cuesFr = latin && seg.fr ? cuesOf("fr") : [];
   const sameVerse = cuesFr.filter((c) => c.verse === cue?.verse);
-  const cueFr = cue && sameVerse.length ? sameVerse[Math.min(sameVerse.length - 1, Math.floor((cue.k * sameVerse.length) / cue.of))] : undefined;
+  const cueFr = (() => {
+    if (!cue || !sameVerse.length) return undefined;
+    const m = sameVerse.length;
+    const from = Math.floor((cue.k * m) / cue.of);
+    const span = Math.max(1, Math.floor(((cue.k + 1) * m) / cue.of) - from);
+    const next = cues.find((c) => c.start > cue.start)?.start ?? seg.seconds;
+    const progress = Math.max(0, Math.min(0.999, (local - cue.start) / Math.max(0.1, next - cue.start)));
+    return sameVerse[Math.min(m - 1, from + Math.floor(progress * span))];
+  })();
 
   return (
     <div style={{ opacity: show }}>
@@ -1062,7 +1073,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
           <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
-          {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} />)}
+          {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.78 * (picture.veil ?? 1)}) 0%, rgba(4,7,20,${0.45 * (picture.veil ?? 1)}) 30%, rgba(4,7,20,.05) 52%, rgba(4,7,20,.38) 100%)` }} />

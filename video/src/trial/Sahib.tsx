@@ -744,7 +744,8 @@ const ease = Easing.inOut(Easing.cubic);
 const ramp = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: ease });
 const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 const lp = (a: P2, b: P2, k: number): P2 => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
-type Moment = React.FC<{ u: number; t: number }>;
+/** `lang`: the language of the short (`en`: an English version of the TikTok channel), for the few words a bubble says. */
+type Moment = React.FC<{ u: number; t: number; lang?: string }>;
 
 /** Where a figure walks: from `a` to `b` between `u0` and `u1`, its legs in step while it moves. */
 const walking = (u: number, u0: number, u1: number, a: number, b: number, rest: Pose = POSES.stand) => {
@@ -886,7 +887,7 @@ const JGood2: Moment = ({ u, t }) => {
 };
 
 /** The hero says nothing; the grey companion laughs at someone on his phone. The hero gets up and leaves in his smoke. */
-const JBad3: Moment = ({ u, t }) => {
+const JBad3: Moment = ({ u, t, lang = "ar" }) => {
   const up = ramp(u, 4.0, 4.6);
   const leave = walking(u, 4.6, 6.0, AHWA.right, 1180);
   return (
@@ -894,7 +895,7 @@ const JBad3: Moment = ({ u, t }) => {
       <Shisha x={150} floor={AHWA.floor + 6} bowl={930} />
       <Stick x={AHWA.left} y={AHWA.seat - 22} pose={{ ...SEATED, torso: -14 + 4 * Math.sin(t * 9) * ramp(u, 0.6, 1), head: 14 }} facing={1} tone="grey" face={u > 0.6 ? "laugh" : "smile"}
         handF={[390, 1010]} bendF={1} heldF={<Phone glow r={-12} />} />
-      <Bubble x={280} y={820} text="ههههه" k={ramp(u, 0.8, 1.2)} tail={-1} />
+      <Bubble x={280} y={820} text={lang === "ar" ? "ههههه" : "hahaha"} k={ramp(u, 0.8, 1.2)} tail={-1} />
       {up < 1 && u < 4.6 ? heroSeated(0.35, { face: "worried", handF: [600, 1150], bendF: -1 }) : (
         <Stick x={leave.x} y={AHWA.floor - 200} pose={leave.pose} facing={1} tone="white" face="worried" scarf />
       )}
@@ -1220,7 +1221,7 @@ const NASR: Record<string, Moment> = { "n-bad-1": NBad1, "n-good-1": NGood1, "n-
  * the second that tells it best. */
 const COVER_AT: Record<string, number> = { "j-bad-1": 4.2, "y-good-2": 4.6, "n-good-2": 3.0 };
 
-const picture = (set: (t: number, show: (id: string) => number) => React.ReactNode, moments: Record<string, Moment>): Drawn => ({ t, show, since }) => {
+const picture = (set: (t: number, show: (id: string) => number) => React.ReactNode, moments: Record<string, Moment>): Drawn => ({ t, show, since, lang = "ar" }) => {
   const ids = Object.keys(moments);
   const cover = since(ids[0]) === since(ids[ids.length - 1]);
   return (
@@ -1231,7 +1232,7 @@ const picture = (set: (t: number, show: (id: string) => number) => React.ReactNo
         if (o <= 0.001) return null;
         const M = moments[id];
         const u = cover ? COVER_AT[id] ?? 4 : t - since(id);
-        return <g key={id} opacity={o}><M u={u} t={t} /></g>;
+        return <g key={id} opacity={o}><M u={u} t={t} lang={lang} /></g>;
       })}
     </>
   );
@@ -1244,10 +1245,10 @@ const NasrPicture = picture((t, show) => <KioskSet t={t} dark={show("n-night")} 
 export const SAHIB_PICTURES: Record<string, Drawn> = { jalis: JalisPicture, yuhibb: YuhibbPicture, nasr: NasrPicture };
 
 /** The label of each moment (above the veil, under the texts): which friend this is, the colour of his figure. */
-const LABELS: Record<string, { ar: string; en: string; tone: "white" | "grey"; ids: string[] }[]> = {
+const LABELS: Record<string, { ar: string; en: string; fr?: string; tone: "white" | "grey"; ids: string[] }[]> = {
   jalis: [
-    { ar: "جليس السوء", en: "A bad companion", tone: "grey", ids: ["j-bad-1", "j-bad-2", "j-bad-3"] },
-    { ar: "الجليس الصالح", en: "A good companion", tone: "white", ids: ["j-good-1", "j-good-2", "j-good-3"] },
+    { ar: "جليس السوء", en: "A bad companion", fr: "Un mauvais compagnon", tone: "grey", ids: ["j-bad-1", "j-bad-2", "j-bad-3"] },
+    { ar: "الجليس الصالح", en: "A good companion", fr: "Un bon compagnon", tone: "white", ids: ["j-good-1", "j-good-2", "j-good-3"] },
   ],
   yuhibb: [
     { ar: "بيحب لنفسه", en: "Loves for himself", tone: "grey", ids: ["y-bad-1", "y-bad-2", "y-bad-3"] },
@@ -1259,11 +1260,24 @@ const LABELS: Record<string, { ar: string; en: string; tone: "white" | "grey"; i
   ],
 };
 
-const labels = (short: string): Drawn => ({ show }) => (
+const labels = (short: string): Drawn => ({ show, lang = "ar" }) => (
   <>
     {LABELS[short].map((l) => {
       const o = Math.min(1, l.ids.reduce((sum, id) => sum + show(id), 0));
       if (o <= 0.001) return null;
+      if (lang !== "ar") {
+        // an English version (the TikTok channel): the English large, the French under it, the friend's colour before it
+        const width = l.en.length * 41;                      // Lora bold at 76 px: about 41 px a letter
+        return (
+          <g key={l.en} opacity={o}>
+            <text x={W / 2 + 22} y={410} textAnchor="middle" fontFamily={FONT.latin} fontWeight={700} fontSize={76} fill="#fffaf0"
+              style={{ filter: "drop-shadow(0 4px 10px rgba(0,0,0,.6))" }}>{l.en}</text>
+            <circle cx={W / 2 + 22 - width / 2 - 30} cy={384} r={15} fill={l.tone === "grey" ? GREY : WHITE} stroke={INK} strokeWidth={5} />
+            <text x={W / 2} y={486} textAnchor="middle" fontFamily={FONT.latin} fontStyle="italic" fontSize={38} fill="#fffaf0" opacity={0.85}
+              style={{ filter: "drop-shadow(0 3px 8px rgba(0,0,0,.6))" }}>{l.fr ?? ""}</text>
+          </g>
+        );
+      }
       const width = l.ar.length * 40 + 60;
       return (
         <g key={l.ar} opacity={o}>

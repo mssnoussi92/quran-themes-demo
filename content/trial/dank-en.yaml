@@ -1,0 +1,83 @@
+# TikTok, la chaîne à part (docs/tiktok.md) : « سؤال صعب » 1 (20:124 et 6:44), en anglais, refait de `dank` à la demande
+# du propriétaire (2026-11-29 : « use others styles » ; ses quatre choix, celui-ci le lundi 7 décembre). Les dessins, les
+# scènes jouées (RichPlayed) et la mise en page de `dank` ; une accroche en question d'abord (la chaîne : on part en une
+# seconde) ; « يعني: لما نسيوا… فتح عليهم الدنيا » reste hors du script, comme dans l'épisode arabe (`drop` de l'audit du
+# 2026-11-20 : il redit 6:44). Sous les mots arabes des deux versets face à face, leurs mots en anglais tirés du registre
+# (`sual_en` : les mots de Sahih International, du premier au dernier, jamais tapés). Script écrit par la session, à valider.
+id: dank-en
+drawing: dank            # the drawings, played scenes and layout of `dank` (« سؤال صعب » 1)
+lang: en                 # the voice says English (docs/tiktok.md)
+subtitles: fr            # the subtitles are French; the verses: Arabic, Sahih International and Hamidullah
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 118-tiktok-dank
+sual_en: { quran.20.124: [0, 16], quran.6.44: [11, 20] }   # « And whoever turns away… a depressed [i.e., difficult] life » / « We opened to them the doors of every [good] thing »
+clip: { source: pixabay, id: 296958, author: engrahmad2653, page: "https://pixabay.com/videos/id-296958/", take: { from: 2, seconds: 18, height: 1920, pingpong: true }, rate: 0.8, position: "50% 50%", shift: 0, brightness: 0.7, ground: "#05070f", horizon: 1300, landscape: { side: left, horizon: 700, brightness: 0.7 } }      # Dubaï au crépuscule, celui de `dank`
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -38 }
+cover: { scene: pause, title: "Far from God… and living in comfort?", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "Far from God… and living in comfort?", fr: "Loin de Dieu… et la vie facile ?" }
+  part: 8
+  hashtags: ["#Faith"]
+segments:
+  - narration: open
+    scene: pause
+    lines:
+      - en: "Far from God… and living in comfort?"
+        fr: "Loin de Dieu… et la vie facile ?"
+      - en: "Wait… focus on this verse."
+        fr: "Attends… concentre-toi sur ce verset."
+  - verse: quran.20.124
+    scene: listen
+  - narration: meaning
+    scene: listen
+    sources: [tafsir.muyassar.20.124]
+    lines:
+      - en: "Meaning: his life becomes narrow… tight and hard."
+        fr: "Ce qui veut dire : sa vie devient étroite… serrée et dure."
+  - narration: ask
+    scene: ask
+    lines:
+      - en: "But wait… so many people live far from God… and they're doing just fine."
+        fr: "Mais attends… tant de gens vivent loin de Dieu… et tout va bien pour eux."
+      - en: "Money… a house… everything they want."
+        fr: "L'argent… une maison… tout ce qu'ils veulent."
+      - en: "So how?"
+        fr: "Alors comment ?"
+  - narration: inside
+    scene: inside
+    sources: [tafsir.muyassar.20.124, tafsir.ibn-kathir.20.124]
+    lines:
+      - en: "The answer is in the verse itself: that narrowness… isn't in the pocket… it's in the heart."
+        fr: "La réponse est dans le verset lui-même : cette étroitesse… n'est pas dans la poche… elle est dans le cœur."
+      - en: "He may wear what he wants… eat what he wants… live where he likes…"
+        fr: "Il peut porter ce qu'il veut… manger ce qu'il veut… vivre où il veut…"
+      - en: "And inside his heart… there is worry and confusion."
+        fr: "Et dans son cœur… l'inquiétude et le désarroi."
+  - narration: more
+    scene: facing
+    lines:
+      - en: "And another verse… says something even more serious."
+        fr: "Et un autre verset… dit quelque chose de plus grave encore."
+  - verse: quran.6.44
+    scene: answer
+  - narration: meaning2
+    scene: answer
+    sources: [tafsir.muyassar.6.44]
+    lines:
+      - en: "Meaning: that ease was there to draw them on… until they grew proud of it… and then the punishment came suddenly."
+        fr: "Ce qui veut dire : cette aisance devait les attirer peu à peu… jusqu'à ce qu'ils en deviennent fiers… et alors le châtiment est venu soudain."
+  - narration: example
+    scene: example
+    lines:
+      - en: "Like someone for whom everything goes right… while he's far from God… and he tells himself: I must be doing fine."
+        fr: "Comme quelqu'un à qui tout réussit… alors qu'il est loin de Dieu… et qui se dit : je dois être sur la bonne voie."
+      - en: "Blessings while far from God… are no sign that you're fine."
+        fr: "Les bienfaits loin de Dieu… ne prouvent pas que tout va bien."
+  - narration: close
+    scene: end
+    lines:
+      - en: "Real comfort… is in the heart… not in the pocket."
+        fr: "Le vrai confort… est dans le cœur… pas dans la poche."
+      - en: "Follow for more."
+        fr: "Abonne-toi pour la suite."

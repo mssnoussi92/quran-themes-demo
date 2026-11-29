@@ -6,6 +6,7 @@ export const SUAL = {
    "surah": 20,
    "ayah": 124,
    "name": "طه",
+   "name_en": "Taha",
    "words": [
     "وَمَنْ",
     "أَعْرَضَ",
@@ -15,20 +16,23 @@ export const SUAL = {
     "لَهُۥ",
     "مَعِيشَةً",
     "ضَنكًا"
-   ]
+   ],
+   "en": "And whoever turns away from My remembrance - indeed, he will have a depressed [i.e., difficult] life"
   },
   {
    "id": "quran.6.44",
    "surah": 6,
    "ayah": 44,
    "name": "الأنعام",
+   "name_en": "Al-An'am",
    "words": [
     "فَتَحْنَا",
     "عَلَيْهِمْ",
     "أَبْوَٰبَ",
     "كُلِّ",
     "شَىْءٍ"
-   ]
+   ],
+   "en": "We opened to them the doors of every [good] thing"
   }
  ],
  "tayyiba": [
@@ -37,6 +41,7 @@ export const SUAL = {
    "surah": 16,
    "ayah": 97,
    "name": "النحل",
+   "name_en": "An-Nahl",
    "words": [
     "فَلَنُحْيِيَنَّهُۥ",
     "حَيَوٰةً",
@@ -48,6 +53,7 @@ export const SUAL = {
    "surah": 29,
    "ayah": 2,
    "name": "العنكبوت",
+   "name_en": "Al-'Ankabut",
    "words": [
     "أَحَسِبَ",
     "ٱلنَّاسُ",
@@ -68,6 +74,7 @@ export const SUAL = {
    "surah": 15,
    "ayah": 49,
    "name": "الحجر",
+   "name_en": "Al-Hijr",
    "words": [
     "نَبِّئْ",
     "عِبَادِىٓ",
@@ -82,6 +89,7 @@ export const SUAL = {
    "surah": 15,
    "ayah": 50,
    "name": "الحجر",
+   "name_en": "Al-Hijr",
    "words": [
     "وَأَنَّ",
     "عَذَابِى",

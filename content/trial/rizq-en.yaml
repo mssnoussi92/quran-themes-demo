@@ -13,7 +13,7 @@ text: 117-tiktok-rizq
 farq_en: { quran.6.151: 2, quran.17.31: 1 }     # « We will provide for you and them » / « We provide for them and for you »
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1300, veil: 0.7 }
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -38 }
-cover: { scene: faces, title: "Two words swapped places… why?", tag: "Quran Words Daily", focus: 1000 }
+cover: { scene: faces, title: "Two words swapped… why?", tag: "Quran Words Daily", focus: 1000, top: 330 }      # two lines: above the cards
 publish:
   title: { en: "Two words swapped places… why?", fr: "Deux mots ont changé de place… pourquoi ?" }
   part: 7
