@@ -150,11 +150,12 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   texte ») : la narration écrit en grand la seule phrase que dit la voix (coupée comme partout après « … , . ! ? : »), son
   morceau de sous-titre français sur une ligne dessous, la référence d'un hadith ou d'un tafsir en petit (pour Tirmidhi,
   avec le jugement d'al-Albani, `references(grades=True)`) ; la première réplique, l'accroche, est écrite entière sur la
-  première image. Pendant un verset, deux textes : l'arabe un peu plus petit, le mot récité en or, et la traduction anglaise
-  (Sahih International) en grand ; ni référence, ni français, ni crédit sous le verset. La dernière réplique (l'appel à
-  suivre) porte le nom de la page et **les crédits** : les versets (`Quran 21:87-88`), le récitateur, la traduction, puis ce
+  première image. Pendant un verset : l'arabe un peu plus petit, le mot récité en or, la traduction anglaise (Sahih
+  International) en grand et la française (Hamidullah) dessous, plus petite (sa demande sur les premiers rendus, même jour) ;
+  ni référence ni crédit sous le verset. La dernière réplique (l'appel à
+  suivre) porte le nom de la page et **les crédits** : les versets (`Quran 21:87-88`), le récitateur, les traductions, puis ce
   sur quoi repose la narration. `rules.py` refuse un sous-titre coupé en un autre nombre de morceaux que sa réplique.
-  `text_fr` (Hamidullah) reste au registre, pas à l'écran. `drawing` reprend les dessins,
+  `drawing` reprend les dessins,
   les scènes et la mise en page d'un short (ses scènes gardent leurs noms) ; le badge de la série et les étiquettes d'une
   frise, des mots arabes, n'y sont pas. `rules.py` demande `publish.title.en` et `.fr`, et refuse six mots de suite de la
   traduction anglaise d'un verset dans la voix. La série : `content/trial/tiktok.yaml`.

@@ -837,14 +837,14 @@ const creditsOf = (segments: Segment[]) => {
     else spans.push([surah, a, b]);
   }
   const quran = spans.length ? `Quran ${spans.map(([s, a, b]) => `${s}:${a}${b > a ? `-${b}` : ""}`).join(", ")}` : "";
-  const first = [quran, ...new Set(verses.map((v) => v.credit))].filter(Boolean).join(" · ");
+  const first = [quran, ...new Set(verses.flatMap((v) => [v.credit, v.fr ? v.credit_fr ?? "" : ""]))].filter(Boolean).join(" · ");
   const rests = [...new Set(segments.flatMap((s) => (s.kind === "narration" && s.refs ? s.refs.en.split(" · ") : [])))];
   return [first, rests.join(" · ")].filter(Boolean);
 };
 
 export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?: string }> = ({ seg, t, layout = PORTRAIT, lang = "ar" }) => {
-  // The TikTok channel (`lang: en`): two texts only (the owner, 2026-11-29): the Arabic, a little smaller, the recited word
-  // in gold, and the English translation large; the reference and the credit go to the last screen.
+  // The TikTok channel (`lang: en`, the owner, 2026-11-29): the Arabic, a little smaller, the recited word in gold, the
+  // English translation large and the French one under it; the reference and the credits go to the last screen.
   const latin = lang !== "ar";
   const local = t - seg.start;
   const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
@@ -881,7 +881,7 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
   const longestPage = Math.max(...Array.from({ length: pages }, (_, k) => tokens.filter(({ position: p }) => p !== null && pageOf(p) === k).reduce((n, x) => n + x.token.length + 1, 0)));
   // The translation in short chunks, each starting with the recited word at the same place in the verse.
   // In a passage each verse has its own translation, cut the same way among its own words.
-  const cuesOf = (key: "en") => (seg.verses ?? [{ en: seg.en, fr: seg.fr, first: 1, last: seg.words.length }]).flatMap((verse, n) => {
+  const cuesOf = (key: "en" | "fr") => (seg.verses ?? [{ en: seg.en, fr: seg.fr, first: 1, last: seg.words.length }]).flatMap((verse, n) => {
     const words = seg.words.filter((w) => w.position >= verse.first && w.position <= verse.last);
     const chunks = subtitleChunks(verse[key] ?? "");
     const total = chunks.reduce((sum, c) => sum + c.length, 0) || 1;
@@ -895,6 +895,10 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
   });
   const cues = cuesOf("en");
   const cue = [...cues].reverse().find((c) => local >= c.start) ?? cues[0];
+  // Under the English, the French (Hamidullah), smaller: the owner asked for it back on 2026-11-29 (« add the translation
+  // of the verse in French also »), after the first renders had the English alone.
+  const cuesFr = latin && seg.fr ? cuesOf("fr") : [];
+  const cueFr = [...cuesFr].reverse().find((c) => local >= c.start) ?? cuesFr[0];
 
   return (
     <div style={{ opacity: show }}>
@@ -916,6 +920,11 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
           <div lang="en" style={{ fontFamily: ENGLISH, fontWeight: 600, fontSize: 58, lineHeight: 1.3, color: "#fff" }}>
             <English text={cue.text} />
           </div>
+          {cueFr ? (
+            <div lang="fr" style={{ marginTop: 16, fontFamily: ENGLISH, fontStyle: "italic", fontSize: 38, lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
+              <English text={cueFr.text} />
+            </div>
+          ) : null}
         </div>
       ) : (
         <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>

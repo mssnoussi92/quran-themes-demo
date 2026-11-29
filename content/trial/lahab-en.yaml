@@ -6,6 +6,7 @@ subtitles: fr            # the subtitles are French; the verses: Arabic and Sahi
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 script_validated: { by: mssnoussi92, on: 2026-11-29 }   # docs/scripts/tiktok-pilot.md : « Oui exception pour tiktok et la version anglophone… » (à reconfirmer avant la voix)
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish] }   # « I validate the 4 captions (Recommended) » (question à choix, 2026-11-29)
 text: 111-tiktok-lahab
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1300, veil: 0.7 }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -36 }

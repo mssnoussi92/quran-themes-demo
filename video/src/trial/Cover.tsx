@@ -28,8 +28,8 @@ const load = async (trial: string, voice: string, signal: AbortSignal) => {
 const Scene: React.FC<{ data: TrialData; scene: string; cast?: string }> = ({ data, scene, cast }) => {
   const picture = data.picture ?? {};
   const { fps } = useVideoConfig();
-  const Drawing = PICTURES[data.trial];
-  if (!Drawing) throw new Error(`no picture is drawn for the trial « ${data.trial} »`);
+  const Drawing = PICTURES[data.drawing ?? data.trial];      // an English version draws what its Arabic short draws
+  if (!Drawing) throw new Error(`no picture is drawn for the trial « ${data.drawing ?? data.trial} »`);
   return (
     <AbsoluteFill style={{ width: W, height: H, background: picture.ground ?? "#04070f" }}>
       <Sequence from={-Math.round((data.cover?.at ?? 0) * fps)} layout="none">
@@ -65,15 +65,19 @@ export const TrialCover: React.FC<CoverProps> = ({ data, cast, platform }) => {
   // A title may be cut in two lines by « \n » (the long quote of quiz 11 was half the size of the others): its size
   // is that of its longest line. A title without one is sized as before.
   const longest = Math.max(...title.split("\n").map((line) => line.length));
-  const size = Math.round(Math.min(190, (W - 120) / (longest * 0.43)));
+  // An English version (the TikTok channel): its title in the Latin face, left to right (a Latin letter is about 0.5 em).
+  const latin = (data.lang ?? "ar") !== "ar";
+  const size = Math.round(Math.min(latin ? 104 : 190, (W - 120) / (longest * (latin ? 0.5 : 0.43)) * (latin ? 1.9 : 1)));
   const veil = data.picture?.veil ?? 1;      // a picture in full daylight keeps a day sky behind its title
   return (
     <AbsoluteFill style={{ background: "#04070f" }}>
       <Scene data={data} scene={scene} cast={cast} />
       <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.82 * veil}) 0%, rgba(4,7,20,${0.62 * veil}) 34%, rgba(4,7,20,.06) 56%, rgba(4,7,20,.45) 100%)` }} />
       <div style={{ position: "absolute", top: 450, left: 50, right: 50, textAlign: "center" }}>
-        <Tag text={tag} size={50} />
-        <div dir="rtl" lang="ar" style={{ marginTop: 26, fontFamily: FONT.arabic, fontWeight: 700, fontSize: size, lineHeight: 1.35, color: "#fff", textShadow: INK_SHADOW, textWrap: "balance", whiteSpace: "pre-line" }}>
+        {latin ? (
+          <div style={{ display: "inline-block", padding: "8px 30px 12px", borderRadius: 18, background: GOLD, color: "#141006", fontFamily: FONT.latin, fontWeight: 600, fontSize: 44, lineHeight: 1.3 }}>{tag}</div>
+        ) : <Tag text={tag} size={50} />}
+        <div dir={latin ? "ltr" : "rtl"} lang={latin ? "en" : "ar"} style={{ marginTop: 26, fontFamily: latin ? FONT.latin : FONT.arabic, fontWeight: latin ? 600 : 700, fontSize: size, lineHeight: 1.35, color: "#fff", textShadow: INK_SHADOW, textWrap: "balance", whiteSpace: "pre-line" }}>
           {title}
         </div>
       </div>

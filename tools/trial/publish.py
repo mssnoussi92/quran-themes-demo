@@ -302,7 +302,8 @@ def english_credits(data: dict) -> list[str]:
         else:
             spans.append([surah, a, b])
     quran = ("Quran " + ", ".join(f"{s}:{a}" + (f"-{b}" if b > a else "") for s, a, b in spans)) if spans else ""
-    credit = list(dict.fromkeys(seg["credit"] for seg in data["segments"] if seg["kind"] == "verse"))
+    credit = list(dict.fromkeys(c for seg in data["segments"] if seg["kind"] == "verse"
+                                for c in (seg["credit"], seg.get("credit_fr") if seg.get("fr") else None) if c))
     rests = list(dict.fromkeys(r for seg in data["segments"] if seg["kind"] == "narration" and seg.get("refs")
                                for r in seg["refs"]["en"].split(" · ")))
     return [x for x in (" · ".join([quran, *credit]).strip(" ·"), " · ".join(rests)) if x]
@@ -334,7 +335,7 @@ def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, stat
             sys.exit(f"error: {name}: the TikTok caption is {len(caption)} characters")
         out += [f"## Vidéo {n} · {sp['title']['en']}", "",
                 f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])}"
-                + ("" if voiced_yet else " (estimée : pas encore de voix)") + " · 9:16 · TikTok", "",
+                + ("" if voiced_yet else " (estimée : pas encore de voix)") + f" · 9:16 · TikTok · couverture : `{name}-cover.jpg`", "",
                 *cards("TikTok", heading, description, "", tags)]
     return out
 

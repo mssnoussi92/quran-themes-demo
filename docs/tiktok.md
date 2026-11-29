@@ -87,8 +87,11 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
    chaque phrase retrouvée dans sa prise ; 75,0 s, 61,2 s et 61,4 s (`kanud-en` tient son dernier écran 3 s). **Peu de
    texte à l'écran** (son choix du même jour, « une phrase à la fois ») : une phrase de la voix à la fois en grand, son
    sous-titre français sur une ligne ; pendant un verset, l'arabe et l'anglais seuls ; les crédits sur le dernier écran
-   et dans la légende. La traduction de Hamidullah n'est donc plus à l'écran (elle reste au registre). Maryam : 19:23 puis
-   19:26 (son choix, même jour : les réponses reposent sur as-Sa'di à propos de 19:26), sa voix plus tard.
+   et dans la légende. **Puis, sur les premiers rendus (run 46284130559), sa demande** : « add the translation of the verse
+   in French also » : pendant un verset, l'arabe, l'anglais en grand et le français (Hamidullah) dessous ; Hamidullah dans
+   les crédits. Les légendes TikTok des quatre vidéos **validées par lui le 2026-11-29**. Maryam : 19:23 puis 19:26 (son
+   choix, même jour : les réponses reposent sur as-Sa'di à propos de 19:26), **environ 80 s gardés** et **son dessin
+   validé** (le palmier à contre-jour sous la lune, le ruisseau et les dattes, l'aube), sa voix un autre jour.
 4. Les vidéos validées par lui, publiées par lui sur TikTok (rien d'automatique pour l'instant).
 5. La mesure : ses captures TikTok à 48 h et à 7 jours (skill `record-stats`), contre 1,9 à 3,8 s regardées et 0 à 2,7 %
    vues en entier. **Réussite : le temps regardé au moins doublé.** Sinon, la langue n'était pas le problème.

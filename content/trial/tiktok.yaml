@@ -4,6 +4,7 @@
 # docs/scripts/tiktok-pilot.md.
 # Une série : des vidéos qui tiennent seules, signées du nom de la page sur TikTok ; l'ordre est celui de `shorts`.
 id: tiktok
+validated: { by: mssnoussi92, on: 2026-11-29, what: [publish] }   # « I validate the 4 captions (Recommended) » (question à choix, 2026-11-29)
 files: tiktok                    # début du nom des vidéos livrées : tiktok-short-<n>-<id>.mp4
 title: { en: "Quran Words Daily", fr: "Quran Words Daily" }
 shorts: [lahab-en, written-en, kanud-en, maryam]
