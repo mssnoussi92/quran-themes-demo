@@ -51,6 +51,13 @@ sur toutes les chaînes.
 | Ils ne comprennent pas l'égyptien | Narration en anglais (voix de synthèse déclarée, comme ailleurs) |
 | Pas de commentaire | Une vraie question ouverte à la fin, jamais « commentez » (règle du quiz, skill `write-hook`) |
 
+**Une exception aux règles obligatoires, pour TikTok et toute version en anglais** (son choix, 2026-11-29 : « exception
+pour tiktok et la version anglophone, seul le verset du quran reste récité en arabe ») : **le sens d'un hadith est dit par
+le narrateur**, au lieu de sa lecture en arabe par une vraie voix, que ce public ne comprend pas. Toujours au discours
+indirect (« The Prophet ﷺ told us that… », jamais les paroles du Prophète ﷺ dites comme les siennes), le sens exact et rien
+de plus, collé à la traduction anglaise publiée du registre, la référence et ce texte anglais à l'écran (et le jugement
+d'al-Albani pour Tirmidhi). Les versets du Coran restent récités en arabe par un vrai récitateur.
+
 Le reste ne change pas : les règles obligatoires (`CLAUDE.md` : citations par id, vrai récitateur, politique des hadiths et
 des tafsirs, aucun prophète ni personne connue dessinés, l'invisible jamais figuré), la validation du propriétaire avant
 toute voix, les chiffres en 123.
@@ -72,8 +79,8 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
 **Les étapes**, chacune avec le mot du propriétaire :
 
 1. ~~La traduction française des versets et la voix anglaise~~ : Hamidullah et Algieba (2026-11-29, ci-dessus).
-2. Les quatre scripts en anglais, avec leurs sous-titres français, et les sources de Maryam (19:23-26, son tafsir) : **à
-   valider avant toute voix**.
+2. ~~Les quatre scripts en anglais, avec leurs sous-titres français~~ : `docs/scripts/tiktok-pilot.md`, validés par lui
+   le 2026-11-29 (à reconfirmer avant la voix) ; les sources de Maryam (19:23-26, son tafsir) restent à mettre au registre.
 3. La voix (une requête par vidéo), le rendu en 9:16 signé `@quran.words.daily` (la langue de la narration et des
    sous-titres devient un réglage du fichier : à faire dans `prepare.py` et `Trial.tsx`), le contrôle sur planches.
 4. Les vidéos validées par lui, publiées par lui sur TikTok (rien d'automatique pour l'instant).
