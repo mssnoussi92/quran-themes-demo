@@ -16,6 +16,7 @@
         "ref": { "type": "object" },
         "text_ar": { "type": ["string", "null"] },
         "text_en": { "type": ["string", "null"] },
+        "text_fr": { "type": ["string", "null"], "description": "A verse in French (content/policy.yaml, quran.translation_fr: the TikTok channel's subtitles, owner's choice 2026-11-29), filled by tools/sources/fetch.py" },
         "translation": { "type": "string" },
         "excerpt_ar": {
           "description": "For a hadith too long for a card (the whole story of Musa and al-Khidr, Bukhari 122): the passage of the Prophet's words the card shows and the reader says, instead of everything between the first and last quotation marks. Copied from text_ar, never typed: validate.py checks it is part of the Prophet's words",
@@ -49,7 +50,9 @@
             "api": { "type": "string" },
             "text_ar": { "type": "string", "format": "uri" },
             "text_en": { "type": "string", "format": "uri" },
+            "text_fr": { "type": "string", "format": "uri" },
             "translator": { "type": "string" },
+            "translator_fr": { "type": "string" },
             "surah_ar": { "type": "string", "description": "Name of the surah (verses), from quran.com" },
             "surah_en": { "type": "string" },
             "edition": { "type": "string", "description": "Name of the tafsir as the API gives it" },

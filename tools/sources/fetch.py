@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Fill text_ar / text_en of the source registry (content/sources/*.yaml) from public APIs.
 
-  verses   API quran.com v4: Uthmani text (Hafs) and the translation named in content/policy.yaml
+  verses   API quran.com v4: Uthmani text (Hafs), the translation named in content/policy.yaml (text_en) and the
+           French one (`quran.translation_fr`, text_fr: the TikTok channel's subtitles, owner's choice 2026-11-29)
   hadiths  hadith-api (fawazahmed0, jsDelivr): Arabic text and its English edition
   tafsir   API quran.com v4: the passage of a tafsir of content/policy.yaml about one verse, Arabic only (a
            tafsir is what a line of meaning rests on: never read, never shown, so it has no English text)
@@ -55,7 +56,9 @@ HADITH_MIRROR = "https://raw.githubusercontent.com/fawazahmed0/hadith-api/1"
 USER_AGENT = "quran-themes-demo/0.1 (+https://github.com/mssnoussi92/quran-themes-demo)"
 
 # Registry name of a translation -> quran.com slug.
-QURAN_TRANSLATIONS = {"sahih-international": "en-sahih-international"}
+QURAN_TRANSLATIONS = {"sahih-international": "en-sahih-international",
+                      # French, for the TikTok channel's subtitles (owner's choice, 2026-11-29: docs/tiktok.md)
+                      "hamidullah": "quran.fr.hamidullah"}
 
 
 class FetchError(Exception):
@@ -138,21 +141,25 @@ class Quran:
             self._ids[name] = int(ids[0])
         return self._ids[name]
 
-    def fetch(self, src, translation: str) -> dict:
+    def translation(self, name: str, key: str) -> tuple[dict, str]:
+        url = f"{QURAN_API}/quran/translations/{self.translation_id(name)}?verse_key={key}"
+        got = get_json(url)
+        if len(got["translations"]) != 1 or got["meta"]["filters"]["verse_key"] != key:
+            raise FetchError(f"{url}: expected one translation of {key}")
+        return got, url
+
+    def fetch(self, src, translation: str, translation_fr: str | None = None) -> dict:
         key = f"{src['ref']['surah']}:{src['ref']['ayah']}"
         url_ar = f"{QURAN_API}/quran/verses/uthmani?verse_key={key}"
-        url_en = f"{QURAN_API}/quran/translations/{self.translation_id(translation)}?verse_key={key}"
         verses = get_json(url_ar)["verses"]
         if len(verses) != 1 or verses[0]["verse_key"] != key:
             raise FetchError(f"{url_ar}: expected verse {key}")
-        trans = get_json(url_en)
-        if len(trans["translations"]) != 1 or trans["meta"]["filters"]["verse_key"] != key:
-            raise FetchError(f"{url_en}: expected one translation of {key}")
+        trans, url_en = self.translation(translation, key)
         chapters = cached_json("quran.com/chapters.json", f"{QURAN_API}/chapters", self.refresh)["chapters"]
         chapter = next((c for c in chapters if c["id"] == src["ref"]["surah"]), None)
         if chapter is None:
             raise FetchError(f"{QURAN_API}/chapters: no surah {src['ref']['surah']}")
-        return {
+        got = {
             "text_ar": verses[0]["text_uthmani"].strip(),
             "text_en": clean_translation(trans["translations"][0]["text"]),
             "url": f"https://quran.com/{src['ref']['surah']}/{src['ref']['ayah']}",
@@ -165,6 +172,12 @@ class Quran:
                 "surah_en": chapter["name_simple"],
             },
         }
+        if translation_fr:
+            fr, url_fr = self.translation(translation_fr, key)
+            got["text_fr"] = clean_translation(fr["translations"][0]["text"])
+            got["origin"]["text_fr"] = url_fr
+            got["origin"]["translator_fr"] = fr["meta"]["translation_name"]
+        return got
 
 
 # ---- Tafsir (quran.com v4) ------------------------------------------------------------------
@@ -409,6 +422,7 @@ def main() -> int:
 
     policy = YAML(typ="safe").load((ROOT / "content" / "policy.yaml").read_text(encoding="utf-8")) or {}
     default_translation = policy.get("quran", {}).get("translation", "sahih-international")
+    translation_fr = policy.get("quran", {}).get("translation_fr")
     quran, hadith = Quran(args.refresh), Hadith(args.refresh)
     tafsir = Tafsir((policy.get("tafsir") or {}).get("editions") or {})
     fiqh = Fiqh((policy.get("fiqh") or {}).get("editions") or {}, args.refresh)
@@ -429,7 +443,7 @@ def main() -> int:
                 continue
             try:
                 if src["type"] == "ayah":
-                    got = quran.fetch(src, src.get("translation", default_translation))
+                    got = quran.fetch(src, src.get("translation", default_translation), translation_fr)
                 elif src["type"] == "hadith":
                     got = hadith.fetch(src)
                 elif src["type"] == "tafsir":
@@ -443,12 +457,12 @@ def main() -> int:
                 errors.append(f"{sid}: {e}")
                 continue
 
-            texts = [k for k in ("text_ar", "text_en") if k in got]          # a tafsir has no English text
+            texts = [k for k in ("text_ar", "text_en", "text_fr") if k in got]   # a tafsir has no English text
             diffs = [k for k in texts if src.get(k) != got[k]]
             if plain((src.get("origin") or {}).get("grades")) != got["origin"].get("grades"):
                 diffs.append("grades")
             # Surah names: shown under a verse, metadata (a change does not undo a validation).
-            diffs += [k for k in ("surah_ar", "surah_en", "edition", "verses", "page_ids")
+            diffs += [k for k in ("surah_ar", "surah_en", "edition", "verses", "page_ids", "translator_fr")
                       if k in got["origin"] and plain((src.get("origin") or {}).get(k)) != got["origin"][k]]
             if not diffs:
                 print(f"ok      {sid}")

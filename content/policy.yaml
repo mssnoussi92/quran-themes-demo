@@ -45,6 +45,9 @@ fiqh:
   schools: [hanafi, maliki, shafii, hanbali]
 quran:
   translation: sahih-international
+  # La traduction française des versets, pour les sous-titres de la chaîne TikTok (choix du propriétaire, 2026-11-29 :
+  # Muhammad Hamidullah, entre les trois de l'API de quran.com ; docs/tiktok.md) : text_fr du registre.
+  translation_fr: hamidullah
   reciter: sayegh
 narration:
   # Décision du 6 novembre 2026, à l'écoute du brouillon de dua-01 : VoiceTut (égyptien), voix Mohammed.

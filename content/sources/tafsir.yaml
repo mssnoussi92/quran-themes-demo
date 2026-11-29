@@ -2132,3 +2132,94 @@
   validated_by: mssnoussi92
   notes: "le sens de 24:15, pour le film « وتحسبونه هيّنًا » (2026-11-21)"
   text_ar: '{ إِذْ تَلَقَّوْنَهُ بِأَلْسِنَتِكُمْ } أي: تلقفونه، ويلقيه بعضكم إلى بعض، وتستوشون حديثه، وهو قول باطل. { وَتَقُولُونَ بِأَفْوَاهِكُمْ مَا لَيْسَ لَكُمْ بِهِ عِلْمٌ } والأمران محظوران، التكلم بالباطل، والقول بلا علم، { وَتَحْسَبُونَهُ هَيِّنًا } فلذلك أقدم عليه من أقدم من المؤمنين الذين تابوا منه، وتطهروا بعد ذلك، { وَهُوَ عِنْدَ اللَّهِ عَظِيمٌ } وهذا فيه الزجر البليغ، عن تعاطي بعض الذنوب على وجه التهاون بها، فإن العبد لا يفيده حسبانه شيئا، ولا يخفف من عقوبة الذنب، بل يضاعف الذنب، ويسهل عليه مواقعته مرة أخرى.'
+- id: tafsir.muyassar.19.23
+  type: tafsir
+  ref: {edition: muyassar, surah: 19, ayah: 23}
+  url: https://quran.com/19:23/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/19:23
+    edition: Tafsir Muyassar
+    verses: ["19:23"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: 'le sens de 19:23 (TikTok, Maryam sous le palmier)'
+  text_ar: 'فألجأها طَلْقُ الحمل إلى جذع النخلة فقالت: يا ليتني متُّ قبل هذا اليوم، وكنت شيئًا لا يُعْرَف، ولا يُذْكَر، ولا يُدْرَى مَن أنا؟'
+- id: tafsir.muyassar.19.24
+  type: tafsir
+  ref: {edition: muyassar, surah: 19, ayah: 24}
+  url: https://quran.com/19:24/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/19:24
+    edition: Tafsir Muyassar
+    verses: ["19:24"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: 'le sens de 19:24 (TikTok, Maryam sous le palmier)'
+  text_ar: 'فناداها جبريل أو عيسى: أن لا تَحزني، قد جعل ربك تحتك جَدْول ماء.'
+- id: tafsir.muyassar.19.25
+  type: tafsir
+  ref: {edition: muyassar, surah: 19, ayah: 25}
+  url: https://quran.com/19:25/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/19:25
+    edition: Tafsir Muyassar
+    verses: ["19:25"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: 'le sens de 19:25 (TikTok, Maryam sous le palmier)'
+  text_ar: وحَرِّكي جذع النخلة تُسَاقِطْ عليك رطبًا غَضًّا جُنِيَ مِن ساعته.
+- id: tafsir.muyassar.19.26
+  type: tafsir
+  ref: {edition: muyassar, surah: 19, ayah: 26}
+  url: https://quran.com/19:26/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/19:26
+    edition: Tafsir Muyassar
+    verses: ["19:26"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: 'le sens de 19:26 (TikTok, Maryam sous le palmier)'
+  text_ar: 'فكلي من الرطب، واشربي من الماء وطيبي نفسًا بالمولود، فإن رأيت من الناس أحدًا فسألك عن أمرك فقولي له: إني أَوْجَبْتُ على نفسي لله سكوتًا، فلن أكلم اليوم أحدًا من الناس. والسكوت كان تعبدًا في شرعهم، دون شريعة محمد صلى الله عليه وسلم.'
+- id: tafsir.saadi.19.23
+  type: tafsir
+  ref: {edition: saadi, surah: 19, ayah: 23}
+  url: https://quran.com/19:23/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/19:23
+    edition: السعدي Al-Sa'di
+    verses: ["19:23"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: '19:23 : les trois douleurs de Maryam et leurs trois réponses (TikTok, Maryam sous le palmier)'
+  text_ar: 'أي: لما حملت بعيسى عليه السلام، خافت من الفضيحة، فتباعدت عن الناس { مَكَانًا قَصِيًّا ْ} فلما قرب ولادها، ألجأها المخاض إلى جذع نخلة، فلما آلمها وجع الولادة، ووجع الانفراد عن الطعام والشراب، ووجع قلبها من قالة الناس، وخافت عدم صبرها، تمنت أنها ماتت قبل هذا الحادث، وكانت نسيا منسيا فلا تذكر. وهذا التمني بناء على ذلك المزعج، وليس في هذه الأمنية خير لها ولا مصلحة، وإنما الخير والمصلحة بتقدير ما حصل.'
+- id: tafsir.saadi.19.24
+  type: tafsir
+  ref: {edition: saadi, surah: 19, ayah: 24}
+  url: https://quran.com/19:24/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/19:24
+    edition: السعدي Al-Sa'di
+    verses: ["19:24"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: '19:24 : les trois douleurs de Maryam et leurs trois réponses (TikTok, Maryam sous le palmier)'
+  text_ar: 'فحينئذ سكن الملك روعها وثبت جأشها وناداها من تحتها، لعله في مكان أنزل من مكانها، وقال لها: لا تحزني، أي: لا تجزعي ولا تهتمي، فــ { قَدْ جَعَلَ رَبُّكِ تَحْتَكِ سَرِيًّا ْ} أي: نهرا تشربين منه.'
+- id: tafsir.saadi.19.26
+  type: tafsir
+  ref: {edition: saadi, surah: 19, ayah: 26}
+  url: https://quran.com/19:26/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/19:26
+    edition: السعدي Al-Sa'di
+    verses: ["19:26"]
+    retrieved: '2026-11-29'
+  status: proposed
+  notes: '19:26 : les trois douleurs de Maryam et leurs trois réponses (TikTok, Maryam sous le palmier)'
+  text_ar: '{ فَكُلِي ْ} من التمر، { وَاشْرَبِي ْ} من النهر { وَقَرِّي عَيْنًا ْ} بعيسى، فهذا طمأنينتها من جهة السلامة من ألم الولادة، وحصول المأكل والمشرب والهني. وأما من جهة قالة الناس، فأمرها أنها إذا رأت أحدا من البشر، أن تقول على وجه الإشارة: { إِنِّي نَذَرْتُ لِلرَّحْمَنِ صَوْمًا ْ} أي: سكوتا { فَلَنْ أُكَلِّمَ الْيَوْمَ إِنْسِيًّا ْ} أي: لا تخاطبيهم بكلام، لتستريحي من قولهم وكلامهم. وكان معروفا عندهم أن السكوت من العبادات المشروعة، وإنما لم تؤمر بخطابهم في نفي ذلك عن نفسها لأن الناس لا يصدقونها، ولا فيه فائدة، وليكون تبرئتها بكلام عيسى في المهد، أعظم شاهد على براءتها، .فإن إتيان المرأة بولد من دون زوج، ودعواها أنه من غير أحد، من أكبر الدعاوى، التي لو أقيم عدة من الشهود، لم تصدق بذلك، فجعلت بينة هذا الخارق للعادة، أمرا من جنسه، وهو كلام عيسى في حال صغره جدا.'
