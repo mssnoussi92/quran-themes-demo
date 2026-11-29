@@ -30,6 +30,9 @@ photos:
   - { file: signs/hubble-udf.jpg, credit: "NASA, ESA, S. Beckwith (STScI), HUDF Team", licence: "CC BY 4.0", page: "https://esahubble.org/images/heic0406a/" }
 # Ambiance sous la narration, jamais sous les versets : un des enregistrements validés à l'écoute (docs/model.md).
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 130, level: -38 }
+# The word's screen before the short (owner's trial, 2026-11-29: the review of 29 November; tools/trial/prepare.py):
+# the word taken from the registry, « تعرف معناها؟ », the narrator's question `voice` of the reels' screen (voice D).
+opening: { word: quran.23.14, index: 3, voice: 1, validated: { by: mssnoussi92, on: 2026-11-29 } }
 cover: { scene: microscope, title: "قبل الميكروسكوب بألف سنة… القرآن وصف شكلك", tag: "سنريهم آياتنا (٤)", focus: 1100 }
 publish:
   title: { en: "1,000 years before microscopes, the Quran described you", ar: "قبل الميكروسكوب بألف سنة… القرآن وصف شكلك" }

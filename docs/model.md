@@ -142,6 +142,18 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   lecteur qui l'ignore publie le short entier partout, comme avant. quran-reels prend `-cut.mp4` pour Facebook et
   Instagram quand la ligne en nomme un ; les textes sont les mêmes. Pour la mettre dans la release brouillon sans rien re-rendre
   de validé : workflow `film` avec `only: cut` (les seules versions courtes du film), puis `page-files`.
+- `opening: { word: <id d'un verset>, index: <n>, voice: <1 à 3>, validated: … }` dans le fichier d'un short (essai du
+  propriétaire, revue du 2026-11-29 : les vidéos thématiques perdent plus de la moitié de leurs spectateurs dans leurs
+  premières secondes, la bande-annonce s'ouvrait sur un mot) : **l'écran du mot** avant le short, environ 2,5 s. Le mot
+  d'un verset du registre (sa place parmi les mots du verset, 0 le premier, -1 le dernier ; jamais tapé), en grand et en
+  or, « تعرف معناها؟ » et « Do you know what this word means? » dessous, sur le clip seul sous un voile (le dessin de la
+  première scène arrive quand l'écran s'en va) ; la voix du narrateur pose la question `voice` de la prise de l'écran des
+  reels (voix D, `D-trial-reel-hook`, `content/voice-test/109-trial-reel-hook.txt`, validée le 2026-11-23 : aucune
+  requête nouvelle) et **ne dit jamais le mot** : il est écrit, puis récité dans le short. `prepare.py` en fait le premier
+  segment (`kind: "opening"`) et décale le reste du short d'autant, sans rien y changer ; `Trial.tsx` le dessine
+  (`OpeningText`) ; `rules.py` refuse un mot hors registre, une place qui n'existe pas, une question qui n'est pas dans la
+  prise, et un verset que le short ne récite pas (la réponse doit être dans le short). Jamais dans une version courte.
+  Les trois shorts de l'essai : `womb` (12 décembre), `kanud` (26 décembre), `haluu` (5 janvier).
 - `drop: [...]` dans le fichier d'un short (propriétaire, 2026-11-20, « après le verset on parle trop ») : ce qui sort de
   la version entière et de son jumeau TikTok, même grammaire que `cut.drop` (`"meaning:0"`, un segment, un verset) ; la
   version courte garde sa propre liste, `cut.drop`, validée à part (« le reste de sa coupe ne change pas »).

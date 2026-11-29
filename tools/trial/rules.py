@@ -54,6 +54,7 @@ MAX_SHORT = 125.0              # seconds: 2:05
 MAX_FILM = 600.0               # seconds: the film lasts under 10 minutes
 MAX_TITLE = 100                # YouTube
 MIN_FIRST_PHRASE = 2           # words: the first frame shows only the first phrase (« بنقول: » alone was the fault seen)
+OPENING_TEXT = "109-trial-reel-hook"   # the narrator's questions of the word's screen (tools/trial/prepare.py, HOOK_TEXT)
 
 TO_CHECK_BY_EYE = [
     "nobody of a text is drawn (a prophet, a Companion, a known person, anyone of a story of the Quran or a hadith); an "
@@ -506,6 +507,29 @@ class Checker:
             self.out.error(file, f"voice text {name}.txt differs from the lines of the file ({len(said)} lines against {len(want)}); "
                                  f"first difference at line {at + 1}: voice « {heard} », file « {seen} »")
 
+    # -- the word's screen before a short (`opening`, owner's trial of 2026-11-29; tools/trial/prepare.py)
+    def opening(self, file: str, o, recited: set[str]) -> None:
+        """The word comes from a verse of the registry, by its id and its place among the verse's words, never typed;
+        the verse is recited in the short (the screen asks a question the short answers); the narrator's question is
+        one of the lines of the voice D take recorded for it."""
+        if not isinstance(o, dict) or not o.get("word"):
+            self.out.error(file, "`opening` needs `word`: the id of the verse of the registry the word is taken from")
+            return
+        src = self.quoted(file, o["word"], "verse")
+        if src:
+            words = src["text_ar"].split()
+            index = o.get("index", -1)
+            if not isinstance(index, int) or isinstance(index, bool) or not -len(words) <= index < len(words):
+                self.out.error(file, f"opening: {o['word']} has {len(words)} words, `index: {index}` is none of them (0 the first, -1 the last)")
+            ref = f"{src['ref']['surah']}:{src['ref']['ayah']}"
+            if ref not in recited:
+                self.out.error(file, f"opening: the word of {ref} is asked, but the short does not recite {ref}: its answer is not in the short")
+        hook = self.repo.content / "voice-test" / f"{OPENING_TEXT}.txt"
+        asked = [l for l in hook.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if hook.exists() else []
+        n = o.get("voice", 1)
+        if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= len(asked):
+            self.out.error(file, f"opening: `voice: {n}` is not a line of content/voice-test/{OPENING_TEXT}.txt ({len(asked)} lines)")
+
     # -- a short
     def short(self, path: Path) -> dict | None:
         file = self.repo.rel(path)
@@ -552,6 +576,8 @@ class Checker:
                 src = self.quoted(file, seg["reading"], "reading", seg.get("part"))
                 if src:     # the whole hadith, even when only a part is read: the voice says none of its words
                     add_reading(hadiths, self.repo.sources[seg["reading"]], seg["reading"])
+        if spec.get("opening"):
+            self.opening(file, spec["opening"], recited)
         for seg in segments:
             if "sources" in seg:
                 if "narration" in seg:

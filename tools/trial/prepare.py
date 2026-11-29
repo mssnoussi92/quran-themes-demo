@@ -24,6 +24,13 @@ tools/audio/build.py).
 The ambience under the narration (the trial's `ambience`, tools/trial/ambience.py: a field recording, silent
 under each verse) is made here too, <id>-<voice>-ambience.m4a; --no-ambience leaves it out.
 
+A short whose file has `opening` (owner's trial, 2026-11-29, the review of 29 November: the theme shorts lose more than
+half their viewers in their first seconds, the trailer opened on a word and was the one video to go further) starts on
+the word's screen: a word of a verse of the registry, large (`opening.word`, `opening.index`), « تعرف معناها؟ » and
+its English under it, and one of the three questions the narrator recorded for the morning reels' screen (voice D, take
+D-trial-reel-hook, `opening.voice`, 1 to 3), which never says the word: it is written, then recited in the short. The
+rest of the short is the same timeline, the length of the screen later; never in a cut version.
+
 Before any voice (no request spent): --trial <id> --draft --clip <clip> writes <id>-X.json, the narration
 silent and timed from its length, the recitation real; stills of Trial916 then show the script on its scenes.
 
@@ -59,6 +66,10 @@ MARKS = re.compile("[ً-ْٰـ]")
 PAUSE = 0.5         # most silence kept inside a line, at a « … » (the Gemini voices hold up to 1.5 s there)
 PAUSE_LINES = 0.7   # and between two lines of the same segment
 DRAFT_PACE = 10.0   # letters a second while speaking: the Gemini voices D and E (189 letters and 12 pauses in 24 to 27 s)
+HOOK_TEXT = "109-trial-reel-hook"   # the three questions of the word's screen, voice D (one request, validated 2026-11-23)
+OPEN_BEFORE = 0.35  # the word alone, before the voice asks
+OPEN_AFTER = 0.35   # after the question, before the short's own first second (LEAD) starts
+QUESTION = {"ar": "تعرف معناها؟", "en": "Do you know what this word means?"}   # the screen's lines, as on the reels' screen
 
 
 def run(*cmd: str) -> str:
@@ -313,6 +324,51 @@ def kept_runs(lines: list[dict], dropped: set[int]) -> list[tuple[list[dict], in
     return [(run, before) for run, before, _ in runs]
 
 
+def opening_word(spec: dict) -> tuple[str, str]:
+    """The word of `opening` and the reference of its verse, taken from the registry, never typed."""
+    import sources
+    o = spec["opening"]
+    src = sources.entry(o["word"])
+    if src.get("type") != "ayah":
+        sys.exit(f"error: opening: {o['word']} is not a verse of the registry")
+    words = src["text_ar"].split()
+    index = int(o.get("index", -1))
+    if not -len(words) <= index < len(words):
+        sys.exit(f"error: opening: {o['word']} has {len(words)} words, no word {index}")
+    return words[index], f"{src['ref']['surah']}:{src['ref']['ayah']}"
+
+
+def opening(spec: dict, args: argparse.Namespace, out_dir: Path) -> dict | None:
+    """The word's screen before the short (`opening` of the file), as a segment that starts at 0: the word, the
+    question written, and the narrator's question cut out of its take (`file`, OPEN_BEFORE of silence first)."""
+    if not spec.get("opening") or args.cut:
+        return None
+    word, reference = opening_word(spec)
+    n = int(spec["opening"].get("voice", 1))
+    text = ROOT / "content" / "voice-test" / f"{HOOK_TEXT}.txt"
+    asked = [l.strip() for l in text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
+    if not 1 <= n <= len(asked):
+        sys.exit(f"error: opening.voice {n}: {HOOK_TEXT}.txt has {len(asked)} lines")
+    first = sum(len(PHRASE_CUT.split(l)) for l in asked[:n - 1])
+    line = [{"ar": asked[n - 1], "en": QUESTION["en"]}]
+    file = None
+    if args.draft:
+        made = narration(None, *place([asked[n - 1]], None), 0, line, Path("-"))
+    else:
+        if args.voice != "D":
+            sys.exit(f"error: opening: the question was recorded by voice D only, not {args.voice}")
+        whole = take_of(args.takes, "D", HOOK_TEXT, out_dir, f"{args.trial}-opening")
+        starts, gaps, end = place(asked, whole, False, rule_of(spec))
+        cut_out = out_dir / f"{args.trial}-{args.voice}-opening-cut.wav"
+        made = narration(whole, starts, gaps, end, first, line, cut_out, trim(whole, rule_of(spec)))
+        padded = out_dir / f"{args.trial}-{args.voice}-opening.wav"
+        run("ffmpeg", "-y", "-loglevel", "error", "-i", str(cut_out), "-af", f"adelay={round(OPEN_BEFORE * 1000)}:all=1", str(padded))
+        file = f"trial/{padded.name}"
+    return {"kind": "opening", "scene": spec["segments"][0]["scene"], "start": 0.0,
+            "seconds": round(OPEN_BEFORE + made["seconds"] + OPEN_AFTER, 2), "file": file,
+            "word": word, "reference": reference, "question": QUESTION, "voice_at": OPEN_BEFORE}
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--trial", default="boat")
@@ -387,6 +443,10 @@ def main() -> None:
 
     gap = float((spec.get("pace") or {}).get("gap", GAP))      # a short's `pace.gap`: a quicker passage between segments
     t, segments, pairs = LEAD, [], []             # pairs: (the segment of the file, what it made), for the sound effects
+    opened = opening(spec, args, out_dir)
+    if opened:                                    # the word's screen first; the short's own timeline after it, unchanged
+        segments.append(opened)
+        t += opened["seconds"]
     for seg in (opened_with(spec, drop_whole) if args.cut else spec["segments"]):
         if "narration" in seg:
             silent = bool(seg.get("silent"))
@@ -453,7 +513,7 @@ def main() -> None:
     bed = None
     if spec.get("ambience") and not args.no_ambience:
         import ambience
-        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause") and not s.get("card")]
+        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
         bed = ambience.bed({args.trial: spec["ambience"]}, [(0.0, args.trial)], quiet, total, out_dir / f"{tag}-ambience")
     # The sound effects (tools/trial/sfx.py): made here from the times of the segments, never under a verse.
     effects = None
@@ -466,7 +526,7 @@ def main() -> None:
                 return made["start"] + said[int(at.split()[1])]["start"]
             return made["start"] + at
         events = [(when(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
-        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause") and not s.get("card")]
+        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
         effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=args.trial)
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})
     data = {"trial": args.trial, "voice": args.voice, "voice_name": spec["voices"][args.voice], "handle": spec["handle"],
@@ -489,6 +549,8 @@ def main() -> None:
         print("not validated by the owner yet: " + "; ".join(sources.proposed))
     for s in segments:
         what = " | ".join(f"{ph['text']}@{ph['start']}" for l in s.get("lines", []) for ph in l["phrases"]) or s.get("reference")
+        if s["kind"] == "opening":
+            what = f"«{s['word']}» ({s['reference']}) {s['question']['ar']}"
         print(f"{s['start']:6.2f}  {'(silent)' if s.get('silent') else s['kind']:9s} {s['seconds']:5.2f} s  {s['scene']:6s} {what}")
     if bed:
         print(f"ambience: {spec['ambience']['title']} at {spec['ambience'].get('level', -36)} LUFS, silent under "

@@ -760,3 +760,28 @@ def test_a_drawn_thumbnail_and_the_chosen_one_are_checked(copy):
     for message in ("« a-scene-nobody-drew » is not drawn in video/src/trial/ThumbArt.tsx", "thumbnail.use: « missing » is not one of"):
         assert message in done.stdout, done.stdout[-2500:]
     assert "thumbnail.options[1]" not in done.stdout
+
+
+def test_the_word_of_an_opening_comes_from_a_verse_the_short_recites(copy):
+    """The word's screen (`opening`, owner's trial of 2026-11-29): the word is taken from the registry by id and place,
+    and its verse is recited in the short, where the question gets its answer."""
+    spec = copy.load("content/trial/kanud.yaml")
+    assert spec["opening"]["word"] == "quran.100.6"
+    clean = copy.rules("--film", "kalima")
+    assert clean.returncode == 0 and "error content" not in clean.stdout, clean.stdout[-2000:]
+
+    spec["opening"]["word"] = "quran.999.1"
+    copy.dump("content/trial/kanud.yaml", spec)
+    refused(copy.rules("--film", "kalima"), "verse quran.999.1 is not in the registry")
+
+    spec["opening"]["word"] = "quran.23.14"           # in the registry, but womb recites it, not kanud
+    copy.dump("content/trial/kanud.yaml", spec)
+    refused(copy.rules("--film", "kalima"), "the short does not recite 23:14")
+
+    spec["opening"] = {"word": "quran.100.6", "index": 9, "voice": 1}
+    copy.dump("content/trial/kanud.yaml", spec)
+    refused(copy.rules("--film", "kalima"), "`index: 9` is none of them")
+
+    spec["opening"] = {"word": "quran.100.6", "index": -1, "voice": 4}
+    copy.dump("content/trial/kanud.yaml", spec)
+    refused(copy.rules("--film", "kalima"), "`voice: 4` is not a line")
