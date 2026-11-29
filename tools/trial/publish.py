@@ -333,7 +333,8 @@ def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, stat
         caption = "\n\n".join([heading, description, tags])
         if len(caption) > conf["platforms"]["instagram_tiktok"]["max_caption"]:
             sys.exit(f"error: {name}: the TikTok caption is {len(caption)} characters")
-        out += [f"## Vidéo {n} · {sp['title']['en']}", "",
+        # « ## Short N · English · French »: the heading quran-reels reads (themepub/texts.py, the TikTok channel's drafts).
+        out += [f"## Short {n} · {sp['title']['en']} · {sp['title']['fr']}", "",
                 # A video not voiced yet has no file: its names are written without backticks, so that page-files (which
                 # copies every backticked name of this line) does not look for it.
                 (f"`{name}-tiktok.mp4`, signée `{handle}` · {stamp(data['seconds'])} · 9:16 · TikTok · couverture : `{name}-cover.jpg`"
