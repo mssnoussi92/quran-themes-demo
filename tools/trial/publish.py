@@ -593,6 +593,9 @@ def main() -> None:
         casts = [c for c in casts if c in (spec.get("casts") or casts)]
         if film.get("published_cast") in casts:
             casts = [film["published_cast"]] + [c for c in casts if c != film["published_cast"]]
+        # Every platform of the series on the line quran-reels reads (« بس ربنا قال », 2026-11-30: Facebook, Instagram and
+        # YouTube without TikTok; the line said « Facebook et Instagram » and YouTube was never published).
+        line_platforms = ", ".join([*social_names, "YouTube Shorts"]) if "youtube" in platforms else socials
         files_line = (
             " ; ".join(f"`{name}-{c}{bed}.mp4` (TikTok : `{name}-{c}-tiktok{bed}.mp4`, couverture : `{name}-{c}-cover.jpg`)" for c in casts)
             + f", signées `{conf['handles']['tiktok']}` sur TikTok · {stamp(data['seconds'])} · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts"
@@ -600,7 +603,7 @@ def main() -> None:
             f"`{name}{bed}.mp4` (TikTok : `{name}-tiktok{bed}.mp4`, signée `{conf['handles']['tiktok']}`) · {stamp(data['seconds'])} · 9:16 · "
             f"Facebook, Instagram, TikTok, YouTube Shorts · couverture : `{cover}`"
             if "tiktok" in platforms else
-            f"`{name}{bed}.mp4`, signée `{handle}` · {stamp(data['seconds'])} · 9:16 · {socials} · couverture : `{cover}`")
+            f"`{name}{bed}.mp4`, signée `{handle}` · {stamp(data['seconds'])} · 9:16 · {line_platforms} · couverture : `{cover}`")
         # The short version for Facebook and Instagram (`cut` of the file, prepare.py --cut), named once the owner has
         # validated it, never before: page-files makes public what this line names, and quran-reels publishes it.
         # After the first name, so that a reader taking the first .mp4 of the line keeps the full short.
