@@ -32,6 +32,7 @@ import { SAHIB_LAYOUTS, SAHIB_OVERLAYS, SAHIB_PICTURES } from "./Sahib";
 import { DHIKR_LAYOUTS, DHIKR_PICTURES } from "./Dhikr";
 import { QUIZ_LAYOUTS, QUIZ_OVERLAYS, QUIZ_PICTURES } from "./Quiz";
 import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
+import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 
 loadFonts();
 
@@ -495,7 +496,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -617,6 +618,9 @@ export type Layout = {
    * `top`: the top of the Arabic; `size`: its largest size (smaller to stay on two rows); `sub`: the top of the English.
    * The call to follow, the last line of the short, keeps its large place: it is a card, not a subtitle. */
   caption?: { top: number; size: number; sub: number; credit?: number };
+  /** The narration in a speech bubble (« بس ربنا قال », 2026-11-30, the owner's reference: a stickman reel): `fill` the
+   * bubble, `ink` its text, `point` the colour of a line's last phrase; the English is inside, under the Arabic. */
+  bubble?: { fill: string; ink: string; point: string };
 };
 export const PORTRAIT: Layout = {
   width: W, left: 70, right: 70, top: 340, size: 104, height: 450, verseTop: 316, verseSize: 66, verseComfortable: 150,
@@ -633,7 +637,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -712,6 +716,44 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
         </div>
         {seg.refs ? (
           <div style={{ position: "absolute", top: caption.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+            {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
+            <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
+          </div>
+        ) : null}
+      </>
+    );
+  }
+  if (layout.bubble) {
+    // A speech bubble: the phrases inside as the voice says them, the English under them, smaller; the call to follow
+    // keeps the page's name under the bubble.
+    const b = layout.bubble;
+    const pop = opening ? 1 : spring({ frame: Math.round((local - lineStart + 0.3) * fps), fps, config: { damping: 13 }, durationInFrames: 12 });
+    return (
+      <>
+        <div style={{ position: "absolute", top: layout.top, left: layout.left - 60, right: layout.right - 60, display: "flex", flexDirection: "column", alignItems: "center", opacity: show }}>
+          <div style={{ position: "relative", padding: "40px 56px 38px", background: b.fill, borderRadius: "90px 110px 96px 120px / 120px 90px 120px 96px", boxShadow: "0 14px 40px rgba(40,20,30,.32)", transform: `scale(${0.85 + 0.15 * pop})`, textAlign: "center" }}>
+            <div dir={said.dir} lang={said.lang} style={{ fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: size, lineHeight: 1.45, color: b.ink }}>
+              {line.phrases.map((phrase, i) => {
+                const first = opening && i === 0;
+                const k = first ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
+                const point = line.phrases.length > 1 && i === line.phrases.length - 1;
+                return <div key={i} style={{ opacity: k, color: point ? b.point : b.ink, textWrap: "balance" }}>{whole(phrase.text)}</div>;
+              })}
+            </div>
+            <div lang={latin ? "fr" : "en"} style={{ marginTop: 14, fontFamily: ENGLISH, fontStyle: "italic", fontSize: Math.min(36, subSize(line.en, layout)), lineHeight: 1.3, color: b.ink, opacity: 0.72, textWrap: "balance" }}>
+              <English text={line.en} />
+            </div>
+            <div style={{ position: "absolute", bottom: -34, left: "46%", width: 46, height: 46, borderRadius: "50%", background: b.fill }} />
+            <div style={{ position: "absolute", bottom: -72, left: "52%", width: 24, height: 24, borderRadius: "50%", background: b.fill }} />
+          </div>
+          {last && handle && index === seg.lines.length - 1 ? (
+            <div dir="ltr" style={{ marginTop: 96, padding: "10px 44px", borderRadius: 999, border: `3px solid ${GOLD}`, background: "rgba(4,7,20,.55)", fontFamily: FONT.latin, fontWeight: 600, fontSize: 46, lineHeight: 1.4, color: GOLD, opacity: interpolate(local, [lineStart + 0.2, lineStart + 0.6], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+              {handle}
+            </div>
+          ) : null}
+        </div>
+        {seg.refs ? (
+          <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "rgba(255,255,255,.8)", textShadow: SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
             {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
             <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
           </div>

@@ -1,0 +1,52 @@
+# Short 3 du « bonhomme d'Instagram » (docs/scripts/bonhomme.md) : script validé par le propriétaire le 2026-11-30
+# (question à choix : « Je valide le script 3 »). Les décors sont peints par FLUX (content/sets/bonhomme.yaml) et dessinés sous le bonhomme
+# par video/src/trial/Bonhomme.tsx ; le clip généré n'est que le fond sous eux. Textes de publication proposés, à valider.
+id: qalaq
+script_validated: { by: mssnoussi92, on: 2026-11-30 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 122-trial-qalaq
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "دماغك مش بتبطل تفكير؟", tag: "بس ربنا قال · 3", focus: 1000 }
+publish:
+  title: { en: "Your mind won't stop?", ar: "دماغك مش بتبطل تفكير؟" }
+  part: 3
+  hashtags: ["#ألا_بذكر_الله_تطمئن_القلوب", "#سورة_الرعد"]
+  description:
+    en: "3 a.m., and the thoughts won't stop: tomorrow, work, money, people. \"Unquestionably, by the remembrance of Allah hearts are assured\" (13:28): al-Muyassar explains that hearts find rest in remembering Allah."
+    ar: "الساعة 3 الفجر… والتفكير مش بيقف: بكرة، الشغل، الفلوس، الناس. «ألا بذكر الله تطمئن القلوب»: القلب بيهدى ويرتاح بذكر ربنا."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "دماغك مش بتبطل تفكير؟"
+        en: "Your mind won't stop?"
+  - narration: thoughts
+    scene: thoughts
+    lines:
+      - ar: "بكرة… الشغل… الفلوس… الناس…"
+        en: "Tomorrow… work… money… people…"
+  - narration: scroll
+    scene: scroll
+    lines:
+      - ar: "يقلّب في الموبايل… والقلق بيزيد."
+        en: "He scrolls… and the worry grows."
+  - narration: turn
+    scene: turn
+    lines:
+      - ar: "بس ربنا قال:"
+        en: "But Allah said:"
+  - verse: quran.13.28
+    scene: calm
+  - narration: meaning
+    scene: rest
+    sources: [tafsir.muyassar.13.28]
+    lines:
+      - ar: "يعني القلب بيهدى ويرتاح بذكر ربنا."
+        en: "The heart calms and finds rest in remembering Allah."
+  - narration: share
+    scene: sleep
+    lines:
+      - ar: "ابعتها لحد صاحي دلوقتي."
+        en: "Send it to someone who's awake right now."
