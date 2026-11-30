@@ -186,7 +186,7 @@ Tafsir Ibn Kathir
 
 ## Short 8 · Far from God… and living in comfort? · Loin de Dieu… et la vie facile ?
 
-tiktok-short-8-dank-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:54 (estimée) · 9:16 · TikTok
+`tiktok-short-8-dank-en-tiktok.mp4`, signée `@quran.words.daily` · 1:52 · 9:16 · TikTok · couverture : `tiktok-short-8-dank-en-cover.jpg`
 
 Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
@@ -214,7 +214,7 @@ Al-Tafsir al-Muyassar · Tafsir Ibn Kathir
 
 ## Short 9 · The one you sit with: musk… or sparks? · Celui avec qui tu t'assois : musc… ou étincelles ?
 
-tiktok-short-9-jalis-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:31 (estimée) · 9:16 · TikTok
+`tiktok-short-9-jalis-en-tiktok.mp4`, signée `@quran.words.daily` · 1:29 · 9:16 · TikTok · couverture : `tiktok-short-9-jalis-en-cover.jpg`
 
 Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
