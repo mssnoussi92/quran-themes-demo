@@ -274,7 +274,7 @@ const Car: React.FC<{ x: number; y: number; smoke: number; t: number }> = ({ x, 
 const Wallet: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x={-80} y={-50} width={160} height={100} rx={14} fill="#7a4b33" stroke={INK} strokeWidth={6} />
-    <g transform={`translate(${Math.sin(u * 5) * 40} ${-60 - u * 260})`} opacity={interpolate(u, [0, 0.2, 1.6, 2], [0, 1, 1, 0], CLAMP)}>
+    <g transform={`translate(${60 + u * 220} ${-40 - u * 120 + Math.sin(u * 9) * 20})`} opacity={interpolate(u, [0, 0.2, 1.6, 2], [0, 1, 1, 0], CLAMP)}>
       <ellipse cx={-22} cy={0} rx={26} ry={16 + Math.sin(u * 30) * 8} fill="#d9d3c4" stroke={INK} strokeWidth={4} />
       <ellipse cx={22} cy={0} rx={26} ry={16 + Math.sin(u * 30) * 8} fill="#d9d3c4" stroke={INK} strokeWidth={4} />
       <ellipse cx={0} cy={0} rx={7} ry={18} fill={INK} />
@@ -331,14 +331,14 @@ const DAQAT: Record<string, Scene> = {
   car: { set: "street-grey", draw: (u, t) => <><Car x={700} y={1600} smoke={1} t={t} /><Glass x={330 + u * 10} y={FEET} pose="push" face="tired" sweat={1} t={t} /></> },
   more: { set: "street-grey", draw: (u, t) => <><Cloud x={540} y={720} dark={1} part={0} /><Paper x={560} y={interpolate(u, [0.6, 1.2], [600, 880], CLAMP)} r={-12} label="فاتورة" /><Glass x={540} y={FEET} pose="slump" face="tired" t={t} /></> },
   turn: { set: "street-grey", draw: (u, t) => <><Cloud x={540} y={720} dark={1 - ease(u, 0.3, 1)} part={0} /><Glass x={540} y={FEET} pose="up" face="flat" t={t} look={-ease(u, 0.2, 0.8)} /></> },
-  ray: { set: "street-sun", draw: (u, t) => <><Cloud x={540} y={720} dark={0.3} part={ease(u, 0.5, 4)} /><Glow x={540} y={760} k={ease(u, 0.5, 3)} r={300} /><Glass x={540} y={1700} s={0.78} pose="up" face="hope" t={t} look={-0.8} /></> },
+  ray: { set: "street-sun", draw: (u, t) => <><Glow x={540} y={1260} k={ease(u, 0.5, 3)} r={300} /><Glass x={540} y={1700} s={0.78} pose="up" face="hope" t={t} look={-0.8} /></> },
   clear: { set: "street-sun", draw: (_u, t) => <Glass x={540} y={1700} s={0.78} pose="stand" face="calm" t={t} /> },
   sun: { set: "street-sun", draw: (_u, t) => <Glass x={540} y={FEET} pose="up" face="smile" t={t} look={-0.5} /> },
 };
 
 const QALAQ: Record<string, Scene> = {
   hook: { set: "bedroom-night", draw: (_u, t) => <><Clock x={820} y={1180} /><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} sweat={0.7} /></> },
-  thoughts: { set: "bedroom-night", draw: (u, t) => <><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} /><Thoughts x={300} y={1150} words={["بكرة", "الشغل", "الفلوس", "الناس"]} k={[0, 1, 2, 3].map((i) => spr(u - i * 0.75))} /></> },
+  thoughts: { set: "bedroom-night", draw: (u, t) => <><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} /><Thoughts x={520} y={1080} words={["بكرة", "الشغل", "الفلوس", "الناس"]} k={[0, 1, 2, 3].map((i) => spr(u - i * 0.75))} /></> },
   scroll: { set: "bedroom-night", draw: (_u, t) => <><Glass x={430} y={1420} pose="lie" phone={1} face="worried" t={t} look={-0.6} scarf={false} sweat={1} /></> },
   turn: { set: "bedroom-night", draw: (_u, t) => <Glass x={430} y={1420} pose="lie" face="flat" t={t} look={-0.2} scarf={false} /> },
   calm: { set: "bedroom-dawn", draw: (_u, t) => <Glass x={430} y={1420} pose="lie" face="calm" t={t} scarf={false} /> },
@@ -354,7 +354,7 @@ const SAAY: Record<string, Scene> = {
       <Glass x={330} y={FEET} s={0.85} pose="stand" face="sad" t={t} />
       <Glass x={640} y={FEET - 40} s={0.8} pose="stand" face="smile" tone="grey" scarf={false} t={t + 1} />
       <Glass x={860} y={FEET - 40} s={0.8} pose="stand" face="smile" tone="grey" scarf={false} t={t + 2} />
-      <Folders x={700} y={1180} n={3} />
+      <Folders x={680} y={1330} n={3} />
     </>
   ) },
   home: { set: "living-room", draw: (_u, t) => (
