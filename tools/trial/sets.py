@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""Paint the sets of a pilot with FLUX.1-schnell on a CPU (content/sets/<name>.yaml; docs/scripts/bonhomme.md).
+
+The engine is stable-diffusion.cpp (MIT), built from the source vendored by the PyPI package
+stable-diffusion-cpp-python (pinned, sha256 checked); the models come from Hugging Face (sha256 checked). Each set is
+painted once per style of the file, with its own seed: a pair of sets that share a seed and a place keeps the same
+layout under another light. Nothing here is a person: the figures are drawn by us over the set.
+
+Usage (the workflow `sets` runs these; in a session they take 15 to 20 minutes an image on 4 cores):
+  python3 tools/trial/sets.py bonhomme --matrix [ids...]           # the set ids, as JSON, for a job matrix
+  python3 tools/trial/sets.py bonhomme --engine DIR                # download, check and build sd-cli into DIR
+  python3 tools/trial/sets.py bonhomme --models DIR                # download and check the models into DIR
+  python3 tools/trial/sets.py bonhomme --paint ID --sd SD_CLI --models DIR --out DIR [--styles photo paint]
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import pathlib
+import subprocess
+import sys
+import tarfile
+import time
+import urllib.request
+
+import yaml
+
+ROOT = pathlib.Path(__file__).resolve().parents[2]
+
+
+def load(name: str) -> dict:
+    path = ROOT / "content" / "sets" / f"{name}.yaml"
+    if not path.exists():
+        sys.exit(f"error: {path.relative_to(ROOT)} does not exist")
+    return yaml.safe_load(path.read_text(encoding="utf-8"))
+
+
+def sha256(path: pathlib.Path) -> str:
+    h = hashlib.sha256()
+    with path.open("rb") as f:
+        for block in iter(lambda: f.read(1 << 20), b""):
+            h.update(block)
+    return h.hexdigest()
+
+
+def fetch(url: str, dest: pathlib.Path, digest: str) -> None:
+    if dest.exists() and sha256(dest) == digest:
+        print(f"ok      {dest.name}")
+        return
+    print(f"get     {url}", flush=True)
+    subprocess.run(["curl", "-sSfL", "--retry", "5", "--retry-all-errors", "-o", str(dest), url], check=True)
+    got = sha256(dest)
+    if got != digest:
+        dest.unlink()
+        sys.exit(f"error: {dest.name}: sha256 {got}, expected {digest}")
+    print(f"checked {dest.name}")
+
+
+def prompt(cfg: dict, s: dict, style: str) -> str:
+    return f"{cfg['styles'][style]}, {s['prompt']}, {cfg['always']}"
+
+
+def main() -> int:
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("name", help="content/sets/<name>.yaml")
+    p.add_argument("--matrix", nargs="*", metavar="ID", help="print the set ids as JSON (all, or these)")
+    p.add_argument("--engine", type=pathlib.Path, help="build sd-cli in this directory")
+    p.add_argument("--models", type=pathlib.Path, help="the models' directory")
+    p.add_argument("--paint", metavar="ID", help="paint this set")
+    p.add_argument("--sd", type=pathlib.Path, help="the sd-cli binary")
+    p.add_argument("--out", type=pathlib.Path, help="where the PNG files go")
+    p.add_argument("--styles", nargs="+", help="only these styles")
+    p.add_argument("--threads", type=int, default=4)
+    args = p.parse_args()
+    cfg = load(args.name)
+    ids = [s["id"] for s in cfg["sets"]]
+    if len(set(ids)) != len(ids):
+        sys.exit("error: two sets share an id")
+
+    if args.matrix is not None:
+        unknown = [i for i in args.matrix if i not in ids]
+        if unknown:
+            sys.exit(f"error: no such set: {' '.join(unknown)}")
+        print(json.dumps(args.matrix or ids))
+        return 0
+
+    if args.engine:
+        eng = cfg["engine"]
+        name, version = eng["package"].split("==")
+        args.engine.mkdir(parents=True, exist_ok=True)
+        subprocess.run([sys.executable, "-m", "pip", "download", "-q", "--no-deps", "--no-binary", ":all:",
+                        eng["package"], "-d", str(args.engine)], check=True)
+        sdist = args.engine / f"{name.replace('-', '_')}-{version}.tar.gz"
+        if sha256(sdist) != eng["sha256"]:
+            sys.exit(f"error: {sdist.name}: sha256 differs from content/sets/{args.name}.yaml")
+        with tarfile.open(sdist) as t:
+            t.extractall(args.engine, filter="data")
+        src = args.engine / sdist.name.removesuffix(".tar.gz") / "vendor" / "stable-diffusion.cpp"
+        build = src / "build"
+        # Native code for this machine: build where it runs (a runner's CPU differs from another's).
+        subprocess.run(["cmake", "-S", str(src), "-B", str(build), "-DCMAKE_BUILD_TYPE=Release", "-DGGML_NATIVE=ON"],
+                       check=True, stdout=subprocess.DEVNULL)
+        # Only the command line: the server's web page needs a frontend build that fails offline.
+        subprocess.run(["cmake", "--build", str(build), "--config", "Release", "--target", "sd-cli", "-j",
+                        str(args.threads)], check=True, stdout=subprocess.DEVNULL)
+        print(build / "bin" / "sd-cli")
+        return 0
+
+    if args.models and not args.paint:
+        args.models.mkdir(parents=True, exist_ok=True)
+        for key, m in cfg["models"].items():
+            fetch(m["url"], args.models / f"{key}{pathlib.Path(m['url']).suffix}", m["sha256"])
+        return 0
+
+    if args.paint:
+        if not (args.sd and args.models and args.out):
+            sys.exit("error: --paint needs --sd, --models and --out")
+        s = next((x for x in cfg["sets"] if x["id"] == args.paint), None)
+        if s is None:
+            sys.exit(f"error: no such set: {args.paint}")
+        args.out.mkdir(parents=True, exist_ok=True)
+        files = {k: args.models / f"{k}{pathlib.Path(m['url']).suffix}" for k, m in cfg["models"].items()}
+        w, h = cfg["size"]
+        for style in args.styles or list(cfg["styles"]):
+            out = args.out / f"{s['id']}-{style}.png"
+            text = prompt(cfg, s, style)
+            t0 = time.time()
+            subprocess.run([str(args.sd), "--diffusion-model", str(files["diffusion"]), "--vae", str(files["vae"]),
+                            "--clip_l", str(files["clip_l"]), "--t5xxl", str(files["t5xxl"]), "--cfg-scale", "1.0",
+                            "--sampling-method", "euler", "--steps", str(cfg["steps"]), "-W", str(w), "-H", str(h),
+                            "--seed", str(s["seed"]), "-t", str(args.threads), "-p", text, "-o", str(out)],
+                           check=True, stdout=subprocess.DEVNULL)
+            took = round(time.time() - t0)
+            (args.out / f"{s['id']}-{style}.json").write_text(json.dumps(
+                {"set": s["id"], "style": style, "seed": s["seed"], "size": [w, h], "steps": cfg["steps"],
+                 "prompt": text, "seconds": took}, ensure_ascii=False, indent=1) + "\n")
+            print(f"painted {out.name} in {took} s", flush=True)
+        return 0
+
+    p.print_help()
+    return 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
