@@ -1078,3 +1078,14 @@ neuf), de 61 à 75 s. Le plan : `docs/tiktok.md`.
   19:23-24, ce que la règle `rests_on` refuse : son erreur, corrigée) ; un palmier à contre-jour sous la lune, le ruisseau
   et les dattes quand 19:26 est récité, l'aube ; brouillon d'environ 81 s, sa voix un autre jour. Textes TikTok proposés
   (`docs/retention/publication-tiktok.md`) ; le test « l'arabe d'abord » ne lit plus les textes de la chaîne en anglais.
+- **Une semaine pleine, quatre styles de plus (2026-11-29 et 30)** : sa demande (« add two other episodes to complete a 7
+  days schedule… use others styles ») ; ses choix : les quatre styles, du samedi 5 au mardi 8 décembre. Le quiz « Who said
+  it? » (`qalaha-en`), « Did you notice? » (`rizq-en`, 6:151 récité entier : 1:49), « Hard question » (`dank-en`, avec les
+  scènes jouées de l'audit), les deux amis (`jalis-en` : les six moments sans un mot, le sens de Bukhari 5534 dit par le
+  narrateur au discours indirect). Scripts validés le 2026-11-29 (`docs/scripts/tiktok-styles.md`), voix sur deux jours
+  (quota : deux le 29, deux le 30), vidéos validées par lui (« I validate both », deux fois), au calendrier du 5 au 8
+  décembre, fichiers publics (`page-tiktok`, PR #103 et #104). Trois défauts trouvés sur les planches et corrigés : le
+  français d'un verset suivait l'anglais par le numéro des morceaux et dérivait (6:151) ; il suit maintenant la part du
+  verset, sans jamais passer devant. Les panneaux anglais du face-à-face couvraient le sous-titre ; ils sont resserrés.
+  L'écran de fin de deux mises en page montait sur le nom de la page (`Layout.finale`). Plus longues que le pilote (1:20 à
+  1:52) : les versets entiers ; la rétention dira s'il faut des sujets aux versets plus courts.
