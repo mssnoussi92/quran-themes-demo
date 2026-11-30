@@ -4,7 +4,7 @@ Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende
 
 ## Short 1 · Felt the chance slipped away? · حسّيت إن الفرصة راحت منك؟
 
-`bonhomme-short-1-fursa.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook et Instagram · couverture : `bonhomme-short-1-fursa-cover.jpg`
+`bonhomme-short-1-fursa.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-1-fursa-cover.jpg`
 
 **Facebook · Titre**
 
@@ -88,7 +88,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 2 · Everything hit you at once? · كل حاجة جت فوق دماغك مرة واحدة؟
 
-`bonhomme-short-2-daqat.mp4`, signée `@quran_words_daily` · 0:32 · 9:16 · Facebook et Instagram · couverture : `bonhomme-short-2-daqat-cover.jpg`
+`bonhomme-short-2-daqat.mp4`, signée `@quran_words_daily` · 0:32 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-2-daqat-cover.jpg`
 
 **Facebook · Titre**
 
@@ -172,7 +172,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 3 · Your mind won't stop? · دماغك مش بتبطل تفكير؟
 
-`bonhomme-short-3-qalaq.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook et Instagram · couverture : `bonhomme-short-3-qalaq-cover.jpg`
+`bonhomme-short-3-qalaq.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-3-qalaq-cover.jpg`
 
 **Facebook · Titre**
 
@@ -256,7 +256,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 4 · Worked hard and nobody sees it? · تعبت ومحدش شايف تعبك؟
 
-`bonhomme-short-4-saay.mp4`, signée `@quran_words_daily` · 0:33 · 9:16 · Facebook et Instagram · couverture : `bonhomme-short-4-saay-cover.jpg`
+`bonhomme-short-4-saay.mp4`, signée `@quran_words_daily` · 0:33 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-4-saay-cover.jpg`
 
 **Facebook · Titre**
 
