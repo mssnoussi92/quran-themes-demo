@@ -61,7 +61,9 @@ jobs:
         env:
           NAME: ${{ inputs.name }}
         run: |
-          sd=$(uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --engine /mnt/sets/engine | tail -1)
+          uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --engine /mnt/sets/engine | tee /tmp/engine.txt
+          sd=$(tail -1 /tmp/engine.txt)
+          test -x "$sd" || { echo "::error::no sd-cli built"; exit 1; }
           echo "SD=$sd" >> "$GITHUB_ENV"
 
       - name: Models (Hugging Face, sha256 checked)

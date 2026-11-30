@@ -1089,3 +1089,27 @@ neuf), de 61 à 75 s. Le plan : `docs/tiktok.md`.
   verset, sans jamais passer devant. Les panneaux anglais du face-à-face couvraient le sous-titre ; ils sont resserrés.
   L'écran de fin de deux mises en page montait sur le nom de la page (`Layout.finale`). Plus longues que le pilote (1:20 à
   1:52) : les versets entiers ; la rétention dira s'il faut des sujets aux versets plus courts.
+
+## « بس ربنا قال », le bonhomme d'Instagram (2026-11-30)
+
+Sa demande : explorer le style d'un reel arabe qu'il a envoyé (un bonhomme à tête de verre devant un décor peint, une
+bulle), pour les vidéos thématiques d'Instagram, en reprenant ce qui a fait marcher la bande-annonce (1 304 vues à 48 h
+contre 110 à 157, 10 partages, 36 abonnés Instagram en un jour). Ses choix, par questions à choix : le verset reste récité
+par Tawfiq (la session a refusé qu'une voix de synthèse le dise) ; le sens d'un hadith peut être dit par le narrateur
+(l'exception TikTok étendue) ; on laisse tomber le déroulé des huit temps ; les décors peints par **FLUX.1-schnell**
+(open source, gratuit) ; la voix D ; quatre situations (57:23, 94:5-6, 13:28, 53:39-40).
+
+- **Le short 4 changé par la session** : as-Sa'di et al-Muyassar lisent 53:40 comme l'effort « vu dans l'au-delà », pas
+  une réussite ici-bas ; « تعبت ومفيش نتيجة » est devenu « تعبت ومحدش شايف » (validé par lui).
+- **La voix a dit un verset** : dans la prise de `saay`, Gemini a récité 53:39 après « بس ربنا قال: », hors du texte.
+  Coupé de la prise ; `tools/audio/align.py` signale désormais toute parole hors du texte (test, skill `narration-takes`).
+- **53:40 chez Tawfiq** : il enchaîne avec 53:41 sans s'arrêter ; coupé dans le creux avant « ثم ».
+- **Les décors** : `content/sets/bonhomme.yaml`, `tools/trial/sets.py`, workflow `sets` (stable-diffusion.cpp sur le CPU du
+  runner, une tâche par décor, 22 à 28 min par image, release `bonhomme-sets-candidate`). Proche de la photo même avec
+  « Pixar style » ; une demande « peinte » donne le style de la référence : **B, peint, pour tous** (son choix).
+- **Le dessin** : `video/src/trial/Bonhomme.tsx` (le bonhomme de face, ses visages et ses poses, un lit, un bureau, une
+  voiture, la notification) ; `bubble` dans un layout de `Trial.tsx` (la narration dans une bulle crème, l'anglais dedans).
+- **La légende** dit la voix et les décors générés (`publish.lines` d'une série, `tools/trial/publish.py`).
+- **Tout validé par lui le même jour** : scripts, vidéos, décors, nom de la série, légendes courtes. Rien n'est au
+  calendrier : sa décision.
+

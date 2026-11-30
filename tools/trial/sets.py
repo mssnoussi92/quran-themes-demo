@@ -89,11 +89,14 @@ def main() -> int:
         eng = cfg["engine"]
         name, version = eng["package"].split("==")
         args.engine.mkdir(parents=True, exist_ok=True)
-        subprocess.run([sys.executable, "-m", "pip", "download", "-q", "--no-deps", "--no-binary", ":all:",
-                        eng["package"], "-d", str(args.engine)], check=True)
-        sdist = args.engine / f"{name.replace('-', '_')}-{version}.tar.gz"
-        if sha256(sdist) != eng["sha256"]:
-            sys.exit(f"error: {sdist.name}: sha256 differs from content/sets/{args.name}.yaml")
+        # The source archive straight from PyPI: `pip download --no-binary` builds its build dependencies from source
+        # too, and setuptools failed there on the runner (2026-11-30, « Cannot import packaging.licenses »).
+        with urllib.request.urlopen(f"https://pypi.org/pypi/{name}/{version}/json", timeout=60) as r:
+            files = [u for u in json.load(r)["urls"] if u["packagetype"] == "sdist"]
+        if len(files) != 1:
+            sys.exit(f"error: {eng['package']}: {len(files)} source archives on PyPI")
+        sdist = args.engine / files[0]["filename"]
+        fetch(files[0]["url"], sdist, eng["sha256"])
         with tarfile.open(sdist) as t:
             t.extractall(args.engine, filter="data")
         src = args.engine / sdist.name.removesuffix(".tar.gz") / "vendor" / "stable-diffusion.cpp"

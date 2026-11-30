@@ -25,6 +25,12 @@ qui a compté, c'est la première seconde (une question, une voix arabe tout de 
 le script 4 changé »), tels qu'ils sont écrits ici, le short 4 dans sa version changée (l'effort que personne ne voit).
 Un mot changé en les écrivant dans `content/trial/` redevient à valider.
 
+**Vidéos, décors, nom et légendes validés par lui le 2026-11-30** (questions à choix : « B, peint, pour tous » pour les
+décors ; « Je valide les 4 vidéos » ; « بس ربنا قال » pour le nom ; « Je valide les 4 légendes »). Rendues dans la session
+(36,9 s, 32,3 s, 36,8 s, 33,8 s ; −16 LUFS), envoyées dans la conversation ; dans le short 3, la bulle « الناس » qui
+mordait sur le visage a été déplacée après sa validation, comme annoncé, sans rien changer d'autre. Les sources de 53:39-40
+(les versets, al-Muyassar) restent proposées.
+
 ## Le format
 
 Environ 30 s. Une image se comprend sans le son. Le texte à l'écran est une bulle : la phrase que dit le narrateur, une à

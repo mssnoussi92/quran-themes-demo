@@ -85,6 +85,11 @@ dimanche soir à 18 h, jour libre ici, la série des reels (à 19 h 30 jusqu'au 
 
 ## Le calendrier
 
+**« بس ربنا قال », le bonhomme d'Instagram, les dimanches 6, 13, 20 et 27 décembre** (choix du propriétaire, 2026-11-30 :
+« les dimanches, et ajoute aussi YouTube Shorts ») : le jour libre de la grille, à 13 h comme les autres jours, sur
+Facebook, Instagram et YouTube (pas TikTok, une chaîne à part). Chaque short se mesure seul contre la médiane des vidéos
+thématiques (110 à 157 vues à 48 h sur Instagram, 0 ou 1 partage) et contre la bande-annonce (1 304 vues, 10 partages).
+
 **Le quiz « معاك 5 ثواني » sur Instagram, les lundis d'un film** (choix du propriétaire, 2026-11-17 : « à partir du lundi
 prochain, sur Instagram seulement, puisque c'est le jour du film et qu'on ne publie plus de films sur Instagram » ;
 publié par quran-reels, qui sort chaque ligne d'un même jour sur ses propres plateformes) : une ligne de plus sous le
@@ -117,6 +122,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | jeu. 3 déc. | Les gens de la caverne, short 3 : le réveil | les quatre | release `kahf-candidate` | « Short 3 » |
 | ven. 4 déc. | « آية وحكايتها » 3 : l'espoir | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 3 » |
 | sam. 5 déc. | « سنريهم آياتنا » 3 : le ciel | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 3 » |
+| dim. 6 déc. | « بس ربنا قال » 1 : حسّيت إن الفرصة راحت منك؟ (57:23) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 1 » |
 | lun. 7 déc. | « مخيّر ولا مسيّر؟ » : le film | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `qadar-film-9x16-tiktok.mp4`) | releases `qadar-candidate`, `qadar-9x16-candidate` | `publication-qadar.md` : « Le film » ; `publication-qadar-9x16.md` |
 | lun. 7 déc. | « معاك 5 ثواني » 3 : مين قال الجملة دي في القرآن؟ (5:28, 59:16) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 3 » |
 | mar. 8 déc. | « مخيّر ولا مسيّر؟ », short 1 : «كله مكتوب… أتعب ليه؟» | les quatre | release `qadar-candidate` | `publication-qadar.md` : « Short 1 » |
@@ -124,18 +130,21 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | jeu. 10 déc. | « مخيّر ولا مسيّر؟ », short 3 : كلمة من حرفين («لو») | les quatre | release `qadar-candidate` | « Short 3 » |
 | ven. 11 déc. | « آية وحكايتها » 4 : 24:22, le pardon à un proche | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 4 » |
 | sam. 12 déc. | « سنريهم آياتنا » 4 : l'embryon | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 4 » |
+| dim. 13 déc. | « بس ربنا قال » 2 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 2 » |
 | lun. 14 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
 | mar. 15 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
 | mer. 16 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
 | jeu. 17 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |
 | ven. 18 déc. | « لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
 | sam. 19 déc. | « سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`) | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
+| dim. 20 déc. | « بس ربنا قال » 3 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 3 » |
 | lun. 21 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
 | mar. 22 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
 | mer. 23 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
 | jeu. 24 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |
 | ven. 25 déc. | « لاحظت الفرق؟ » 2 : l'adab (18:79 et 18:82) | les quatre | release `farq-candidate` | « Short 2 » |
 | sam. 26 déc. | « كلمة من القرآن » 1 : الكنود (100:1-8) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
+| dim. 27 déc. | « بس ربنا قال » 4 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 4 » |
 | lun. 28 déc. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
 | mar. 29 déc. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
 | mer. 30 déc. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |

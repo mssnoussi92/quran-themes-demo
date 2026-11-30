@@ -387,6 +387,9 @@ def main() -> None:
 
         sources = FromRegistry()
     pub = film["publish"]
+    # A series whose pictures are generated too (« بس ربنا قال », painted sets, 2026-11-30) declares it in the same line:
+    # its own `publish.lines` replace the page's (`ai_voice`, `ai_voice_facebook`).
+    conf["lines"] = {**conf["lines"], **(pub.get("lines") or {})}
     narration = pub["narration"][args.voice]
     series_only = "chapters" not in film          # a series: shorts that stand alone, no film
     # A series for another page (`handle` of its file: the test page on Meta, `ma3ak`, 2026-11-18) is signed with that

@@ -1,0 +1,19 @@
+# Le bonhomme d'Instagram (docs/scripts/bonhomme.md) : un sentiment de tous les jours joué par un bonhomme à tête de verre
+# devant un décor peint (FLUX, content/sets/bonhomme.yaml), « بس ربنا قال: », le verset récité, son sens en une phrase.
+# Demande du propriétaire du 2026-11-30 ; scripts validés par lui le même jour. Le nom de la série est proposé par la
+# session (la phrase qui tourne chaque short), choisi par lui le même jour (« بس ربنا قال », question à choix).
+id: bonhomme
+files: bonhomme                  # début du nom des vidéos : bonhomme-short-<n>-<id>.mp4
+title: { ar: "بس ربنا قال", en: "But Allah Said" }
+shorts: [fursa, daqat, qalaq, saay]
+validated: { by: mssnoussi92, on: 2026-11-30, what: [title, publish] }      # le nom de la série et les 4 légendes courtes
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]  # Instagram d'abord (sa demande), Facebook avec, YouTube Shorts aussi (son choix, 2026-11-30) ; pas TikTok (une chaîne à part)
+publish:
+  out: docs/retention/publication-bonhomme.md
+  series: { en: "But Allah Said", ar: "بس ربنا قال" }
+  hashtags: ["#بس_ربنا_قال", "#آية_لقلبك"]
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+  lines:                         # the AI line of the short captions: the backgrounds are generated too (tools/trial/publish.py)
+    ai_voice: "🎙️ صوت وخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice and backgrounds"
+    ai_voice_facebook: "🎙️ صوت وخلفيات بالذكاء الاصطناعي · AI voice and backgrounds"

@@ -1,0 +1,62 @@
+# Short 1 du « bonhomme d'Instagram » (docs/scripts/bonhomme.md) : script validé par le propriétaire le 2026-11-30
+# (question à choix : « Je valide le script 1 »). Les décors sont peints par FLUX (content/sets/bonhomme.yaml) et dessinés sous le bonhomme
+# par video/src/trial/Bonhomme.tsx ; le clip généré n'est que le fond sous eux. Vidéo, légende courte et nom de la série validés par lui le même jour.
+id: fursa
+script_validated: { by: mssnoussi92, on: 2026-11-30 }
+validated: { by: mssnoussi92, on: 2026-11-30, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-11-30 : « Je valide les 4 vidéos », « … les 4 légendes », « … les 4 textes YouTube », « … les 4 couvertures »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 120-trial-fursa
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "حسّيت إن الفرصة راحت منك؟", tag: "بس ربنا قال · 1", focus: 1000 }
+publish:
+  title: { en: "Felt the chance slipped away?", ar: "حسّيت إن الفرصة راحت منك؟" }
+  part: 1
+  hashtags: ["#لكيلا_تأسوا_على_ما_فاتكم", "#سورة_الحديد"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-11-30 (« Je valide les 4 légendes »)
+    ar: "اللي فاتك كان مكتوب… ومكانش في إيدك تمنعه."
+    en: "What escaped you was written… it was never in your hands to stop."
+    validated: 2026-11-30
+  description:      # YouTube ; sans texte de verset tapé à la main (la sourate et la référence seulement)
+    en: "Two weeks waiting for an answer, and in the end: we're sorry. In Surah Al-Hadid (57:23), as-Sa'di explains that what escaped you was written, and was never in your hands to stop."
+    ar: "استنى الرد أسبوعين… وفي الآخر: نعتذر. وربنا قال في سورة الحديد (57:23): اللي فاتك كان مكتوب… ومكانش في إيدك تمنعه."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "حسّيت إن الفرصة راحت منك؟"
+        en: "Felt the chance slipped away?"
+  - narration: wait
+    scene: wait
+    lines:
+      - ar: "استنى الرد أسبوعين…"
+        en: "Two weeks waiting for an answer…"
+  - narration: sorry
+    scene: sorry
+    lines:
+      - ar: "وفي الآخر: نعتذر."
+        en: "And in the end: we're sorry."
+  - narration: steps
+    scene: steps
+    lines:
+      - ar: "وفضل يقول: دي كانت فرصة عمري…"
+        en: "He kept saying: it was the chance of my life…"
+  - narration: turn
+    scene: turn
+    lines:
+      - ar: "بس ربنا قال:"
+        en: "But Allah said:"
+  - verse: quran.57.23
+    scene: dawn
+  - narration: meaning
+    scene: rise
+    sources: [tafsir.saadi.57.23]
+    lines:
+      - ar: "يعني اللي فاتك كان مكتوب… ومكانش في إيدك تمنعه. فما تاكلش في نفسك عليه."
+        en: "What escaped you was written… it was never in your hands to stop. So don't eat yourself up over it."
+  - narration: share
+    scene: walk
+    lines:
+      - ar: "ابعتها لحد فاتته فرصة."
+        en: "Send it to someone who missed a chance."
