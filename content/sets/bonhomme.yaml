@@ -1,0 +1,43 @@
+# The painted sets of the Instagram stickman pilot (docs/scripts/bonhomme.md; the owner's choices of 2026-11-30: « FLUX
+# open source », « 2 versions par décor, tu choisis »). Painted by FLUX.1-schnell (Apache 2.0) on a CPU with
+# stable-diffusion.cpp (MIT), by tools/trial/sets.py, in the workflow `sets` (one job per set, both styles), into the
+# pre-release bonhomme-sets-candidate. The stickman and every other figure are drawn by us over the set: a set holds no
+# person, no animal, no car (the car of `daqat` is drawn), no text.
+#
+# Measured in the session on 2026-11-30 (4 cores, 576x1024, 4 steps): 20 then 16 minutes an image. The same seed with
+# the same place gives the same layout under another light (office-dusk / office-dawn): a pair shares its seed.
+
+engine:
+  # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+
+models:                       # Hugging Face files; sha256 = the file's LFS id (x-linked-etag), checked after download
+  diffusion: { url: "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf", sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973 }
+  t5xxl: { url: "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf", sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4 }
+  clip_l: { url: "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors", sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd }
+  vae: { url: "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors", sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38 }
+
+size: [576, 1024]             # width, height: scaled to 1080x1920 under the figures
+steps: 4
+
+# The two looks the owner compares: `photo` is what the first two images gave (close to a photograph even when asked
+# for an animated film); `paint` asks for a painting.
+styles:
+  photo: "stylized 3D animated feature film background, cinematic lighting, warm soft light, gentle depth of field"
+  paint: "hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated film"
+
+# Said after every set: the figures are ours, and the lower half stays free for them.
+always: "vertical composition, empty floor in the lower half of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos"
+
+sets:
+  - { id: office-dusk, short: fursa, seed: 11, prompt: "an empty quiet city sidewalk in front of a modern office building entrance with wide stone steps, golden hour sunset, big fluffy pink and orange clouds, glowing street lamps" }
+  - { id: office-dawn, short: fursa, seed: 11, prompt: "an empty quiet city sidewalk in front of a modern office building entrance with wide stone steps, early morning dawn, pastel sky with soft fluffy clouds, gentle golden light" }
+  - { id: bedroom-night, short: [fursa, qalaq], seed: 21, prompt: "a cozy small bedroom at night, a bed with soft blankets on the right side, a window showing the city lights, blue moonlight on the floor, a dark bedside table" }
+  - { id: bedroom-dawn, short: qalaq, seed: 21, prompt: "a cozy small bedroom at dawn, a bed with soft blankets on the right side, a window with the first golden sunlight, warm light on the floor, a bedside table" }
+  - { id: street-grey, short: daqat, seed: 31, prompt: "a narrow old city street at dusk under a heavy grey cloudy sky, wet pavement with puddles, closed shop shutters, dim street lamps" }
+  - { id: street-sun, short: daqat, seed: 31, prompt: "a narrow old city street after the rain, the grey clouds parting, warm sunbeams breaking through, wet pavement shining, street lamps" }
+  - { id: desk-night, short: saay, seed: 41, prompt: "an empty open-plan office at night, one desk in the middle with a glowing desk lamp and a computer, stacks of folders, dark windows with city lights" }
+  - { id: desk-dawn, short: saay, seed: 41, prompt: "an empty open-plan office at dawn, one desk in the middle with a computer and stacks of folders, large windows with the first golden sunlight" }
+  - { id: meeting-room, short: saay, seed: 51, prompt: "an empty modern meeting room in daylight, a long wooden table with chairs, a blank whiteboard, large bright windows" }
+  - { id: living-room, short: saay, seed: 61, prompt: "a cozy family living room in the evening, a long sofa, a warm floor lamp, a television switched off, a patterned rug" }

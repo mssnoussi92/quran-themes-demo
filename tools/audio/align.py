@@ -152,11 +152,44 @@ def align(phrases: list[str], words: list[tuple[str, float, float]], quiet: list
     return out
 
 
-def phrases_in_take(take: Path, lines: list[str], louder: bool = True, lang: str = "ar") -> list[Phrase]:
+def unwritten(phrases: list[str], words: list[tuple[str, float, float]], least: int = 2) -> list[tuple[float, float, str]]:
+    """Runs of words the voice said that no line of the text holds: at least `least` words in a row, each with
+    under half of its letters found in the text. 2026-11-30, the take of `saay`: after « بس ربنا قال: » Gemini
+    went on and said 53:39 itself, which the text did not hold; every phrase was found, so nothing showed it.
+    The voice never says the Quran: such a run is cut out of the take, or the take is asked for again."""
+    import listen
+    letters = lambda text: "".join(listen.plain(text)).lower()
+    wanted = "".join(letters(ph) for ph in phrases)
+    heard, owner = "", []
+    for i, (word, _, _) in enumerate(words):
+        got = letters(word)
+        heard += got
+        owner += [i] * len(got)
+    found = [0] * len(words)
+    for _, b, n in difflib.SequenceMatcher(None, wanted, heard, autojunk=False).get_matching_blocks():
+        for k in range(b, b + n):
+            found[owner[k]] += 1
+    alien = [len(letters(w)) > 0 and found[i] < len(letters(w)) / 2 for i, (w, _, _) in enumerate(words)]
+    runs, i = [], 0
+    while i < len(words):
+        if not alien[i]:
+            i += 1
+            continue
+        j = i
+        while j + 1 < len(words) and alien[j + 1]:
+            j += 1
+        if j - i + 1 >= least:
+            runs.append((words[i][1], words[j][2], " ".join(w for w, _, _ in words[i:j + 1])))
+        i = j + 1
+    return runs
+
+
+def phrases_in_take(take: Path, lines: list[str], louder: bool = True, lang: str = "ar",
+                    words: list[tuple[str, float, float]] | None = None) -> list[Phrase]:
     """`louder` False: the rule before 2026-11-11 (a pause is a silence under the usual floor, or there is none; it
     may end after the phrase's first word, and serve two phrases), for a take whose videos the owner validated
     with it. `lang`: the language of the take (ar; en for the TikTok channel's English narration)."""
-    return align(phrases_of(lines), words_of(take, lang), silences(take), [silences(take, floor) for floor in LOUDER_FLOORS] if louder else None,
+    return align(phrases_of(lines), words if words is not None else words_of(take, lang), silences(take), [silences(take, floor) for floor in LOUDER_FLOORS] if louder else None,
                  before_its_word=louder)
 
 
@@ -176,10 +209,16 @@ def main() -> int:
     p.add_argument("text", type=Path)
     args = p.parse_args()
     lines = [l.strip() for l in args.text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-    weak = report(phrases_in_take(args.take, lines))
+    heard = words_of(args.take)
+    weak = report(phrases_in_take(args.take, lines, words=heard))
     if weak:
         print(f"{weak} phrase(s) mostly not heard (!!): listen, and put every line to redo in ONE correction request")
-    return 1 if weak else 0
+    extra = unwritten(phrases_of(lines), heard)
+    for a, b, said in extra:
+        print(f"!! {a:7.2f} to {b:.2f}  said, and in no line of the text: {said}")
+    if extra:
+        print("words said outside the text (!!): a verse said by the voice is cut out of the take, never used")
+    return 1 if weak or extra else 0
 
 
 if __name__ == "__main__":

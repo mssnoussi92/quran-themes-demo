@@ -1,0 +1,111 @@
+name: sets
+
+# The painted sets of a pilot (content/sets/<name>.yaml; first: the Instagram stickman, docs/scripts/bonhomme.md).
+# FLUX.1-schnell (Apache 2.0) on the runner's CPU with stable-diffusion.cpp (MIT, built here from the pinned PyPI
+# source of stable-diffusion-cpp-python): no key, no paid service (the owner's rule: free and open source first, his
+# choice of 2026-11-30). One job per set, every style of the file; about 15 to 30 minutes an image. The images go to
+# the pre-release <name>-sets-candidate, where the owner looks at them and chooses.
+on:
+  workflow_dispatch:
+    inputs:
+      name:
+        description: "content/sets/<name>.yaml"
+        default: "bonhomme"
+      sets:
+        description: "Set ids, space-separated (empty: every set of the file)"
+        default: ""
+      styles:
+        description: "Styles, space-separated (empty: every style of the file)"
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sets
+  cancel-in-progress: false
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      sets: ${{ steps.m.outputs.sets }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - id: m
+        env:
+          NAME: ${{ inputs.name }}
+          SETS: ${{ inputs.sets }}
+        # shellcheck disable=SC2086: the ids are words on purpose
+        run: echo "sets=$(uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --matrix $SETS)" >> "$GITHUB_OUTPUT"
+
+  paint:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 180
+    strategy:
+      fail-fast: false
+      matrix:
+        set: ${{ fromJSON(needs.plan.outputs.sets) }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+
+      # /mnt has the room for the models (about 10 GB); the root disk of a runner is tighter.
+      - name: Room for the models
+        run: sudo mkdir -p /mnt/sets && sudo chown "$USER" /mnt/sets
+
+      - name: Build stable-diffusion.cpp (sd-cli)
+        env:
+          NAME: ${{ inputs.name }}
+        run: |
+          sd=$(uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --engine /mnt/sets/engine | tail -1)
+          echo "SD=$sd" >> "$GITHUB_ENV"
+
+      - name: Models (Hugging Face, sha256 checked)
+        env:
+          NAME: ${{ inputs.name }}
+        run: uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --models /mnt/sets/models
+
+      - name: Paint
+        env:
+          NAME: ${{ inputs.name }}
+          SET: ${{ matrix.set }}
+          STYLES: ${{ inputs.styles }}
+        run: |
+          # shellcheck disable=SC2086: the styles are words on purpose
+          uv run -q --with pyyaml python3 tools/trial/sets.py "$NAME" --paint "$SET" --sd "$SD" \
+            --models /mnt/sets/models --out out ${STYLES:+--styles $STYLES}
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: set-${{ matrix.set }}
+          path: out/
+          retention-days: 7
+
+  publish:
+    needs: paint
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: set-*
+          path: out
+          merge-multiple: true
+      - name: Attach the sets to the pre-release
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          NAME: ${{ inputs.name }}
+        run: |
+          ls out
+          tag="${NAME}-sets-candidate"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --prerelease --title "Sets: $NAME (candidates)" \
+              --notes "Painted by FLUX.1-schnell (content/sets/$NAME.yaml, workflow sets). Candidates for the owner to choose."
+          fi
+          gh release upload "$tag" out/*.png out/*.json --clobber

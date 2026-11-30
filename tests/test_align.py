@@ -64,3 +64,19 @@ def test_a_word_belongs_to_the_phrase_that_has_most_of_its_letters():
     assert starts(phrases, words, quiet, new=True)[2:] == [25.03, 25.92]
     old = starts(phrases, words, quiet, new=False)[2:]
     assert old[0] == old[1]                                     # the validated films keep the rule they were made with
+
+
+def test_words_said_outside_the_text_are_found():
+    """2026-11-30, the take of `saay`: after « بس ربنا قال: » the voice said 53:39 itself (words and times as Whisper
+    heard them). Every phrase was found, so nothing showed it; the voice never says the Quran."""
+    phrases = ["ومحدش سأله.", "بس ربنا قال:", "يعني مفيش تعب بيضيع…"]
+    words = [("وما", 9.7, 10.3), ("حدش", 10.3, 10.6), ("سأله", 10.7, 11.0), ("بس", 12.0, 12.3), ("ربنا", 12.3, 12.68),
+             ("عال", 12.68, 13.0), ("وأن", 14.1, 14.32), ("ليس", 14.32, 14.72), ("للإنسان", 14.72, 15.4),
+             ("إلا", 15.4, 15.7), ("ما", 15.7, 15.92), ("سعى", 15.92, 16.32), ("يعني", 17.5, 17.8), ("مفيش", 17.8, 18.1),
+             ("تعب", 18.1, 18.4), ("يضيع", 18.4, 18.8)]
+    runs = align.unwritten(phrases, words)
+    assert len(runs) == 1
+    start, end, said = runs[0]
+    assert start <= 14.32 and end >= 15.92 and "للإنسان" in said
+    # Whisper's own spellings of words that are in the text are not an extra run
+    assert align.unwritten(phrases, [w for w in words if not 14.0 < w[1] < 16.5]) == []
