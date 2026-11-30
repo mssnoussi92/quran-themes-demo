@@ -13,7 +13,7 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-tiktok.md`, mot pour mot ; ses
   fichiers : la pré-release publique `page-tiktok` (workflow `page-files`, après sa validation de chaque vidéo).
 - **Un jour sans ligne n'envoie rien.** Une vidéo n'entre ici qu'une fois validée par lui (vidéo et texte), et rendue
-  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre. Le quiz et « Did you notice? » (« Short 6 » et « 7 ») validés par lui le 2026-11-29 (« I validate both »), les 5 et 6 décembre ; « Hard question » et les deux amis, les 7 et 8, une fois leur voix faite et validés.
+  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre. Le quiz et « Did you notice? » (« Short 6 » et « 7 ») validés par lui le 2026-11-29 (« I validate both »), les 5 et 6 décembre ; « Hard question » et les deux amis (« Short 8 » et « 9 ») validés par lui le 2026-11-30 (« I validate both »), les 7 et 8 décembre.
 
 ## Le calendrier
 
@@ -26,3 +26,5 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 | ven. 4 déc. | « The heart » : « "The heart" in the Quran: how many times? » (« خريطة كلمة » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 5 » |
 | sam. 5 déc. | Le quiz « Who said it? » : « Who said this in the Quran? » (« معاك 5 ثواني » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 6 » |
 | dim. 6 déc. | « Did you notice? » : « Two words swapped places… why? » (« لاحظت الفرق؟ » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 7 » |
+| lun. 7 déc. | « Hard question » : « Far from God… and living in comfort? » (« سؤال صعب » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 8 » |
+| mar. 8 déc. | Les deux amis : « The one you sit with: musk… or sparks? » (« الصاحب ساحب » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 9 » |
