@@ -599,6 +599,9 @@ export type Layout = {
   width: number; left: number; right: number;
   /** A narration line: its top, its largest size, the most height it may take. */
   top: number; size: number; height: number;
+  /** An English version's last screen (the line, its French, the page's name, the credits), where it starts when it is
+   * taller than the line's space: centred there, it went up over the page's name (« سؤال صعب », the stick figures). */
+  finale?: number;
   /** A verse: the top of its reference, its largest size, the length it is comfortable at that size. */
   verseTop: number; verseSize: number; verseComfortable: number;
   /** From the top of the reference to the top of the verse (50 when not said). Amiri Quran draws a pause sign
@@ -823,7 +826,12 @@ export const PhraseText: React.FC<{ seg: Narration; t: number; last: boolean; ha
   return caption ? (
     <div style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center" }}>{block}</div>
   ) : (
-    <div style={{ position: "absolute", top: layout.top, height: layout.height, left: layout.left, right: layout.right, display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center" }}>{block}</div>
+    // The last screen of a layout with `finale` starts there and runs down over the picture (Layout.finale).
+    finale && layout.finale !== undefined ? (
+      <div style={{ position: "absolute", top: layout.finale, left: layout.left, right: layout.right, textAlign: "center" }}>{block}</div>
+    ) : (
+      <div style={{ position: "absolute", top: layout.top, height: layout.height, left: layout.left, right: layout.right, display: "flex", flexDirection: "column", justifyContent: "center", textAlign: "center" }}>{block}</div>
+    )
   );
 };
 

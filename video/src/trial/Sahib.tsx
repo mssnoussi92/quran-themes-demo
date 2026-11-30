@@ -1295,5 +1295,5 @@ const labels = (short: string): Drawn => ({ show, lang = "ar" }) => (
 export const SAHIB_OVERLAYS: Record<string, Drawn> = { jalis: labels("jalis"), yuhibb: labels("yuhibb"), nasr: labels("nasr") };
 
 /** The texts (the end line, the hadith, the verse, its meaning, the call to share) above the drawing. */
-const LAYOUT: LayoutOverride = { top: 300, size: 86, height: 330 };
+const LAYOUT: LayoutOverride = { top: 300, size: 86, height: 330, finale: 330 };
 export const SAHIB_LAYOUTS: Record<string, LayoutOverride> = { jalis: LAYOUT, yuhibb: LAYOUT, nasr: LAYOUT };

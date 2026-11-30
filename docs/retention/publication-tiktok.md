@@ -1,6 +1,6 @@
 # Quran Words Daily · TikTok (en anglais, sous-titres en français) : textes de publication
 
-Titres et descriptions **validés par le propriétaire le 2026-11-29** ; une vidéo qui ne l'est pas encore le dit dans sa section. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
+Titres et descriptions **validés par le propriétaire le 2026-11-29 et le 2026-11-30**. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
 
 ## Short 1 · One sentence could have proved the Quran wrong · Une seule phrase aurait pu prouver que le Coran avait tort
 
@@ -186,9 +186,7 @@ Tafsir Ibn Kathir
 
 ## Short 8 · Far from God… and living in comfort? · Loin de Dieu… et la vie facile ?
 
-tiktok-short-8-dank-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:54 (estimée) · 9:16 · TikTok
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+`tiktok-short-8-dank-en-tiktok.mp4`, signée `@quran.words.daily` · 1:52 · 9:16 · TikTok · couverture : `tiktok-short-8-dank-en-cover.jpg`
 
 **TikTok · Titre**
 
@@ -214,9 +212,7 @@ Al-Tafsir al-Muyassar · Tafsir Ibn Kathir
 
 ## Short 9 · The one you sit with: musk… or sparks? · Celui avec qui tu t'assois : musc… ou étincelles ?
 
-tiktok-short-9-jalis-en-tiktok.mp4 (pas encore rendue : pas de voix), signée `@quran.words.daily` · 1:31 (estimée) · 9:16 · TikTok
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+`tiktok-short-9-jalis-en-tiktok.mp4`, signée `@quran.words.daily` · 1:29 · 9:16 · TikTok · couverture : `tiktok-short-9-jalis-en-cover.jpg`
 
 **TikTok · Titre**
 

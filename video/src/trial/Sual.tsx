@@ -323,5 +323,5 @@ const IDS = Object.keys(EPISODES) as (keyof typeof SUAL)[];
 export const SUAL_PICTURES: Record<string, Drawn> = Object.fromEntries(IDS.map((id) => [id, makePicture(id)]));
 export const SUAL_OVERLAYS: Record<string, Drawn> = Object.fromEntries(IDS.map((id) => [id, badge(EPISODES[id].n)]));
 /** The text above the picture (700 to 1330), the translation and the reference under it. */
-const LAYOUT: LayoutOverride = { top: 300, height: 380, size: 90, sub: { top: 1380 }, credit: { top: 1560, size: 26 } };
+const LAYOUT: LayoutOverride = { top: 300, height: 380, size: 90, finale: 330, sub: { top: 1380 }, credit: { top: 1560, size: 26 } };
 export const SUAL_LAYOUTS: Record<string, LayoutOverride> = Object.fromEntries(IDS.map((id) => [id, LAYOUT]));
