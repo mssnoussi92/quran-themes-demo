@@ -3756,6 +3756,39 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "53:39": {
+      "file": "053.mp3",
+      "start": 263.17,
+      "end": 269.21,
+      "seconds": 6.04,
+      "words": [
+        [1, 0.0, 0.58],
+        [2, 0.58, 1.14],
+        [3, 1.14, 3.22],
+        [4, 3.22, 3.9],
+        [5, 3.9, 4.38],
+        [6, 4.38, 6.04]
+      ],
+      "heard": "وأن ليس للإنسان إلا ما سعى",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "53:40": {
+      "file": "053.mp3",
+      "start": 269.21,
+      "end": 273.8,
+      "seconds": 4.59,
+      "words": [
+        [1, 0.0, 0.86],
+        [2, 0.86, 2.26],
+        [3, 2.26, 3.1],
+        [4, 3.1, 4.59]
+      ],
+      "heard": "وأن سعيه سوف يواء",
+      "match": 0.75,
+      "note": "heard 75% of the words; last word « يُرَىٰ » not heard; 0 word(s) heard before, 1 after",
+      "method": "set by hand (envelope), words by Whisper"
+    },
     "54:49": {
       "file": "054.mp3",
       "start": 320.93,
