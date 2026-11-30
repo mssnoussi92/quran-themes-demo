@@ -21,6 +21,10 @@ qui a compté, c'est la première seconde (une question, une voix arabe tout de 
 - Le narrateur est la voix D (Algieba, égyptien).
 - Le pilote : les quatre situations ci-dessous.
 
+**Scripts validés par lui le 2026-11-30** (questions à choix : « Je valide le script 1 », « … 2 », « … 3 », « Je valide
+le script 4 changé »), tels qu'ils sont écrits ici, le short 4 dans sa version changée (l'effort que personne ne voit).
+Un mot changé en les écrivant dans `content/trial/` redevient à valider.
+
 ## Le format
 
 Environ 30 s. Une image se comprend sans le son. Le texte à l'écran est une bulle : la phrase que dit le narrateur, une à
@@ -110,8 +114,12 @@ promet de montrer. Décor : un bureau le soir, puis l'aube. Sens : al-Muyassar s
 
 - La voix : une requête par short, quatre en tout, sur le quota partagé de 10 par jour.
 - La coupe de 53:39-40 chez Tawfiq (`tools/audio/recitation.py`).
-- Les décors : deux images par short, générées par FLUX dans un workflow GitHub Actions (une tâche par image, environ
-  20 à 30 min chacune, toutes en parallèle) et regardées une à une (pas de personne, pas de texte inventé dans le décor).
+- Les décors : deux images par short, générées par FLUX dans un workflow GitHub Actions (une tâche par image, toutes en
+  parallèle) et regardées une à une (pas de personne, pas de texte inventé dans le décor). **Mesuré dans la session le
+  2026-11-30** (stable-diffusion.cpp, FLUX.1-schnell Q4_K_S, 4 pas, 576×1024, 4 cœurs) : 20 min puis 16 min par image ;
+  la même graine donne le même lieu au crépuscule et à l'aube (le décor du short 1). Le rendu reste proche de la photo,
+  même avec « Pixar style » dans la demande ; des voitures et une enseigne illisible apparaissent malgré « no cars, no
+  text » : plusieurs graines par décor, et le propriétaire choisit.
 - Le bonhomme de face (`video/src/trial/`), sa bulle et ses gestes ; la police de la bulle (Noto Naskh Arabic, OFL, sur
   les maquettes).
 - La légende : « صور مولدة بالذكاء الاصطناعي » à côté de la ligne de la voix IA.
