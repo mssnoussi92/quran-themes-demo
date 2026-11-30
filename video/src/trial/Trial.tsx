@@ -581,6 +581,8 @@ const NAMED: Record<string, [string, string]> = {
   amal: ["مخيّر ولا مسيّر؟", "1"], shaa: ["مخيّر ولا مسيّر؟", "2"], law: ["مخيّر ولا مسيّر؟", "3"],
   // out of the reserve for the calendar of 2026-11-21 (its film on 14 December): the same badge
   ghiba: ["وتحسبونه هيّنًا", "1"], namima: ["وتحسبونه هيّنًا", "2"], riya: ["وتحسبونه هيّنًا", "3"],
+  // « بس ربنا قال », the stickman of Instagram (the owner, 2026-11-30: « n'oublie pas d'ajouter le nom de la série »)
+  fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "2"], qalaq: ["بس ربنا قال", "3"], saay: ["بس ربنا قال", "4"],
 };
 
 const SeriesBadge: React.FC<{ name: string; n: string }> = ({ name, n }) => (

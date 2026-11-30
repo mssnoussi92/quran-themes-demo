@@ -389,10 +389,10 @@ const picture = (scenes: Record<string, Scene>): Drawn => ({ t, show, since }) =
 
 export const BONHOMME_PICTURES: Record<string, Drawn> = { fursa: picture(FURSA), daqat: picture(DAQAT), qalaq: picture(QALAQ), saay: picture(SAAY) };
 
-/** The texts: the narration in a cream bubble at the top (dark ink), the verse over the set under a light veil, its
+/** The texts, under the series' name (NAMED of Trial.tsx, top left): the narration in a cream bubble (dark ink), the verse over the set under a light veil, its
  * translation above the figure, which steps back while the verse is recited. */
 const LAYOUT: LayoutOverride = {
-  top: 300, size: 76, height: 330, left: 150, right: 150, verseTop: 280, verseSize: 62, verseComfortable: 140,
+  top: 330, size: 76, height: 330, left: 150, right: 150, verseTop: 320, verseSize: 62, verseComfortable: 140,
   sub: { top: 860, left: 100, right: 100, size: 38, rows: 3 }, credit: { top: 1060, size: 28 },
   bubble: { fill: "#f7ecd8", ink: INK, point: "#b0562f" },
 };
