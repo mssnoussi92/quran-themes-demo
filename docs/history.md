@@ -1110,6 +1110,13 @@ par Tawfiq (la session a refusé qu'une voix de synthèse le dise) ; le sens d'u
 - **Le dessin** : `video/src/trial/Bonhomme.tsx` (le bonhomme de face, ses visages et ses poses, un lit, un bureau, une
   voiture, la notification) ; `bubble` dans un layout de `Trial.tsx` (la narration dans une bulle crème, l'anglais dedans).
 - **La légende** dit la voix et les décors générés (`publish.lines` d'une série, `tools/trial/publish.py`).
-- **Tout validé par lui le même jour** : scripts, vidéos, décors, nom de la série, légendes courtes. Rien n'est au
-  calendrier : sa décision.
+- **Tout validé par lui le même jour** : scripts, vidéos, décors, nom de la série, légendes courtes, puis les textes
+  YouTube, les couvertures et les sources de 53:39-40. Le nom de la série en haut à gauche de chaque short, à sa demande
+  (`NAMED`). Les descriptions ne citent plus un verset tapé à la main (la sourate et la référence seulement : erreur de
+  la session, corrigée avant sa validation).
+- **Au calendrier les dimanches 6, 13, 20 et 27 décembre à 13 h**, sur Facebook, Instagram et YouTube Shorts (son choix :
+  « les dimanches, et ajoute aussi YouTube Shorts »). Rendus par le workflow `film` (run 46497744836), publics par
+  `page-files` (`page-bonhomme`). La tâche planifiée des vidéos thématiques tourne désormais tous les jours (un jour sans
+  vidéo ne publie rien). `publish.py` nommait « Facebook et Instagram » sur la ligne des fichiers d'une série sans
+  TikTok : YouTube n'aurait jamais été publié ; trouvé par `quran-reels themes check`, corrigé (PR #108).
 

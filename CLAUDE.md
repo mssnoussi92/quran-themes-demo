@@ -228,7 +228,9 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   à tête de verre devant un décor peint, « بس ربنا قال: », le verset récité, le sens en une phrase ; environ 30 s) : décors
   peints par FLUX (workflow `sets`, son choix « B, peint »), `video/src/trial/Bonhomme.tsx`, la bulle (`bubble` d'un layout).
   Quatre shorts (`fursa` 57:23, `daqat` 94:5-6, `qalaq` 13:28, `saay` 53:39-40) : **scripts, vidéos, nom et légendes
-  validés par lui le 2026-11-30** ; pas encore au calendrier (`docs/scripts/bonhomme.md`, `docs/history.md`).
+  validés par lui le 2026-11-30**, YouTube, couvertures et sources compris ; **au calendrier les dimanches 6, 13, 20
+  et 27 décembre à 13 h** sur Facebook, Instagram et YouTube Shorts (son choix ; fichiers publics `page-bonhomme`, la tâche
+  planifiée des vidéos thématiques tourne aussi le dimanche) (`docs/scripts/bonhomme.md`, `docs/history.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
   « وتحسبونه هيّنًا » le 14 décembre (24:15, Bukhari 6478 lu), « سؤال صعب » le 21 (13:28), « سجود السهو » le 28 (la carte qui
