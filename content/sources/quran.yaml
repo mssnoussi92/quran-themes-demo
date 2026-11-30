@@ -4682,7 +4682,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=53:39
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-30'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: '« وأن ليس للإنسان إلا ما سعى » : le pilote « bonhomme Instagram » (2026-11-30), « تعبت ومفيش نتيجة »'
   text_ar: وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ
   text_en: And that there is not for man except that [good] for which he strives
@@ -4701,7 +4702,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=53:40
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-30'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: '« وأن سعيه سوف يرى » : le pilote « bonhomme Instagram » (2026-11-30), « تعبت ومفيش نتيجة »'
   text_ar: وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ
   text_en: And that his effort is going to be seen -

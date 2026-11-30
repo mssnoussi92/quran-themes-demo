@@ -8,7 +8,7 @@ title: { ar: "بس ربنا قال", en: "But Allah Said" }
 shorts: [fursa, daqat, qalaq, saay]
 validated: { by: mssnoussi92, on: 2026-11-30, what: [title, publish] }      # le nom de la série et les 4 légendes courtes
 handle: "@quran_words_daily"
-platforms: [facebook, instagram]  # Instagram d'abord (sa demande), Facebook avec ; ni TikTok (une chaîne à part) ni YouTube pour le pilote
+platforms: [facebook, instagram, youtube]  # Instagram d'abord (sa demande), Facebook avec, YouTube Shorts aussi (son choix, 2026-11-30) ; pas TikTok (une chaîne à part)
 publish:
   out: docs/retention/publication-bonhomme.md
   series: { en: "But Allah Said", ar: "بس ربنا قال" }

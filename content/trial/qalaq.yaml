@@ -3,7 +3,7 @@
 # par video/src/trial/Bonhomme.tsx ; le clip généré n'est que le fond sous eux. Vidéo, légende courte et nom de la série validés par lui le même jour.
 id: qalaq
 script_validated: { by: mssnoussi92, on: 2026-11-30 }
-validated: { by: mssnoussi92, on: 2026-11-30, what: [voice, montage, sets, publish] }      # questions à choix du 2026-11-30 : « Je valide les 4 vidéos », « Je valide les 4 légendes »
+validated: { by: mssnoussi92, on: 2026-11-30, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-11-30 : « Je valide les 4 vidéos », « … les 4 légendes », « … les 4 textes YouTube », « … les 4 couvertures »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 122-trial-qalaq
@@ -18,9 +18,9 @@ publish:
     ar: "الساعة 3 الفجر… والقلب بيهدى ويرتاح بذكر ربنا."
     en: "3 a.m.… and the heart finds rest in remembering Allah."
     validated: 2026-11-30
-  description:
-    en: "3 a.m., and the thoughts won't stop: tomorrow, work, money, people. \"Unquestionably, by the remembrance of Allah hearts are assured\" (13:28): al-Muyassar explains that hearts find rest in remembering Allah."
-    ar: "الساعة 3 الفجر… والتفكير مش بيقف: بكرة، الشغل، الفلوس، الناس. «ألا بذكر الله تطمئن القلوب»: القلب بيهدى ويرتاح بذكر ربنا."
+  description:      # YouTube ; sans texte de verset tapé à la main (la sourate et la référence seulement)
+    en: "3 a.m., and the thoughts won't stop: tomorrow, work, money, people. In Surah Ar-Ra'd (13:28), al-Muyassar explains that hearts find rest in remembering Allah."
+    ar: "الساعة 3 الفجر… والتفكير مش بيقف: بكرة، الشغل، الفلوس، الناس. وربنا قال في سورة الرعد (13:28): القلب بيهدى ويرتاح بذكر ربنا."
 segments:
   - narration: hook
     scene: hook
