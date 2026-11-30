@@ -231,7 +231,7 @@ const Thoughts: React.FC<{ x: number; y: number; k: number[]; words: string[] }>
     {words.map((w, i) => {
       const a = (-150 + i * 100) * (Math.PI / 180);
       const px = x + Math.cos(a) * 250;
-      const py = y + Math.sin(a) * 200 - 60;
+      const py = y + Math.sin(a) * 140 - 60;
       return (
         <g key={i} transform={`translate(${px} ${py}) scale(${0.6 + 0.4 * k[i]})`} opacity={k[i]}>
           <ellipse rx={110} ry={62} fill="#f7ecd8" stroke={INK} strokeWidth={5} />
@@ -338,7 +338,7 @@ const DAQAT: Record<string, Scene> = {
 
 const QALAQ: Record<string, Scene> = {
   hook: { set: "bedroom-night", draw: (_u, t) => <><Clock x={820} y={1180} /><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} sweat={0.7} /></> },
-  thoughts: { set: "bedroom-night", draw: (u, t) => <><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} /><Thoughts x={520} y={1080} words={["بكرة", "الشغل", "الفلوس", "الناس"]} k={[0, 1, 2, 3].map((i) => spr(u - i * 0.75))} /></> },
+  thoughts: { set: "bedroom-night", draw: (u, t) => <><Glass x={430} y={1420} pose="lie" face="worried" t={t} look={-0.8} scarf={false} /><Thoughts x={620} y={1000} words={["بكرة", "الشغل", "الفلوس", "الناس"]} k={[0, 1, 2, 3].map((i) => spr(u - i * 0.75))} /></> },
   scroll: { set: "bedroom-night", draw: (_u, t) => <><Glass x={430} y={1420} pose="lie" phone={1} face="worried" t={t} look={-0.6} scarf={false} sweat={1} /></> },
   turn: { set: "bedroom-night", draw: (_u, t) => <Glass x={430} y={1420} pose="lie" face="flat" t={t} look={-0.2} scarf={false} /> },
   calm: { set: "bedroom-dawn", draw: (_u, t) => <Glass x={430} y={1420} pose="lie" face="calm" t={t} scarf={false} /> },

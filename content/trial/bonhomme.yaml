@@ -1,11 +1,12 @@
 # Le bonhomme d'Instagram (docs/scripts/bonhomme.md) : un sentiment de tous les jours joué par un bonhomme à tête de verre
 # devant un décor peint (FLUX, content/sets/bonhomme.yaml), « بس ربنا قال: », le verset récité, son sens en une phrase.
 # Demande du propriétaire du 2026-11-30 ; scripts validés par lui le même jour. Le nom de la série est proposé par la
-# session (la phrase qui tourne chaque short) et attend son choix.
+# session (la phrase qui tourne chaque short), choisi par lui le même jour (« بس ربنا قال », question à choix).
 id: bonhomme
 files: bonhomme                  # début du nom des vidéos : bonhomme-short-<n>-<id>.mp4
 title: { ar: "بس ربنا قال", en: "But Allah Said" }
 shorts: [fursa, daqat, qalaq, saay]
+validated: { by: mssnoussi92, on: 2026-11-30, what: [title, publish] }      # le nom de la série et les 4 légendes courtes
 handle: "@quran_words_daily"
 platforms: [facebook, instagram]  # Instagram d'abord (sa demande), Facebook avec ; ni TikTok (une chaîne à part) ni YouTube pour le pilote
 publish:
