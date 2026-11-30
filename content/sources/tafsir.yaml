@@ -2223,3 +2223,55 @@
   status: proposed
   notes: '19:26 : les trois douleurs de Maryam et leurs trois réponses (TikTok, Maryam sous le palmier)'
   text_ar: '{ فَكُلِي ْ} من التمر، { وَاشْرَبِي ْ} من النهر { وَقَرِّي عَيْنًا ْ} بعيسى، فهذا طمأنينتها من جهة السلامة من ألم الولادة، وحصول المأكل والمشرب والهني. وأما من جهة قالة الناس، فأمرها أنها إذا رأت أحدا من البشر، أن تقول على وجه الإشارة: { إِنِّي نَذَرْتُ لِلرَّحْمَنِ صَوْمًا ْ} أي: سكوتا { فَلَنْ أُكَلِّمَ الْيَوْمَ إِنْسِيًّا ْ} أي: لا تخاطبيهم بكلام، لتستريحي من قولهم وكلامهم. وكان معروفا عندهم أن السكوت من العبادات المشروعة، وإنما لم تؤمر بخطابهم في نفي ذلك عن نفسها لأن الناس لا يصدقونها، ولا فيه فائدة، وليكون تبرئتها بكلام عيسى في المهد، أعظم شاهد على براءتها، .فإن إتيان المرأة بولد من دون زوج، ودعواها أنه من غير أحد، من أكبر الدعاوى، التي لو أقيم عدة من الشهود، لم تصدق بذلك، فجعلت بينة هذا الخارق للعادة، أمرا من جنسه، وهو كلام عيسى في حال صغره جدا.'
+- id: tafsir.saadi.53.39
+  type: tafsir
+  ref: {edition: saadi, surah: 53, ayah: 39}
+  url: https://quran.com/53:39/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/53:39
+    edition: السعدي Al-Sa'di
+    verses: ["53:39"]
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '53:39-40 : le sens de « تعبت ومفيش نتيجة » (pilote « bonhomme Instagram », 2026-11-30)'
+  text_ar: 'وفي تلك الصحف أحكام كثيرة من أهمها ما ذكره الله بقوله: { أَلَّا تَزِرُ وَازِرَةٌ وِزْرَ أُخْرَى وَأَنْ لَيْسَ لِلْإِنْسَانِ إِلَّا مَا سَعَى } أي: كل عامل له عمله الحسن والسيئ، فليس له من عمل غيره وسعيهم شيء، ولا يتحمل أحد عن أحد ذنبا'
+- id: tafsir.muyassar.53.39
+  type: tafsir
+  ref: {edition: muyassar, surah: 53, ayah: 39}
+  url: https://quran.com/53:39/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/53:39
+    edition: Tafsir Muyassar
+    verses: ["53:38", "53:39"]
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '53:39-40 : le sens de « تعبت ومفيش نتيجة » (pilote « bonhomme Instagram », 2026-11-30)'
+  text_ar: أنه لا تؤخذ نفس بمأثم غيرها، ووزرها لا يحمله عنها أحد، وأنه لا يحصل للإنسان من الأجر إلا ما كسب هو لنفسه بسعيه.
+- id: tafsir.saadi.53.40
+  type: tafsir
+  ref: {edition: saadi, surah: 53, ayah: 40}
+  url: https://quran.com/53:40/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/53:40
+    edition: السعدي Al-Sa'di
+    verses: ["53:40"]
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '53:40 : « سعيك هيتشاف » (pilote « bonhomme Instagram », 2026-11-30)'
+  text_ar: '{ وَأَنَّ سَعْيَهُ سَوْفَ يُرَى } في الآخرة فيميز حسنه من سيئه.'
+- id: tafsir.muyassar.53.40
+  type: tafsir
+  ref: {edition: muyassar, surah: 53, ayah: 40}
+  url: https://quran.com/53:40/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/53:40
+    edition: Tafsir Muyassar
+    verses: ["53:40"]
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '53:40 : « سعيك هيتشاف » (pilote « bonhomme Instagram », 2026-11-30)'
+  text_ar: وأن سعيه سوف يُرى في الآخرة، فيميَّز حَسَنه من سيئه؛ تشريفًا للمحسن وتوبيخًا للمسيء.

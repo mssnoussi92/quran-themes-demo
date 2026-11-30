@@ -4668,3 +4668,41 @@
   text_ar: فَكُلِى وَٱشْرَبِى وَقَرِّى عَيْنًا ۖ فَإِمَّا تَرَيِنَّ مِنَ ٱلْبَشَرِ أَحَدًا فَقُولِىٓ إِنِّى نَذَرْتُ لِلرَّحْمَـٰنِ صَوْمًا فَلَنْ أُكَلِّمَ ٱلْيَوْمَ إِنسِيًّا
   text_en: So eat and drink and be contented. And if you see from among humanity anyone, say, 'Indeed, I have vowed to the Most Merciful abstention, so I will not speak today to [any] man.'"
   text_fr: 'Mange donc et bois et que ton œil se réjouisse ! Si tu vois quelqu’un d’entre les humaines, dis [lui:] "Assurément, j’ai voué un jeûne au Tout Miséricordieux : je ne parlerai donc aujourd’hui à aucun être humain."'
+- id: quran.53.39
+  type: ayah
+  ref: {surah: 53, ayah: 39}
+  url: https://quran.com/53/39
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=53:39
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=53:39
+    translator: Saheeh International
+    surah_ar: النجم
+    surah_en: An-Najm
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=53:39
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '« وأن ليس للإنسان إلا ما سعى » : le pilote « bonhomme Instagram » (2026-11-30), « تعبت ومفيش نتيجة »'
+  text_ar: وَأَن لَّيْسَ لِلْإِنسَـٰنِ إِلَّا مَا سَعَىٰ
+  text_en: And that there is not for man except that [good] for which he strives
+  text_fr: 'et qu’en vérité, l’homme n’obtient que [le fruit] : de ses efforts ;'
+- id: quran.53.40
+  type: ayah
+  ref: {surah: 53, ayah: 40}
+  url: https://quran.com/53/40
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=53:40
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=53:40
+    translator: Saheeh International
+    surah_ar: النجم
+    surah_en: An-Najm
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=53:40
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-11-30'
+  status: proposed
+  notes: '« وأن سعيه سوف يرى » : le pilote « bonhomme Instagram » (2026-11-30), « تعبت ومفيش نتيجة »'
+  text_ar: وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ
+  text_en: And that his effort is going to be seen -
+  text_fr: et que son effort, en vérité, lui sera présenté (le jour du Jugement).
