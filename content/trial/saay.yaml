@@ -13,6 +13,9 @@ publish:
   title: { en: "Worked hard and nobody sees it?", ar: "تعبت ومحدش شايف تعبك؟" }
   part: 4
   hashtags: ["#وأن_سعيه_سوف_يرى", "#سورة_النجم"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "سهرت لوحدك والشكر راح لغيرك؟ سعيك محسوب… وهيتشاف قدامك."
+    en: "You stayed up alone and the thanks went to someone else? Your effort is counted… and you will see it."
   description:
     en: "He stayed up working alone, the thanks went to someone else, and nobody asked at home. \"And that his effort is going to be seen\" (53:39-40): al-Muyassar explains that it will be seen in the Hereafter, an honour for whoever did good."
     ar: "سهر على الشغل لوحده… والشكر راح لغيره… ومحدش سأله. «وأن سعيه سوف يرى»: مفيش تعب بيضيع… سعيك محسوب، وهيتشاف قدامك يوم القيامة."

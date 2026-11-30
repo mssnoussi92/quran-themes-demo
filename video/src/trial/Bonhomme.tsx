@@ -21,7 +21,7 @@ const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1],
 // ------------------------------------------------------------------------------------------------------------ the sets
 
 /** The look of every set, the owner's choice among the candidates of the workflow `sets` (photo or paint). */
-export const SET_STYLE = "photo";
+export const SET_STYLE = "paint";            // « B, peint, pour tous » (the owner, 2026-11-30)
 /** A painted set, full frame, scaled from 576x1024; a set not yet painted falls back to a gradient of its light. */
 const FALLBACK: Record<string, [string, string]> = {
   "office-dusk": ["#6d6fb3", "#ffc38e"], "office-dawn": ["#8fb6e6", "#ffe2a8"], "bedroom-night": ["#0d1430", "#28335c"],
@@ -29,7 +29,7 @@ const FALLBACK: Record<string, [string, string]> = {
   "desk-night": ["#0c1226", "#2a2f4a"], "desk-dawn": ["#7d94c2", "#f6d2a0"], "meeting-room": ["#c9d6e6", "#f2efe8"],
   "living-room": ["#3a2a2a", "#a0704f"],
 };
-export const PAINTED = new Set<string>(["office-dusk", "office-dawn"]);
+export const PAINTED = new Set<string>(Object.keys(FALLBACK));
 const Painted: React.FC<{ id: string; o: number }> = ({ id, o }) => {
   if (o <= 0.001) return null;
   const [a, b] = FALLBACK[id] ?? ["#222", "#555"];

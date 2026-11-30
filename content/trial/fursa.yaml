@@ -13,6 +13,9 @@ publish:
   title: { en: "Felt the chance slipped away?", ar: "حسّيت إن الفرصة راحت منك؟" }
   part: 1
   hashtags: ["#لكيلا_تأسوا_على_ما_فاتكم", "#سورة_الحديد"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "اللي فاتك كان مكتوب… ومكانش في إيدك تمنعه."
+    en: "What escaped you was written… it was never in your hands to stop."
   description:
     en: "Two weeks waiting for an answer, and in the end: we're sorry. \"So that you do not despair over what has eluded you\" (57:23): as-Sa'di explains that what escaped you was written, and was never in your hands to stop."
     ar: "استنى الرد أسبوعين… وفي الآخر: نعتذر. «لكيلا تأسوا على ما فاتكم»: اللي فاتك كان مكتوب… ومكانش في إيدك تمنعه."

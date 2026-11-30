@@ -13,6 +13,9 @@ publish:
   title: { en: "Everything hit you at once?", ar: "كل حاجة جت فوق دماغك مرة واحدة؟" }
   part: 2
   hashtags: ["#فإن_مع_العسر_يسرا", "#سورة_الشرح"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "الفلوس خلصت والعربية عطلت… بس ضيقة واحدة عمرها ما تغلب يُسرين."
+    en: "The money ran out, the car broke down… but one hardship will never beat two eases."
   description:
     en: "The money ran out, the car broke down, and every time he says that's it, another one comes. \"With hardship comes ease\" (94:5-6): as-Sa'di reads ease as walking with hardship, and one hardship never overcomes two eases."
     ar: "الفلوس خلصت… والعربية عطلت… وكل ما يقول خلاص تيجي واحدة كمان. «فإن مع العسر يسرا»: اليُسر ماشي مع الضيق… وضيقة واحدة عمرها ما تغلب يُسرين."

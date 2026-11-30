@@ -13,6 +13,9 @@ publish:
   title: { en: "Your mind won't stop?", ar: "دماغك مش بتبطل تفكير؟" }
   part: 3
   hashtags: ["#ألا_بذكر_الله_تطمئن_القلوب", "#سورة_الرعد"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "الساعة 3 الفجر… والقلب بيهدى ويرتاح بذكر ربنا."
+    en: "3 a.m.… and the heart finds rest in remembering Allah."
   description:
     en: "3 a.m., and the thoughts won't stop: tomorrow, work, money, people. \"Unquestionably, by the remembrance of Allah hearts are assured\" (13:28): al-Muyassar explains that hearts find rest in remembering Allah."
     ar: "الساعة 3 الفجر… والتفكير مش بيقف: بكرة، الشغل، الفلوس، الناس. «ألا بذكر الله تطمئن القلوب»: القلب بيهدى ويرتاح بذكر ربنا."

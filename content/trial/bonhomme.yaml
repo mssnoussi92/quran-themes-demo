@@ -12,4 +12,7 @@ publish:
   out: docs/retention/publication-bonhomme.md
   series: { en: "But Allah Said", ar: "بس ربنا قال" }
   hashtags: ["#بس_ربنا_قال", "#آية_لقلبك"]
-  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+  lines:                         # the AI line of the short captions: the backgrounds are generated too (tools/trial/publish.py)
+    ai_voice: "🎙️ صوت وخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice and backgrounds"
+    ai_voice_facebook: "🎙️ صوت وخلفيات بالذكاء الاصطناعي · AI voice and backgrounds"
