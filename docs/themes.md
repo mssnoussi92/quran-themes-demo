@@ -1692,7 +1692,7 @@ sources au registre. Voix : quatre requêtes, une journée. Rendu : le workflow 
 - **Sur `main`** (PR #52, fusionnée le 2026-11-18) ; **fichiers publics** `page-sahw` (workflow `page-files`) : les quatre shorts,
   leurs versions TikTok et leurs couvertures, ceux que quran-reels publie du 4 au 7 janvier.
 
-## Série proposée : l'accroche « لو… يبقى انت غلط » (idée du propriétaire, 2026-12-02 ; rien n'est choisi)
+## Série : « فاهمينها غلط », l'accroche « لو… يبقى انت غلط » (idée du propriétaire, 2026-12-02)
 
 **Sa demande** : « explorer une série avec le hook لو بتعمل كذا أو لو بتقول كذا أو لو بتفكر… ف انت غلط ». Fiche de la session
 (skill `choose-format`).
@@ -1762,3 +1762,13 @@ versets, ni leurs tafsirs.
 **Quand** : le stock des vidéos thématiques tient jusqu'au 12 janvier, et le pilote des accroches (dont « بيقولوا… بجد؟ », la version
 douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé : écrire et produire maintenant, placer à la revue du
 13 décembre, pour comparer l'accroche dure à la douce.
+
+### Ses choix (2026-12-02, questions à choix)
+
+- **Les sujets : les quatre**, soit un pilote de 4 shorts : « القوي » (Bukhari 6114, 3:134), « اللي يسأل عليّا » (Bukhari 5991,
+  41:34), « الصدقة » (Muslim 2588, 34:39) et « المسكين » (Bukhari 1479, 2:273).
+- **Le style : joué, figé, rembobiné** : le bonhomme joue la mauvaise version sans un mot, l'image se fige, un tampon rouge
+  « غلط », un rembobinage, puis la bonne version pendant le verset.
+- **Le nom : « فاهمينها غلط »** : l'accroche accuse, le nom inclut tout le monde.
+- **Quand : produire maintenant**, le script validé avant toute voix ; la date se choisit à la revue du 13 décembre, avec les
+  chiffres du pilote des accroches.
