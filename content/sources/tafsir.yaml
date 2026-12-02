@@ -2277,3 +2277,112 @@
   validated_by: mssnoussi92
   notes: '53:40 : « سعيك هيتشاف » (pilote « bonhomme Instagram », 2026-11-30)'
   text_ar: وأن سعيه سوف يُرى في الآخرة، فيميَّز حَسَنه من سيئه؛ تشريفًا للمحسن وتوبيخًا للمسيء.
+- id: tafsir.saadi.49.6
+  type: tafsir
+  ref: {edition: saadi, surah: 49, ayah: 6}
+  url: https://quran.com/49:6/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/49:6
+    edition: السعدي Al-Sa'di
+    verses: ["49:6"]
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : les rumeurs"
+  text_ar: وهذا أيضًا، من الآداب التي على أولي الألباب، التأدب بها واستعمالها، وهو أنه إذا أخبرهم فاسق بخبر أن يتثبتوا في خبره، ولا يأخذوه مجردًا، فإن في ذلك خطرًا كبيرًا، ووقوعًا في الإثم، فإن خبره إذا جعل بمنزلة خبر الصادق العدل، حكم بموجب ذلك ومقتضاه، فحصل من تلف النفوس والأموال، بغير حق، بسبب ذلك الخبر ما يكون سببًا للندامة، بل الواجب عند خبر الفاسق، التثبت والتبين، فإن دلت الدلائل والقرائن على صدقه، عمل به وصدق، وإن دلت على كذبه، كذب، ولم يعمل به، ففيه دليل، على أن خبر الصادق مقبول، وخبر الكاذب، مردود، وخبر الفاسق متوقف فيه كما ذكرنا، ولهذا كان السلف يقبلون روايات كثير [من] الخوارج، المعروفين بالصدق، ولو كانوا فساقًا.
+- id: tafsir.saadi.102.1
+  type: tafsir
+  ref: {edition: saadi, surah: 102, ayah: 1}
+  url: https://quran.com/102:1/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/102:1
+    edition: السعدي Al-Sa'di
+    verses: ["102:1"]
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : l'argent"
+  text_ar: 'يقول تعالى موبخًا عباده عن اشتغالهم عما خلقوا له من عبادته وحده لا شريك له، ومعرفته، والإنابة إليه، وتقديم محبته على كل شيء: { أَلْهَاكُمُ } عن ذلك المذكور { التَّكَاثُرُ } ولم يذكر المتكاثر به، ليشمل ذلك كل ما يتكاثر به المتكاثرون، ويفتخر به المفتخرون، من التكاثر في الأموال، والأولاد، والأنصار، والجنود، والخدم، والجاه، وغير ذلك مما يقصد منه مكاثرة كل واحد للآخر، وليس المقصود به الإخلاص لله تعالى.'
+- id: tafsir.saadi.90.4
+  type: tafsir
+  ref: {edition: saadi, surah: 90, ayah: 4}
+  url: https://quran.com/90:4/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/90:4
+    edition: السعدي Al-Sa'di
+    verses: ["90:4"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "pilote des accroches (2026-12-02) : l'effort"
+  text_ar: 'والمقسم عليه قوله: { لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ } يحتمل أن المراد بذلك ما يكابده ويقاسيه من الشدائد في الدنيا، وفي البرزخ، ويوم يقوم الأشهاد، وأنه ينبغي له أن يسعى في عمل يريحه من هذه الشدائد، ويوجب له الفرح والسرور الدائم.وإن لم يفعل، فإنه لا يزال يكابد العذاب الشديد أبد الآباد.ويحتمل أن المعنى: لقد خلقنا الإنسان في أحسن تقويم، وأقوم خلقة، مقدر على التصرف والأعمال الشديدة، ومع ذلك، [فإنه] لم يشكر الله على هذه النعمة [العظيمة]، بل بطر بالعافية وتجبر على خالقه، فحسب بجهله وظلمه أن هذه الحال ستدوم له، وأن سلطان تصرفه لا ينعزل،'
+- id: tafsir.saadi.12.86
+  type: tafsir
+  ref: {edition: saadi, surah: 12, ayah: 86}
+  url: https://quran.com/12:86/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/12:86
+    edition: السعدي Al-Sa'di
+    verses: ["12:86"]
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : la tristesse"
+  text_ar: '{ قَالَ } يعقوب { إِنَّمَا أَشْكُو بَثِّي } أي: ما أبث من الكلام { وَحُزْنِي } الذي في قلبي { إِلَى اللَّهِ } وحده، لا إليكم ولا إلى غيركم من الخلق، فقولوا ما شئتم { وَأَعْلَمُ مِنَ اللَّهِ مَا لَا تَعْلَمُونَ } من أنه سيردهم علي ويقر عيني بالاجتماع بهم.'
+- id: tafsir.muyassar.49.6
+  type: tafsir
+  ref: {edition: muyassar, surah: 49, ayah: 6}
+  url: https://quran.com/49:6/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/49:6
+    edition: Tafsir Muyassar
+    verses: ["49:6"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "pilote des accroches (2026-12-02) : les rumeurs"
+  text_ar: يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، إن جاءكم فاسق بخبر فتثبَّتوا من خبره قبل تصديقه ونقله حتى تعرفوا صحته؛ خشية أن تصيبوا قومًا برآء بجناية منكم، فتندموا على ذلك.
+- id: tafsir.muyassar.102.1
+  type: tafsir
+  ref: {edition: muyassar, surah: 102, ayah: 1}
+  url: https://quran.com/102:1/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/102:1
+    edition: Tafsir Muyassar
+    verses: ["102:1"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "pilote des accroches (2026-12-02) : l'argent"
+  text_ar: شغلكم عن طاعة الله التفاخر بكثرة الأموال والأولاد.
+- id: tafsir.muyassar.90.4
+  type: tafsir
+  ref: {edition: muyassar, surah: 90, ayah: 4}
+  url: https://quran.com/90:4/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/90:4
+    edition: Tafsir Muyassar
+    verses: ["90:2", "90:3", "90:4"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "pilote des accroches (2026-12-02) : l'effort"
+  text_ar: أقسم الله بهذا البلد الحرام، وهو "مكة"، وأنت -أيها النبي- مقيم في هذا "البلد الحرام"، وأقسم بوالد البشرية- وهو آدم عليه السلام- وما تناسل منه من ولد، لقد خلقنا الإنسان في شدة وعناء من مكابدة الدنيا.
+- id: tafsir.muyassar.12.86
+  type: tafsir
+  ref: {edition: muyassar, surah: 12, ayah: 86}
+  url: https://quran.com/12:86/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/12:86
+    edition: Tafsir Muyassar
+    verses: ["12:86"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "pilote des accroches (2026-12-02) : la tristesse"
+  text_ar: 'قال يعقوب مجيبًا لهم: لا أظهر همِّي وحزني إلا لله وحده، فهو كاشف الضرِّ والبلاء، وأعلم من رحمة الله وفرجه ما لا تعلمونه.'

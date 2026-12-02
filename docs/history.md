@@ -1120,3 +1120,30 @@ par Tawfiq (la session a refusé qu'une voix de synthèse le dise) ; le sens d'u
   vidéo ne publie rien). `publish.py` nommait « Facebook et Instagram » sur la ligne des fichiers d'une série sans
   TikTok : YouTube n'aurait jamais été publié ; trouvé par `quran-reels themes check`, corrigé (PR #108).
 
+
+## Le pilote des accroches : six shorts, deux noms, une semaine le matin sans reel (2026-12-02)
+
+Sa demande : « d'autres vidéos avec différents styles, surtout pour le hook », des idées reprises de book-vs-science, aussi
+pour TikTok ; sur le style, « plus d'animation que de texte et de bla-bla, des scènes qui montrent l'idée ». Story-boards,
+choix et validations : `docs/scripts/accroches.md`.
+
+- **Six shorts** : trois accroches (le défi « جرّب: … », la croyance « بيقولوا… بجد؟ », l'aveu « أنا… »), chacune une fois
+  en bonhomme et une fois dans un autre style (écran partagé, typographie animée) ; six idées de book-vs-science sans livre
+  ni étude (l'échec qui se répète, l'argent, l'effort, la tristesse, les choix, les rumeurs). Dessins
+  `video/src/trial/Hooks.tsx`, décors peints par FLUX (`content/sets/accroches.yaml`), un hadith montré sur sa carte et
+  son sens dit (son choix). **Tout validé par lui le 2026-12-02** : vidéos, couvertures, textes, les onze sources.
+- **Écarts dits avant sa validation** : l'écran partagé côte à côte (son choix, la bulle prend le haut), `kabad` sous le
+  sommet, la carte d'`istikhara` (l'instruction de Bukhari 1166, pas le du'a). Corrigé sur les images : la carte d'un hadith
+  tient dans la place qu'elle a (`cardRoom`), les crédits en bas, le trou et le scorpion de `juhr`, la silhouette qui prie.
+  `publish.py` ne crédite plus deux fois un hadith montré puis dit (test).
+- **Deux noms** (son choix) : « بس ربنا قال » pour les quatre qui ont un verset (`accroches.yaml`), « والنبي ﷺ علّمنا » ·
+  « The Prophet ﷺ Taught Us » pour `juhr` et `istikhara`, qui n'ont qu'un hadith (`nabi.yaml` : un document à part, donc
+  une playlist YouTube à part ; la session a relevé que « mais Allah a dit » n'y était pas vrai).
+- **Une semaine le matin sans reel** (sa décision : « pauser pendant une semaine les reels de récitation la semaine
+  prochaine et tester ces vidéos thématiques à partir du lundi ») : les six à 7 h 30 les 7 à 10, 12 et 13 décembre, partout
+  (son choix, contre l'avis de la session : sur YouTube le reel du matin fait 907 vues à 48 h en médiane, un short
+  thématique 276 ; sur Instagram 6 contre 128), Al-Kahf garde son vendredi 11 ; `calendar-matin.md`, et dans quran-reels
+  `config/themes-matin.yaml` (`page: matin`, PR #147). **Numérotés dans l'ordre de sortie** (son choix) : « بس ربنا قال » 2
+  à 5 le matin, les bonshommes des dimanches 13, 20 et 27 décembre deviennent 6, 7 et 8 (badges refaits).
+- **Les versions anglaises** pour la chaîne TikTok : textes validés, courtes comme en arabe (son choix) ; voix et rendus à
+  faire.

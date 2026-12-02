@@ -46,3 +46,11 @@ def test_two_parts_with_one_reader_are_one_line():
     one = {"reference_en": "Sahih Muslim 595a", "url": "v", "recording": {"reader": "Ryadussalihin.org"}}
     lines, _, _ = publish.quoted(ids, {"hadith.muslim.595a#teach": one, "hadith.muslim.595a#grace": one})
     assert lines == ["• Sahih Muslim 595a · Reading: Ryadussalihin.org · v"]
+
+
+def test_a_hadith_on_its_card_then_told_is_credited_once():
+    """The hook pilot (2026-12-02): Bukhari 6133 on its card, then its meaning told by the narration: one line, not two."""
+    ids = publish.quotes_of([{"card": "hadith.bukhari.6133"}, {"narration": "meaning", "sources": ["hadith.bukhari.6133"], "lines": []}])
+    assert ids == [("card", "hadith.bukhari.6133"), ("report", "hadith.bukhari.6133")]
+    lines, hadith, verse = publish.quoted(ids, {"hadith.bukhari.6133": {"reference_en": "Sahih al-Bukhari 6133", "url": "u"}})
+    assert lines == ["• Sahih al-Bukhari 6133 · u"] and hadith and not verse

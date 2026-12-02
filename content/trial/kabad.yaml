@@ -1,0 +1,50 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : l'effort, aveu, bonhomme. Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: kabad
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 126-trial-kabad
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 60, level: -37 }
+cover: { scene: hook, title: "أنا كل يوم بقول: بكرة هبدأ…", tag: "بس ربنا قال · 3", focus: 1000 }
+publish:
+  title: { ar: "أنا كل يوم بقول: بكرة هبدأ…", en: "Every day I say: I'll start tomorrow…" }
+  description:      # validée par le propriétaire le 2026-12-02 avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+    ar: "بكرة هبدأ… كل يوم. وربنا قال في سورة البلد (90:4): التعب جزء من الدنيا… فاتعب في حاجة تستاهل."
+    en: "I'll start tomorrow… every day. In Surah Al-Balad (90:4), toil is part of this life (as-Sa'di): so toil for something worth it."
+  part: 3
+  hashtags: ["#بكرة_هبدأ", "#سورة_البلد"]
+  hook:      # légende courte de Facebook et Instagram ; validée par le propriétaire le 2026-12-02 (« Je valide les textes des 6 »)
+    ar: "كل يوم بكرة؟ التعب جزء من الدنيا… فاتعب في حاجة تستاهل."
+    en: "Tomorrow, every day? Toil is part of this life… so toil for something worth it."
+    validated: 2026-12-02
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[buzz, 0.0]]
+    lines:
+      - ar: "أنا كل يوم بقول: بكرة هبدأ…"
+        en: "Every day I say: I'll start tomorrow…"
+  - pause: 3
+    scene: days
+    sfx: [[count, 0.2]]
+  - narration: turn
+    scene: climb
+    lines:
+      - ar: "بس ربنا قال:"
+        en: "But Allah said:"
+  - verse: quran.90.4
+    scene: top
+  - narration: meaning
+    scene: look
+    sources: [tafsir.saadi.90.4, tafsir.muyassar.90.4]
+    lines:
+      - ar: "يعني التعب جزء من الدنيا… فاتعب في حاجة تستاهل."
+        en: "Toil is part of this life… so toil for something worth it."
+  - narration: share
+    scene: look
+    lines:
+      - ar: "ابعتها لحد بيقول بكرة هبدأ."
+        en: "Send it to someone who says: I'll start tomorrow."

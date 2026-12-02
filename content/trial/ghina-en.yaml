@@ -1,0 +1,54 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : l'argent, croyance, bonhomme (version anglaise de la chaîne TikTok). Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: ghina-en
+drawing: ghina
+lang: en
+subtitles: fr
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 131-tiktok-ghina
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "They say money can't buy happiness… really?", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "They say money can't buy happiness… really?", fr: "On dit que l'argent ne fait pas le bonheur… vraiment ?" }
+  part: 6
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - en: "They say money can't buy happiness… really?"
+        fr: "On dit que l'argent ne fait pas le bonheur… vraiment ?"
+  - pause: 3
+    scene: pile
+    sfx: [[coins, 0.3], [coins, 1.6]]
+  - pause: 3
+    scene: neighbour
+    sfx: [[coins, 0.5]]
+  - narration: turn
+    scene: race
+    lines:
+      - en: "But Allah said:"
+        fr: "Mais Allah a dit :"
+  - verses: [quran.102.1, quran.102.2]
+    scene: freeze
+  - narration: meaning
+    scene: down
+    sources: [tafsir.muyassar.102.1]
+    lines:
+      - en: "The problem isn't money… it's the race for more."
+        fr: "Le problème ce n'est pas l'argent… c'est la course au toujours plus."
+  - card: hadith.bukhari.6446
+    scene: table
+  - narration: hadith
+    scene: table
+    sources: [hadith.bukhari.6446]
+    lines:
+      - en: "And the Prophet ﷺ told us that true wealth is not in having many things… but in a content soul."
+        fr: "Et le Prophète ﷺ nous a dit que la vraie richesse n'est pas d'avoir beaucoup… mais une âme satisfaite."
+  - narration: share
+    scene: table
+    lines:
+      - en: "What are you racing for?"
+        fr: "Après quoi tu cours ?"

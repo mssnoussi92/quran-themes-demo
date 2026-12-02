@@ -51,11 +51,11 @@ const Painted: React.FC<{ id: string; o: number }> = ({ id, o }) => {
 
 // --------------------------------------------------------------------------------------------------------- the figure
 
-export type Face = "sad" | "worried" | "tired" | "calm" | "smile" | "hope" | "asleep" | "flat";
+export type Face = "sad" | "worried" | "tired" | "calm" | "smile" | "hope" | "asleep" | "flat" | "pain" | "shock" | "sly";
 export type Pose = "stand" | "phone" | "slump" | "sit" | "lie" | "push" | "up" | "walk" | "desk";
 
 /** The glass head: a ring of ink, a pale glass gradient, one highlight; the face looks at us. */
-const Head: React.FC<{ r: number; face: Face; tone?: "white" | "grey"; look?: number }> = ({ r, face, tone = "white", look = 0 }) => {
+export const Head: React.FC<{ r: number; face: Face; tone?: "white" | "grey"; look?: number }> = ({ r, face, tone = "white", look = 0 }) => {
   const id = tone === "white" ? "glass-w" : "glass-g";
   const s = r / 122;
   const ey = look * 14 * s;                     // eyes up (-) or down (+)
@@ -94,6 +94,34 @@ const Head: React.FC<{ r: number; face: Face; tone?: "white" | "grey"; look?: nu
     case "flat":
       marks = <>{eye(-40)}{eye(40)}{line(`M ${P(-20, 60)} L ${P(20, 60)}`, 8)}</>;
       break;
+    case "pain":                              // eyes squeezed shut, mouth open: stung
+      marks = (
+        <>
+          {line(`M ${P(-62, -6)} L ${P(-24, 10)} L ${P(-62, 24)}`)}{line(`M ${P(62, -6)} L ${P(24, 10)} L ${P(62, 24)}`)}
+          <ellipse cx={0} cy={66 * s} rx={22 * s} ry={18 * s} fill={INK} />
+        </>
+      );
+      break;
+    case "shock":                             // round eyes, a small round mouth
+      marks = (
+        <>
+          <circle cx={-40 * s} cy={4 * s} r={17 * s} fill={INK} /><circle cx={40 * s} cy={4 * s} r={17 * s} fill={INK} />
+          <circle cx={-34 * s} cy={-2 * s} r={5 * s} fill="#fff" /><circle cx={46 * s} cy={-2 * s} r={5 * s} fill="#fff" />
+          {line(`M ${P(-70, -52)} Q ${P(-48, -70)} ${P(-24, -58)}`)}{line(`M ${P(24, -58)} Q ${P(48, -70)} ${P(70, -52)}`)}
+          <ellipse cx={0} cy={64 * s} rx={13 * s} ry={17 * s} fill={INK} />
+        </>
+      );
+      break;
+    case "sly":                               // narrowed eyes, one brow down: he has understood
+      marks = (
+        <>
+          <path d={`M ${P(-56, 8)} Q ${P(-40, 0)} ${P(-24, 8)} Z`} fill={INK} /><path d={`M ${P(24, 8)} Q ${P(40, 0)} ${P(56, 8)} Z`} fill={INK} />
+          {line(`M ${P(-58, 6)} L ${P(-22, 6)}`, 7)}{line(`M ${P(22, 6)} L ${P(58, 6)}`, 7)}
+          {line(`M ${P(-70, -30)} L ${P(-24, -22)}`)}{line(`M ${P(24, -40)} Q ${P(48, -50)} ${P(70, -40)}`)}
+          {line(`M ${P(-18, 56)} Q ${P(6, 66)} ${P(28, 52)}`, 8)}
+        </>
+      );
+      break;
     case "calm":
     case "smile":
     case "hope":
@@ -117,7 +145,7 @@ const Head: React.FC<{ r: number; face: Face; tone?: "white" | "grey"; look?: nu
   );
 };
 
-const Defs: React.FC = () => (
+export const Defs: React.FC = () => (
   <defs>
     <radialGradient id="glass-w" cx=".38" cy=".32" r=".8"><stop offset="0" stopColor="#ffffff" stopOpacity=".97" />
       <stop offset=".55" stopColor="#fbeff0" stopOpacity=".92" /><stop offset="1" stopColor="#e6c9d6" stopOpacity=".88" /></radialGradient>

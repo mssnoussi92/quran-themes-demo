@@ -1,0 +1,51 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : les choix, aveu, écran partagé. Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: istikhara
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 128-trial-istikhara
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "أنا بقالي أسبوعين بقارن… ولسه ما اخترتش.", tag: "والنبي ﷺ علّمنا · 2", focus: 1000 }
+publish:
+  title: { ar: "بقالي أسبوعين بقارن… ولسه ما اخترتش", en: "Two weeks comparing… still no choice" }
+  description:      # validée par le propriétaire le 2026-12-02 avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+    ar: "محتار بين اختيارين؟ النبي ﷺ علّمنا الاستخارة: ركعتين ودعاء، واطلب من ربنا يختارلك (البخاري 1166)."
+    en: "Torn between two choices? The Prophet ﷺ taught istikhara: two rak'ahs and a du'a, asking Allah to choose for you (Bukhari 1166)."
+  part: 2
+  hashtags: ["#الاستخارة", "#صحيح_البخاري"]
+  hook:      # légende courte de Facebook et Instagram ; validée par le propriétaire le 2026-12-02 (« Je valide les textes des 6 »)
+    ar: "محتار بين اختيارين؟ ركعتين ودعاء… واطلب من ربنا يختارلك."
+    en: "Torn between two choices? Two rak'ahs and a du'a… and ask Allah to choose for you."
+    validated: 2026-12-02
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "أنا بقالي أسبوعين بقارن… ولسه ما اخترتش."
+        en: "I've been comparing for two weeks… and still haven't chosen."
+  - pause: 5
+    scene: doors
+    sfx: [[click, 1.0], [impact, 3.6]]
+  - card: hadith.bukhari.1166
+    part: pray
+    scene: pray
+  - narration: taught
+    scene: pray
+    sources: [hadith.bukhari.1166]
+    lines:
+      - ar: "النبي ﷺ علّمنا نستخير ربنا قبل ما نختار… وكان بيهتم بيها زي ما بيهتم بتعليم القرآن."
+        en: "The Prophet ﷺ taught us to ask Allah's guidance before we choose… and cared for it as he cared for teaching the Quran."
+  - narration: how
+    scene: open
+    sources: [hadith.bukhari.1166]
+    lines:
+      - ar: "ركعتين… ودعاء… واطلب من ربنا يختارلك."
+        en: "Two rak'ahs… a du'a… and ask Allah to choose for you."
+  - narration: share
+    scene: open
+    lines:
+      - ar: "ابعتها لحد محتار."
+        en: "Send it to someone torn."

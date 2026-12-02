@@ -89,6 +89,14 @@ dimanche soir à 18 h, jour libre ici, la série des reels (à 19 h 30 jusqu'au 
 « les dimanches, et ajoute aussi YouTube Shorts ») : le jour libre de la grille, à 13 h comme les autres jours, sur
 Facebook, Instagram et YouTube (pas TikTok, une chaîne à part). Chaque short se mesure seul contre la médiane des vidéos
 thématiques (110 à 157 vues à 48 h sur Instagram, 0 ou 1 partage) et contre la bande-annonce (1 304 vues, 10 partages).
+**Numérotés dans l'ordre de sortie** (son choix, 2026-12-02) : les quatre shorts des accroches qui ont un verset sortent
+le matin du 8 au 12 décembre comme « بس ربنا قال » 2 à 5 (`calendar-matin.md`), les bonshommes du 13, 20 et 27 décembre
+deviennent 6, 7 et 8 (leur badge seul a changé).
+
+**Le matin, du 7 au 13 décembre, sauf le vendredi 11 : les six shorts du pilote des accroches, à la place du reel**
+(décision du propriétaire, 2026-12-02 : « pauser pendant une semaine les reels de récitation la semaine prochaine et
+tester ces vidéos thématiques à partir du lundi ») : à 7 h 30, dans leur propre calendrier, `calendar-matin.md` ; ce
+calendrier-ci, à 13 h, ne change pas.
 
 **Le quiz « معاك 5 ثواني » sur Instagram, les lundis d'un film** (choix du propriétaire, 2026-11-17 : « à partir du lundi
 prochain, sur Instagram seulement, puisque c'est le jour du film et qu'on ne publie plus de films sur Instagram » ;
@@ -130,21 +138,21 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | jeu. 10 déc. | « مخيّر ولا مسيّر؟ », short 3 : كلمة من حرفين («لو») | les quatre | release `qadar-candidate` | « Short 3 » |
 | ven. 11 déc. | « آية وحكايتها » 4 : 24:22, le pardon à un proche | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 4 » |
 | sam. 12 déc. | « سنريهم آياتنا » 4 : l'embryon | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 4 » |
-| dim. 13 déc. | « بس ربنا قال » 2 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 2 » |
+| dim. 13 déc. | « بس ربنا قال » 6 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 6 » |
 | lun. 14 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
 | mar. 15 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
 | mer. 16 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
 | jeu. 17 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |
 | ven. 18 déc. | « لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
 | sam. 19 déc. | « سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`) | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
-| dim. 20 déc. | « بس ربنا قال » 3 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 3 » |
+| dim. 20 déc. | « بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
 | lun. 21 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
 | mar. 22 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
 | mer. 23 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
 | jeu. 24 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |
 | ven. 25 déc. | « لاحظت الفرق؟ » 2 : l'adab (18:79 et 18:82) | les quatre | release `farq-candidate` | « Short 2 » |
 | sam. 26 déc. | « كلمة من القرآن » 1 : الكنود (100:1-8) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
-| dim. 27 déc. | « بس ربنا قال » 4 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 4 » |
+| dim. 27 déc. | « بس ربنا قال » 8 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 8 » |
 | lun. 28 déc. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
 | mar. 29 déc. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
 | mer. 30 déc. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |

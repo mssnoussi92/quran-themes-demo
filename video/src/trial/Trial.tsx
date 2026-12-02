@@ -33,6 +33,7 @@ import { DHIKR_LAYOUTS, DHIKR_PICTURES } from "./Dhikr";
 import { QUIZ_LAYOUTS, QUIZ_OVERLAYS, QUIZ_PICTURES } from "./Quiz";
 import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
 import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
+import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 
 loadFonts();
 
@@ -496,7 +497,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -582,7 +583,13 @@ const NAMED: Record<string, [string, string]> = {
   // out of the reserve for the calendar of 2026-11-21 (its film on 14 December): the same badge
   ghiba: ["وتحسبونه هيّنًا", "1"], namima: ["وتحسبونه هيّنًا", "2"], riya: ["وتحسبونه هيّنًا", "3"],
   // « بس ربنا قال », the stickman of Instagram (the owner, 2026-11-30: « n'oublie pas d'ajouter le nom de la série »)
-  fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "2"], qalaq: ["بس ربنا قال", "3"], saay: ["بس ربنا قال", "4"],
+  // numbered in the order they go out (the owner, 2026-12-02): the hook pilot's four come out 8-12 December, between
+  // the first (6 December) and the others (13, 20, 27 December)
+  fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "6"], qalaq: ["بس ربنا قال", "7"], saay: ["بس ربنا قال", "8"],
+  // the hook pilot (docs/scripts/accroches.md, 2026-12-02): two names, the owner's choice of the same day: the four with a
+  // verse go on « بس ربنا قال » (2 to 5), the two with a hadith alone get their own (« mais Allah a dit » would not be true there)
+  ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
+  juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
 };
 
 const SeriesBadge: React.FC<{ name: string; n: string }> = ({ name, n }) => (
@@ -623,6 +630,10 @@ export type Layout = {
   /** The narration in a speech bubble (« بس ربنا قال », 2026-11-30, the owner's reference: a stickman reel): `fill` the
    * bubble, `ink` its text, `point` the colour of a line's last phrase; the English is inside, under the Arabic. */
   bubble?: { fill: string; ink: string; point: string };
+  /** A hadith on a card (shown, never read) between its reference and its translation: the height it has there. Without
+   * it, the card has the middle of the frame (a dhikr to read, its count under it). The bubble shorts of 2026-12-02 keep
+   * their translation at 860: the card's rows must stop above it. */
+  cardRoom?: number;
 };
 export const PORTRAIT: Layout = {
   width: W, left: 70, right: 70, top: 340, size: 104, height: 450, verseTop: 316, verseSize: 66, verseComfortable: 150,
@@ -639,7 +650,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -736,8 +747,9 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
           <div style={{ position: "relative", padding: "40px 56px 38px", background: b.fill, borderRadius: "90px 110px 96px 120px / 120px 90px 120px 96px", boxShadow: "0 14px 40px rgba(40,20,30,.32)", transform: `scale(${0.85 + 0.15 * pop})`, textAlign: "center" }}>
             <div dir={said.dir} lang={said.lang} style={{ fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: size, lineHeight: 1.45, color: b.ink }}>
               {line.phrases.map((phrase, i) => {
-                const first = opening && i === 0;
-                const k = first ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
+                // The hook is whole on the first frame (« جرّب: » alone would stop no thumb; the trailer opened on its whole
+                // question): every phrase of the video's first line is there from the start, the voice reads it after.
+                const k = opening ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
                 const point = line.phrases.length > 1 && i === line.phrases.length - 1;
                 return <div key={i} style={{ opacity: k, color: point ? b.point : b.ink, textWrap: "balance" }}>{whole(phrase.text)}</div>;
               })}
@@ -1042,7 +1054,7 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
       <div style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: 30, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
         {seg.reference}
       </div>
-      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop + 56, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.arabic, fontSize: seg.card ? cardSize(seg.text) : brief ? 96 : fit(64, seg.text, layout.readingComfortable ?? 90), lineHeight: 1.8, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
+      <div dir="rtl" lang="ar" style={{ position: "absolute", top: layout.verseTop + 56, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.arabic, fontSize: seg.card ? cardSize(seg.text, layout) : brief ? 96 : fit(64, seg.text, layout.readingComfortable ?? 90), lineHeight: 1.8, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
         « {seg.text} »
       </div>
       <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
@@ -1058,9 +1070,15 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
 
 /** A dhikr to read has the middle of the frame to itself (nothing is drawn there): from under its reference down to its
  * count, about 730 px; the largest size at which its letters (vowel signs apart) fill that height, never above 96. */
-const cardSize = (text: string) => {
+const cardSize = (text: string, layout?: Layout) => {
   const letters = text.replace(/[\u064B-\u0652\u0670\u0640\u200e\u200f]/g, "").length;
-  return Math.min(96, Math.floor(Math.sqrt(780000 / Math.max(1, letters))));
+  if (!layout?.cardRoom) return Math.min(96, Math.floor(Math.sqrt(780000 / Math.max(1, letters))));
+  // Its rows counted (« » and a letter of Amiri about 0.41 em wide), each 1.8 of the size high: the largest size that fits.
+  const width = layout.width - layout.left - layout.right;
+  for (let size = 96; size > 44; size -= 2) {
+    if (Math.ceil(((letters + 4) * 0.41 * size) / width) * size * 1.8 <= layout.cardRoom) return size;
+  }
+  return 44;
 };
 
 /** Under a dhikr to read: when to say it (`label`) and how many times (`count`), our own words, in gold, large enough to

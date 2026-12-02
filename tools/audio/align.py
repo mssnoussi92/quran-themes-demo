@@ -152,14 +152,18 @@ def align(phrases: list[str], words: list[tuple[str, float, float]], quiet: list
     return out
 
 
-def unwritten(phrases: list[str], words: list[tuple[str, float, float]], least: int = 2) -> list[tuple[float, float, str]]:
+def unwritten(phrases: list[str], words: list[tuple[str, float, float]], least: int = 2, lang: str = "ar") -> list[tuple[float, float, str]]:
     """Runs of words the voice said that no line of the text holds: at least `least` words in a row, each with
     under half of its letters found in the text. 2026-11-30, the take of `saay`: after « بس ربنا قال: » Gemini
     went on and said 53:39 itself, which the text did not hold; every phrase was found, so nothing showed it.
     The voice never says the Quran: such a run is cut out of the take, or the take is asked for again."""
     import listen
     letters = lambda text: "".join(listen.plain(text)).lower()
-    wanted = "".join(letters(ph) for ph in phrases)
+    # « ﷺ » is one sign in the text and four words in the voice (2026-12-02: every take that names the Prophet ﷺ was
+    # reported as saying something outside its text).
+    # In English the voice says it either way (« peace be upon him », « Sallallahu Alaihi Wasallam »): both are its words.
+    blessing = " صلى الله عليه وسلم " if lang == "ar" else " peace be upon him sallallahu alaihi wasallam "
+    wanted = "".join(letters(ph.replace("ﷺ", blessing)) for ph in phrases)
     heard, owner = "", []
     for i, (word, _, _) in enumerate(words):
         got = letters(word)
@@ -207,13 +211,14 @@ def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("take", type=Path)
     p.add_argument("text", type=Path)
+    p.add_argument("--lang", default="ar", help="the language the take says (en: the TikTok channel)")
     args = p.parse_args()
     lines = [l.strip() for l in args.text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-    heard = words_of(args.take)
-    weak = report(phrases_in_take(args.take, lines, words=heard))
+    heard = words_of(args.take, args.lang)
+    weak = report(phrases_in_take(args.take, lines, lang=args.lang, words=heard))
     if weak:
         print(f"{weak} phrase(s) mostly not heard (!!): listen, and put every line to redo in ONE correction request")
-    extra = unwritten(phrases_of(lines), heard)
+    extra = unwritten(phrases_of(lines), heard, lang=args.lang)
     for a, b, said in extra:
         print(f"!! {a:7.2f} to {b:.2f}  said, and in no line of the text: {said}")
     if extra:

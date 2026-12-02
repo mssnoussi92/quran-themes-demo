@@ -1,0 +1,44 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : l'effort, aveu, bonhomme (version anglaise de la chaîne TikTok). Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: kabad-en
+drawing: kabad
+lang: en
+subtitles: fr
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 132-tiktok-kabad
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 60, level: -37 }
+cover: { scene: hook, title: "Every day I say: I'll start tomorrow…", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "Every day I say: I'll start tomorrow…", fr: "Chaque jour je me dis : je commence demain…" }
+  part: 7
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[buzz, 0.0]]
+    lines:
+      - en: "Every day I say: I'll start tomorrow…"
+        fr: "Chaque jour je me dis : je commence demain…"
+  - pause: 3
+    scene: days
+    sfx: [[count, 0.2]]
+  - narration: turn
+    scene: climb
+    lines:
+      - en: "But Allah said:"
+        fr: "Mais Allah a dit :"
+  - verse: quran.90.4
+    scene: top
+  - narration: meaning
+    scene: look
+    sources: [tafsir.saadi.90.4, tafsir.muyassar.90.4]
+    lines:
+      - en: "Toil is part of this life… so toil for something worth it."
+        fr: "La peine fait partie de cette vie… alors peine pour quelque chose qui en vaut la peine."
+  - narration: share
+    scene: look
+    lines:
+      - en: "What will you start today?"
+        fr: "Qu'est-ce que tu commences aujourd'hui ?"
