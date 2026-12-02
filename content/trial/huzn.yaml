@@ -14,6 +14,10 @@ publish:
     ar: "المؤمن ما يزعلش؟ النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات (البخاري 1303)، ويعقوب اشتكى حزنه لربنا (يوسف 86)."
     en: "A believer never gets sad? The Prophet ﷺ wept when his son Ibrahim died (Bukhari 1303), and Jacob complained of his grief to Allah (Yusuf 86)."
   part: 8
+  hashtags: ["#الحزن", "#سورة_يوسف"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+    ar: "زعلان وبتداري؟ الزعل مش غلط… اشتكيه لربنا."
+    en: "Sad and hiding it? Sadness isn't wrong… complain of it to Allah."
 segments:
   - narration: hook
     scene: hook

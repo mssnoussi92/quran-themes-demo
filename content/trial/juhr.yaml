@@ -14,6 +14,10 @@ publish:
     ar: "وقع في نفس الغلطة مرتين… والتالتة؟ النبي ﷺ علّمنا إن المؤمن بيتعلّم من أول مرة (البخاري 6133)."
     en: "Stung twice by the same mistake… and the third time? The Prophet ﷺ taught that a believer is not stung twice from the same hole (Bukhari 6133)."
   part: 5
+  hashtags: ["#نفس_الغلطة", "#صحيح_البخاري"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+    ar: "وقعت في نفس الغلطة مرتين؟ المؤمن بيتعلّم من أول مرة."
+    en: "Fell into the same mistake twice? A believer learns the first time."
 segments:
   - narration: hook
     scene: hook

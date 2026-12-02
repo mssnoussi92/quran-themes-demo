@@ -14,6 +14,10 @@ publish:
     ar: "بكرة هبدأ… كل يوم. وربنا قال في سورة البلد (90:4): التعب جزء من الدنيا… فاتعب في حاجة تستاهل."
     en: "I'll start tomorrow… every day. In Surah Al-Balad (90:4), toil is part of this life (as-Sa'di): so toil for something worth it."
   part: 7
+  hashtags: ["#بكرة_هبدأ", "#سورة_البلد"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+    ar: "كل يوم بكرة؟ التعب جزء من الدنيا… فاتعب في حاجة تستاهل."
+    en: "Tomorrow, every day? Toil is part of this life… so toil for something worth it."
 segments:
   - narration: hook
     scene: hook

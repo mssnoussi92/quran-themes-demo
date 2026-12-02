@@ -14,6 +14,10 @@ publish:
     ar: "خبر واحد… اتغيّر في كل مرة اتبعت. وربنا قال في سورة الحجرات (49:6): قبل ما تصدّق أو تبعت… اتأكد."
     en: "One piece of news… changed every time it was forwarded. In Surah Al-Hujurat (49:6): before you believe it or forward it, check."
   part: 10
+  hashtags: ["#الشائعات", "#سورة_الحجرات"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+    ar: "قبل ما تصدّق… وقبل ما تبعت… اتأكد."
+    en: "Before you believe it… before you forward it… check."
 segments:
   - narration: hook
     scene: hook

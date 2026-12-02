@@ -14,6 +14,10 @@ publish:
     ar: "محتار بين اختيارين؟ النبي ﷺ علّمنا الاستخارة: ركعتين ودعاء، واطلب من ربنا يختارلك (البخاري 1166)."
     en: "Torn between two choices? The Prophet ﷺ taught istikhara: two rak'ahs and a du'a, asking Allah to choose for you (Bukhari 1166)."
   part: 9
+  hashtags: ["#الاستخارة", "#صحيح_البخاري"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+    ar: "محتار بين اختيارين؟ ركعتين ودعاء… واطلب من ربنا يختارلك."
+    en: "Torn between two choices? Two rak'ahs and a du'a… and ask Allah to choose for you."
 segments:
   - narration: hook
     scene: hook
