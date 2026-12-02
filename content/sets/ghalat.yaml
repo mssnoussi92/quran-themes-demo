@@ -34,8 +34,10 @@ sets:
   prompt: a small neighborhood bakery seen from the sidewalk, a wide shop window and a counter with warm light inside, shelves of round loaves, a plain awning, a wide empty sidewalk in front, late afternoon sun
 - id: mosque-street
   short: sadaqa
-  seed: 41
-  prompt: a quiet neighborhood street in the morning, on the left the plain sand-colored stone wall of a small mosque with an arched wooden doorway and a small minaret above, a wide empty pavement, soft morning light
+  seed: 43
+  # second painting (2026-12-02): seed 41 drew a church-like bell tower with a flag for « a small minaret »; no tower now,
+  # the place is told by the arched doorway, the mashrabiya and the donation box we draw on the wall
+  prompt: a quiet street of an old Cairo neighborhood in the morning, on the left the plain sand-colored stone wall of an old building with a tall arched wooden doorway and a carved wooden mashrabiya window above it, a wide empty stone pavement, soft morning light, clear sky
 - id: stair-landing
   short: miskin
   seed: 57
