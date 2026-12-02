@@ -1,6 +1,7 @@
 # Le matin : le calendrier
 
-Les vidéos thématiques du matin, à **7 h 30 heure de France, à la place du reel de récitation**. Décision du propriétaire,
+Les vidéos thématiques du matin, à **10 h heure de France, à la place du reel de récitation** (7 h 30 jusqu'à sa
+décision du même soir : « changer les heures pour 10h et 16h », l'heure des reels du matin à partir du 3 décembre). Décision du propriétaire,
 2026-12-02 : « pauser pendant une semaine les reels de récitation la semaine prochaine et tester ces vidéos thématiques à
 partir du lundi » ; ses choix du même jour (questions à choix) : partout (Facebook, Instagram, YouTube), les matins du
 lundi 7 au jeudi 10, du samedi 12 et du dimanche 13 décembre, Al-Kahf garde son vendredi 11.
@@ -12,7 +13,7 @@ lundi 7 au jeudi 10, du samedi 12 et du dimanche 13 décembre, Al-Kahf garde son
   hadith.
 - **Publié par quran-reels** (`config/themes-matin.yaml`, `themes.yml` avec `page: matin`, état `themes-matin.json`) :
   Facebook et Instagram après la vérification des droits de Meta (sinon rien, YouTube compris), YouTube ensuite. La vidéo
-  de 13 h (`calendar.md`) continue ces jours-là : une vidéo par plateforme et par calendrier.
+  de 16 h (`calendar.md`) continue ces jours-là : une vidéo par plateforme et par calendrier.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-accroches.md` et
   `publication-nabi.md`, mot pour mot ; ses fichiers : les pré-releases publiques `page-accroches` et `page-nabi`.
 - **Un jour sans ligne n'envoie rien.** Le lundi 14, les reels reviennent.
