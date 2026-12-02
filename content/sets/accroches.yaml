@@ -1,0 +1,54 @@
+# The painted sets of the hook pilot (docs/scripts/accroches.md, storyboards validated by the owner on 2026-12-02): the
+# scenes « بس ربنا قال » did not have. Painted style only (the owner's choice for the stickman: « B, peint, pour tous »).
+# Same engine, models and rules as content/sets/bonhomme.yaml (workflow sets, tools/trial/sets.py).
+
+engine:
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+models:
+  diffusion:
+    url: https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf
+    sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973
+  t5xxl:
+    url: https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf
+    sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4
+  clip_l:
+    url: https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors
+    sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd
+  vae:
+    url: https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors
+    sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+size:
+- 576
+- 1024
+steps: 4
+always: vertical composition, empty floor in the lower half of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos
+styles:
+  paint: hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated
+    film
+sets:
+- id: wall-alley
+  short: juhr
+  seed: 71
+  prompt: a sunny narrow old alley, an old plastered wall in the middle with a small dark round hole at waist height, a doorstep, potted plants, warm afternoon light
+- id: wall-alley-morning
+  short: juhr
+  seed: 71
+  prompt: a narrow old alley in the early morning, an old plastered wall in the middle with a small dark round hole at waist height, a doorstep, potted plants, cool
+    blue morning light
+- id: hill-dawn
+  short: kabad
+  seed: 81
+  prompt: a steep grassy hill with a winding dirt path climbing to the top, the sun rising behind the hilltop, golden morning sky, soft clouds
+- id: two-doors
+  short: istikhara
+  seed: 91
+  prompt: a calm empty corridor ending with two closed wooden doors side by side, soft light, a plain tiled floor, a small window above
+- id: city-night-blur
+  short: tabayyun
+  seed: 101
+  prompt: a city at night seen from a balcony, many lit windows and neon reflections, strong bokeh blur, deep blue and purple tones
+- id: room-soft
+  short: huzn
+  seed: 111
+  prompt: a quiet simple living room in the afternoon, a sofa, a window with sheer curtains, soft warm light, calm and plain
