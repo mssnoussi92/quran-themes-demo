@@ -37,6 +37,8 @@ sets:
   seed: 43
   # second painting (2026-12-02): seed 41 drew a church-like bell tower with a flag for « a small minaret »; no tower now,
   # the place is told by the arched doorway, the mashrabiya and the donation box we draw on the wall
+  # the kept file (video/public/bonhomme/mosque-street-paint.jpg) has one change by hand: a distant antenna mast with a
+  # crossbar, which read as a cross, inpainted out of the sky (OpenCV, Telea, x 350-404, y 276-336 of the 576x1024 painting)
   prompt: a quiet street of an old Cairo neighborhood in the morning, on the left the plain sand-colored stone wall of an old building with a tall arched wooden doorway and a carved wooden mashrabiya window above it, a wide empty stone pavement, soft morning light, clear sky
 - id: stair-landing
   short: miskin

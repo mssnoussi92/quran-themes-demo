@@ -351,11 +351,17 @@ const YASAL: Record<string, Scene> = {
 
 // --------------------------------------------------------------------------------------------- 3 · sadaqa · charity
 
-const BOX: [number, number] = [250, 1240];
+// The box is fixed on the painted wall (the plain stone between the doorway and the corner of mosque-street): it is drawn
+// outside the camera, which pulls back only the figures; the coin's flight is aimed at it through `uncam`.
+const BOX: [number, number] = [420, 1170];
 const SX = 640;
+/** Where a point of the screen is inside the camera pulled back (cam(1)). */
+const uncam = ([x, y]: [number, number]): [number, number] => [540 + (x - 540) / LOW_S, FEET + (y - LOW) / LOW_S];
+const SLOT = uncam([BOX[0], BOX[1] - 80]);
+/** A scene of sadaqa with the box on the wall, under the figures and under the rewind's grey veil. */
+const onWall = (s: Scene): Scene => ({ set: s.set, draw: (u, t, lang) => <><BoxOnWall x={BOX[0]} y={BOX[1]} />{s.draw(u, t, lang)}</> });
 const SADAQA_HOOK: Scene["draw"] = (u) => (
   <>
-    <BoxOnWall x={BOX[0]} y={BOX[1]} />
     <Rig x={lerp(1000, SX, ease(u, 0, 2.6))} y={FEET} pose={u < 2.6 ? walking(u * 1.2) : HOLD} face={u < 2.8 ? "flat" : "worried"} look={u > 2.8 ? 0.3 : 0}
       flip hand={<Wallet />} />
   </>
@@ -364,8 +370,7 @@ const SADAQA_COIN: Scene["draw"] = (u) => {
   const out = ease(u, 0.5, 1.0) * (1 - ease(u, 2.0, 2.6));
   return (
     <>
-      <BoxOnWall x={BOX[0]} y={BOX[1]} />
-      <Rig x={SX} y={FEET} pose={HOLD} face={face(u, [[0, "worried"], [1.2, "flat"], [2.1, "sly"]])} look={0.3} flip
+        <Rig x={SX} y={FEET} pose={HOLD} face={face(u, [[0, "worried"], [1.2, "flat"], [2.1, "sly"]])} look={0.3} flip
         hand={<g><Wallet />{out > 0.02 ? <g transform={`translate(${-20 - 40 * out} ${-30 - 60 * out})`}><Coin /></g> : null}</g>} />
       <Counter x={SX + 210} y={FEET - 640} text="100" o={pop(u - 0.1)} />
     </>
@@ -373,57 +378,56 @@ const SADAQA_COIN: Scene["draw"] = (u) => {
 };
 const SADAQA_LOCK: Scene["draw"] = (u) => (
   <>
-    <BoxOnWall x={BOX[0]} y={BOX[1]} />
-    <Rig x={lerp(SX, 1250, ease(u, 1.5, 3.0))} y={FEET} pose={u < 1.5 ? HUG : walking(u * 2.2, 34)} face={u < 1.5 ? "sly" : "worried"} flip
+    <Rig x={lerp(SX, 940, ease(u, 1.4, 3.35))} y={FEET} pose={u < 1.4 ? HUG : walking(u * 2.2, 34)} face={u < 1.5 ? "sly" : "worried"} flip
       hand={<Wallet lock={ease(u, 0.7, 0.95)} />} />
-    <Counter x={lerp(SX, 1250, ease(u, 1.5, 3.0)) + 210} y={FEET - 640} text="100" />
+    <Counter x={lerp(SX, 940, ease(u, 1.4, 3.35)) + 210} y={FEET - 640} text="100" o={1 - ease(u, 1.6, 2.4)} />
   </>
 );
 const SADAQA: Record<string, Scene> = {
-  hook: { set: "mosque-street", draw: SADAQA_HOOK },
-  wrong1: { set: "mosque-street", draw: SADAQA_COIN },
-  wrong2: { set: "mosque-street", draw: SADAQA_LOCK },
-  rewind: rewinder([{ draw: SADAQA_HOOK, set: "mosque-street", len: 4.6 }, { draw: SADAQA_COIN, set: "mosque-street", len: 3.35 },
-    { draw: SADAQA_LOCK, set: "mosque-street", len: 3.35 }], 3.4),
+  hook: onWall({ set: "mosque-street", draw: SADAQA_HOOK }),
+  wrong1: onWall({ set: "mosque-street", draw: SADAQA_COIN }),
+  wrong2: onWall({ set: "mosque-street", draw: SADAQA_LOCK }),
+  rewind: onWall(rewinder([{ draw: SADAQA_HOOK, set: "mosque-street", len: 4.6 }, { draw: SADAQA_COIN, set: "mosque-street", len: 3.35 },
+    { draw: SADAQA_LOCK, set: "mosque-street", len: 3.35 }], 3.4)),
   // he stands at the box again and takes the coin out, slowly
-  again: { set: "mosque-street", draw: (u) => (
+  again: onWall({ set: "mosque-street", draw: (u) => (
     <g transform={cam(1)}>
-      <BoxOnWall x={BOX[0]} y={BOX[1]} />
       <Rig x={SX} y={FEET} pose={HOLD} face={face(u, [[0, "worried"], [6, "calm"]])} look={0.3} flip
         hand={<g><Wallet />{u > 3 ? <g transform={`translate(${-20 - 40 * ease(u, 3, 5)} ${-30 - 60 * ease(u, 3, 5)})`}><Coin /></g> : null}</g>} />
       <Counter x={SX + 210} y={FEET - 640} text="100" />
     </g>
-  ) },
+  ) }),
   // 34:39: the coin into the box, the counter down to 99… a coin of light back into the wallet, a small gold star above him
   right: { set: "mosque-street", draw: (u, t) => {
     const fly = ease(u, 0.8, 2.2);
     const gone = u > 2.2;
     const back = ease(u, 6, 9);
     return (
+      <>
+      <BoxOnWall x={BOX[0]} y={BOX[1]} chime={u > 2.2 && u < 3.4 ? (u - 2.2) / 1.2 : 0} />
       <g transform={cam(1)}>
-        <BoxOnWall x={BOX[0]} y={BOX[1]} chime={u > 2.2 && u < 3.4 ? (u - 2.2) / 1.2 : 0} />
         <Rig x={lerp(SX, 760, ease(u, 14, 20))} y={FEET} pose={u > 14 && u < 20 ? walking(u * 1.2) : keyed(u, [[0, HOLD], [0.6, GIVE], [2.6, HOLD]])}
           face={face(u, [[0, "calm"], [2.4, "smile"]])} flip hand={<Wallet />} />
         {!gone ? (
-          <g transform={`translate(${lerp(SX - 200, BOX[0], fly)} ${lerp(FEET - 360, BOX[1] - 80, fly) - Math.sin(Math.PI * fly) * 160})`}><Coin /></g>
+          <g transform={`translate(${lerp(SX - 200, SLOT[0], fly)} ${lerp(FEET - 360, SLOT[1], fly) - Math.sin(Math.PI * fly) * 160})`}><Coin /></g>
         ) : null}
         <Counter x={lerp(SX, 760, ease(u, 14, 20)) + 210} y={FEET - 640} text={u < 2.4 ? "100" : "99"} color={u > 2.4 && u < 4 ? "#ffb4a6" : GOLD} />
         {back > 0.01 && back < 0.99 ? (
           <g transform={`translate(${lerp(540, SX - 60, back)} ${lerp(700, FEET - 360, back)})`}><Coin glow={1} /></g>
         ) : null}
-        <StarGold x={lerp(SX, 760, ease(u, 14, 20)) - 200} y={FEET - 560} k={ease(u, 10, 13)} />
+        <StarGold x={lerp(SX, 760, ease(u, 14, 20)) + 120} y={FEET - 640} k={ease(u, 10, 13)} />
         {u > 9 ? <circle cx={lerp(SX, 760, ease(u, 14, 20)) - 60} cy={FEET - 360} r={70 + 8 * Math.sin(t * 4)} fill="#ffe9a3" opacity={0.3 * (1 - ease(u, 9, 14))} /> : null}
       </g>
+      </>
     );
   } },
-  end: { set: "mosque-street", draw: () => (
+  end: onWall({ set: "mosque-street", draw: () => (
     <g transform={cam(1)}>
-      <BoxOnWall x={BOX[0]} y={BOX[1]} />
       <Rig x={760} y={FEET} pose={HOLD} face="smile" flip hand={<Wallet />} />
       <Counter x={760 + 210} y={FEET - 640} text="99" />
-      <StarGold x={560} y={FEET - 560} k={1} />
+      <StarGold x={760 + 120} y={FEET - 640} k={1} />
     </g>
-  ) },
+  ) }),
 };
 
 // ----------------------------------------------------------------------------------------- 4 · miskin · the poor
