@@ -33,7 +33,7 @@ documents, donc deux playlists YouTube : quran-reels range les vidéos thématiq
 `accroches` la playlist « بس ربنا قال » que `bonhomme` aura créée (même titre).
 
 **Quand** (sa décision, même jour : « pauser pendant une semaine les reels de récitation la semaine prochaine et tester ces vidéos
-thématiques à partir du lundi ») : à 7 h 30, à la place du reel, partout, les 7 à 10, 12 et 13 décembre ; Al-Kahf garde
+thématiques à partir du lundi ») : à 10 h (7 h 30 jusqu'à sa décision du même soir : « changer les heures pour 10h et 16h »), à la place du reel, partout, les 7 à 10, 12 et 13 décembre ; Al-Kahf garde
 son vendredi 11 (`docs/retention/calendar-matin.md`).
 
 **Le plan, pour que le mélange se mesure** : chaque accroche une fois en bonhomme et une fois dans un autre style. On

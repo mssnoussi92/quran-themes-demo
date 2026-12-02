@@ -42,7 +42,9 @@ Pourquoi :
 prévu le lundi 23 avancé à ce jour, le short 3 du du'a) : Facebook et Instagram après la vérification des droits
 de Meta, TikTok en brouillon (il le publie), YouTube aussi depuis le 2026-11-21 (avant : à la main) ; une ligne barrée ici n'est jamais publiée.
 
-**L'heure : 13 h, heure de France, à partir du vendredi 27 novembre** (sa décision, 2026-11-21, après sa capture de
+**L'heure : 16 h, heure de France, à partir du jeudi 3 décembre** (sa décision, 2026-12-02 : « changer les heures pour 10h et 16h », dès le lendemain,
+dimanche compris ; les reels du matin passent à 10 h le même jour ; 17 h au Caire, 16 h à Alger, 18 h à Riyad). Avant :
+**13 h, à partir du vendredi 27 novembre** (sa décision, 2026-11-21, après sa capture de
 YouTube Studio : ses spectateurs YouTube sont là surtout de 14 h à 16 h en semaine ; 14 h au Caire, 13 h à Alger, 15 h à
 Riyad ; après le dhuhr et après la prière du vendredi ; à partir du 27 pour ne pas mêler l'essai des versions courtes de
 Dhul-Qarnayn, du 24 au 26 ; toutes les plateformes, quran-reels publie d'un coup ; mesuré comme un essai sur la page
@@ -72,21 +74,21 @@ Les vidéos de ce calendrier passent sur la même Page que les reels de quran-re
 
 | Quand (heure de France) | Quoi | Où |
 | --- | --- | --- |
-| chaque matin, 07:30 | un reel de lecture, dans l'ordre (Juz' 'Amma) | Facebook, Instagram ; TikTok en brouillon, YouTube à la main |
-| le vendredi, 07:30 | Al-Kahf, un passage par vendredi (18:17-26 du 20 novembre au 18 décembre : les gens de la caverne) | les mêmes |
+| chaque matin, 10:00 (07:30 jusqu'au 2 décembre) | un reel de lecture, dans l'ordre (Juz' 'Amma) | Facebook, Instagram ; TikTok en brouillon, YouTube à la main |
+| le vendredi, 10:00 | Al-Kahf, un passage par vendredi (18:17-26 du 20 novembre au 18 décembre : les gens de la caverne) | les mêmes |
 | chaque jour, 12:30 | « Word of the day », un carrousel de trois images | Facebook, Instagram |
 | le dimanche, 19:30 | un reel des séries de versets (المنجيات, puis الدعاء à partir du 6 décembre) | les mêmes |
 
 On n'en recopie ici que les règles, pas la liste : elle est recalculée chaque jour (un créneau manqué décale la suite,
 comme le 15 novembre au matin). Le calendrier de tout ce que publie la Page, reels et vidéos de ce fichier ensemble, est
 dans le catalogue de quran-reels : https://mssnoussi92.github.io/quran-reels/catalog/#calendar (les vidéos d'ici en
-bleu, lues dans ce fichier). Aucune collision entre les deux grilles : le reel le matin, ces vidéos à 18 h (13 h à partir du 27 novembre), et le
+bleu, lues dans ce fichier). Aucune collision entre les deux grilles : le reel le matin, ces vidéos à 18 h (13 h à partir du 27 novembre, 16 h à partir du 3 décembre), et le
 dimanche soir à 18 h, jour libre ici, la série des reels (à 19 h 30 jusqu'au 2026-11-19).
 
 ## Le calendrier
 
 **« بس ربنا قال », le bonhomme d'Instagram, les dimanches 6, 13, 20 et 27 décembre** (choix du propriétaire, 2026-11-30 :
-« les dimanches, et ajoute aussi YouTube Shorts ») : le jour libre de la grille, à 13 h comme les autres jours, sur
+« les dimanches, et ajoute aussi YouTube Shorts ») : le jour libre de la grille, à 16 h comme les autres jours (13 h jusqu'au 2 décembre), sur
 Facebook, Instagram et YouTube (pas TikTok, une chaîne à part). Chaque short se mesure seul contre la médiane des vidéos
 thématiques (110 à 157 vues à 48 h sur Instagram, 0 ou 1 partage) et contre la bande-annonce (1 304 vues, 10 partages).
 **Numérotés dans l'ordre de sortie** (son choix, 2026-12-02) : les quatre shorts des accroches qui ont un verset sortent
@@ -95,8 +97,8 @@ deviennent 6, 7 et 8 (leur badge seul a changé).
 
 **Le matin, du 7 au 13 décembre, sauf le vendredi 11 : les six shorts du pilote des accroches, à la place du reel**
 (décision du propriétaire, 2026-12-02 : « pauser pendant une semaine les reels de récitation la semaine prochaine et
-tester ces vidéos thématiques à partir du lundi ») : à 7 h 30, dans leur propre calendrier, `calendar-matin.md` ; ce
-calendrier-ci, à 13 h, ne change pas.
+tester ces vidéos thématiques à partir du lundi ») : à 10 h (7 h 30 jusqu'à sa décision du même soir), dans leur propre calendrier,
+`calendar-matin.md` ; ce calendrier-ci, à 16 h, ne change pas.
 
 **Le quiz « معاك 5 ثواني » sur Instagram, les lundis d'un film** (choix du propriétaire, 2026-11-17 : « à partir du lundi
 prochain, sur Instagram seulement, puisque c'est le jour du film et qu'on ne publie plus de films sur Instagram » ;

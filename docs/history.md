@@ -1147,3 +1147,21 @@ choix et validations : `docs/scripts/accroches.md`.
   à 5 le matin, les bonshommes des dimanches 13, 20 et 27 décembre deviennent 6, 7 et 8 (badges refaits).
 - **Les versions anglaises** pour la chaîne TikTok : textes validés, courtes comme en arabe (son choix) ; voix et rendus à
   faire.
+
+## Les heures : 10 h le matin, 16 h les vidéos thématiques (2026-12-02, à partir du 3)
+
+Le propriétaire, le soir du 2 décembre : « Je veux changer les heures pour 10h et 16h ». Ses choix, par une question à
+choix : le matin (le reel de récitation, et les shorts des accroches du 7 au 13 décembre) passe de 7 h 30 à **10 h**, la
+vidéo thématique de la Page de 13 h à **16 h**, dimanche compris (les bonshommes) ; **dès le jeudi 3**. Le reel du
+dimanche soir reste à 18 h, la chaîne TikTok à 11 h.
+
+Ce que la session lui a dit avant (médianes à 48 h) : pour le matin, les chiffres vont dans son sens sur YouTube (443 vues
+vers 7 h 30 par le run, 4 reels, contre ≈ 950 à 1 100 de 9 h à 12 h quand il les mettait en ligne à la main ; la langue et
+les sous-titres ont changé le même jour, une piste) ; pour 16 h, rien ne dit pour ni contre : l'essai de 13 h n'avait que
+1 ou 2 vidéos par plateforme, comme celles de 18 h, et 16 h tombe à la fin de la plage où ses spectateurs YouTube sont là
+(14 h à 16 h en semaine), pas au début.
+
+Fait : quran-reels (PR #148 : `config/schedule.yaml`, `config/themes.yaml`, `config/themes-matin.yaml`, l'essai de
+`config/insights.yaml`, les tâches du planificateur à 9 h 42, 9 h 43 et 15 h 40) ; ici, `calendar.md`, `calendar-matin.md`,
+`docs/scripts/accroches.md` et ce fichier. Les fichiers des accroches (`page-accroches`, `page-nabi`) et des bonshommes
+renumérotés (`page-bonhomme` : 1, 6, 7, 8) sont publics le même soir.
