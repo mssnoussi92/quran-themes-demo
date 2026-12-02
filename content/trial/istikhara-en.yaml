@@ -1,0 +1,45 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : les choix, aveu, écran partagé (version anglaise de la chaîne TikTok). Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: istikhara-en
+drawing: istikhara
+lang: en
+subtitles: fr
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 134-tiktok-istikhara
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "I've been comparing for two weeks… and still haven't chosen.", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "I've been comparing for two weeks… and still haven't chosen.", fr: "Ça fait deux semaines que je compare… et je n'ai toujours pas choisi." }
+  part: 9
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - en: "I've been comparing for two weeks… and still haven't chosen."
+        fr: "Ça fait deux semaines que je compare… et je n'ai toujours pas choisi."
+  - pause: 5
+    scene: doors
+    sfx: [[click, 1.0], [impact, 3.6]]
+  - card: hadith.bukhari.1166
+    part: pray
+    scene: pray
+  - narration: taught
+    scene: pray
+    sources: [hadith.bukhari.1166]
+    lines:
+      - en: "The Prophet ﷺ taught his companions istikhara in all matters… as he taught them a surah of the Quran."
+        fr: "Le Prophète ﷺ enseignait l'istikhara à ses compagnons en toute chose… comme il leur enseignait une sourate du Coran."
+  - narration: how
+    scene: open
+    sources: [hadith.bukhari.1166]
+    lines:
+      - en: "Two rak'ahs… a du'a… and ask Allah to choose for you."
+        fr: "Deux rak'as… une invocation… et demande à Allah de choisir pour toi."
+  - narration: share
+    scene: open
+    lines:
+      - en: "What are you torn about right now?"
+        fr: "Qu'est-ce qui te fait hésiter en ce moment ?"

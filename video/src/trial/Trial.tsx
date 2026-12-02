@@ -736,8 +736,9 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
           <div style={{ position: "relative", padding: "40px 56px 38px", background: b.fill, borderRadius: "90px 110px 96px 120px / 120px 90px 120px 96px", boxShadow: "0 14px 40px rgba(40,20,30,.32)", transform: `scale(${0.85 + 0.15 * pop})`, textAlign: "center" }}>
             <div dir={said.dir} lang={said.lang} style={{ fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: size, lineHeight: 1.45, color: b.ink }}>
               {line.phrases.map((phrase, i) => {
-                const first = opening && i === 0;
-                const k = first ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
+                // The hook is whole on the first frame (« جرّب: » alone would stop no thumb; the trailer opened on its whole
+                // question): every phrase of the video's first line is there from the start, the voice reads it after.
+                const k = opening ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
                 const point = line.phrases.length > 1 && i === line.phrases.length - 1;
                 return <div key={i} style={{ opacity: k, color: point ? b.point : b.ink, textWrap: "balance" }}>{whole(phrase.text)}</div>;
               })}

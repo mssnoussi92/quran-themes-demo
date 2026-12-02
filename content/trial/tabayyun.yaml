@@ -1,0 +1,43 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : les rumeurs, défi, typographie animée. Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: tabayyun
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 129-trial-tabayyun
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "جرّب: افتكر آخر خبر بعته… كنت متأكد منه؟", tag: "بس ربنا قال · 10", focus: 1000 }
+publish:
+  title: { ar: "افتكر آخر خبر بعته… كنت متأكد منه؟", en: "The last news you forwarded… were you sure?" }
+  description:      # proposée par la session, à valider avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+    ar: "خبر واحد… اتغيّر في كل مرة اتبعت. وربنا قال في سورة الحجرات (49:6): قبل ما تصدّق أو تبعت… اتأكد."
+    en: "One piece of news… changed every time it was forwarded. In Surah Al-Hujurat (49:6): before you believe it or forward it, check."
+  part: 10
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "جرّب: افتكر آخر خبر بعته… كنت متأكد منه؟"
+        en: "Try this: think of the last news you forwarded… were you sure of it?"
+  - pause: 6
+    scene: chain
+    sfx: [[click, 0.4], [click, 1.6], [click, 2.8], [impact, 4.4]]
+  - narration: turn
+    scene: stop
+    lines:
+      - ar: "بس ربنا قال:"
+        en: "But Allah said:"
+  - verse: quran.49.6
+    scene: verse
+  - narration: meaning
+    scene: undo
+    sources: [tafsir.muyassar.49.6]
+    lines:
+      - ar: "يعني قبل ما تصدّق… وقبل ما تبعت… اتأكد."
+        en: "Before you believe it… before you forward it… check."
+  - narration: share
+    scene: undo
+    lines:
+      - ar: "ابعتها لجروب العيلة."
+        en: "Send it to the family group."

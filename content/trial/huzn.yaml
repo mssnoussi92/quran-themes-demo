@@ -1,0 +1,52 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : la tristesse, croyance, écran partagé. Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: huzn
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 127-trial-huzn
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: hook, title: "بيقولوا: المؤمن ما يزعلش… بجد؟", tag: "بس ربنا قال · 8", focus: 1000 }
+publish:
+  title: { ar: "بيقولوا: المؤمن ما يزعلش… بجد؟", en: "They say a believer never gets sad… really?" }
+  description:      # proposée par la session, à valider avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+    ar: "المؤمن ما يزعلش؟ النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات (البخاري 1303)، ويعقوب اشتكى حزنه لربنا (يوسف 86)."
+    en: "A believer never gets sad? The Prophet ﷺ wept when his son Ibrahim died (Bukhari 1303), and Jacob complained of his grief to Allah (Yusuf 86)."
+  part: 8
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "بيقولوا: المؤمن ما يزعلش… بجد؟"
+        en: "They say a believer never gets sad… really?"
+  - pause: 5
+    scene: react
+    sfx: [[puff, 1.0], [puff, 3.0]]
+  - card: hadith.bukhari.1303
+    part: tears
+    scene: tears
+  - narration: tears
+    scene: tears
+    sources: [hadith.bukhari.1303]
+    lines:
+      - ar: "النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات… والحزن ما كانش عيب."
+        en: "The Prophet ﷺ wept the day his son Ibrahim died… sadness was no fault."
+  - narration: jacob
+    scene: jacob
+    lines:
+      - ar: "وفي القرآن، يعقوب قال:"
+        en: "And in the Quran, Jacob said:"
+  - verse: quran.12.86
+    scene: clear
+  - narration: meaning
+    scene: clear
+    sources: [tafsir.muyassar.12.86]
+    lines:
+      - ar: "يعني الزعل مش غلط… اشتكيه لربنا."
+        en: "Sadness isn't wrong… complain of it to Allah."
+  - narration: share
+    scene: clear
+    lines:
+      - ar: "ابعتها لحد زعلان وبيداري."
+        en: "Send it to someone sad and hiding it."

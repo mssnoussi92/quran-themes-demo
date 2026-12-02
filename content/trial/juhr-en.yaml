@@ -1,0 +1,44 @@
+# Le pilote des accroches (docs/scripts/accroches.md) : l'échec qui se répète, défi, bonhomme (version anglaise de la chaîne TikTok). Story-board validé par le propriétaire le 2026-12-02 ;
+# scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
+id: juhr-en
+drawing: juhr
+lang: en
+subtitles: fr
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran.words.daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 130-tiktok-juhr
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 60, level: -37 }
+cover: { scene: hook, title: "Try this: think of a mistake you made… twice.", tag: "Quran Words Daily", focus: 1000 }
+publish:
+  title: { en: "Try this: think of a mistake you made… twice.", fr: "Essaie : pense à une erreur que tu as faite… deux fois." }
+  part: 5
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - en: "Try this: think of a mistake you made… twice."
+        fr: "Essaie : pense à une erreur que tu as faite… deux fois."
+  - pause: 3
+    scene: sting1
+    sfx: [[impact, 1.0]]
+  - pause: 3
+    scene: sting2
+    sfx: [[impact, 1.0], [pops, 1.4]]
+  - pause: 3
+    scene: stick
+    sfx: [[whoosh, 0.6]]
+  - card: hadith.bukhari.6133
+    scene: walk
+  - narration: meaning
+    scene: walk
+    sources: [hadith.bukhari.6133]
+    lines:
+      - en: "The Prophet ﷺ told us that a believer is not stung twice from the same hole."
+        fr: "Le Prophète ﷺ nous a dit que le croyant n'est pas piqué deux fois par le même trou."
+  - narration: share
+    scene: walk
+    lines:
+      - en: "Which mistake will you not make again?"
+        fr: "Quelle erreur tu ne referas plus ?"

@@ -1,0 +1,18 @@
+# Le pilote des accroches (docs/scripts/accroches.md ; demande du propriétaire, 2026-12-02) : six shorts, trois accroches
+# (défi, croyance, aveu), chacune une fois en bonhomme et une fois dans un autre style (typographie animée, écran
+# partagé). Story-boards validés par lui le 2026-12-02. Le nom de la série est celui des quatre premiers bonshommes,
+# proposé par la session, à confirmer par lui ; les versions anglaises sont dans la série de la chaîne TikTok (tiktok.yaml).
+id: accroches
+files: accroches                 # début du nom des vidéos : accroches-short-<n>-<id>.mp4
+title: { ar: "بس ربنا قال", en: "But Allah Said" }
+shorts: [juhr, ghina, kabad, huzn, istikhara, tabayyun]
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-accroches.md
+  series: { en: "But Allah Said", ar: "بس ربنا قال" }
+  hashtags: ["#بس_ربنا_قال", "#آية_لقلبك"]
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+  lines:
+    ai_voice: "🎙️ صوت وخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice and backgrounds"
+    ai_voice_facebook: "🎙️ صوت وخلفيات بالذكاء الاصطناعي · AI voice and backgrounds"
