@@ -1,0 +1,89 @@
+# Série « تخيّل لو… » (docs/scripts/takhayyal.md), short 2 : le du'a dit en colère, 10:11. Trois scènes, une par chose
+# qu'on invoque contre soi d'après le tafsir : son bien (la voiture), soi-même (le sol qui s'ouvre), son enfant (la
+# phrase n'est jamais finie : l'image se fige sur « إلهي… », notre voix ne dit aucun du'a contre un enfant).
+# - Le sens repose sur Ibn Kathir (« لا يستجيب لهم إذا دعوا على أنفسهم أو أموالهم أو أولادهم في حال ضجرهم وغضبهم… يعلم منهم
+#   عدم القصد… لطفا ورحمة ») ; la mise en garde aussi (« ولكن لا ينبغي الإكثار من ذلك », et le hadith de Jabir qu'il cite :
+#   « لا توافقوا من الله ساعة فيها إجابة »), pour que le short ne laisse pas croire qu'un du'a de colère n'est jamais exaucé.
+# - Ce hadith est dans Sahih Muslim (le long hadith de Jabir, entre 3005 et 3015), mais hadith-api donne ce bloc sans
+#   numéro : tools/sources/fetch.py ne sait pas l'inscrire au registre aujourd'hui. Il n'est donc ni cité ni affiché ; la
+#   réplique repose sur le passage d'Ibn Kathir. Une carte du hadith demanderait d'abord cet ajout à l'outil.
+# - Le verset est récité entier : sa seconde moitié (« فنذر الذين لا يرجون لقاءنا… ») s'affiche avec sa traduction, la
+#   réplique de sens ne porte que sur la première.
+id: daawa
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 137-trial-daawa
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+cover: { scene: hook, title: "لو دعوة الغضب اتحققت؟", tag: "تخيّل لو… · 2", focus: 1000 }
+publish:
+  title: { ar: "لو دعوة الغضب اتحققت؟", en: "What if your angry prayer came true?" }
+  part: 2
+  hashtags: ["#الدعاء", "#سورة_يونس"]
+  description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
+    ar: "تخيّل لو كل دعوة بتقولها وإنت متعصّب اتحققت… القرآن جاوب في سورة يونس (10:11): ربنا حليم بينا، عارف إننا مش قاصدين."
+    en: "Imagine if every prayer you said in anger came true… The Quran answers in Surah Yunus (10:11): Allah is forbearing with us, He knows we don't mean it."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو كل دعوة بتقولها وإنت متعصّب… اتحققت؟"
+        en: "What if every prayer you say in anger… came true?"
+  - narration: try
+    scene: wake
+    lines:
+      - ar: "هاني جرّب… يوم واحد."
+        en: "Hany tried it… for one day."
+  - narration: car
+    scene: car
+    sfx: [[engine, 0.2], [sizzle, 4.6]]
+    lines:
+      - ar: "الصبح العربية ما دارتش… «يا رب تولّعي!»… فولّعت."
+        en: "Morning: the car wouldn't start… “May you burn!”… and it did."
+  - narration: floor
+    scene: floor
+    sfx: [[impact, 4.8]]
+    lines:
+      - ar: "في الشغل اتحرج… «يا رب الأرض تنشق وتبلعني!»… فانشقت."
+        en: "At work he was embarrassed… “May the earth swallow me!”… and it opened."
+  - narration: kid
+    scene: kid
+    sfx: [[knock, 1.6]]
+    lines:
+      - ar: "وبالليل ابنه كسر الموبايل… فتح بقه وقال: «إلهي…»"
+        en: "At night his son broke his phone… he opened his mouth: “May God…”"
+  - narration: stop
+    scene: freeze
+    lines:
+      - ar: "استنى. تخيّل لو دي كمان اتحققت."
+        en: "Wait. Imagine if that one came true as well."
+  - narration: turn
+    scene: freeze
+    lines:
+      - ar: "«لو» دي… القرآن جاوب عليها:"
+        en: "That “if”… the Quran answered it:"
+  - verse: quran.10.11
+    scene: rewind
+  - narration: meaning
+    scene: rewind
+    sources: [tafsir.ibn-kathir.10.11, tafsir.muyassar.10.11]
+    lines:
+      - ar: "يعني لو ربنا بيستجيب دعوة الغضب… زي ما بيستجيب دعوة الخير… كنا هلكنا من زمان."
+        en: "Meaning: if Allah answered the prayer of anger… the way He answers the prayer for good… we'd have perished long ago."
+      - ar: "بس هو حليم بينا… عارف إننا مش قاصدين."
+        en: "But He is forbearing with us… He knows we don't mean it."
+  - narration: caution
+    scene: hour
+    sources: [tafsir.ibn-kathir.10.11]
+    lines:
+      - ar: "بس ما تتعوّدش عليها… يمكن دعوة توافق ساعة إجابة."
+        en: "But don't make a habit of it… a prayer might meet an hour of acceptance."
+  - narration: close
+    scene: hug
+    lines:
+      - ar: "وإنت متعصّب… ادعي له، مش عليه."
+        en: "When you're angry… pray for him, not against him."
+  - narration: share
+    scene: hug
+    lines:
+      - ar: "ابعتها لحد بيدعي وهو متعصّب."
+        en: "Send it to someone who prays when angry."

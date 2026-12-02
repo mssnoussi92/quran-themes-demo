@@ -5,6 +5,14 @@ description: Write or rewrite the script of a short and of a film's own lines in
 
 # Write the script
 
+**These rules evolve** (owner, 2026-12-02: « les règles d'écriture ne doivent pas être figées, elles doivent
+être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries »). The beats below are the
+validated state of the story model, not a law: a new series may bring its own form (shorter, played, almost
+without narration, the film written first…). Do not force it into these beats; propose the form that serves
+it, say what it changes, and write that in its sheet (`docs/themes.md`) so the statistics can compare. What
+does not move: the mandatory rules of `CLAUDE.md`, « je valide le script » before any voice request, the
+words the owner refused (below), and the honesty of every example.
+
 The owner judged the first short of the model twice (2026-11-11). On the picture and the rhythm:
 good. On the script: **not attractive enough, above all the lesson at the end**; the story is about
 decree, « not everything we see as bad is bad »; **develop the lesson with a good example, and end by

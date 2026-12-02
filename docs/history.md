@@ -1165,3 +1165,23 @@ Fait : quran-reels (PR #148 : `config/schedule.yaml`, `config/themes.yaml`, `con
 `config/insights.yaml`, les tâches du planificateur à 9 h 42, 9 h 43 et 15 h 40) ; ici, `calendar.md`, `calendar-matin.md`,
 `docs/scripts/accroches.md` et ce fichier. Les fichiers des accroches (`page-accroches`, `page-nabi`) et des bonshommes
 renumérotés (`page-bonhomme` : 1, 6, 7, 8) sont publics le même soir.
+
+## « تخيّل لو… » : une série de sketches et son film ; les règles d'écriture évoluent (2026-12-02)
+
+Le propriétaire : « une nouvelle idée de série thématique très bien animée qui peut être un très bon film sur YouTube »,
+puis trois vignettes de sketches égyptiens en bonshommes à grosse tête : « si possible utiliser ce style ». La session a
+d'abord dit ce que disent les mesures (les films 16:9 font 3 à 297 vues sur YouTube, les shorts thématiques 414 en
+médiane, 87 % des vues viennent du fil des Shorts ; dix shorts de bonshommes validés ne sont pas encore sortis), puis
+proposé trois idées. **Ses choix, par des questions à choix** : les trois (« تخيّل لو… » d'abord, les paraboles jouées,
+Yusuf en trois chemises) ; des visages très expressifs pour les anonymes seuls ; tout produire sans attendre les mesures
+(contre l'avis de la session). Pendant l'écriture, sa consigne : « les règles d'écriture ne doivent pas être figées, elles
+doivent être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries » : écrite dans `CLAUDE.md` et en
+tête du skill `write-hook` (les temps d'un short sont l'état validé d'un modèle, pas une loi ; les règles obligatoires, le
+« je valide le script » avant la voix et les mots refusés ne bougent pas ; chaque série écrit ce qu'elle change).
+
+Fait : la fiche des trois idées (`docs/themes.md`) ; « تخيّل لو… » écrit dans sa forme (le souhait en titre, un sketch
+dans une bulle d'imagination, le verset entier, deux phrases de sens) : `content/trial/takhayyal.yaml`, `tharwa`,
+`daawa`, `sarmad`, les quatre textes de voix (136 à 139), le story-board `docs/scripts/takhayyal.md` ; six versets et dix
+passages de tafsir au registre (proposés), les six coupes de récitation vérifiées ; `rules.py --draft` : 0 erreur.
+Estimations : 1:04, 1:09, 1:02, le film 5:20. **Envoyé à valider le 2026-12-02 ; aucune requête de voix.** Le hadith de
+Muslim sur le du'a de colère n'est pas cité : hadith-api le donne sans numéro, l'outil du registre ne sait pas l'inscrire.

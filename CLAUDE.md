@@ -10,6 +10,8 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 
 **L'amélioration continue** (demande du propriétaire, 2026-11-21 : « le workflow est censé évoluer, pas l'utiliser tel qu'il est ; il faut que toutes les sessions sachent ça ; s'il trouve des optimisations, des améliorations ou un besoin d'ajouter, il n'hésite pas : on est dans l'amélioration continue, on tire les stats petit à petit et on continue de produire de meilleures choses ») : workflows, outils, gabarits, vignettes, titres sont faits pour évoluer, ici comme dans quran-reels. Ce que tu vois de mieux à faire, dis-le et propose-le, avec sa raison et les chiffres quand il y en a (page « Statistiques » de quran-reels, `insights.yml` avec `youtube_detail`) ; ce qui touche sa décision (un script, un texte, une vidéo, le calendrier) lui est demandé comme toujours, le reste se fait (PR, checks, fusion). Chaque changement part des mesures, et se mesure ensuite.
 
+**Les règles d'écriture évoluent aussi** (propriétaire, 2026-12-02 : « les règles d'écriture ne doivent pas être figées, elles doivent être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries ») : les temps d'un short, sa longueur, son ton, sa façon de finir (skill `write-hook`) sont l'état validé d'un modèle, pas une loi. Une série nouvelle peut proposer sa propre forme ; ne la fais pas rentrer de force dans celle d'avant. Ce qui ne bouge pas : les règles obligatoires ci-dessous, son « je valide le script » avant toute voix, les mots qu'il a refusés. Écris ce que chaque série change dans sa fiche (`docs/themes.md`), pour que les mesures comparent.
+
 **Ce fichier reste court** (décision du propriétaire, 2026-11-11) : il dit ce qu'une session doit savoir avant d'agir. Ce qui a été fait, essayé et décidé, avec ses chiffres, est dans `docs/history.md` : une tâche finie s'y ajoute (une entrée à la fin), pas ici. Ici, on met à jour « Où on en est » et on corrige une règle quand elle change.
 
 | Pour… | Lire |
@@ -232,6 +234,14 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   et 27 décembre à 16 h** (13 h jusqu'à sa décision du 2026-12-02) sur Facebook, Instagram et YouTube Shorts (son choix ; fichiers publics `page-bonhomme`, la tâche
   planifiée des vidéos thématiques tourne aussi le dimanche) (`docs/scripts/bonhomme.md`, `docs/history.md`).
 - **Le pilote des accroches** (sa demande, 2026-12-02 : d'autres styles, surtout pour le hook, des idées de book-vs-science) : six shorts, trois accroches (le défi, la croyance, l'aveu) en bonhomme puis dans un autre style (écran partagé, typographie animée), `video/src/trial/Hooks.tsx` ; **tout validé par lui le 2026-12-02** (vidéos, couvertures, textes, sources). Deux noms (son choix) : « بس ربنا قال » 2 à 5 (`accroches.yaml`), « والنبي ﷺ علّمنا » 1 et 2 (`nabi.yaml`, les deux qui n'ont qu'un hadith) ; numérotés dans l'ordre de sortie, les bonshommes des 13, 20 et 27 décembre deviennent 6, 7 et 8. **À 10 h (7 h 30 jusqu'à sa décision du même soir), à la place du reel, les 7 à 10, 12 et 13 décembre** (sa décision : une semaine sans reel de récitation ; `docs/retention/calendar-matin.md`, publié par quran-reels, `page: matin`). Versions anglaises pour TikTok : voix et rendus à faire (`docs/scripts/accroches.md`, `docs/history.md`).
+- **Une série de sketches, « تخيّل لو… », et son film** (sa demande, 2026-12-02 : une série très animée dans le style des
+  sketches de bonshommes à grosse tête, qui fasse aussi un film YouTube) : des « لو » que le Coran pose lui-même, joués
+  dans une bulle d'imagination par un bonhomme anonyme au visage très expressif (son choix : « Expressifs, anonymes
+  seuls »), puis le verset entier et deux phrases de sens. Trois shorts (`tharwa` 42:27, `daawa` 10:11, `sarmad` 28:71) et
+  le film `takhayyal` (≈ 5:20, avec 28:72-73 et 17:11) ; **story-board envoyé le 2026-12-02, script pas encore validé,
+  aucune voix** (`docs/scripts/takhayyal.md`) ; le nom du héros (« هاني » proposé) est son choix ; ensuite, des images de
+  style à valider avant d'animer. Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
   « وتحسبونه هيّنًا » le 14 décembre (24:15, Bukhari 6478 lu), « سؤال صعب » le 21 (13:28), « سجود السهو » le 28 (la carte qui

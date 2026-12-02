@@ -4788,3 +4788,117 @@
   text_ar: لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ
   text_en: We have certainly created man into hardship.
   text_fr: Nous avons, certes, créé l’homme pour une vie de lutte.
+- id: quran.42.27
+  type: ayah
+  ref: {surah: 42, ayah: 27}
+  url: https://quran.com/42/27
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=42:27
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=42:27
+    translator: Saheeh International
+    surah_ar: الشورى
+    surah_en: Ash-Shuraa
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=42:27
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« ولو بسط الله الرزق » : la richesse soudaine (short `tharwa`) ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: ۞ وَلَوْ بَسَطَ ٱللَّهُ ٱلرِّزْقَ لِعِبَادِهِۦ لَبَغَوْا۟ فِى ٱلْأَرْضِ وَلَـٰكِن يُنَزِّلُ بِقَدَرٍ مَّا يَشَآءُ ۚ إِنَّهُۥ بِعِبَادِهِۦ خَبِيرٌۢ بَصِيرٌ
+  text_en: And if Allāh had extended [excessively] provision for His servants, they would have committed tyranny throughout the earth. But He sends [it] down in an amount which He wills. Indeed He is, of His servants, Aware and Seeing.
+  text_fr: Si Allah attribuait Ses dons avec largesse à [tous] Ses serviteurs, ils commettraient des abus sur la terre ; mais, Il fait descendre avec mesure ce qu’Il veut. Il connaît parfaitement Ses serviteurs et en est Clairvoyant.
+- id: quran.10.11
+  type: ayah
+  ref: {surah: 10, ayah: 11}
+  url: https://quran.com/10/11
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=10:11
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=10:11
+    translator: Saheeh International
+    surah_ar: يونس
+    surah_en: Yunus
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=10:11
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« ولو يعجل الله للناس الشر » : le du'a de colère (short `daawa`) ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: ۞ وَلَوْ يُعَجِّلُ ٱللَّهُ لِلنَّاسِ ٱلشَّرَّ ٱسْتِعْجَالَهُم بِٱلْخَيْرِ لَقُضِىَ إِلَيْهِمْ أَجَلُهُمْ ۖ فَنَذَرُ ٱلَّذِينَ لَا يَرْجُونَ لِقَآءَنَا فِى طُغْيَـٰنِهِمْ يَعْمَهُونَ
+  text_en: And if Allāh was to hasten for the people the evil [they invoke] as He hastens for them the good, their term would have been ended for them. But We leave the ones who do not expect the meeting with Us, in their transgression, wandering blindly.
+  text_fr: Et si Allah hâtait le malheur des gens avec autant de hâte qu’ils cherchent le bonheur, le terme de leur vie aurait été décrété. Mais Nous laissons ceux qui n’espèrent pas Notre rencontre confus et hésitants dans leur transgression.
+- id: quran.28.71
+  type: ayah
+  ref: {surah: 28, ayah: 71}
+  url: https://quran.com/28/71
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=28:71
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=28:71
+    translator: Saheeh International
+    surah_ar: القصص
+    surah_en: Al-Qasas
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=28:71
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« إن جعل الله عليكم الليل سرمدا » : la nuit sans fin (short `sarmad`) ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلَّيْلَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَـٰمَةِ مَنْ إِلَـٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِضِيَآءٍ ۖ أَفَلَا تَسْمَعُونَ
+  text_en: 'Say, "Have you considered: if Allāh should make for you the night continuous until the Day of Resurrection, what deity other than Allāh could bring you light? Then will you not hear?"'
+  text_fr: 'Dis : "Que diriez-vous si Allah vous assignait la nuit en permanence jusqu’au Jour de la Résurrection ? Quelle divinité autre qu’Allah pourrait vous apporter une lumière ? N’entendez-vous donc pas ?"'
+- id: quran.28.72
+  type: ayah
+  ref: {surah: 28, ayah: 72}
+  url: https://quran.com/28/72
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=28:72
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=28:72
+    translator: Saheeh International
+    surah_ar: القصص
+    surah_en: Al-Qasas
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=28:72
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« إن جعل الله عليكم النهار سرمدا » : le jour sans fin (le film seul) ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: قُلْ أَرَءَيْتُمْ إِن جَعَلَ ٱللَّهُ عَلَيْكُمُ ٱلنَّهَارَ سَرْمَدًا إِلَىٰ يَوْمِ ٱلْقِيَـٰمَةِ مَنْ إِلَـٰهٌ غَيْرُ ٱللَّهِ يَأْتِيكُم بِلَيْلٍ تَسْكُنُونَ فِيهِ ۖ أَفَلَا تُبْصِرُونَ
+  text_en: 'Say, "Have you considered: if Allāh should make for you the day continuous until the Day of Resurrection, what deity other than Allāh could bring you a night in which you may rest? Then will you not see?"'
+  text_fr: 'Dis : "Que diriez-vous si Allah vous assignait le jour en permanence jusqu’au Jour de la Résurrection ? Quelle divinité autre qu’Allah pourrait vous apporter une nuit durant laquelle vous reposeriez ? N’observez-vous donc pas ?"'
+- id: quran.28.73
+  type: ayah
+  ref: {surah: 28, ayah: 73}
+  url: https://quran.com/28/73
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=28:73
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=28:73
+    translator: Saheeh International
+    surah_ar: القصص
+    surah_en: Al-Qasas
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=28:73
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« ومن رحمته جعل لكم الليل والنهار » : les deux, une miséricorde (le film seul) ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: وَمِن رَّحْمَتِهِۦ جَعَلَ لَكُمُ ٱلَّيْلَ وَٱلنَّهَارَ لِتَسْكُنُوا۟ فِيهِ وَلِتَبْتَغُوا۟ مِن فَضْلِهِۦ وَلَعَلَّكُمْ تَشْكُرُونَ
+  text_en: And out of His mercy He made for you the night and the day that you may rest therein and [by day] seek from His bounty and [that] perhaps you will be grateful.
+  text_fr: C’est de par Sa miséricorde qu’Il vous a assigné la nuit et le jour pour que vous vous reposiez et cherchiez de Sa grâce, et afin que vous soyez reconnaissants.
+- id: quran.17.11
+  type: ayah
+  ref: {surah: 17, ayah: 11}
+  url: https://quran.com/17/11
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=17:11
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=17:11
+    translator: Saheeh International
+    surah_ar: الإسراء
+    surah_en: Al-Isra
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:11
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "« ويدع الإنسان بالشر دعاءه بالخير » : la conclusion du film ; série « تخيّل لو… » (takhayyal, 2026-12-02)"
+  text_ar: وَيَدْعُ ٱلْإِنسَـٰنُ بِٱلشَّرِّ دُعَآءَهُۥ بِٱلْخَيْرِ ۖ وَكَانَ ٱلْإِنسَـٰنُ عَجُولًا
+  text_en: And man supplicates for evil [when angry] as he supplicates for good, and man is ever hasty.
+  text_fr: L’homme appelle le mal comme il appelle le bien, car l’homme est très hâtif.

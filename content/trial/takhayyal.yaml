@@ -1,0 +1,170 @@
+# Le film « تخيّل لو… » et ses trois shorts (tharwa, daawa, sarmad). Demande du propriétaire du 2026-12-02 : « une
+# nouvelle idée de série thématique très bien animée qui peut être un très bon film sur YouTube », dans le style des
+# sketches de bonshommes à grosse tête qu'il a envoyés ; ses choix du même jour (questions à choix) : les trois idées
+# proposées (celle-ci d'abord), des visages expressifs pour les anonymes seuls, tout produire sans attendre les mesures.
+# Fiche : docs/themes.md ; story-board : docs/scripts/takhayyal.md.
+# - L'idée : trois « لو » que le Coran pose lui-même (42:27, 10:11, 28:71-73), chacun joué comme un sketch dans une
+#   bulle d'imagination, puis le verset récité et son sens d'après un tafsir écrit à l'écran.
+# - La forme est celle de la série, pas les temps du modèle des histoires (sa consigne du 2026-12-02 : les règles
+#   d'écriture évoluent) : le film d'abord, des sketches rapides, une phrase par gag, les shorts découpés dedans.
+# - La conclusion : 17:11 (al-Muyassar : l'homme invoque parfois le mal contre lui, son enfant ou son bien, dans la
+#   colère, par hâte) ; la réplique de sens s'y tient, la généralisation aux trois « لو » est dite comme la nôtre.
+# - Ne pas confondre avec `law` (film « مخيّر ولا مسيّر؟ ») : là, le « لو » du regret (Muslim 2664) ; ici, le « لو » du souhait.
+# - Répliques de la session sans tafsir : l'ouverture, les liaisons, « تلات مرات… », la fin ; les sketches sont des scènes
+#   types (rien n'y est présenté comme arrivé).
+# - Outils à compléter avant le rendu : tools/trial/film.py ne joue ni `pause` ni `sfx` ; le bonhomme n'a pas encore son
+#   cadre 16:9 ni le visage du style demandé.
+# Script pas encore validé : aucune requête de voix. Le nom « هاني » attend son choix.
+id: takhayyal
+files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-<id>.mp4
+title: { ar: "تخيّل لو…", en: "Imagine if…" }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 139-trial-takhayyal
+outro: 12
+shorts: [tharwa, daawa, sarmad]
+thumbnail: { title: "تخيّل لو…", tag: "3 أمنيات", panels: [tharwa, daawa, sarmad] }
+publish:
+  out: docs/retention/publication-takhayyal.md
+  title: { ar: "تخيّل لو كل أمنياتك اتحققت… القرآن جاوب", en: "Imagine all your wishes came true… the Quran answered" }
+  series: { ar: "تخيّل لو…", en: "Imagine if…" }
+  hashtags: ["#تخيل_لو", "#تدبر_القرآن"]
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+chapters:
+  - id: open
+    title: { ar: "تخيّل لو…", en: "Imagine if…" }
+    segments:
+      - narration: film-question
+        picture: tharwa
+        scene: hook
+        lines:
+          - ar: "تخيّل لو كل حاجة بتتمناها… اتحققت فورًا."
+            en: "Imagine if everything you wish for… came true at once."
+      - narration: film-open
+        shots: [{ picture: tharwa, scene: wake }, { picture: daawa, scene: car }, { picture: sarmad, scene: sleep }]
+        lines:
+          - ar: "فلوس من غير حساب… كل كلمة بتقولها وإنت متعصّب… وليل ما بيخلصش."
+            en: "Money without count… every word you say in anger… and a night that never ends."
+      - narration: film-promise
+        picture: tharwa
+        scene: wake
+        lines:
+          - ar: "هاني جرّب التلاتة… والقرآن كان قايل هيحصل إيه."
+            en: "Hany tried all three… and the Quran had already said what would happen."
+  - id: tharwa
+    number: 1
+    title: { ar: "لو بقيت غني فجأة", en: "If you suddenly got rich" }
+    segments:
+      - narration: film-tharwa
+        picture: tharwa
+        scene: hook
+        lines:
+          - ar: "الأولى… أمنيتنا كلنا:"
+            en: "The first… the wish we all share:"
+      - { reuse: tharwa.hook }
+      - { reuse: tharwa.quit }
+      - { reuse: tharwa.friends }
+      - { reuse: tharwa.shout }
+      - { reuse: tharwa.rug }
+      - { reuse: tharwa.mirror }
+      - { reuse: tharwa.turn }
+      - { verse: quran.42.27, scene: measure }
+      - { reuse: tharwa.meaning }
+      - { reuse: tharwa.close, subscribe: true }
+  - id: daawa
+    number: 2
+    title: { ar: "لو دعوة الغضب اتحققت", en: "If your angry prayer came true" }
+    segments:
+      - narration: film-daawa
+        picture: daawa
+        scene: hook
+        lines:
+          - ar: "دي أمنية وهو رايق… طب واللي بيقوله وهو متعصّب؟"
+            en: "That was a wish made calm… what about what he says when angry?"
+      - { reuse: daawa.hook }
+      - { reuse: daawa.car }
+      - { reuse: daawa.floor }
+      - { reuse: daawa.kid }
+      - { reuse: daawa.stop }
+      - { reuse: daawa.turn }
+      - { verse: quran.10.11, scene: rewind }
+      - { reuse: daawa.meaning }
+      - { reuse: daawa.caution }
+      - { reuse: daawa.close }
+  - id: sarmad
+    number: 3
+    title: { ar: "لو الليل ما خلصش", en: "If the night never ended" }
+    segments:
+      - narration: film-sarmad
+        picture: sarmad
+        scene: hook
+        lines:
+          - ar: "وفي أمنية بنقولها كل يوم الصبح… وإحنا بنطفي المنبّه."
+            en: "And there's a wish we make every morning… as we silence the alarm."
+      - { reuse: sarmad.hook }
+      - { reuse: sarmad.sleep }
+      - { reuse: sarmad.dark }
+      - { reuse: sarmad.plant }
+      - { reuse: sarmad.beg }
+      - { reuse: sarmad.turn }
+      - { verse: quran.28.71, scene: window }
+      - { reuse: sarmad.meaning }
+      - narration: film-day
+        picture: sarmad
+        scene: noon
+        lines:
+          - ar: "طب والعكس؟ لو النهار هو اللي ما خلصش؟"
+            en: "And the opposite? If it were the day that never ended?"
+          - ar: "شغل من غير آخر… ونوم ما بيجيش… وشمس ما بتغيبش."
+            en: "Work without end… sleep that won't come… a sun that never sets."
+          - ar: "الآية اللي بعدها على طول:"
+            en: "The very next verse:"
+      - { verse: quran.28.72, scene: noon }
+      - narration: film-day-meaning
+        picture: sarmad
+        scene: noon
+        sources: [tafsir.ibn-kathir.28.72]
+        lines:
+          - ar: "يعني لو النهار دام… الجسم كان تعب من كتر الشغل والحركة."
+            en: "Meaning: if day stayed for good… the body would wear out from all the work and movement."
+          - ar: "وبعدها الآية اللي بتجمع الاتنين:"
+            en: "Then the verse that joins the two:"
+      - { verse: quran.28.73, scene: sunrise }
+      - narration: film-both
+        picture: sarmad
+        scene: sunrise
+        sources: [tafsir.muyassar.28.73]
+        lines:
+          - ar: "ليل ترتاح فيه… ونهار تسعى فيه على رزقك… والاتنين رحمة تستاهل الشكر."
+            en: "A night to rest in… a day to seek your living in… and both a mercy worth giving thanks for."
+      - { reuse: sarmad.close }
+  - id: close
+    title: { ar: "ليه بنتمنى كده؟", en: "Why do we wish like this?" }
+    segments:
+      - narration: film-three
+        picture: tharwa
+        scene: pop
+        lines:
+          - ar: "تلات مرات اللي اتمناه اتحقق… وتلات مرات اتبهدل."
+            en: "Three times his wish came true… and three times he was the worse for it."
+          - ar: "وليه بنتمنى كده؟ القرآن وصفنا:"
+            en: "And why do we wish like this? The Quran described us:"
+      - { verse: quran.17.11, scene: measure }
+      - narration: film-hasty
+        picture: tharwa
+        scene: measure
+        sources: [tafsir.muyassar.17.11]
+        lines:
+          - ar: "يعني الإنسان ساعات بيدعي بالشر… بنفس لهفته على الخير… عشان هو مستعجل."
+            en: "Meaning: man sometimes prays for harm… as eagerly as he prays for good… because he is hasty."
+      - narration: film-end
+        picture: tharwa
+        scene: rise
+        subscribe: true
+        lines:
+          - ar: "اطلب من ربنا كل اللي نفسك فيه… وسيب الاختيار للي خبير بيك."
+            en: "Ask Allah for all you long for… and leave the choice to the One who knows you best."
+          - ar: "والمرة الجاية اللي تقول فيها «لو»… افتكر هاني."
+            en: "And next time you say “if only”… remember Hany."
+          - ar: "ابعته لحد دايمًا يقول «لو»."
+            en: "Send it to someone who always says “if only”."

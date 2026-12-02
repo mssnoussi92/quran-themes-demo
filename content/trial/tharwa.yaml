@@ -1,0 +1,91 @@
+# Série « تخيّل لو… » (docs/scripts/takhayyal.md ; demande du propriétaire, 2026-12-02 : une série très animée, dans le
+# style des sketches de bonshommes à grosse tête qu'il a envoyés, qui fasse aussi un film YouTube). Short 1 : la richesse
+# soudaine, 42:27. Le « لو » est joué dans une bulle d'imagination (rien n'est présenté comme arrivé) ; le héros est un
+# bonhomme anonyme au visage expressif (son choix du même jour : « Expressifs, anonymes seuls ») ; son nom, « هاني », est
+# proposé par la session et attend son choix. Script pas encore validé : aucune requête de voix.
+# - Le sens repose sur Ibn Kathir (« لو أعطاهم فوق حاجتهم من الرزق ، لحملهم ذلك على البغي والطغيان من بعضهم على بعض ») et
+#   al-Muyassar (« ينزل أرزاقهم بقدر ما يشاء لكفايتهم… خبير بما يصلحهم ») ; la scène du tapis de prière sur as-Sa'di
+#   (« لغفلوا عن طاعة الله »). L'athar « إن من عبادي من لا يصلحه إلا الغنى… », cité par deux de ces passages, n'est pas
+#   repris (hors de la politique des hadiths).
+# - La fin est la nôtre : elle garde « اسعى واطلب » (le short ne dit ni que la richesse est un mal, ni pourquoi quelqu'un
+#   est pauvre).
+id: tharwa
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 136-trial-tharwa
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+cover: { scene: hook, title: "لو صحيت لقيت نفسك غني؟", tag: "تخيّل لو… · 1", focus: 1000 }
+publish:
+  title: { ar: "لو صحيت لقيت نفسك غني؟", en: "What if you woke up rich?" }
+  part: 1
+  hashtags: ["#الرزق", "#سورة_الشورى"]
+  description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
+    ar: "لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟ هاني جرّب في خياله، والقرآن جاوب في سورة الشورى (42:27): الرزق بينزل بقدر، من خبير بعباده."
+    en: "If you woke up rich… would you stay the same? Hany tried it in his imagination, and the Quran answers in Surah Ash-Shuraa (42:27): provision comes down in measure, from the One who knows His servants."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو صحيت لقيت نفسك غني… هتعمل إيه؟"
+        en: "If you woke up rich… what would you do?"
+  - narration: try
+    scene: wake
+    lines:
+      - ar: "هاني جرّب."
+        en: "Hany tried it."
+  - narration: quit
+    scene: quit
+    sfx: [[whoosh, 0.6]]
+    lines:
+      - ar: "أول يوم: رمى المنبّه… وساب الشغل."
+        en: "Day one: he threw out the alarm clock… and quit his job."
+  - narration: friends
+    scene: decline
+    sfx: [[buzz, 0.2]]
+    lines:
+      - ar: "بعد أسبوع: صحابه القدام بيرنّوا… ومش بيرد."
+        en: "A week later: his old friends call… he doesn't pick up."
+  - narration: shout
+    scene: shout
+    sfx: [[impact, 2.2]]
+    lines:
+      - ar: "بعد شهر: بقى يزعّق في الناس… «إنت عارف أنا مين؟!»"
+        en: "A month later: he shouts at people… “Do you know who I am?!”"
+  - narration: rug
+    scene: rug
+    lines:
+      - ar: "وسجادة الصلاة… التراب غطّاها."
+        en: "And his prayer rug… gathered dust."
+  - narration: mirror
+    scene: mirror
+    lines:
+      - ar: "وفي يوم بص في المراية… ما عرفش نفسه."
+        en: "Then one day he looked in the mirror… and didn't recognise himself."
+  - pause: 1.4
+    scene: pop
+    sfx: [[pop, 0.3]]
+  - narration: turn
+    scene: pop
+    lines:
+      - ar: "«لو» دي… القرآن جاوب عليها:"
+        en: "That “if”… the Quran answered it:"
+  - verse: quran.42.27
+    scene: measure
+  - narration: meaning
+    scene: measure
+    sources: [tafsir.ibn-kathir.42.27, tafsir.muyassar.42.27]
+    lines:
+      - ar: "يعني لو الرزق اتفتح للناس فوق حاجتهم… كانوا طغوا وظلموا بعض."
+        en: "Meaning: had provision been opened to people beyond their need… they would have grown arrogant and wronged one another."
+      - ar: "فربنا بينزّله بقدر… عشان هو عارف إيه اللي يصلّحنا."
+        en: "So Allah sends it down in measure… because He knows what sets us right."
+  - narration: close
+    scene: rise
+    lines:
+      - ar: "اسعى واطلب من ربنا… وسيب المقدار للي خبير بيك."
+        en: "Work, and ask Allah… and leave the measure to the One who knows you best."
+  - narration: share
+    scene: walk
+    lines:
+      - ar: "ابعتها لحد مستعجل على رزقه."
+        en: "Send it to someone in a hurry for their provision."
