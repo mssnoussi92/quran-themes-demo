@@ -99,7 +99,7 @@ La même hésitation, deux façons d'en sortir : deux portes devant chacun.
 | 0:00 | Les deux devant deux portes. | « أنا بقالي أسبوعين بقارن… ولسه ما اخترتش. » · *I've been comparing for two weeks… and still haven't chosen.* |
 | 0:03 | En haut : il fait des listes, les feuilles s'empilent, le compteur des jours défile ; les deux portes se ferment. Bruit. | |
 | 0:03 | En bas : il prie deux rak'ahs (la silhouette qui prie de « إزاي أعملها؟ »), lève les mains, puis ouvre une porte et passe dans la lumière. | |
-| 0:12 | | carte : Bukhari 1166, son début (le texte du registre, sans voix), puis « النبي ﷺ علّمنا نستخير ربنا قبل ما نختار… وكان بيهتم بيها زي ما بيهتم بتعليم القرآن. » · *The Prophet ﷺ taught us to ask Allah's guidance before we choose… and cared for it as he cared for teaching the Quran.* |
+| 0:12 | | carte : Bukhari 1166, la consigne du Prophète ﷺ (« إذا همّ أحدكم بالأمر فليركع ركعتين… »), le texte du registre, sans voix, puis « النبي ﷺ علّمنا نستخير ربنا قبل ما نختار… وكان بيهتم بيها زي ما بيهتم بتعليم القرآن. » · *The Prophet ﷺ taught us to ask Allah's guidance before we choose… and cared for it as he cared for teaching the Quran.* |
 | 0:18 | | « ركعتين… ودعاء… واطلب من ربنا يختارلك. » · *Two rak'ahs… a du'a… and ask Allah to choose for you.* |
 | 0:22 | | « ابعتها لحد محتار. » · *Send it to someone torn.* |
 
