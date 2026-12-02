@@ -80,3 +80,12 @@ def test_words_said_outside_the_text_are_found():
     assert start <= 14.32 and end >= 15.92 and "للإنسان" in said
     # Whisper's own spellings of words that are in the text are not an extra run
     assert align.unwritten(phrases, [w for w in words if not 14.0 < w[1] < 16.5]) == []
+
+
+def test_the_blessing_sign_said_whole_is_not_outside_the_text():
+    """« ﷺ » in the text is said « صلى الله عليه وسلم » by the voice (2026-12-02, five takes of the hook pilot)."""
+    phrases = ["النبي ﷺ علّمنا إن المؤمن بيتعلّم من أول مرة…"]
+    words = [("النبي", 4.9, 5.2), ("صلى", 5.28, 5.5), ("الله", 5.5, 5.8), ("عليه", 5.8, 6.1), ("وسلم", 6.1, 6.62),
+             ("علمنا", 6.7, 7.1), ("ان", 7.1, 7.2), ("المؤمن", 7.2, 7.7), ("بيتعلم", 7.7, 8.2), ("من", 8.2, 8.3),
+             ("اول", 8.3, 8.6), ("مرة", 8.6, 9.0)]
+    assert align.unwritten(phrases, words) == []

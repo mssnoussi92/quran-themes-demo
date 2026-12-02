@@ -159,7 +159,9 @@ def unwritten(phrases: list[str], words: list[tuple[str, float, float]], least: 
     The voice never says the Quran: such a run is cut out of the take, or the take is asked for again."""
     import listen
     letters = lambda text: "".join(listen.plain(text)).lower()
-    wanted = "".join(letters(ph) for ph in phrases)
+    # « ﷺ » is one sign in the text and four words in the voice (2026-12-02: every take that names the Prophet ﷺ was
+    # reported as saying something outside its text).
+    wanted = "".join(letters(ph.replace("ﷺ", " صلى الله عليه وسلم ")) for ph in phrases)
     heard, owner = "", []
     for i, (word, _, _) in enumerate(words):
         got = letters(word)
