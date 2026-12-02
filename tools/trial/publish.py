@@ -59,7 +59,12 @@ def quoted(ids: list[tuple[str, str]], sources: dict) -> tuple[list[str], bool, 
         run.clear()
 
     hadith = verse = False
+    # A hadith shown on its card is credited once: the narration that then tells its meaning (the hook pilot, 2026-12-02:
+    # Bukhari 6133 on its card, then told) adds no second line for it.
+    shown = {sid for kind, sid in ids if kind == "card"}
     for kind, sid in ids:
+        if kind == "report" and sid in shown:
+            continue
         if kind in ("report", "tafsir", "fiqh", "science"):      # what a narration rests on (`sources:`): told, explained or measured, never read
             flush()
             line = rests_on(kind, sid, [i for k, i in ids if k == "fiqh"])
