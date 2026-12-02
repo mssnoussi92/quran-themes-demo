@@ -6,7 +6,7 @@ id: nabi
 files: nabi                      # début du nom des vidéos : nabi-short-<n>-<id>.mp4
 title: { ar: "والنبي ﷺ علّمنا", en: "The Prophet ﷺ Taught Us" }
 shorts: [juhr, istikhara]
-validated: { by: mssnoussi92, on: 2026-12-02, what: [title, publish] }      # le nom arabe choisi par lui (« Deux noms », 2026-12-02 ; l'anglais, traduit par la session, à confirmer) et les textes des 2
+validated: { by: mssnoussi92, on: 2026-12-02, what: [title, publish] }      # le nom arabe choisi par lui (« Deux noms », 2026-12-02 ; l'anglais « The Prophet ﷺ Taught Us » choisi par lui le même jour) et les textes des 2
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]
 publish:
