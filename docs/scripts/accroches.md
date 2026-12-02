@@ -1,0 +1,116 @@
+# Le pilote des accroches · 6 shorts (proposé le 2026-12-02)
+
+**Sa demande (2026-12-02)** : « créer d'autres vidéos avec différents styles, surtout pour le hook, et réutiliser des idées
+de book-vs-science » ; « aussi pour TikTok » et « aussi d'autres styles d'image » ; puis, sur le style : « la typographie
+animée et l'écran partagé, et on pousse sur plus d'animation que plus de texte et de bla-bla : des scènes qui montrent
+l'idée sans beaucoup de bla-bla ; c'est le style qui manque actuellement ».
+
+**Ses choix (questions à choix)** : six idées de book-vs-science, sans livre ni étude, chacune une situation de tous les
+jours puis la réponse du Coran ou de la Sunna (la tristesse, les choix, les rumeurs, l'effort, l'échec qui se répète,
+l'argent) ; trois styles d'accroche (le défi « جرّب: … », la croyance « بيقولوا… بجد؟ », l'aveu « أنا… »), la question
+« إنت…؟ » ayant déjà ses témoins (les quatre shorts de « بس ربنا قال ») ; le corps mélangé : le bonhomme, la typographie
+animée, l'écran partagé ; une version anglaise de chacun pour la chaîne TikTok.
+
+**Le plan, pour que le mélange se mesure** : chaque accroche une fois en bonhomme et une fois dans un autre style. On
+lira l'accroche à « passent 3 s » (Instagram), au début de la courbe (Facebook) et au premier quart (YouTube) ; deux
+vidéos par accroche ne prouvent rien seules, elles donnent une piste que les suivantes confirment.
+
+| Accroche | Bonhomme | Autre style |
+| --- | --- | --- |
+| Défi « جرّب: … » | `juhr` l'échec qui se répète (Bukhari 6133) | `tabayyun` les rumeurs, typographie animée (49:6) |
+| Croyance « بيقولوا… بجد؟ » | `ghina` l'argent (102:1-2, Bukhari 6446) | `huzn` la tristesse, écran partagé (Bukhari 1303, 12:86) |
+| Aveu « أنا… » | `kabad` l'effort (90:4) | `istikhara` les choix, écran partagé (Bukhari 1166) |
+
+**Ce qui vaut pour les six** : peu de paroles (l'accroche, une ou deux phrases, le partage) ; les scènes jouées sans un
+mot, avec des bruitages faits par le code ; le verset récité par Tawfiq As-Sayegh, en entier ; un hadith **dit par le
+narrateur, au discours indirect, dans ses mots** (sa décision du 2026-11-30), sa référence écrite à l'écran ; le sens
+d'après un tafsir nommé à l'écran, jamais dit ; personne d'un récit ou d'un hadith n'est dessiné (ni le Prophète ﷺ, ni
+son fils, ni Ya'qub) : seuls nos bonshommes anonymes jouent la scène type.
+
+## 1 · `juhr` · l'échec qui se répète · défi · bonhomme (≈ 20 s)
+
+Décor peint : une ruelle et un vieux mur percé d'un trou, au soleil.
+
+| Temps | Image (sans un mot) | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Il est devant le mur, sa clé vient de tomber dans le trou. | « جرّب: افتكر غلطة وقعت فيها… مرتين. » · *Try this: think of a mistake you made… twice.* |
+| 0:03 | Il plonge la main : un petit scorpion dessiné sort et le pique. Bruit, la main gonfle, il saute. | |
+| 0:06 | Le lendemain (la lumière change) : même trou, même geste… re-piqué. Des étoiles tournent autour de sa tête. | |
+| 0:09 | La troisième fois : il s'arrête, regarde le trou, prend un bâton, sort la clé. Sourire. | |
+| 0:12 | Il repart en sifflotant. | « النبي ﷺ علّمنا إن المؤمن بياخد باله… وما بيتلدغش من نفس الجحر مرتين. » · *The Prophet ﷺ taught us that a believer learns… and is not stung twice from the same hole.* (Bukhari 6133 écrit) |
+| 0:18 | | « ابعتها لحد بيقع في نفس الغلطة. » · *Send it to someone who keeps making the same mistake.* |
+
+## 2 · `ghina` · l'argent · croyance · bonhomme (≈ 30 s)
+
+Décor peint : une rue de bureaux en fin de journée, puis la même au soir, chez lui.
+
+| Temps | Image | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Il tient un billet, grand sourire. | « بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟ » · *They say money can't buy happiness… really?* |
+| 0:03 | Sa pile de pièces grandit (le compteur : 1 000, 10 000, 100 000), son sourire, lui, ne grandit plus. Bruit de pièces. | |
+| 0:07 | À côté, un voisin gris a une pile plus haute. Son sourire tombe ; il grimpe sur sa pile, la pile du voisin monte encore. | |
+| 0:11 | Il court sur une pile qui ne finit pas, comme un tapis roulant. | « بس ربنا قال: » · *But Allah said:* |
+| 0:13 | **102:1-2 récités** (5,9 s) ; les piles se figent, la poussière retombe. | |
+| 0:20 | Il descend de sa pile, s'assoit à une table simple, sourit. | « يعني المشكلة مش في الفلوس… المشكلة في السباق على الأكتر. » · *The problem isn't money… it's the race for more.* (al-Muyassar sur 102:1) |
+| 0:25 | | « والنبي ﷺ قال إن الغِنى الحقيقي… إنك تبقى راضي من جوّاك. » · *And the Prophet ﷺ said true wealth is being content inside.* (Bukhari 6446 écrit) |
+| 0:29 | | « ابعتها لحد بيجري ورا الأكتر. » · *Send it to someone always chasing more.* |
+
+## 3 · `kabad` · l'effort · aveu · bonhomme (≈ 25 s)
+
+Décors peints : sa chambre le matin ; une colline raide au lever du soleil.
+
+| Temps | Image | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Le réveil sonne, il tape dessus, se recouche. | « أنا كل يوم بقول: بكرة هبدأ… » · *Every day I say: I'll start tomorrow…* |
+| 0:03 | Le compteur des jours défile (« يوم 1 » … « يوم 30 ») ; lui ne bouge pas du canapé, le téléphone à la main. | |
+| 0:07 | Il se lève enfin, monte la colline pas à pas, sue, glisse, se relève. | « بس ربنا قال: » · *But Allah said:* |
+| 0:10 | **90:4 récité** (3,9 s) ; il arrive en haut au lever du soleil. | |
+| 0:15 | Il regarde le chemin parcouru, souffle, sourit. | « يعني التعب جزء من الدنيا… فاتعب في حاجة تستاهل. » · *Toil is part of this life… so toil for something worth it.* (as-Sa'di et al-Muyassar sur 90:4) |
+| 0:21 | | « ابعتها لحد بيقول بكرة هبدأ. » · *Send it to someone who says: I'll start tomorrow.* |
+
+## 4 · `huzn` · la tristesse · croyance · écran partagé (≈ 35 s)
+
+Deux bonshommes, l'image coupée en deux (en haut et en bas), la même mauvaise nouvelle au même moment. Leur tête de verre
+montre ce qui se passe dedans : un nuage gris.
+
+| Temps | Image | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Les deux reçoivent le même appel ; un nuage gris entre dans les deux têtes. | « بيقولوا: المؤمن ما يزعلش… بجد؟ » · *They say a believer never gets sad… really?* |
+| 0:03 | En haut : il met un sourire forcé (un masque), lève le pouce ; dans sa tête, le nuage grossit, gronde, déborde. | |
+| 0:03 | En bas : une larme coule ; il s'assoit, lève les mains ; dans sa tête, le nuage se met à pleuvoir, puis s'éclaircit. | |
+| 0:10 | | « النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات… والحزن ما كانش عيب. » · *The Prophet ﷺ wept the day his son Ibrahim died… sadness was no fault.* (Bukhari 1303 écrit) |
+| 0:15 | | « وفي القرآن، يعقوب قال: » · *And in the Quran, Jacob said:* |
+| 0:17 | **12:86 récité** (14,1 s) ; en bas, le ciel de la tête s'éclaire. | |
+| 0:31 | | « يعني الزعل مش غلط… اشتكيه لربنا. » · *Sadness isn't wrong… complain of it to Allah.* (al-Muyassar sur 12:86) |
+| 0:35 | | « ابعتها لحد زعلان وبيداري. » · *Send it to someone sad and hiding it.* |
+
+## 5 · `istikhara` · les choix · aveu · écran partagé (≈ 25 s)
+
+La même hésitation, deux façons d'en sortir : deux portes devant chacun.
+
+| Temps | Image | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Les deux devant deux portes. | « أنا بقالي أسبوعين بقارن… ولسه ما اخترتش. » · *I've been comparing for two weeks… and still haven't chosen.* |
+| 0:03 | En haut : il fait des listes, les feuilles s'empilent, le compteur des jours défile ; les deux portes se ferment. Bruit. | |
+| 0:03 | En bas : il prie deux rak'ahs (la silhouette qui prie de « إزاي أعملها؟ »), lève les mains, puis ouvre une porte et passe dans la lumière. | |
+| 0:12 | | « النبي ﷺ كان بيعلّم أصحابه الاستخارة في كل حاجة… زي ما بيعلّمهم السورة من القرآن. » · *The Prophet ﷺ taught his companions istikhara in everything… as he taught them a surah of the Quran.* (Bukhari 1166 écrit) |
+| 0:18 | | « ركعتين… ودعاء… واطلب من ربنا يختارلك. » · *Two rak'ahs… a du'a… and ask Allah to choose for you.* |
+| 0:22 | | « ابعتها لحد محتار. » · *Send it to someone torn.* |
+
+## 6 · `tabayyun` · les rumeurs · défi · typographie animée (≈ 50 s)
+
+Aucun personnage : les mots sont les acteurs, sur un décor peint flou (des téléphones, une ville la nuit).
+
+| Temps | Image | Voix · sous-titre |
+| --- | --- | --- |
+| 0:00 | Une bulle de message, grande : « فلان اتأخر عن الشغل ». | « جرّب: افتكر آخر خبر بعته… كنت متأكد منه؟ » · *Try this: think of the last news you forwarded… were you sure of it?* |
+| 0:03 | La bulle saute de téléphone en téléphone (« ↪ 1 », « ↪ 12 », « ↪ 340 ») ; à chaque saut un mot change, lettre par lettre : « اتأخر » → « اترفد » → « سرق ». Bruits de messages. | |
+| 0:09 | Le dernier mot, « سرق؟ », tombe en rouge, énorme ; tout se fige. | « بس ربنا قال: » · *But Allah said:* |
+| 0:11 | **49:6 récité** (33,5 s), ses mots qui arrivent un à un ; « فَتَبَيَّنُوٓا۟ » en or, en grand. | |
+| 0:45 | Les mots de la rumeur se défont et retombent. | « يعني قبل ما تصدّق… وقبل ما تبعت… اتأكد. » · *Before you believe it… before you forward it… check.* (al-Muyassar sur 49:6) |
+| 0:49 | | « ابعتها لجروب العيلة. » · *Send it to the family group.* |
+
+## La chaîne TikTok
+
+Chaque short a sa version anglaise (narration en anglais, sous-titres français), les mêmes scènes, une fois les scripts
+arabes validés ; le sens des hadiths y est dit par le narrateur, comme le prévoit déjà la règle de la chaîne.
