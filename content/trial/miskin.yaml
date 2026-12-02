@@ -12,7 +12,7 @@ cover: { scene: hook, title: "المحتاج بس اللي بيمدّ إيده؟
 publish:      # proposés par la session, pas encore validés
   title: { ar: "المحتاج بس اللي بيمدّ إيده؟", en: "Is the needy only the one who asks?" }
   description:
-    ar: "مين المحتاج بجد؟ النبي ﷺ قال إن المسكين هو اللي ما عندوش اللي يكفيه وما بيسألش الناس ومحدش واخد باله منه (البخاري 1479)، وربنا قال يحسبهم الجاهل أغنياء من التعفف (البقرة 273)."
+    ar: "مين المحتاج بجد؟ النبي ﷺ قال إن المسكين هو اللي ما عندوش اللي يكفيه وما بيسألش الناس ومحدش واخد باله منه (البخاري 1479)، وربنا قال إن اللي مش واخد باله بيفتكرهم أغنيا من كتر ما هم متعففين (البقرة 273)."
     en: "Who is really in need? The Prophet ﷺ said the poor one is who lacks enough, never asks people, and no one notices (Bukhari 1479); and Allah said the unaware think them rich because they hold back from asking (Al-Baqarah 273)."
   part: 4
   hashtags: ["#الصدقة", "#صحيح_البخاري"]

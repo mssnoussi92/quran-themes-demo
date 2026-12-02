@@ -12,7 +12,7 @@ cover: { scene: hook, title: "الصدقة بتقلّل الفلوس؟", tag: "�
 publish:      # proposés par la session, pas encore validés
   title: { ar: "الصدقة بتقلّل الفلوس؟", en: "Does charity shrink your money?" }
   description:
-    ar: "خايف الصدقة تقلّل فلوسك؟ النبي ﷺ قال: ما نقصت صدقة من مال (مسلم 2588)، وربنا قال إن اللي بتنفقه هو بيخلفه (سبأ 39): هنا بالبدل، أو هناك بالأجر."
+    ar: "خايف الصدقة تقلّل فلوسك؟ النبي ﷺ قال إن الصدقة عمرها ما نقّصت فلوس حد (مسلم 2588)، وربنا وعد إن اللي بتنفقه هو اللي بيعوّضه (سبأ 39): هنا، أو هناك بالأجر."
     en: "Afraid charity will shrink your money? The Prophet ﷺ said charity never decreases wealth (Muslim 2588), and Allah said whatever you spend, He replaces it (Saba 39): here, or with the reward hereafter."
   part: 3
   hashtags: ["#الصدقة", "#صحيح_مسلم"]

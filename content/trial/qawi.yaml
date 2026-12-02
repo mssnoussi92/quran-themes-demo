@@ -12,8 +12,8 @@ cover: { scene: hook, title: "القوي هو اللي بيكسب الخناقة
 publish:      # proposés par la session, pas encore validés
   title: { ar: "القوي هو اللي بيكسب الخناقة؟", en: "Is the strong one who wins the fight?" }
   description:
-    ar: "مين القوي بجد؟ مش اللي بيعلّي صوته ويكسب… النبي ﷺ قال إن القوي هو اللي بيمسك نفسه وهو متعصّب (البخاري 6114)، وربنا مدح الكاظمين الغيظ والعافين عن الناس (آل عمران 134)."
-    en: "Who is truly strong? Not the one who shouts and wins… The Prophet ﷺ said the strong one holds himself back in anger (Bukhari 6114), and Allah praised those who restrain anger and pardon people (Al Imran 134)."
+    ar: "مين القوي بجد؟ مش اللي بيغلب الناس في الخناقة… النبي ﷺ قال إن القوي هو اللي بيمسك نفسه وهو متعصّب (البخاري 6114)، وربنا مدح اللي بيكتم غيظه ويسامح الناس (آل عمران 134)."
+    en: "Who is truly strong? Not the one who overpowers people in a fight… The Prophet ﷺ said the strong one holds himself back in anger (Bukhari 6114), and Allah praised those who restrain anger and pardon people (Al Imran 134)."
   part: 1
   hashtags: ["#الغضب", "#صحيح_البخاري"]
   hook:

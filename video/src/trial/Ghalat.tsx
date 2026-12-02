@@ -84,7 +84,8 @@ const Steam: React.FC<{ x: number; y: number; t: number; k: number }> = ({ x, y,
       {Array.from({ length: 6 }, (_, i) => {
         const v = (t * 0.9 + i / 6) % 1;
         const side = i % 2 ? 1 : -1;
-        return <circle key={i} cx={x + side * (70 + v * 50)} cy={y - v * 220} r={(16 + v * 40) * (0.6 + 0.4 * k)} fill="#f4f6fa" opacity={(1 - v) * 0.85} />;
+        return <circle key={i} cx={x + side * (80 + v * 60)} cy={y - v * 240} r={(24 + v * 46) * (0.6 + 0.4 * k)} fill="#f4f6fa" stroke="#9aa3b2" strokeWidth={5}
+          opacity={Math.min(1, (1 - v) * 1.6)} />;
       })}
     </g>
   );
@@ -158,6 +159,7 @@ const AKIMBO = P([-55, 105], [55, -105], [-12, 4], [12, -4], -8, -8);
 const BREATHE = P([-34, 18], [34, -18], [-8, 2], [8, -2], 0, -6);
 const GO_ON = P([-12, 6], [78, -18], [-8, 2], [8, -2], 6, 4);          // flipped: the open hand towards the counter
 const HOLD = P([-12, 6], [30, -150], [-8, 2], [8, -2], 0, 10);         // something held before the chest, looked at
+const CARRY = P([-12, 6], [50, -30], [-8, 2], [8, -2], 0, 0);          // something carried at the side
 const EAR = P([-12, 6], [110, 50], [-8, 2], [8, -2], 0, -4);           // a phone at the ear
 const CROSSED = P([-20, 112], [20, -112], [-8, 2], [8, -2], -4, -4);
 const GIVE = P([-12, 6], [70, -10], [-8, 2], [8, -2], 8, 8);           // flipped: the hand out to the left
@@ -240,8 +242,8 @@ const QAWI: Record<string, Scene> = {
   end: { set: "bakery-front", draw: (u) => (
     <g transform={cam(1)}>
       <Rig x={900} y={FEET} s={0.96} pose={STAND} face="calm" tone="grey" scarf={false} flip />
-      <Rig x={ME - 120 * ease(u, 0, 1.5)} y={FEET} pose={keyed(u, [[0, STAND], [1.5, HOLD]])} face="smile" flip
-        hand={u > 1.5 ? <Loaf /> : null} />
+      <Rig x={ME - 120 * ease(u, 0, 1.5)} y={FEET} pose={keyed(u, [[0, STAND], [1.5, CARRY]])} face="smile" flip
+        hand={u > 1.5 ? <g transform="scale(1.3)"><Loaf /></g> : null} />
     </g>
   ) },
 };
@@ -365,7 +367,7 @@ const SADAQA_COIN: Scene["draw"] = (u) => {
       <BoxOnWall x={BOX[0]} y={BOX[1]} />
       <Rig x={SX} y={FEET} pose={HOLD} face={face(u, [[0, "worried"], [1.2, "flat"], [2.1, "sly"]])} look={0.3} flip
         hand={<g><Wallet />{out > 0.02 ? <g transform={`translate(${-20 - 40 * out} ${-30 - 60 * out})`}><Coin /></g> : null}</g>} />
-      <Counter x={SX} y={FEET - 860} text="100" o={pop(u - 0.1)} />
+      <Counter x={SX + 210} y={FEET - 640} text="100" o={pop(u - 0.1)} />
     </>
   );
 };
@@ -374,7 +376,7 @@ const SADAQA_LOCK: Scene["draw"] = (u) => (
     <BoxOnWall x={BOX[0]} y={BOX[1]} />
     <Rig x={lerp(SX, 1250, ease(u, 1.5, 3.0))} y={FEET} pose={u < 1.5 ? HUG : walking(u * 2.2, 34)} face={u < 1.5 ? "sly" : "worried"} flip
       hand={<Wallet lock={ease(u, 0.7, 0.95)} />} />
-    <Counter x={lerp(SX, 1250, ease(u, 1.5, 3.0))} y={FEET - 860} text="100" />
+    <Counter x={lerp(SX, 1250, ease(u, 1.5, 3.0)) + 210} y={FEET - 640} text="100" />
   </>
 );
 const SADAQA: Record<string, Scene> = {
@@ -389,7 +391,7 @@ const SADAQA: Record<string, Scene> = {
       <BoxOnWall x={BOX[0]} y={BOX[1]} />
       <Rig x={SX} y={FEET} pose={HOLD} face={face(u, [[0, "worried"], [6, "calm"]])} look={0.3} flip
         hand={<g><Wallet />{u > 3 ? <g transform={`translate(${-20 - 40 * ease(u, 3, 5)} ${-30 - 60 * ease(u, 3, 5)})`}><Coin /></g> : null}</g>} />
-      <Counter x={SX} y={FEET - 860} text="100" />
+      <Counter x={SX + 210} y={FEET - 640} text="100" />
     </g>
   ) },
   // 34:39: the coin into the box, the counter down to 99… a coin of light back into the wallet, a small gold star above him
@@ -405,11 +407,11 @@ const SADAQA: Record<string, Scene> = {
         {!gone ? (
           <g transform={`translate(${lerp(SX - 200, BOX[0], fly)} ${lerp(FEET - 360, BOX[1] - 80, fly) - Math.sin(Math.PI * fly) * 160})`}><Coin /></g>
         ) : null}
-        <Counter x={lerp(SX, 760, ease(u, 14, 20))} y={FEET - 860} text={u < 2.4 ? "100" : "99"} color={u > 2.4 && u < 4 ? "#ffb4a6" : GOLD} />
+        <Counter x={lerp(SX, 760, ease(u, 14, 20)) + 210} y={FEET - 640} text={u < 2.4 ? "100" : "99"} color={u > 2.4 && u < 4 ? "#ffb4a6" : GOLD} />
         {back > 0.01 && back < 0.99 ? (
           <g transform={`translate(${lerp(540, SX - 60, back)} ${lerp(700, FEET - 360, back)})`}><Coin glow={1} /></g>
         ) : null}
-        <StarGold x={lerp(SX, 760, ease(u, 14, 20)) + 160} y={FEET - 700} k={ease(u, 10, 13)} />
+        <StarGold x={lerp(SX, 760, ease(u, 14, 20)) - 200} y={FEET - 560} k={ease(u, 10, 13)} />
         {u > 9 ? <circle cx={lerp(SX, 760, ease(u, 14, 20)) - 60} cy={FEET - 360} r={70 + 8 * Math.sin(t * 4)} fill="#ffe9a3" opacity={0.3 * (1 - ease(u, 9, 14))} /> : null}
       </g>
     );
@@ -418,8 +420,8 @@ const SADAQA: Record<string, Scene> = {
     <g transform={cam(1)}>
       <BoxOnWall x={BOX[0]} y={BOX[1]} />
       <Rig x={760} y={FEET} pose={HOLD} face="smile" flip hand={<Wallet />} />
-      <Counter x={760} y={FEET - 860} text="99" />
-      <StarGold x={920} y={FEET - 700} k={1} />
+      <Counter x={760 + 210} y={FEET - 640} text="99" />
+      <StarGold x={560} y={FEET - 560} k={1} />
     </g>
   ) },
 };
