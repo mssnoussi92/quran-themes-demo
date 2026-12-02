@@ -8,7 +8,7 @@ import { interpolate } from "remotion";
 import { FONT } from "../fonts";
 import type { Face } from "./Bonhomme";
 import {
-  CLAMP, FEET, GOLD, H, INK, LAYOUT, LOW, LOW_S, P, RED, Rig, STAND, SetImage, W, Counter, Phone, Burst, ease, keyed, lerp, picture,
+  CLAMP, FEET, GOLD, H, INK, LAYOUT, along, LOW, LOW_S, P, RED, Rig, STAND, SetImage, W, Counter, Phone, Burst, ease, keyed, lerp, picture,
   pop, walking, type Pose, type Scene,
 } from "./Hooks";
 import type { Drawn, LayoutOverride } from "./Trial";
@@ -48,7 +48,7 @@ const FREEZE = 0.55;
 const BACK = 2.25;
 /** The freeze, the stamp and the rewind of the wrong version (`steps`, in their order, each with how long it plays), back
  * to the second `land` of the first one. The picture holds still, greys, takes the stamp, then runs backwards. */
-const rewinder = (steps: Step[], land: number): Scene => ({
+const rewinder = (steps: Step[], land: number, pull = true): Scene => ({
   set: steps[steps.length - 1].set,
   draw: (u, t, lang) => {
     const span = steps.reduce((n, s) => n + s.len, 0) - land;
@@ -65,7 +65,7 @@ const rewinder = (steps: Step[], land: number): Scene => ({
     return (
       <>
         {s.set !== steps[steps.length - 1].set ? <SetImage id={s.set} o={1} /> : null}
-        <g transform={`translate(${shake} 0)`}><g transform={cam(ease(u, BACK, BACK + 0.35))}>{s.draw(Math.min(at, s.len), t, lang)}</g></g>
+        <g transform={`translate(${shake} 0)`}><g transform={cam(pull ? ease(u, BACK, BACK + 0.35) : 0)}>{s.draw(Math.min(at, s.len), t, lang)}</g></g>
         <rect x={0} y={0} width={W} height={H} fill="#8a8a8a" opacity={0.85 * grey} style={{ mixBlendMode: "saturation" }} />
         <rect x={0} y={0} width={W} height={H} fill="#10121a" opacity={0.18 * grey} />
         <Tape t={t} k={ease(u, FREEZE - 0.05, FREEZE + 0.1) * (1 - ease(u, BACK - 0.1, BACK + 0.1))} />
@@ -428,23 +428,47 @@ const SADAQA: Record<string, Scene> = {
 
 // ----------------------------------------------------------------------------------------- 4 · miskin · the poor
 
-// The landing: two doors on the back wall (the neighbour's on the left, his on the right), the stairs on the right.
-const DOOR_N = 330;
-const DOOR_M = 760;
-const DOOR_Y = 1590;
-const DOOR_W = 230;
-const DOOR_H = 520;
-/** The neighbour's door, drawn over the painted one: `open` 0 shut, 1 open (the inside dark behind it). */
-const Door: React.FC<{ x: number; open: number; light?: number }> = ({ x, open, light = 0 }) => (
-  <g>
-    <rect x={x - DOOR_W / 2} y={DOOR_Y - DOOR_H} width={DOOR_W} height={DOOR_H} fill="#2a211c" />
-    <rect x={x - DOOR_W / 2} y={DOOR_Y - DOOR_H} width={DOOR_W * (1 - 0.8 * open)} height={DOOR_H} fill="#8a5a3a" stroke={INK} strokeWidth={7} />
-    <circle cx={x - DOOR_W / 2 + DOOR_W * (1 - 0.8 * open) - 28} cy={DOOR_Y - DOOR_H / 2} r={10} fill={GOLD} stroke={INK} strokeWidth={4} />
-    {light > 0.01 ? <rect x={x - DOOR_W / 2} y={DOOR_Y - 8} width={DOOR_W} height={10} fill="#dff6ff" opacity={light} /> : null}
-    {light > 0.01 ? <path d={`M ${x - DOOR_W / 2} ${DOOR_Y} L ${x - DOOR_W / 2 - 80} ${DOOR_Y + 60} L ${x + DOOR_W / 2 + 80} ${DOOR_Y + 60} L ${x + DOOR_W / 2} ${DOOR_Y} Z`}
-      fill="#dff6ff" opacity={0.35 * light} /> : null}
-  </g>
-);
+// The landing (stair-landing): the neighbour's door is the painted one on the left (x 256-496, y 636-1272, its handle on
+// the right), the stairs on the right. The figures stand in the foreground, low and small enough that a head never goes
+// over the card or the translation (860 to about 1060): no camera here, the drawn door must stay on the painted one.
+const DOOR_X = 376;
+const DOOR_W = 240;
+const DOOR_TOP = 636;
+const DOOR_BOT = 1272;
+const FG = 1630;            // the foreground's ground
+const FG_S = 0.76;          // a head's top at FG - 712 * FG_S = 1089
+const AT_DOOR: [number, number] = [DOOR_X + 20, DOOR_BOT + 8];
+/** The neighbour's door, drawn over the painted one only when it moves: `open` 0 shut (the painting), 1 open (the inside
+ * dark, the leaf turned on its hinge, on the left); `light`: the cold light of the fridge under the door; `warm`: the
+ * light of the open door. */
+const Door: React.FC<{ open: number; light?: number; warm?: number }> = ({ open, light = 0, warm = 0 }) => {
+  const x0 = DOOR_X - DOOR_W / 2;
+  const h = DOOR_BOT - DOOR_TOP;
+  const leaf = DOOR_W * (1 - 0.82 * open);
+  return (
+    <g>
+      {open > 0.01 ? (
+        <>
+          <rect x={x0} y={DOOR_TOP} width={DOOR_W} height={h} fill={warm > 0 ? "#3a2a1c" : "#1c1612"} />
+          {warm > 0 ? <rect x={x0} y={DOOR_TOP} width={DOOR_W} height={h} fill="#ffcf7a" opacity={0.55 * warm} /> : null}
+          <rect x={x0} y={DOOR_TOP} width={leaf} height={h} fill="#a95b2d" stroke="#5e2f17" strokeWidth={6} />
+          <circle cx={x0 + leaf - 26} cy={DOOR_TOP + h * 0.58} r={9} fill="#cfcfcf" stroke={INK} strokeWidth={3} />
+        </>
+      ) : null}
+      {light > 0.01 ? (
+        <>
+          <rect x={x0 + 6} y={DOOR_BOT - 12} width={DOOR_W - 12} height={13} fill="#f2fdff" opacity={light} />
+          <path d={`M ${x0} ${DOOR_BOT} L ${x0 - 70} ${DOOR_BOT + 70} L ${x0 + DOOR_W + 70} ${DOOR_BOT + 70} L ${x0 + DOOR_W} ${DOOR_BOT} Z`}
+            fill="#dff6ff" opacity={0.55 * light} />
+        </>
+      ) : null}
+      {warm > 0.01 ? (
+        <path d={`M ${x0} ${DOOR_BOT} L ${x0 - 120} ${DOOR_BOT + 140} L ${x0 + DOOR_W + 120} ${DOOR_BOT + 140} L ${x0 + DOOR_W} ${DOOR_BOT} Z`}
+          fill="#ffd98a" opacity={0.35 * warm} />
+      ) : null}
+    </g>
+  );
+};
 /** What the door hides, seen through it: an open fridge, empty, its light on, and a bill on the table. */
 const Behind: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) =>
   k <= 0.01 ? null : (
@@ -462,18 +486,19 @@ const Behind: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) =>
           {[-12, 2, 16].map((y2) => <path key={y2} d={`M -32 ${y2} L ${y2 === 16 ? 6 : 30} ${y2}`} stroke={y2 === 16 ? RED : "#9a9a9a"} strokeWidth={5} />)}
         </g>
       </g>
+      <path d="M 120 150 L 170 210" stroke="#fffaf0" strokeWidth={10} strokeLinecap="round" />
     </g>
   );
 /** The worn shoes, seen close: a hole in each sole. */
 const Shoes: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) =>
   k <= 0.01 ? null : (
     <g transform={`translate(${x} ${y}) scale(${0.6 + 0.4 * k})`} opacity={k}>
-      <circle r={150} fill="#f2e6d4" stroke="#fffaf0" strokeWidth={10} />
+      <circle r={130} fill="#f2e6d4" stroke="#fffaf0" strokeWidth={10} />
       {[-1, 1].map((d) => (
-        <g key={d} transform={`translate(${d * 56} 20)`}>
-          <path d="M -46 -20 Q -40 -50 0 -46 Q 40 -40 46 0 L 46 24 L -46 24 Z" fill="#5a4636" stroke={INK} strokeWidth={6} />
-          <ellipse cx={d * 10} cy={10} rx={11} ry={8} fill="#f2e6d4" stroke={INK} strokeWidth={3} />
-          <path d="M -30 -26 l 12 8 M 10 -34 l 10 10" stroke="#3a2a1e" strokeWidth={4} />
+        <g key={d} transform={`translate(${d * 52} 20)`}>
+          <path d="M -44 -20 Q -38 -48 0 -44 Q 38 -38 44 0 L 44 22 L -44 22 Z" fill="#5a4636" stroke={INK} strokeWidth={6} />
+          <ellipse cx={d * 10} cy={8} rx={11} ry={8} fill="#f2e6d4" stroke={INK} strokeWidth={3} />
+          <path d="M -30 -24 l 12 8 M 10 -32 l 10 10" stroke="#3a2a1e" strokeWidth={4} />
         </g>
       ))}
     </g>
@@ -486,12 +511,23 @@ const Bag: React.FC = () => (
     <path d="M 8 -96 q 10 -16 24 -6" stroke="#3c8a3c" strokeWidth={6} fill="none" />
   </g>
 );
-const NEIGHBOUR = DOOR_N + 150;
+const NX = 360;             // the neighbour, in front of his door
+const MX = 790;             // him, in front of the stairs
+const ASKER = P([-12, 6], [70, -10], [-8, 2], [8, -2], 6, 8);
+/** The neighbour goes back in: from the foreground to his door, smaller, gone as it shuts. */
+const goingIn = (k: number) => {
+  const [x, y, s] = along(k, [[0, NX, FG, FG_S], [1, AT_DOOR[0], AT_DOOR[1], 0.52]]);
+  return k >= 1 ? null : (
+    <g opacity={1 - ease(k, 0.75, 1)}>
+      <Rig x={x} y={y} s={s} pose={walking(k * 3)} face="flat" tone="grey" scarf={false} />
+    </g>
+  );
+};
 const MISKIN_HOOK: Scene["draw"] = (u) => {
   const give = ease(u, 2.0, 2.8);
   return (
     <>
-      <Rig x={lerp(240, 330, ease(u, 0, 1.5))} y={FEET} s={0.92} pose={keyed(u, [[0, P([-12, 6], [60, -20], [-8, 2], [8, -2], 4, 6)], [1.5, P([-12, 6], [70, -10], [-8, 2], [8, -2], 6, 8)]])}
+      <Rig x={lerp(240, 330, ease(u, 0, 1.5))} y={FEET} s={0.92} pose={keyed(u, [[0, P([-12, 6], [60, -20], [-8, 2], [8, -2], 4, 6)], [1.5, ASKER]])}
         face={u < 2.8 ? "worried" : "hope"} tone="grey" scarf={false} />
       <Rig x={lerp(1150, 700, ease(u, 0, 1.8))} y={FEET} pose={u < 1.8 ? walking(u * 1.2) : keyed(u, [[1.8, STAND], [2.2, GIVE], [3.0, STAND]])}
         face={face(u, [[0, "flat"], [3.0, "sly"]])} flip hand={give > 0.02 && give < 0.98 ? <Coin /> : null} />
@@ -501,65 +537,63 @@ const MISKIN_HOOK: Scene["draw"] = (u) => {
 };
 const MISKIN_HELLO: Scene["draw"] = (u) => (
   <>
-    <Door x={DOOR_N} open={0} />
-    <Rig x={NEIGHBOUR} y={DOOR_Y + 10} s={0.88} pose={keyed(u, [[0, STAND], [0.8, WAVE], [2.0, STAND]])} face="smile" tone="grey" scarf={false} />
-    <Rig x={lerp(1150, DOOR_M + 60, ease(u, 0, 1.4))} y={DOOR_Y + 10} s={0.92} pose={u < 1.4 ? walking(u * 1.2) : keyed(u, [[1.4, STAND], [1.9, WAVE], [2.8, STAND]])}
+    <Rig x={NX} y={FG} s={FG_S} pose={keyed(u, [[0, STAND], [0.8, WAVE], [2.0, STAND]])} face="smile" tone="grey" scarf={false} />
+    <Rig x={lerp(1180, MX, ease(u, 0, 1.4))} y={FG} s={FG_S} pose={u < 1.4 ? walking(u * 1.2) : keyed(u, [[1.4, STAND], [1.9, WAVE], [2.8, STAND]])}
       face="smile" flip />
   </>
 );
 const MISKIN_DOOR: Scene["draw"] = (u) => (
   <>
-    <Door x={DOOR_N} open={1 - ease(u, 0.2, 0.6)} />
-    {u < 0.3 ? <Rig x={lerp(NEIGHBOUR, DOOR_N, ease(u, 0, 0.3))} y={DOOR_Y + 10} s={0.88} pose={STAND} face="flat" tone="grey" scarf={false} /> : null}
-    <Behind x={DOOR_N} y={DOOR_Y - DOOR_H / 2 - 80} k={ease(u, 0.9, 1.4)} />
-    <Rig x={lerp(DOOR_M + 60, DOOR_M, ease(u, 0.4, 1.6))} y={DOOR_Y + 10} s={lerp(0.92, 0.8, ease(u, 1.8, 3))} pose={u < 1.6 ? walking(u * 1.2) : STAND}
-      face="smile" look={-0.2} flip />
+    <Door open={ease(u, 0.15, 0.4) - ease(u, 0.75, 1.0)} />
+    {goingIn(ease(u, 0, 0.75))}
+    <Behind x={DOOR_X} y={470} k={ease(u, 1.0, 1.5)} />
+    <Rig x={lerp(MX, 1200, ease(u, 0.6, 2.4))} y={FG} s={FG_S} pose={u > 0.6 && u < 2.4 ? walking(u * 1.2) : STAND} face="smile" />
   </>
 );
 const MISKIN: Record<string, Scene> = {
   hook: { set: "street-sun", draw: MISKIN_HOOK },
   wrong1: { set: "stair-landing", draw: MISKIN_HELLO },
   wrong2: { set: "stair-landing", draw: MISKIN_DOOR },
-  rewind: rewinder([{ draw: MISKIN_HELLO, set: "stair-landing", len: 3.35 }, { draw: MISKIN_DOOR, set: "stair-landing", len: 3.35 }], 2.0),
+  rewind: rewinder([{ draw: MISKIN_HELLO, set: "stair-landing", len: 3.35 }, { draw: MISKIN_DOOR, set: "stair-landing", len: 3.35 }], 2.0, false),
   // the greeting again
   again: { set: "stair-landing", draw: (u) => (
-    <g transform={cam(1)}>
-      <Door x={DOOR_N} open={0} />
-      <Rig x={NEIGHBOUR} y={DOOR_Y + 10} s={0.88} pose={keyed(u, [[0, STAND], [1, WAVE], [2.4, STAND]])} face="smile" tone="grey" scarf={false} />
-      <Rig x={DOOR_M + 60} y={DOOR_Y + 10} s={0.92} pose={keyed(u, [[0, STAND], [1.4, WAVE], [2.8, STAND]])} face={u < 5 ? "smile" : "calm"} look={u > 6 ? 0.4 : 0} flip />
-    </g>
+    <>
+      <Rig x={NX} y={FG} s={FG_S} pose={keyed(u, [[0, STAND], [1, WAVE], [2.4, STAND]])} face="smile" tone="grey" scarf={false} />
+      <Rig x={MX} y={FG} s={FG_S} pose={keyed(u, [[0, STAND], [1.4, WAVE], [2.8, STAND]])} face={u < 5 ? "smile" : "calm"} look={u > 6 ? 0.4 : 0} flip />
+    </>
   ) },
-  // 2:273: this time he sees the worn shoes, the fridge's light under the door; in the evening a bag at the door, a knock,
-  // he goes back up before it opens; the door opens on a smile
+  // 2:273: this time he sees the worn shoes, then the fridge's light under the door; in the evening a bag at the door, a
+  // knock, and he is gone before it opens; it opens on a light
   right: { set: "stair-landing", draw: (u) => {
     const evening = ease(u, 11, 13);
-    const inside = u > 6 && u < 27;
-    const bagDown = u > 18.5;
-    const mx = u < 14 ? DOOR_M + 60 : u < 18 ? lerp(1150, NEIGHBOUR + 40, ease(u, 14, 18)) : u < 20 ? NEIGHBOUR + 40 : lerp(NEIGHBOUR + 40, 1150, ease(u, 20.5, 24));
+    const go = u > 14 && u < 24;
+    const [gx, gy, gs] = along(u, [[14, 1180, FG, FG_S], [18, AT_DOOR[0] + 110, AT_DOOR[1] + 70, 0.5], [20.4, AT_DOOR[0] + 110, AT_DOOR[1] + 70, 0.5],
+      [24, 1180, FG, FG_S]]);
     return (
-      <g transform={cam(1)}>
-        <rect x={0} y={0} width={W} height={H * 2} fill="#1c2340" opacity={0.35 * evening} />
-        <Door x={DOOR_N} open={u < 6 ? 0 : u < 6.6 ? ease(u, 6, 6.3) - ease(u, 6.3, 6.6) : u > 26 ? ease(u, 26, 27.2) : 0} light={u > 7 && u < 26 ? 0.8 + 0.2 * Math.sin(u * 2) : 0} />
-        {!inside ? <Rig x={NEIGHBOUR - (u > 26 ? 110 : 0)} y={DOOR_Y + 10} s={0.88} pose={u > 27 ? HOLD : STAND} face={u > 26 ? "smile" : "calm"} tone="grey" scarf={false}
-          hand={u > 28 ? <Bag /> : null} /> : null}
-        <Shoes x={NEIGHBOUR} y={DOOR_Y - 640} k={ease(u, 1.5, 2.2) * (1 - ease(u, 5, 5.6))} />
-        {u < 14 || u > 24 ? null : (
-          <Rig x={mx} y={DOOR_Y + 10} s={0.92} pose={u < 18 ? walking(u * 1.2) : u < 20 ? keyed(u, [[18, STAND], [18.4, P([-12, 6], [40, -20], [-30, 60], [30, -60], 20, 10)], [19, STAND], [19.4, KNOCK], [19.8, STAND], [20.2, KNOCK]]) : walking(u * 1.6, 34)}
-            face={u < 20 ? "calm" : "smile"} flip={u < 20} hand={u < 18.5 ? <Bag /> : null} />
-        )}
-        {u < 14 ? (
-          <Rig x={DOOR_M + 60} y={DOOR_Y + 10} s={0.92} pose={STAND} face={face(u, [[0, "calm"], [2, "worried"], [8, "worried"], [10, "hope"]])} look={u > 1.5 && u < 10 ? 0.6 : 0} flip />
+      <>
+        <rect x={0} y={0} width={W} height={H} fill="#1c2340" opacity={0.38 * evening} />
+        <Door open={u < 26.5 ? ease(u, 6.2, 6.5) - ease(u, 6.9, 7.2) : ease(u, 27, 28)} light={u > 7.4 && u < 27 ? 0.8 + 0.2 * Math.sin(u * 2) : 0}
+          warm={ease(u, 27, 28)} />
+        {u < 6 ? <Rig x={NX} y={FG} s={FG_S} pose={STAND} face="calm" tone="grey" scarf={false} /> : u < 7 ? goingIn(ease(u, 6, 7)) : null}
+        <Shoes x={NX + 230} y={FG - 150} k={ease(u, 1.5, 2.2) * (1 - ease(u, 5, 5.6))} />
+        {u > 18.3 && u < 28.5 ? <g transform={`translate(${AT_DOOR[0] + 50} ${AT_DOOR[1] - 24}) scale(0.45)`}><Bag /></g> : null}
+        {go ? (
+          <Rig x={gx} y={gy} s={gs} pose={u < 18 ? walking(u * 1.2) : u < 20.4 ? keyed(u, [[18, STAND], [18.3, P([-12, 6], [40, -20], [-30, 60], [30, -60], 20, 10)], [18.8, STAND], [19.2, KNOCK], [19.6, STAND], [20, KNOCK]]) : walking(u * 1.6, 34)}
+            face={u < 20.4 ? "calm" : "smile"} flip={u < 20.4} hand={u < 18.3 ? <Bag /> : null} />
         ) : null}
-        {bagDown && u < 28 ? <g transform={`translate(${NEIGHBOUR + 60} ${DOOR_Y - 60})`}><Bag /></g> : null}
-      </g>
+        {u < 14 ? (
+          <Rig x={MX} y={FG} s={FG_S} pose={STAND} face={face(u, [[0, "calm"], [2, "worried"], [8, "worried"], [10.5, "hope"]])} look={u > 1.5 && u < 10 ? 0.6 : 0} flip />
+        ) : null}
+      </>
     );
   } },
+  // the door open on a smile, the bag in his arms
   end: { set: "stair-landing", draw: () => (
-    <g transform={cam(1)}>
-      <rect x={0} y={0} width={W} height={H * 2} fill="#1c2340" opacity={0.35} />
-      <Door x={DOOR_N} open={1} />
-      <Rig x={NEIGHBOUR - 110} y={DOOR_Y + 10} s={0.88} pose={HOLD} face="smile" tone="grey" scarf={false} hand={<Bag />} />
-    </g>
+    <>
+      <rect x={0} y={0} width={W} height={H} fill="#1c2340" opacity={0.38} />
+      <Door open={1} warm={1} />
+      <Rig x={AT_DOOR[0] - 10} y={AT_DOOR[1]} s={0.55} pose={HOLD} face="smile" tone="grey" scarf={false} hand={<g transform="scale(0.8)"><Bag /></g>} />
+    </>
   ) },
 };
 

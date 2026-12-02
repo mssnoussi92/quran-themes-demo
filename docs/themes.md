@@ -1772,3 +1772,26 @@ douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé
 - **Le nom : « فاهمينها غلط »** : l'accroche accuse, le nom inclut tout le monde.
 - **Quand : produire maintenant**, le script validé avant toute voix ; la date se choisit à la revue du 13 décembre, avec les
   chiffres du pilote des accroches.
+
+### Où on en est (2026-12-02, soir)
+
+- **Story-boards validés par lui** le 2026-12-02 (« Je valide القوي », « … اللي يسأل عليّا », « … الصدقة », « … المسكين ») :
+  `docs/scripts/ghalat.md`, `script_validated` des quatre fichiers (`content/trial/qawi.yaml`, `yasal`, `sadaqa`, `miskin` ;
+  la série : `ghalat.yaml`).
+- **Fait** :
+  - le registre ;
+  - les coupes de Tawfiq As-Sayegh ;
+  - les textes de voix 136 à 139 ;
+  - deux bruitages faits de bruit (`rewind`, `clock`) ;
+  - deux visages pour notre bonhomme (`angry`, `shout`) ;
+  - les dessins (`video/src/trial/Ghalat.tsx` : `rewinder` fige, tamponne et rembobine la mauvaise version) ;
+  - les décors `bakery-front` et `stair-landing` peints ; `mosque-street` repeint (le premier avait une tour de clocher à drapeau au lieu
+    d'un minaret).
+- **Deux écarts au story-board, à lui dire** :
+  - la carte de Muslim 2588 ne montre que « ما نقصت صدقة من مال » (une `part` copiée du texte par script) ;
+  - « يبقى انت غلط. » est dans la bulle dès la première image, comme toutes les accroches.
+- **Durées en brouillon** : 0:59, 0:53, 0:56, 1:18 (la carte entière de Bukhari 1479, 12,8 s, et 2:273, 30,4 s).
+- **Reste** :
+  - la voix, 4 requêtes le 3 décembre après 9 h ;
+  - le rendu (workflow `film`), les couvertures, les textes à valider ;
+  - la date, à la revue du 13.
