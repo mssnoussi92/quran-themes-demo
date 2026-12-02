@@ -118,5 +118,40 @@ Aucun personnage : les mots sont les acteurs, sur un décor peint flou (des tél
 
 ## La chaîne TikTok
 
-Chaque short a sa version anglaise (narration en anglais, sous-titres français), les mêmes scènes, une fois les scripts
-arabes validés ; le sens des hadiths y est dit par le narrateur, comme le prévoit déjà la règle de la chaîne.
+**Textes anglais et sous-titres français validés par lui le 2026-12-02** (question à choix : « Je valide les textes anglais ») ;
+**courts comme en arabe** (son choix, même jour, contre la règle des 61 à 75 s de `docs/tiktok.md` : Creator Rewards exige
+aussi 10 000 abonnés ; la minute attendra). Les mêmes scènes ; la récitation au plus tôt que la scène le permet ; à la fin,
+une question ouverte. Le sens d'un hadith au plus près de la traduction anglaise publiée (la règle de la chaîne), sa carte
+avant. Dans `tabayyun`, la rumeur en anglais : « X was late » → « X got fired » → « X stole? ».
+
+- **`juhr-en`** :
+  - « Try this: think of a mistake you made… twice. » · *Essaie : pense à une erreur que tu as faite… deux fois.*
+  - « The Prophet ﷺ told us that a believer is not stung twice from the same hole. » · *Le Prophète ﷺ nous a dit que le croyant n'est pas piqué deux fois par le même trou.*
+  - « Which mistake will you not make again? » · *Quelle erreur tu ne referas plus ?*
+- **`ghina-en`** :
+  - « They say money can't buy happiness… really? » · *On dit que l'argent ne fait pas le bonheur… vraiment ?*
+  - « But Allah said: » · *Mais Allah a dit :*
+  - « The problem isn't money… it's the race for more. » · *Le problème, ce n'est pas l'argent… c'est la course au toujours plus.*
+  - « And the Prophet ﷺ told us that true wealth is not in having many things… but in a content soul. » · *Et le Prophète ﷺ nous a dit que la vraie richesse n'est pas d'avoir beaucoup… mais une âme satisfaite.*
+  - « What are you racing for? » · *Après quoi tu cours ?*
+- **`kabad-en`** :
+  - « Every day I say: I'll start tomorrow… » · *Chaque jour je me dis : je commence demain…*
+  - « But Allah said: » · *Mais Allah a dit :*
+  - « Toil is part of this life… so toil for something worth it. » · *La peine fait partie de cette vie… alors peine pour quelque chose qui en vaut la peine.*
+  - « What will you start today? » · *Qu'est-ce que tu commences aujourd'hui ?*
+- **`huzn-en`** :
+  - « They say a believer never gets sad… really? » · *On dit qu'un croyant n'est jamais triste… vraiment ?*
+  - « The Prophet ﷺ wept when his son Ibrahim died… and told us the eyes shed tears and the heart grieves, and we say only what pleases our Lord. » · *Le Prophète ﷺ a pleuré à la mort de son fils Ibrahim… et nous a dit que les yeux pleurent et que le cœur s'attriste, et que nous ne disons que ce qui plaît à notre Seigneur.*
+  - « And in the Quran, Jacob said: » · *Et dans le Coran, Jacob a dit :*
+  - « Sadness isn't wrong… complain of it to Allah. » · *La tristesse n'est pas un tort… confie-la à Allah.*
+  - « Who do you tell when you're sad? » · *À qui tu confies ta tristesse ?*
+- **`istikhara-en`** :
+  - « I've been comparing for two weeks… and still haven't chosen. » · *Ça fait deux semaines que je compare… et je n'ai toujours pas choisi.*
+  - « The Prophet ﷺ taught his companions istikhara in all matters… as he taught them a surah of the Quran. » · *Le Prophète ﷺ enseignait l'istikhara à ses compagnons en toute chose… comme il leur enseignait une sourate du Coran.*
+  - « Two rak'ahs… a du'a… and ask Allah to choose for you. » · *Deux rak'as… une invocation… et demande à Allah de choisir pour toi.*
+  - « What are you torn about right now? » · *Qu'est-ce qui te fait hésiter en ce moment ?*
+- **`tabayyun-en`** :
+  - « Try this: think of the last news you forwarded… were you sure of it? » · *Essaie : pense à la dernière info que tu as transférée… tu en étais sûr ?*
+  - « But Allah said: » · *Mais Allah a dit :*
+  - « Before you believe it… before you forward it… check. » · *Avant d'y croire… avant de transférer… vérifie.*
+  - « Do you check before you forward? » · *Tu vérifies avant de transférer ?*
