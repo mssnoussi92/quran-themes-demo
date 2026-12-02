@@ -89,3 +89,14 @@ def test_the_blessing_sign_said_whole_is_not_outside_the_text():
              ("علمنا", 6.7, 7.1), ("ان", 7.1, 7.2), ("المؤمن", 7.2, 7.7), ("بيتعلم", 7.7, 8.2), ("من", 8.2, 8.3),
              ("اول", 8.3, 8.6), ("مرة", 8.6, 9.0)]
     assert align.unwritten(phrases, words) == []
+
+
+def test_the_blessing_sign_said_either_way_in_english():
+    """An English take says « ﷺ » as « peace be upon him » or « Sallallahu Alaihi Wasallam » (2026-12-02, TikTok channel)."""
+    phrases = ["The Prophet ﷺ told us that a believer is not stung twice from the same hole."]
+    for said in (["peace", "be", "upon", "him"], ["Sallallahu", "Alaihi", "Wasallam"]):
+        words = [("The", 0.0, 0.1), ("Prophet", 0.1, 0.5)] + [(w, 0.5 + i * 0.3, 0.8 + i * 0.3) for i, w in enumerate(said)] + [
+            ("told", 2.0, 2.2), ("us", 2.2, 2.3), ("that", 2.3, 2.4), ("a", 2.4, 2.5), ("believer", 2.5, 2.9), ("is", 2.9, 3.0),
+            ("not", 3.0, 3.1), ("stung", 3.1, 3.4), ("twice", 3.4, 3.7), ("from", 3.7, 3.8), ("the", 3.8, 3.9), ("same", 3.9, 4.1),
+            ("hole", 4.1, 4.4)]
+        assert align.unwritten(phrases, words, lang="en") == []

@@ -103,6 +103,7 @@ heard: a line the voice changed, skipped or said twice.
   word and clips the word before. Since 2026-11-11 a pause that is not silence (a breath, lifted by
   the levelling) is looked for at higher floors, and the warning should not come back; if it does,
   look at the envelope around that second before rendering, never render over it.
+- **An English take** (the TikTok channel): `align.py --lang en`; without it Whisper hears Arabic and invents it.
 - **Words said outside the text** (`!! … said, and in no line of the text`, since 2026-11-30): the voice
   may go on past a line. After « بس ربنا قال: » it said 53:39 itself (`saay`), and every phrase was still
   found. The voice never says the Quran: cut that stretch out of the take (between the silences around it,
