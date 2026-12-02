@@ -1,0 +1,42 @@
+# The painted sets of « فاهمينها غلط » (docs/scripts/ghalat.md, storyboards validated by the owner on 2026-12-02). Painted
+# style only, like the hook pilot; same engine, models and rules as content/sets/bonhomme.yaml (workflow sets,
+# tools/trial/sets.py). yasal plays over city-night-blur (content/sets/accroches.yaml) behind two windows we draw, and the
+# street of miskin is street-sun (content/sets/bonhomme.yaml): only the three places no set has yet are painted here.
+
+engine:
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+models:
+  diffusion:
+    url: https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf
+    sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973
+  t5xxl:
+    url: https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf
+    sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4
+  clip_l:
+    url: https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors
+    sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd
+  vae:
+    url: https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors
+    sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38
+size:
+- 576
+- 1024
+steps: 4
+always: vertical composition, empty floor in the lower half of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos
+styles:
+  paint: hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated
+    film
+sets:
+- id: bakery-front
+  short: qawi
+  seed: 23
+  prompt: a small neighborhood bakery seen from the sidewalk, a wide shop window and a counter with warm light inside, shelves of round loaves, a plain awning, a wide empty sidewalk in front, late afternoon sun
+- id: mosque-street
+  short: sadaqa
+  seed: 41
+  prompt: a quiet neighborhood street in the morning, on the left the plain sand-colored stone wall of a small mosque with an arched wooden doorway and a small minaret above, a wide empty pavement, soft morning light
+- id: stair-landing
+  short: miskin
+  seed: 57
+  prompt: the landing of a modest old apartment building, two plain wooden apartment doors side by side on the back wall, a staircase with a simple railing going down on the right, worn tiled floor, a ceiling lamp, warm evening light
