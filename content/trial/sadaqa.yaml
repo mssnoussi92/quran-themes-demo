@@ -1,0 +1,63 @@
+# « فاهمينها غلط » 3 (docs/scripts/ghalat.md ; demande du propriétaire, 2026-12-02) : story-board validé par lui le 2026-12-02
+# (question à choix : « Je valide الصدقة »). La mauvaise version jouée sans un mot, figée, tamponnée « غلط », rembobinée,
+# puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
+id: sadaqa
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 138-trial-sadaqa
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 80, level: -37 }
+cover: { scene: hook, title: "الصدقة بتقلّل الفلوس؟", tag: "فاهمينها غلط · 3", focus: 1000 }
+publish:      # proposés par la session, pas encore validés
+  title: { ar: "الصدقة بتقلّل الفلوس؟", en: "Does charity shrink your money?" }
+  description:
+    ar: "خايف الصدقة تقلّل فلوسك؟ النبي ﷺ قال: ما نقصت صدقة من مال (مسلم 2588)، وربنا قال إن اللي بتنفقه هو بيخلفه (سبأ 39): هنا بالبدل، أو هناك بالأجر."
+    en: "Afraid charity will shrink your money? The Prophet ﷺ said charity never decreases wealth (Muslim 2588), and Allah said whatever you spend, He replaces it (Saba 39): here, or with the reward hereafter."
+  part: 3
+  hashtags: ["#الصدقة", "#صحيح_مسلم"]
+  hook:
+    ar: "خايف الصدقة تقلّل فلوسك؟ الصدقة عمرها ما نقّصت فلوس حد."
+    en: "Afraid charity will shrink your money? Charity never decreased anyone's wealth."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو مش بتتصدّق عشان «الفلوس هتقلّ»… يبقى انت غلط."
+        en: "If you don't give charity because «the money will run out»… you're wrong."
+  - pause: 3
+    scene: wrong1
+    sfx: [[coins, 0.9]]
+  - pause: 3
+    scene: wrong2
+    sfx: [[lock, 0.9], [whoosh, 1.8]]
+  - pause: 2.4
+    scene: rewind
+    sfx: [[impact, 0.1], [rewind, 0.6]]
+  - card: hadith.muslim.2588
+    part: sadaqa
+    scene: again
+  - narration: hadith
+    scene: again
+    sources: [hadith.muslim.2588]
+    lines:
+      - ar: "النبي ﷺ قال إن الصدقة… عمرها ما نقّصت فلوس حد."
+        en: "The Prophet ﷺ said charity… has never decreased anyone's wealth."
+  - narration: turn
+    scene: again
+    lines:
+      - ar: "وربنا قال:"
+        en: "And Allah said:"
+  - verse: quran.34.39
+    scene: right
+  - narration: meaning
+    scene: end
+    sources: [tafsir.muyassar.34.39]
+    lines:
+      - ar: "يعني اللي بتدّيه ربنا بيعوّضه… هنا، أو هناك بأجر أكبر."
+        en: "Meaning: what you give, Allah replaces… here, or there with a greater reward."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد خايف إن فلوسه تخلص."
+        en: "Send it to someone afraid their money will run out."

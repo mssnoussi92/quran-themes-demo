@@ -34,6 +34,7 @@ import { QUIZ_LAYOUTS, QUIZ_OVERLAYS, QUIZ_PICTURES } from "./Quiz";
 import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
 import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
+import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 
 loadFonts();
 
@@ -497,7 +498,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -650,7 +651,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),

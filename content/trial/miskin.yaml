@@ -1,0 +1,62 @@
+# « فاهمينها غلط » 4 (docs/scripts/ghalat.md ; demande du propriétaire, 2026-12-02) : story-board validé par lui le 2026-12-02
+# (question à choix : « Je valide المسكين »). La mauvaise version jouée sans un mot, figée, tamponnée « غلط », rembobinée,
+# puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
+id: miskin
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 139-trial-miskin
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 70, level: -38 }
+cover: { scene: hook, title: "المحتاج بس اللي بيمدّ إيده؟", tag: "فاهمينها غلط · 4", focus: 1000 }
+publish:      # proposés par la session, pas encore validés
+  title: { ar: "المحتاج بس اللي بيمدّ إيده؟", en: "Is the needy only the one who asks?" }
+  description:
+    ar: "مين المحتاج بجد؟ النبي ﷺ قال إن المسكين هو اللي ما عندوش اللي يكفيه وما بيسألش الناس ومحدش واخد باله منه (البخاري 1479)، وربنا قال يحسبهم الجاهل أغنياء من التعفف (البقرة 273)."
+    en: "Who is really in need? The Prophet ﷺ said the poor one is who lacks enough, never asks people, and no one notices (Bukhari 1479); and Allah said the unaware think them rich because they hold back from asking (Al-Baqarah 273)."
+  part: 4
+  hashtags: ["#الصدقة", "#صحيح_البخاري"]
+  hook:
+    ar: "المحتاج بس اللي بيمدّ إيده؟ فيه ناس محتاجة وما بتسألش… ومحدش واخد باله منها."
+    en: "Only the one holding out a hand is in need? Some never ask… and no one notices."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو فاكر إن «المحتاج بس هو اللي بيمدّ إيده»… يبقى انت غلط."
+        en: "If you think «only the one holding out a hand is in need»… you're wrong."
+  - pause: 3
+    scene: wrong1
+    sfx: [[pop, 1.0]]
+  - pause: 3
+    scene: wrong2
+    sfx: [[impact, 0.6]]
+  - pause: 2.4
+    scene: rewind
+    sfx: [[impact, 0.1], [rewind, 0.6]]
+  - card: hadith.bukhari.1479
+    scene: again
+  - narration: hadith
+    scene: again
+    sources: [hadith.bukhari.1479]
+    lines:
+      - ar: "النبي ﷺ قال إن المسكين بجد… هو اللي محتاج وما بيسألش، ومحدش واخد باله منه."
+        en: "The Prophet ﷺ said the truly poor… is the one in need who never asks, and no one notices."
+  - narration: turn
+    scene: again
+    lines:
+      - ar: "وربنا قال:"
+        en: "And Allah said:"
+  - verse: quran.2.273
+    scene: right
+  - narration: meaning
+    scene: end
+    sources: [tafsir.saadi.2.273]
+    lines:
+      - ar: "يعني دول أولى الناس بصدقتك… واللي بتدّيه لأي حد، برضه خير."
+        en: "Meaning: they're the most deserving of your charity… and what you give anyone is still good."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد بيدوّر يتصدّق على مين."
+        en: "Send it to someone looking for who to give to."

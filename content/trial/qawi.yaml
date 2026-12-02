@@ -1,0 +1,62 @@
+# « فاهمينها غلط » 1 (docs/scripts/ghalat.md ; demande du propriétaire, 2026-12-02) : story-board validé par lui le 2026-12-02
+# (question à choix : « Je valide القوي »). La mauvaise version jouée sans un mot, figée, tamponnée « غلط », rembobinée,
+# puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
+id: qawi
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 136-trial-qawi
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 70, level: -38 }
+cover: { scene: hook, title: "القوي هو اللي بيكسب الخناقة؟", tag: "فاهمينها غلط · 1", focus: 1000 }
+publish:      # proposés par la session, pas encore validés
+  title: { ar: "القوي هو اللي بيكسب الخناقة؟", en: "Is the strong one who wins the fight?" }
+  description:
+    ar: "مين القوي بجد؟ مش اللي بيعلّي صوته ويكسب… النبي ﷺ قال إن القوي هو اللي بيمسك نفسه وهو متعصّب (البخاري 6114)، وربنا مدح الكاظمين الغيظ والعافين عن الناس (آل عمران 134)."
+    en: "Who is truly strong? Not the one who shouts and wins… The Prophet ﷺ said the strong one holds himself back in anger (Bukhari 6114), and Allah praised those who restrain anger and pardon people (Al Imran 134)."
+  part: 1
+  hashtags: ["#الغضب", "#صحيح_البخاري"]
+  hook:
+    ar: "فاكر إن القوي هو اللي بيكسب الخناقة؟ القوي بجد هو اللي بيمسك نفسه وهو متعصّب."
+    en: "Think the strong one wins the fight? The truly strong holds himself back when angry."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو فاكر إن «القوي هو اللي بيكسب الخناقة»… يبقى انت غلط."
+        en: "If you think «the strong one is who wins the fight»… you're wrong."
+  - pause: 3
+    scene: wrong1
+    sfx: [[puff, 0.3], [puff, 1.6]]
+  - pause: 3
+    scene: wrong2
+    sfx: [[impact, 0.5], [pop, 1.4]]
+  - pause: 2.4
+    scene: rewind
+    sfx: [[impact, 0.1], [rewind, 0.6]]
+  - card: hadith.bukhari.6114
+    scene: again
+  - narration: hadith
+    scene: again
+    sources: [hadith.bukhari.6114]
+    lines:
+      - ar: "النبي ﷺ قال إن القوي بجد… هو اللي بيمسك نفسه وهو متعصّب."
+        en: "The Prophet ﷺ said the truly strong… is the one who holds himself back when angry."
+  - narration: turn
+    scene: again
+    lines:
+      - ar: "وربنا قال:"
+        en: "And Allah said:"
+  - verse: quran.3.134
+    scene: right
+  - narration: meaning
+    scene: end
+    sources: [tafsir.muyassar.3.134]
+    lines:
+      - ar: "يعني تمسك غيظك جوّاك… وتسامح وانت قادر."
+        en: "Meaning: hold your anger in… and forgive when you could get even."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد فاكر إن الصوت العالي قوة."
+        en: "Send it to someone who thinks a loud voice is strength."

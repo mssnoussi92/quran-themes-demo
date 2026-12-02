@@ -2300,6 +2300,10 @@
   notes: "« فاهمينها غلط » (2026-12-02) : الصدقة, « ما نقصت صدقة من مال »"
   text_ar: حَدَّثَنَا يَحْيَى بْنُ أَيُّوبَ، وَقُتَيْبَةُ، وَابْنُ، حُجْرٍ قَالُوا حَدَّثَنَا إِسْمَاعِيلُ، - وَهُوَ ابْنُ جَعْفَرٍ - عَنِ الْعَلاَءِ، عَنْ أَبِيهِ، عَنْ أَبِي هُرَيْرَةَ، عَنْ رَسُولِ اللَّهِ صلى الله عليه وسلم قَالَ ‏ "‏ مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ وَمَا زَادَ اللَّهُ عَبْدًا بِعَفْوٍ إِلاَّ عِزًّا وَمَا تَوَاضَعَ أَحَدٌ لِلَّهِ إِلاَّ رَفَعَهُ اللَّهُ ‏"‏ ‏.‏
   text_en: Abu Huraira reported Allah's Messenger (ﷺ) as saying:Charity does not decrease wealth, no one forgives another except that Allah increases his honor, and no one humbles himself for the sake of Allah except that Allah raises his status
+  parts:          # « فاهمينها غلط » (sadaqa, 2026-12-02): the card shows these words only, copied from the text above by script
+    sadaqa:
+      excerpt_ar: مَا نَقَصَتْ صَدَقَةٌ مِنْ مَالٍ
+      excerpt_en: Charity does not decrease wealth
 - id: hadith.bukhari.1479
   type: hadith
   ref: {collection: bukhari, number: 1479}

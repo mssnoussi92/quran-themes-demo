@@ -1,0 +1,62 @@
+# « فاهمينها غلط » 2 (docs/scripts/ghalat.md ; demande du propriétaire, 2026-12-02) : story-board validé par lui le 2026-12-02
+# (question à choix : « Je valide اللي يسأل عليّا »). La mauvaise version jouée sans un mot, figée, tamponnée « غلط », rembobinée,
+# puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
+id: yasal
+script_validated: { by: mssnoussi92, on: 2026-12-02 }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 137-trial-yasal
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 70, level: -38 }
+cover: { scene: hook, title: "اللي يسأل عليّا أسأل عليه؟", tag: "فاهمينها غلط · 2", focus: 1000 }
+publish:      # proposés par la session, pas encore validés
+  title: { ar: "اللي يسأل عليّا أسأل عليه؟", en: "Only ask about those who ask about you?" }
+  description:
+    ar: "«اللي يسأل عليّا أسأل عليه»… النبي ﷺ قال إن الواصل مش اللي بيرد الزيارة بزيارة، الواصل اللي بيوصل اللي قطعه (البخاري 5991)، وربنا قال ادفع بالتي هي أحسن (فصلت 34)."
+    en: "“I'll ask about whoever asks about me”… The Prophet ﷺ said the one who keeps ties is not the one who repays a visit, but the one who reaches out to those who cut him off (Bukhari 5991); and Allah said repel evil with what is better (Fussilat 34)."
+  part: 2
+  hashtags: ["#صلة_الرحم", "#صحيح_البخاري"]
+  hook:
+    ar: "مستني قريبك يتصل الأول؟ صلة الرحم بجد إنك توصل اللي قطعك."
+    en: "Waiting for your relative to call first? Real kinship is reaching the one who cut you off."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "لو بتقول «اللي يسأل عليّا أسأل عليه»… يبقى انت غلط."
+        en: "If you say «I'll ask about whoever asks about me»… you're wrong."
+  - pause: 3
+    scene: wrong1
+    sfx: [[clock, 0.0]]
+  - pause: 3
+    scene: wrong2
+    sfx: [[click, 0.4], [whoosh, 1.4]]
+  - pause: 2.4
+    scene: rewind
+    sfx: [[impact, 0.1], [rewind, 0.6]]
+  - card: hadith.bukhari.5991
+    scene: again
+  - narration: hadith
+    scene: again
+    sources: [hadith.bukhari.5991]
+    lines:
+      - ar: "النبي ﷺ قال إن صلة الرحم بجد… إنك توصل اللي قطعك."
+        en: "The Prophet ﷺ said real kinship… is reaching the one who cut you off."
+  - narration: turn
+    scene: again
+    lines:
+      - ar: "وربنا قال:"
+        en: "And Allah said:"
+  - verse: quran.41.34
+    scene: right
+  - narration: meaning
+    scene: end
+    sources: [tafsir.saadi.41.34]
+    lines:
+      - ar: "يعني لو قريبك بعد عنك… انت اللي تبدأ بالكلمة الحلوة."
+        en: "Meaning: if a relative pulls away… you start with the kind word."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد مستني التاني يتصل الأول."
+        en: "Send it to someone waiting for the other to call first."
