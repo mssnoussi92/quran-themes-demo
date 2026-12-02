@@ -1691,3 +1691,74 @@ sources au registre. Voix : quatre requêtes, une journée. Rendu : le workflow 
 
 - **Sur `main`** (PR #52, fusionnée le 2026-11-18) ; **fichiers publics** `page-sahw` (workflow `page-files`) : les quatre shorts,
   leurs versions TikTok et leurs couvertures, ceux que quran-reels publie du 4 au 7 janvier.
+
+## Série proposée : l'accroche « لو… يبقى انت غلط » (idée du propriétaire, 2026-12-02 ; rien n'est choisi)
+
+**Sa demande** : « explorer une série avec le hook لو بتعمل كذا أو لو بتقول كذا أو لو بتفكر… ف انت غلط ». Fiche de la session
+(skill `choose-format`).
+
+**Le genre** : `misconceptions`, en shorts qui tiennent seuls, sans film (comme « بس ربنا قال »). Ce que l'ancien circuit en a fait
+(`dua`, `sabr`, `tawba`, `muqarana`, `tawakkul`, cinq de suite) a donné la même structure partout ; ce qui change ici : l'accroche
+directe, une idée par short, la scène jouée plutôt que dite.
+
+**La règle qui rend « انت غلط » vrai** : le « non » est celui du texte, jamais le nôtre. Seuls les textes qui corrigent eux-mêmes une
+idée : « ليس… ولكن / إنما » dans un hadith, un verset qui dit l'idée puis la dément, un tafsir de la politique qui dit « فلا تتوهموا… ».
+L'accroche ne dit jamais plus que le texte (comme « hook ≤ verdict » de book-vs-science).
+
+**Écartés** :
+- tout acte où les écoles divergent (« لو بتصلي كذا… انت غلط » serait une fatwa ; la série de سجود السهو montre les quatre écoles
+  pour cette raison) ;
+- une accroche plus grosse que le texte (« لو بتدّي اللي بيشحت… انت غلط » est faux : Bukhari 1479 dit qui est le vrai pauvre,
+  il n'interdit pas de donner) ;
+- les hadiths inventés qui circulent : les réfuter demanderait de les citer, hors de la politique ;
+- 89:15-17 (« كلا », le « non » le plus net du Coran) : `muqarana`, publié en novembre, a déjà réfuté « qui a plus est plus aimé de
+  Dieu » avec ces versets.
+
+**La forme d'un short (40 à 50 s)** :
+1. L'accroche, dite et écrite sur la première image : « لو [فاكر / بتقول / بتعمل] … يبقى انت غلط. »
+2. La mauvaise version jouée sans un mot par un bonhomme anonyme (6 à 8 s, bruitages).
+3. L'image se fige, un tampon « غلط », un rembobinage.
+4. Le hadith : sa carte, et son sens dit par le narrateur (décision du 2026-11-30), ou une vraie lecture si on la trouve.
+5. « وربنا قال: », le verset récité en entier pendant que la bonne version se joue.
+6. Le sens en une phrase, le tafsir nommé à l'écran.
+7. L'appel au partage.
+
+**Le pilote recommandé : un verbe par short** (les trois de son accroche ; trois vidéos ne prouvent rien, elles donnent une piste) :
+
+| Verbe | Accroche (à écrire) | Texte qui dit « non » | Verset (Tawfiq As-Sayegh) | Le tafsir le dit |
+| --- | --- | --- | --- | --- |
+| بتفكر | « لو فاكر إن القوي هو اللي بيكسب الخناقة… » | Bukhari 6114, « ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب » | 3:134, 21,6 s | al-Muyassar : « يمسكون ما في أنفسهم من الغيظ بالصبر » |
+| بتقول | « لو بتقول: اللي يسأل عليّا أسأل عليه… » | Bukhari 5991, « ليس الواصل بالمكافئ… » | 41:34, 15,7 s | as-Sa'di : « خصوصًا من له حق كبير عليك كالأقارب… فإن قطعك فصله… وإن هجرك وترك خطابك فطيّب له الكلام » |
+| بتعمل | « لو بتمسك إيدك عن الصدقة عشان فلوسك ما تقلّش… » | Muslim 2588, « ما نقصت صدقة من مال » (sa première phrase, `part:`) | 34:39, 21,4 s | as-Sa'di : « فلا تتوهموا أن الإنفاق مما ينقص الرزق » ; al-Muyassar : « يعوضه لكم في الدنيا بالبدل، وفي الآخرة بالثواب » |
+
+Les trois hadiths ont été vérifiés dans hadith-api sous ces numéros le 2026-12-02 ; aucun n'est encore au registre, ni ces trois
+versets, ni leurs tafsirs.
+
+**Scènes (bonhomme, décors peints)** :
+- القوي : on le bouscule dans une file, il pousse, gagne, montre ses muscles ; rembobiné : la colère monte en vapeur rouge
+  au-dessus de sa tête, il respire, elle retombe, il recule.
+- اللي يسأل عليّا : le téléphone, les jours qui passent, il le retourne et croise les bras ; rembobiné : il appelle le premier,
+  le bloc de glace entre eux fond.
+- الصدقة : il serre son portefeuille devant quelqu'un dans le besoin ; rembobiné : il donne, le compteur baisse puis se remplit, une
+  lumière en plus. **Piège** : jamais « donne et tu t'enrichiras » : le remplacement est ici-bas ou dans l'au-delà (al-Muyassar).
+
+**En réserve** :
+- المسكين : Bukhari 1479 et 2:273, 30,4 s ; le verset dit lui-même « يحسبهم الجاهل أغنياء ».
+- « العفو ذل؟ » : la deuxième phrase de Muslim 2588.
+- « أنا أحسن من غيري » : 53:32, 33,3 s.
+- 89:15-17 : quand `muqarana` sera réécrit, ou jamais.
+
+**À faire** :
+- au registre : trois hadiths, trois versets, leurs tafsirs ;
+- les décors : trois paires peintes (workflow `sets`) ;
+- le figé, le tampon et le rembobinage (`Bonhomme.tsx`) ;
+- les bruitages (`sfx.py`) ;
+- les lectures des hadiths : à chercher, ou la carte et le sens dit.
+
+**Le budget** :
+- voix : 3 requêtes (un jour) après le script validé, et 3 pour les versions anglaises de TikTok ;
+- rendu : le workflow `film`, environ une heure.
+
+**Quand** : le stock des vidéos thématiques tient jusqu'au 12 janvier, et le pilote des accroches (dont « بيقولوا… بجد؟ », la version
+douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé : écrire et produire maintenant, placer à la revue du
+13 décembre, pour comparer l'accroche dure à la douce.
