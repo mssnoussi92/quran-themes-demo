@@ -211,8 +211,10 @@ const Blanket: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 );
 const Sofa: React.FC<{ x: number; y: number }> = ({ x, y }) => (
   <g transform={`translate(${x} ${y})`}>
-    <rect x={-300} y={-150} width={600} height={170} rx={40} fill="#8a5a46" stroke={INK} strokeWidth={8} />
     <rect x={-300} y={-260} width={600} height={140} rx={40} fill="#9c6a54" stroke={INK} strokeWidth={8} />
+    <rect x={-300} y={-150} width={600} height={170} rx={40} fill="#8a5a46" stroke={INK} strokeWidth={8} />
+    <path d="M -270 -120 Q 0 -150 270 -120" stroke="#b07a62" strokeWidth={10} fill="none" strokeLinecap="round" />
+    {[-1, 1].map((d) => <rect key={d} x={d < 0 ? -350 : 290} y={-200} width={60} height={220} rx={28} fill="#7c4f3d" stroke={INK} strokeWidth={8} />)}
   </g>
 );
 const Phone: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
@@ -386,8 +388,8 @@ const KABAD: Record<string, Scene> = {
         <Sofa x={540} y={FEET - 40} />
         <Rig x={540} y={FEET - 60} s={0.85} pose={P([-30, 40], [40, -100], [-70, 80], [70, -80], -4)} face="flat" look={0.6}
           hand={<Phone />} />
-        <Counter x={540} y={900} text={`${day}`} size={190} />
-        <text x={540} y={990} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={64} fill="#fffaf0" stroke={INK} strokeWidth={5} paintOrder="stroke">يوم</text>
+        <Counter x={540} y={730} text={`${day}`} size={190} />
+        <text x={540} y={820} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={64} fill="#fffaf0" stroke={INK} strokeWidth={5} paintOrder="stroke">يوم</text>
       </>
     );
   } },
