@@ -4708,3 +4708,79 @@
   text_ar: وَأَنَّ سَعْيَهُۥ سَوْفَ يُرَىٰ
   text_en: And that his effort is going to be seen -
   text_fr: et que son effort, en vérité, lui sera présenté (le jour du Jugement).
+- id: quran.49.6
+  type: ayah
+  ref: {surah: 49, ayah: 6}
+  url: https://quran.com/49/6
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=49:6
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=49:6
+    translator: Saheeh International
+    surah_ar: الحجرات
+    surah_en: Al-Hujurat
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=49:6
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : les rumeurs"
+  text_ar: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن جَآءَكُمْ فَاسِقٌۢ بِنَبَإٍ فَتَبَيَّنُوٓا۟ أَن تُصِيبُوا۟ قَوْمًۢا بِجَهَـٰلَةٍ فَتُصْبِحُوا۟ عَلَىٰ مَا فَعَلْتُمْ نَـٰدِمِينَ
+  text_en: O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful.
+  text_fr: Ô vous qui avez cru ! Si un pervers vous apporte une nouvelle, voyez bien clair [de crainte] que par inadvertance vous ne portiez atteinte à des gens et que vous ne regrettiez par la suite ce que vous avez fait.
+- id: quran.102.1
+  type: ayah
+  ref: {surah: 102, ayah: 1}
+  url: https://quran.com/102/1
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=102:1
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=102:1
+    translator: Saheeh International
+    surah_ar: التكاثر
+    surah_en: At-Takathur
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=102:1
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : l'argent"
+  text_ar: أَلْهَىٰكُمُ ٱلتَّكَاثُرُ
+  text_en: Competition in [worldly] increase diverts you
+  text_fr: La course aux richesses vous distrait,
+- id: quran.102.2
+  type: ayah
+  ref: {surah: 102, ayah: 2}
+  url: https://quran.com/102/2
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=102:2
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=102:2
+    translator: Saheeh International
+    surah_ar: التكاثر
+    surah_en: At-Takathur
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=102:2
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : l'argent"
+  text_ar: حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ
+  text_en: Until you visit the graveyards.
+  text_fr: jusqu’à ce que vous visitiez les tombes .
+- id: quran.90.4
+  type: ayah
+  ref: {surah: 90, ayah: 4}
+  url: https://quran.com/90/4
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=90:4
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=90:4
+    translator: Saheeh International
+    surah_ar: البلد
+    surah_en: Al-Balad
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=90:4
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "pilote des accroches (2026-12-02) : l'effort"
+  text_ar: لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ
+  text_en: We have certainly created man into hardship.
+  text_fr: Nous avons, certes, créé l’homme pour une vie de lutte.

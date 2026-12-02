@@ -3663,6 +3663,34 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "49:6": {
+      "file": "049.mp3",
+      "start": 79.43,
+      "end": 112.95,
+      "seconds": 33.52,
+      "words": [
+        [1, 0.0, 3.34],
+        [2, 3.34, 4.2],
+        [3, 4.2, 5.66],
+        [4, 5.66, 6.4],
+        [5, 6.4, 9.02],
+        [6, 9.02, 10.12],
+        [7, 10.12, 17.82],
+        [8, 17.82, 22.28],
+        [9, 22.28, 22.86],
+        [10, 22.86, 24.7],
+        [11, 24.7, 25.5],
+        [12, 25.5, 27.6],
+        [13, 27.6, 29.08],
+        [14, 29.08, 29.5],
+        [15, 29.5, 30.0],
+        [16, 30.0, 31.1],
+        [17, 31.1, 33.52]
+      ],
+      "heard": "ياأيها الذين آمنوا إن جاءكم فاسق بنبأ فتبينوا أن تصيبوا قوما بجهالة فتصبحوا على ما فعلتم نادمين",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
     "49:12": {
       "file": "049.mp3",
       "start": 252.33,
@@ -4433,6 +4461,23 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "90:4": {
+      "file": "090.mp3",
+      "start": 15.95,
+      "end": 19.87,
+      "seconds": 3.92,
+      "words": [
+        [1, 0.0, 0.36],
+        [2, 0.36, 1.08],
+        [3, 1.08, 2.62],
+        [4, 2.62, 2.9],
+        [5, 2.9, 3.92]
+      ],
+      "heard": "لقد خلقنا الإنسان في كبد",
+      "match": 1.0,
+      "note": "start 15.95 s at -37 dB; end 19.87 s at -36 dB",
+      "method": "set by hand (envelope), words by Whisper"
+    },
     "92:5": {
       "file": "092.mp3",
       "start": 17.61,
@@ -4794,6 +4839,35 @@
       "heard": "وإنه لحب الخير لشديد",
       "match": 1.0,
       "note": "start 26.61 s at -35 dB; end 31.25 s at -35 dB",
+      "method": "set by hand (envelope), words by Whisper"
+    },
+    "102:1": {
+      "file": "102.mp3",
+      "start": 3.49,
+      "end": 6.31,
+      "seconds": 2.82,
+      "words": [
+        [1, 0.0, 0.94],
+        [2, 0.94, 2.82]
+      ],
+      "heard": "ألهاكم التكاثر",
+      "match": 1.0,
+      "note": "end 6.31 s at -45 dB",
+      "method": "set by hand (envelope), words by Whisper"
+    },
+    "102:2": {
+      "file": "102.mp3",
+      "start": 6.31,
+      "end": 9.37,
+      "seconds": 3.06,
+      "words": [
+        [1, 0.0, 0.56],
+        [2, 0.56, 1.4],
+        [3, 1.4, 3.06]
+      ],
+      "heard": "حتى زوتم المقابر",
+      "match": 1.0,
+      "note": "start 6.31 s at -45 dB; end 9.37 s at -42 dB",
       "method": "set by hand (envelope), words by Whisper"
     },
     "103:1": {
