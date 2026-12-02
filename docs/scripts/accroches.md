@@ -1,4 +1,4 @@
-# Le pilote des accroches · 6 shorts (proposé le 2026-12-02)
+# Le pilote des accroches · 6 shorts (2026-12-02)
 
 **Sa demande (2026-12-02)** : « créer d'autres vidéos avec différents styles, surtout pour le hook, et réutiliser des idées
 de book-vs-science » ; « aussi pour TikTok » et « aussi d'autres styles d'image » ; puis, sur le style : « la typographie
@@ -16,6 +16,25 @@ animée, l'écran partagé ; une version anglaise de chacun pour la chaîne TikT
 (son choix, même jour) : la carte du hadith (`card`, le texte du registre, sans voix) avant la réplique du narrateur, qui dit
 le sens avec d'autres mots ; les deux répliques trop proches du texte reformulées et **validées par lui** (« Je valide les 2
 répliques ») : celles de `juhr` et d'`istikhara` ci-dessous.
+
+**Vidéos, couvertures et textes validés par lui le 2026-12-02** (questions à choix : « Je valide les 6 vidéos et
+couvertures », « Je valide les textes des 6 ») : voix, dessins, décors peints, bruitages, ambiances, titres, accroches des
+légendes courtes, descriptions YouTube, hashtags. Rendues, elles s'écartent des story-boards sur trois points, dits avant
+sa validation : **l'écran partagé est côte à côte, pas empilé** (son choix, « Garder gauche/droite » : la bulle prend le
+haut de l'image, deux moitiés empilées n'auraient eu qu'environ 600 px chacune) ; dans `kabad`, il gravit le chemin pendant
+le verset sans atteindre le sommet (le sommet est peint dans la zone du texte) ; la carte d'`istikhara` montre
+l'instruction du Prophète ﷺ dans Bukhari 1166 (« إذا همّ أحدكم بالأمر فليركع ركعتين… »), pas le du'a.
+
+**Deux noms** (son choix, même jour) : les quatre shorts qui ont un verset continuent « بس ربنا قال » (2 à 5 :
+`ghina`, `kabad`, `huzn`, `tabayyun`, `content/trial/accroches.yaml` ; numérotés dans l'ordre de sortie, son choix, les
+bonshommes des 13, 20 et 27 décembre devenant 6, 7 et 8) ; les deux qui n'ont qu'un hadith, `juhr` et
+`istikhara`, sont « والنبي ﷺ علّمنا » 1 et 2 (`content/trial/nabi.yaml`) : « mais Allah a dit » n'y serait pas vrai. Deux
+documents, donc deux playlists YouTube : quran-reels range les vidéos thématiques par document, et reprend pour
+`accroches` la playlist « بس ربنا قال » que `bonhomme` aura créée (même titre).
+
+**Quand** (sa décision, même jour : « pauser pendant une semaine les reels de récitation la semaine prochaine et tester ces vidéos
+thématiques à partir du lundi ») : à 7 h 30, à la place du reel, partout, les 7 à 10, 12 et 13 décembre ; Al-Kahf garde
+son vendredi 11 (`docs/retention/calendar-matin.md`).
 
 **Le plan, pour que le mélange se mesure** : chaque accroche une fois en bonhomme et une fois dans un autre style. On
 lira l'accroche à « passent 3 s » (Instagram), au début de la courbe (Facebook) et au premier quart (YouTube) ; deux

@@ -1,11 +1,15 @@
 # Le pilote des accroches (docs/scripts/accroches.md ; demande du propriétaire, 2026-12-02) : six shorts, trois accroches
 # (défi, croyance, aveu), chacune une fois en bonhomme et une fois dans un autre style (typographie animée, écran
-# partagé). Story-boards validés par lui le 2026-12-02. Le nom de la série est celui des quatre premiers bonshommes,
-# proposé par la session, à confirmer par lui ; les versions anglaises sont dans la série de la chaîne TikTok (tiktok.yaml).
+# partagé). Story-boards validés par lui le 2026-12-02. Deux noms (son choix, le même jour) : les quatre shorts qui ont un
+# verset continuent « بس ربنا قال » (2 à 5, ici : numérotés dans l'ordre de sortie, son choix du même jour ; les
+# bonshommes du 13, 20 et 27 décembre deviennent 6, 7 et 8) ; les deux qui n'ont qu'un hadith, juhr et istikhara, sont « والنبي ﷺ
+# علّمنا » (nabi.yaml : un document à part, donc une playlist YouTube à part, quran-reels les range par document).
+# Les versions anglaises sont dans la série de la chaîne TikTok (tiktok.yaml).
 id: accroches
 files: accroches                 # début du nom des vidéos : accroches-short-<n>-<id>.mp4
 title: { ar: "بس ربنا قال", en: "But Allah Said" }
-shorts: [juhr, ghina, kabad, huzn, istikhara, tabayyun]
+shorts: [ghina, kabad, huzn, tabayyun]
+validated: { by: mssnoussi92, on: 2026-12-02, what: [title, publish] }      # la série continue (« بس ربنا قال » 2 à 5 : « Deux noms », « Numéroter dans l'ordre de sortie ») et les textes des 4 (« Je valide les textes des 6 »)
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]
 publish:

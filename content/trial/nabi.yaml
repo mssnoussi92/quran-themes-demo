@@ -1,0 +1,19 @@
+# « والنبي ﷺ علّمنا » : les deux shorts du pilote des accroches (docs/scripts/accroches.md, 2026-12-02) qui n'ont pas de
+# verset, seulement un hadith montré sur sa carte et son sens dit : juhr (Bukhari 6133, le défi) et istikhara (Bukhari
+# 1166, l'aveu). Nom choisi par le propriétaire le 2026-12-02 (« deux noms ») : « بس ربنا قال » n'y serait pas vrai.
+# Les quatre autres shorts du pilote sont dans accroches.yaml.
+id: nabi
+files: nabi                      # début du nom des vidéos : nabi-short-<n>-<id>.mp4
+title: { ar: "والنبي ﷺ علّمنا", en: "The Prophet ﷺ Taught Us" }
+shorts: [juhr, istikhara]
+validated: { by: mssnoussi92, on: 2026-12-02, what: [title, publish] }      # le nom arabe choisi par lui (« Deux noms », 2026-12-02 ; l'anglais, traduit par la session, à confirmer) et les textes des 2
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-nabi.md
+  series: { en: "The Prophet ﷺ Taught Us", ar: "والنبي ﷺ علّمنا" }
+  hashtags: ["#والنبي_علمنا", "#السنة_النبوية"]
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+  lines:
+    ai_voice: "🎙️ صوت وخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice and backgrounds"
+    ai_voice_facebook: "🎙️ صوت وخلفيات بالذكاء الاصطناعي · AI voice and backgrounds"

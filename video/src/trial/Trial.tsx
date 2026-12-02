@@ -583,9 +583,13 @@ const NAMED: Record<string, [string, string]> = {
   // out of the reserve for the calendar of 2026-11-21 (its film on 14 December): the same badge
   ghiba: ["وتحسبونه هيّنًا", "1"], namima: ["وتحسبونه هيّنًا", "2"], riya: ["وتحسبونه هيّنًا", "3"],
   // « بس ربنا قال », the stickman of Instagram (the owner, 2026-11-30: « n'oublie pas d'ajouter le nom de la série »)
-  fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "2"], qalaq: ["بس ربنا قال", "3"], saay: ["بس ربنا قال", "4"],
-  // the hook pilot (docs/scripts/accroches.md, 2026-12-02): the same series, its name to be confirmed by the owner
-  juhr: ["بس ربنا قال", "5"], ghina: ["بس ربنا قال", "6"], kabad: ["بس ربنا قال", "7"], huzn: ["بس ربنا قال", "8"], istikhara: ["بس ربنا قال", "9"], tabayyun: ["بس ربنا قال", "10"],
+  // numbered in the order they go out (the owner, 2026-12-02): the hook pilot's four come out 8-12 December, between
+  // the first (6 December) and the others (13, 20, 27 December)
+  fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "6"], qalaq: ["بس ربنا قال", "7"], saay: ["بس ربنا قال", "8"],
+  // the hook pilot (docs/scripts/accroches.md, 2026-12-02): two names, the owner's choice of the same day: the four with a
+  // verse go on « بس ربنا قال » (2 to 5), the two with a hadith alone get their own (« mais Allah a dit » would not be true there)
+  ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
+  juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
 };
 
 const SeriesBadge: React.FC<{ name: string; n: string }> = ({ name, n }) => (

@@ -2,22 +2,24 @@
 # scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
 id: ghina
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 125-trial-ghina
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
-cover: { scene: hook, title: "بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟", tag: "بس ربنا قال · 6", focus: 1000 }
+cover: { scene: hook, title: "بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟", tag: "بس ربنا قال · 2", focus: 1000 }
 publish:
   title: { ar: "بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟", en: "They say money can't buy happiness… really?" }
-  description:      # proposée par la session, à valider avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+  description:      # validée par le propriétaire le 2026-12-02 avec la vidéo (sans texte de verset ni de hadith tapé à la main)
     ar: "الفلوس زادت… والسعادة لأ. وربنا قال في سورة التكاثر (102:1-2)، والنبي ﷺ علّمنا إن الغِنى الحقيقي إنك تبقى راضي من جوّاك (البخاري 6446)."
     en: "More money… not more happiness. In Surah At-Takathur (102:1-2) the race for more is what distracts; and the Prophet ﷺ taught that true wealth is a content soul (Bukhari 6446)."
-  part: 6
+  part: 2
   hashtags: ["#الرضا", "#سورة_التكاثر"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+  hook:      # légende courte de Facebook et Instagram ; validée par le propriétaire le 2026-12-02 (« Je valide les textes des 6 »)
     ar: "الفلوس زادت… والسعادة لأ؟ الغِنى الحقيقي إنك تبقى راضي من جوّاك."
     en: "More money… not more happiness? True wealth is being content inside."
+    validated: 2026-12-02
 segments:
   - narration: hook
     scene: hook

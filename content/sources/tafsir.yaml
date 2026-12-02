@@ -2313,7 +2313,8 @@
     edition: السعدي Al-Sa'di
     verses: ["90:4"]
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'effort"
   text_ar: 'والمقسم عليه قوله: { لَقَدْ خَلَقْنَا الْإِنْسَانَ فِي كَبَدٍ } يحتمل أن المراد بذلك ما يكابده ويقاسيه من الشدائد في الدنيا، وفي البرزخ، ويوم يقوم الأشهاد، وأنه ينبغي له أن يسعى في عمل يريحه من هذه الشدائد، ويوجب له الفرح والسرور الدائم.وإن لم يفعل، فإنه لا يزال يكابد العذاب الشديد أبد الآباد.ويحتمل أن المعنى: لقد خلقنا الإنسان في أحسن تقويم، وأقوم خلقة، مقدر على التصرف والأعمال الشديدة، ومع ذلك، [فإنه] لم يشكر الله على هذه النعمة [العظيمة]، بل بطر بالعافية وتجبر على خالقه، فحسب بجهله وظلمه أن هذه الحال ستدوم له، وأن سلطان تصرفه لا ينعزل،'
 - id: tafsir.saadi.12.86
@@ -2339,7 +2340,8 @@
     edition: Tafsir Muyassar
     verses: ["49:6"]
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : les rumeurs"
   text_ar: يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، إن جاءكم فاسق بخبر فتثبَّتوا من خبره قبل تصديقه ونقله حتى تعرفوا صحته؛ خشية أن تصيبوا قومًا برآء بجناية منكم، فتندموا على ذلك.
 - id: tafsir.muyassar.102.1
@@ -2352,7 +2354,8 @@
     edition: Tafsir Muyassar
     verses: ["102:1"]
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'argent"
   text_ar: شغلكم عن طاعة الله التفاخر بكثرة الأموال والأولاد.
 - id: tafsir.muyassar.90.4
@@ -2365,7 +2368,8 @@
     edition: Tafsir Muyassar
     verses: ["90:2", "90:3", "90:4"]
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'effort"
   text_ar: أقسم الله بهذا البلد الحرام، وهو "مكة"، وأنت -أيها النبي- مقيم في هذا "البلد الحرام"، وأقسم بوالد البشرية- وهو آدم عليه السلام- وما تناسل منه من ولد، لقد خلقنا الإنسان في شدة وعناء من مكابدة الدنيا.
 - id: tafsir.muyassar.12.86
@@ -2378,6 +2382,7 @@
     edition: Tafsir Muyassar
     verses: ["12:86"]
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : la tristesse"
   text_ar: 'قال يعقوب مجيبًا لهم: لا أظهر همِّي وحزني إلا لله وحده، فهو كاشف الضرِّ والبلاء، وأعلم من رحمة الله وفرجه ما لا تعلمونه.'

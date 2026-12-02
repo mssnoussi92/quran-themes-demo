@@ -4722,7 +4722,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=49:6
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : les rumeurs"
   text_ar: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوٓا۟ إِن جَآءَكُمْ فَاسِقٌۢ بِنَبَإٍ فَتَبَيَّنُوٓا۟ أَن تُصِيبُوا۟ قَوْمًۢا بِجَهَـٰلَةٍ فَتُصْبِحُوا۟ عَلَىٰ مَا فَعَلْتُمْ نَـٰدِمِينَ
   text_en: O you who have believed, if there comes to you a disobedient one with information, investigate, lest you harm a people out of ignorance and become, over what you have done, regretful.
@@ -4741,7 +4742,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=102:1
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'argent"
   text_ar: أَلْهَىٰكُمُ ٱلتَّكَاثُرُ
   text_en: Competition in [worldly] increase diverts you
@@ -4760,7 +4762,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=102:2
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'argent"
   text_ar: حَتَّىٰ زُرْتُمُ ٱلْمَقَابِرَ
   text_en: Until you visit the graveyards.
@@ -4779,7 +4782,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=90:4
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : l'effort"
   text_ar: لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ
   text_en: We have certainly created man into hardship.

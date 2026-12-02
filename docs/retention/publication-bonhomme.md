@@ -86,9 +86,9 @@ Ambience: BigSoundBank (Joseph Sardin)
 #لكيلا_تأسوا_على_ما_فاتكم #القرآن_الكريم #بس_ربنا_قال #Quran #سورة_الحديد
 ```
 
-## Short 2 · Everything hit you at once? · كل حاجة جت فوق دماغك مرة واحدة؟
+## Short 6 · Everything hit you at once? · كل حاجة جت فوق دماغك مرة واحدة؟
 
-`bonhomme-short-2-daqat.mp4`, signée `@quran_words_daily` · 0:32 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-2-daqat-cover.jpg`
+`bonhomme-short-6-daqat.mp4`, signée `@quran_words_daily` · 0:32 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-6-daqat-cover.jpg`
 
 **Facebook · Titre**
 
@@ -147,7 +147,7 @@ The money ran out, the car broke down… but one hardship will never beat two ea
 
 The money ran out, the car broke down, and every time he says that's it, another one comes. In Surah Ash-Sharh (94:5-6), as-Sa'di reads ease as walking with hardship, and one hardship never overcomes two eases.
 
-بس ربنا قال · 2 · But Allah Said · 2
+بس ربنا قال · 6 · But Allah Said · 6
 
 صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell)
 
@@ -170,9 +170,9 @@ Ambience: BigSoundBank (Joseph Sardin)
 #فإن_مع_العسر_يسرا #القرآن_الكريم #بس_ربنا_قال #Quran #سورة_الشرح
 ```
 
-## Short 3 · Your mind won't stop? · دماغك مش بتبطل تفكير؟
+## Short 7 · Your mind won't stop? · دماغك مش بتبطل تفكير؟
 
-`bonhomme-short-3-qalaq.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-3-qalaq-cover.jpg`
+`bonhomme-short-7-qalaq.mp4`, signée `@quran_words_daily` · 0:36 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-7-qalaq-cover.jpg`
 
 **Facebook · Titre**
 
@@ -231,7 +231,7 @@ Your mind won't stop?
 
 3 a.m., and the thoughts won't stop: tomorrow, work, money, people. In Surah Ar-Ra'd (13:28), al-Muyassar explains that hearts find rest in remembering Allah.
 
-بس ربنا قال · 3 · But Allah Said · 3
+بس ربنا قال · 7 · But Allah Said · 7
 
 صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell)
 
@@ -254,9 +254,9 @@ Ambience: BigSoundBank (Joseph Sardin)
 #ألا_بذكر_الله_تطمئن_القلوب #القرآن_الكريم #بس_ربنا_قال #Quran #سورة_الرعد
 ```
 
-## Short 4 · Worked hard and nobody sees it? · تعبت ومحدش شايف تعبك؟
+## Short 8 · Worked hard and nobody sees it? · تعبت ومحدش شايف تعبك؟
 
-`bonhomme-short-4-saay.mp4`, signée `@quran_words_daily` · 0:33 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-4-saay-cover.jpg`
+`bonhomme-short-8-saay.mp4`, signée `@quran_words_daily` · 0:33 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `bonhomme-short-8-saay-cover.jpg`
 
 **Facebook · Titre**
 
@@ -315,7 +315,7 @@ You stayed up alone and the thanks went to someone else? Your effort is counted�
 
 He stayed up working alone, the thanks went to someone else, and nobody asked at home. In Surah An-Najm (53:39-40), al-Muyassar explains that a person's effort will be seen in the Hereafter, an honour for whoever did good.
 
-بس ربنا قال · 4 · But Allah Said · 4
+بس ربنا قال · 8 · But Allah Said · 8
 
 صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell)
 

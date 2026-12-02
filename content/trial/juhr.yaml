@@ -2,22 +2,24 @@
 # scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
 id: juhr
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 124-trial-juhr
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 60, level: -37 }
-cover: { scene: hook, title: "جرّب: افتكر غلطة وقعت فيها… مرتين.", tag: "بس ربنا قال · 5", focus: 1000 }
+cover: { scene: hook, title: "جرّب: افتكر غلطة وقعت فيها… مرتين.", tag: "والنبي ﷺ علّمنا · 1", focus: 1000 }
 publish:
   title: { ar: "جرّب: افتكر غلطة وقعت فيها… مرتين.", en: "Try this: think of a mistake you made… twice." }
-  description:      # proposée par la session, à valider avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+  description:      # validée par le propriétaire le 2026-12-02 avec la vidéo (sans texte de verset ni de hadith tapé à la main)
     ar: "وقع في نفس الغلطة مرتين… والتالتة؟ النبي ﷺ علّمنا إن المؤمن بيتعلّم من أول مرة (البخاري 6133)."
     en: "Stung twice by the same mistake… and the third time? The Prophet ﷺ taught that a believer learns the first time (Bukhari 6133)."
-  part: 5
+  part: 1
   hashtags: ["#نفس_الغلطة", "#صحيح_البخاري"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+  hook:      # légende courte de Facebook et Instagram ; validée par le propriétaire le 2026-12-02 (« Je valide les textes des 6 »)
     ar: "وقعت في نفس الغلطة مرتين؟ المؤمن بيتعلّم من أول مرة."
     en: "Fell into the same mistake twice? A believer learns the first time."
+    validated: 2026-12-02
 segments:
   - narration: hook
     scene: hook

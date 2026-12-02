@@ -2,22 +2,24 @@
 # scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
 id: huzn
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 127-trial-huzn
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 60, level: -38 }
-cover: { scene: hook, title: "بيقولوا: المؤمن ما يزعلش… بجد؟", tag: "بس ربنا قال · 8", focus: 1000 }
+cover: { scene: hook, title: "بيقولوا: المؤمن ما يزعلش… بجد؟", tag: "بس ربنا قال · 4", focus: 1000 }
 publish:
   title: { ar: "بيقولوا: المؤمن ما يزعلش… بجد؟", en: "They say a believer never gets sad… really?" }
-  description:      # proposée par la session, à valider avec la vidéo (sans texte de verset ni de hadith tapé à la main)
+  description:      # validée par le propriétaire le 2026-12-02 avec la vidéo (sans texte de verset ni de hadith tapé à la main)
     ar: "المؤمن ما يزعلش؟ النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات (البخاري 1303)، ويعقوب اشتكى حزنه لربنا (يوسف 86)."
     en: "A believer never gets sad? The Prophet ﷺ wept when his son Ibrahim died (Bukhari 1303), and Jacob complained of his grief to Allah (Yusuf 86)."
-  part: 8
+  part: 4
   hashtags: ["#الحزن", "#سورة_يوسف"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, à valider par le propriétaire
+  hook:      # légende courte de Facebook et Instagram ; validée par le propriétaire le 2026-12-02 (« Je valide les textes des 6 »)
     ar: "زعلان وبتداري؟ الزعل مش غلط… اشتكيه لربنا."
     en: "Sad and hiding it? Sadness isn't wrong… complain of it to Allah."
+    validated: 2026-12-02
 segments:
   - narration: hook
     scene: hook
