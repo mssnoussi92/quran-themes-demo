@@ -30,29 +30,31 @@ publish:
 segments:
   - narration: hook
     scene: hook
+    sfx: [[phone-vibrate, -0.45]]      # the deposit arrives: the video opens on the phone, before the voice
     lines:
       - ar: "لو صحيت لقيت نفسك غني… هتعمل إيه؟"
         en: "If you woke up rich… what would you do?"
   - narration: try
     scene: wake
+    sfx: [[coin-rain, 0.2]]
     lines:
       - ar: "هاني جرّب."
         en: "Hany tried it."
   - narration: quit
     scene: quit
-    sfx: [[whoosh, 0.6]]
+    sfx: [[swish, 0.58], [clatter, 1.04]]      # the alarm clock leaves his hand at 0.62 and lands outside at 1.04 (Takhayyal.tsx, `fly`)
     lines:
       - ar: "أول يوم: رمى المنبّه… وساب الشغل."
         en: "Day one: he threw out the alarm clock… and quit his job."
   - narration: friends
     scene: decline
-    sfx: [[buzz, 0.2]]
+    sfx: [[phone-vibrate, 0.2], [phone-vibrate, 1.5]]      # it rings twice; at « ومش بيرد » it has stopped
     lines:
       - ar: "بعد أسبوع: صحابه القدام بيرنّوا… ومش بيرد."
         en: "A week later: his old friends call… he doesn't pick up."
   - narration: shout
     scene: shout
-    sfx: [[impact, "phrase 2"]]
+    sfx: [[hit, "phrase 2"]]
     lines:
       - ar: "بعد شهر: بقى يزعّق في الناس… «إنت عارف أنا مين؟!»"
         en: "A month later: he shouts at people… “Do you know who I am?!”"
@@ -63,12 +65,13 @@ segments:
         en: "And his prayer rug… gathered dust."
   - narration: mirror
     scene: mirror
+    sfx: [[gasp, "phrase 1"]]
     lines:
       - ar: "وفي يوم بص في المراية… ما عرفش نفسه."
         en: "Then one day he looked in the mirror… and didn't recognise himself."
   - pause: 1.4
     scene: pop
-    sfx: [[pop, 0.3]]
+    sfx: [[cork, 0.3]]
   - narration: turn
     scene: pop
     lines:

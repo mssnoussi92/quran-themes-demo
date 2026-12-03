@@ -31,6 +31,7 @@ publish:
 segments:
   - narration: hook
     scene: hook
+    sfx: [[thunder, -0.45]]      # the video opens on the thunder of his anger, before the voice
     lines:
       - ar: "لو كل دعوة بتقولها وإنت متعصّب… اتحققت؟"
         en: "What if every prayer you say in anger… came true?"
@@ -41,19 +42,19 @@ segments:
         en: "Hany tried it… for one day."
   - narration: car
     scene: car
-    sfx: [[engine, 0.2], [sizzle, "phrase 2"]]
+    sfx: [[starter, 0.2], [starter, 0.9], [thud, 1.14], [flame, "phrase 2"]]      # the starter twice, his kick (1.12, `pose`), the fire
     lines:
       - ar: "الصبح العربية ما دارتش… «يا رب تولّعي!»… فولّعت."
         en: "Morning: the car wouldn't start… “May you burn!”… and it did."
   - narration: floor
     scene: floor
-    sfx: [[impact, "phrase 2"]]
+    sfx: [[phone-vibrate, 0.3], [split, "phrase 2"], [crowd-gasp, "phrase 2 +0.3"]]      # his phone in the meeting; the floor; the colleagues
     lines:
       - ar: "في الشغل اتحرج… «يا رب الأرض تنشق وتبلعني!»… فانشقت."
         en: "At work he was embarrassed… “May the earth swallow me!”… and it opened."
   - narration: kid
     scene: kid
-    sfx: [[crack, 1.6]]
+    sfx: [[glass, 1.6]]
     lines:
       - ar: "وبالليل ابنه كسر الموبايل… فتح بقه وقال: «يا رب…»"
         en: "At night his son broke his phone… he opened his mouth: “O Lord…”"
@@ -79,6 +80,7 @@ segments:
         en: "But He is forbearing with us… He knows we don't mean it."
   - narration: caution
     scene: hour
+    sfx: [[ticks, 0.2]]
     sources: [tafsir.ibn-kathir.10.11]
     lines:
       - ar: "بس ما تتعوّدش عليها… يمكن دعوة توافق ساعة إجابة."

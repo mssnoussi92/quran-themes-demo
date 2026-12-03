@@ -92,11 +92,15 @@ def silences(path: Path, floor: str = "-38dB", least: float = 0.12) -> list[tupl
 
 
 def sound_at(made: dict, at) -> float:
-    """When a sound of a segment plays (`sfx` of its file): `at` seconds after the segment `made` starts, or
-    « phrase N » (the N-th phrase of its lines, said or written). A short and the film count the same way."""
+    """When a sound of a segment plays (`sfx` of its file): `at` seconds after the segment `made` starts (before it
+    when negative: the ring that opens a short), or « phrase N » (the N-th phrase of its lines, said or written), or
+    « phrase N +0.3 » (that long after it, « -0.3 » before). A short and the film count the same way."""
     if isinstance(at, str):
         said = [ph for line in made.get("lines", []) for ph in line["phrases"]]
-        return made["start"] + said[int(at.split()[1])]["start"]
+        words = at.split()
+        if words[0] != "phrase" or len(words) not in (2, 3) or not 0 <= int(words[1]) < len(said):
+            sys.exit(f"error: a sound at « {at} »: « phrase N » or « phrase N +0.3 », N from 0 to {len(said) - 1}")
+        return made["start"] + said[int(words[1])]["start"] + (float(words[2]) if len(words) == 3 else 0.0)
     return made["start"] + at
 
 

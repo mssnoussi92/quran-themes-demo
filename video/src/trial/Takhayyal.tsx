@@ -928,7 +928,7 @@ const THARWA: Record<string, Scene> = {
     const call = u - at(2);                                                // the second the voice says « وساب الشغل »
     const [wx, wy] = film ? [1080, 830] : [860, 650];                      // the window the alarm flies out of
     const [bx, by] = film ? [690, 790] : [470, 640];                       // his words
-    const fly = Math.max(0, Math.min(1, (u - 0.62) / 0.42));              // the alarm in the air (its whoosh is at 0.6)
+    const fly = Math.max(0, Math.min(1, (u - 0.62) / 0.42));              // the alarm in the air (its swish is at 0.58, it lands at 1.04)
     const pose = keyed(u, [[0.05, POSES.stand], [0.5, POSE.wind], [0.72, POSE.thrown], [1.3, POSE.thrown], [call + 0.1, POSE.call]]);
     const face = u < 0.6 ? FACES.fury : u < call ? { ...FACES.joy, look: [0.8, -0.3] as [number, number] } : FACES.smug;
     return (
@@ -1195,7 +1195,7 @@ const DAAWA: Record<string, Scene> = {
   kid: { set: "living-night", imagined: true, cam: () => EVENING, draw: (u, t, at) => {
     const [yell, word] = [u - at(1), u - at(2)];                           // « فتح بقه وقال: », then « يا رب… »
     const k = ease(u, yell, word);
-    const broken = u > 1.6;                                                // the crack of its sound
+    const broken = u > 1.6;                                                // the glass of its sound
     return (
       <>
         <Evening t={t} swell={k} word={pop(u, word)} broken={broken}

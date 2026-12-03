@@ -81,7 +81,7 @@ chapters:
       - { reuse: tharwa.shout, picture: tharwa, scene: shout }
       - { reuse: tharwa.rug, picture: tharwa, scene: rug }
       - { reuse: tharwa.mirror, picture: tharwa, scene: mirror }
-      - { pause: 1.4, picture: tharwa, scene: pop, sfx: [[pop, 0.3]] }      # la bulle éclate, comme dans le short
+      - { pause: 1.4, picture: tharwa, scene: pop, sfx: [[cork, 0.3]] }      # la bulle éclate, comme dans le short
       - { reuse: tharwa.turn, picture: tharwa, scene: pop }
       - { verse: quran.42.27, scene: measure }
       - { reuse: tharwa.meaning, picture: tharwa, scene: measure }

@@ -1,0 +1,1171 @@
+{
+ "sounds": {
+  "phone-vibrate": {
+   "says": "a phone vibrating on a table",
+   "design": "phone/vibrate",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "phone",
+    "buzz",
+    "device",
+    "real"
+   ],
+   "seconds": 1.12,
+   "peak_dbfs": -15.6,
+   "lufs": -24,
+   "sha256": "1090e65cb5c7d017389ec0d833d5cc0453b4778ddd17e6f647a41b00bb9c35a3",
+   "recordings": [
+    {
+     "design": "phone/vibrate",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Cell phone vibrate, on table hard surface.wav",
+       "author": "SpliceSound",
+       "page": "https://freesound.org/people/SpliceSound/sounds/369839/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cell phone vibrate, on table hard surface.wav",
+       "author": "SpliceSound",
+       "page": "https://freesound.org/people/SpliceSound/sounds/369839/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Phone vibration",
+       "author": "Breviceps",
+       "page": "https://freesound.org/people/Breviceps/sounds/515295/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a phone vibrating on a table",
+    "verdict": "strong",
+    "z": 4.7,
+    "first": "a phone vibration buzz",
+    "real": 0.91
+   }
+  },
+  "coin-rain": {
+   "says": "coins falling on a floor",
+   "design": "coins/floor",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "metal",
+    "coin",
+    "real"
+   ],
+   "seconds": 0.82,
+   "peak_dbfs": -4.1,
+   "lufs": -22,
+   "sha256": "cc1ae07ba2a3d6559bc8644eed4002efcebed3fdc741dae382387507ce9ad882",
+   "recordings": [
+    {
+     "design": "coins/floor",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Coins #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/coins-1-s0193.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Coins #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/coins-1-s0193.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Coins #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/coins-1-s0193.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "coins falling on a floor",
+    "verdict": "strong",
+    "z": 4.5,
+    "first": "coins dropping",
+    "real": 0.93
+   }
+  },
+  "swish": {
+   "says": "a stick swung fast through the air",
+   "design": "whoosh/stick",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "wood",
+    "fast",
+    "stick",
+    "real"
+   ],
+   "seconds": 0.38,
+   "peak_dbfs": -2.3,
+   "lufs": -22,
+   "sha256": "048c247774ea4b13b428f8111b620a58e187fc34bb17801c41305c948361c005",
+   "recordings": [
+    {
+     "design": "whoosh/stick",
+     "played": "recording 5 of 5",
+     "from": [
+      {
+       "title": "SWOSH-01 44.1kHz.flac",
+       "author": "qubodup",
+       "page": "https://freesound.org/people/qubodup/sounds/59988",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Whoosh #10",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/whoosh-10-s1798.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Fast whoosh, bamboo swoosh through air, version 2",
+       "author": "zapsplat.com",
+       "page": "https://freesound.org/people/zapsplat.com/sounds/719637",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Whoosh #5",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/whoosh-5-s1797.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "swosh-08.flac - 'stick cutting air'",
+       "author": "qubodup",
+       "page": "https://freesound.org/people/qubodup/sounds/59995",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a stick swung fast through the air",
+    "verdict": "strong",
+    "z": 4.0,
+    "first": "a fast whoosh",
+    "real": 0.96
+   }
+  },
+  "clatter": {
+   "says": "a tin can falling on the ground",
+   "design": "can/drop",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "metal",
+    "tin",
+    "real"
+   ],
+   "seconds": 0.88,
+   "peak_dbfs": -2.0,
+   "lufs": -20,
+   "sha256": "f05cf0f1349de900bbc86a56c36958269ef42f8d8e15c02aba4172b0d28b2320",
+   "recordings": [
+    {
+     "design": "can/drop",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Tin can #4",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/tin-can-4-s0249.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a tin can falling on the ground",
+    "verdict": "strong",
+    "z": 4.5,
+    "first": "a dripping tap",
+    "real": 0.97
+   }
+  },
+  "hit": {
+   "says": "a heavy impact",
+   "design": "impact/car",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "real"
+   ],
+   "seconds": 0.36,
+   "peak_dbfs": -1.1,
+   "lufs": -16,
+   "sha256": "1c843e32265cab1dc1af43721da934ae2f79f1a0d1beb9f649313fc6410b63c2",
+   "recordings": [
+    {
+     "design": "impact/car",
+     "played": "recording 1 of 2",
+     "from": []
+    }
+   ],
+   "heard": {
+    "as": "a heavy impact",
+    "verdict": "strong",
+    "z": 4.1,
+    "first": "a punchy impact hit",
+    "real": 0.98
+   }
+  },
+  "gasp": {
+   "says": "a sharp gasp of surprise",
+   "design": "gasp/breath",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "breath",
+    "voice",
+    "people",
+    "real"
+   ],
+   "seconds": 0.5,
+   "peak_dbfs": -13.2,
+   "lufs": -22,
+   "sha256": "c84254bc669585966c7319fad2da68b89eaa72b3f8e0c3f0e2378e249fb22be5",
+   "recordings": [
+    {
+     "design": "gasp/breath",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a sharp gasp of surprise",
+    "verdict": "strong",
+    "z": 5.7,
+    "first": "a punchy impact hit",
+    "real": 1.0
+   }
+  },
+  "cork": {
+   "says": "a cork pop",
+   "design": "cork/bottle",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "hollow",
+    "bottle",
+    "real"
+   ],
+   "seconds": 0.65,
+   "peak_dbfs": -5.7,
+   "lufs": -18,
+   "sha256": "d1b2974a350347379a52a7f4b3cc28973dc96dc75fb3c7ef3f5d65012751e389",
+   "recordings": [
+    {
+     "design": "cork/bottle",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Champagne Cork",
+       "author": "KenRT",
+       "page": "https://freesound.org/people/KenRT/sounds/392624",
+       "licence": "CC0 1.0 (Freesound page, recorded in the owner's library licence.json)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cork pop 2",
+       "author": "Andre_Desartistes",
+       "page": "https://freesound.org/people/Andre_Desartistes/sounds/335358",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Wine Stopper #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/wine-stopper-3-s1719.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a cork pop",
+    "verdict": "strong",
+    "z": 3.6,
+    "first": "a cork pop",
+    "real": 0.96
+   }
+  },
+  "thunder": {
+   "says": "a thunder clap",
+   "design": "thunder/crack",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "thunder",
+    "storm",
+    "weather",
+    "real"
+   ],
+   "seconds": 2.5,
+   "peak_dbfs": -9.5,
+   "lufs": -20,
+   "sha256": "e39b3b00f60bb5805df7fecf0c925baa3e2d270aea035e7b23c7e707d117176a",
+   "recordings": [
+    {
+     "design": "thunder/crack",
+     "played": "recording 1 of 2",
+     "from": [
+      {
+       "title": "Thunder Clap in May.wav (by captainbenwick)",
+       "author": "captainbenwick",
+       "page": "https://freesound.org/people/captainbenwick/sounds/635121",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Thunder Clap (by DaniloSFX)",
+       "author": "DaniloSFX",
+       "page": "https://freesound.org/people/DaniloSFX/sounds/672776",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a thunder clap",
+    "verdict": "strong",
+    "z": 3.1,
+    "first": "an explosion",
+    "real": 0.92
+   }
+  },
+  "starter": {
+   "says": "a car engine starting",
+   "design": "car_engine/start",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "car",
+    "engine",
+    "vehicle",
+    "real"
+   ],
+   "seconds": 0.7,
+   "peak_dbfs": -14.5,
+   "lufs": -22,
+   "sha256": "045b460115d5296f408abd65dbcef0a166aa4d5d9ff9de3973b4f5a3863acdf8",
+   "recordings": [
+    {
+     "design": "car_engine/start",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Big diesel engine",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/big-diesel-engine-s0967.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Car, Starting and Departure",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/car-starting-and-departure-s0189.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Small gasoline engine",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/small-gasoline-engine-s0966.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a car engine starting",
+    "verdict": "plausible",
+    "z": 2.9,
+    "first": "a car engine starting",
+    "real": 0.98
+   }
+  },
+  "thud": {
+   "says": "a car door slammed shut",
+   "design": "car_door/slam",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "metal",
+    "solid",
+    "close",
+    "real"
+   ],
+   "seconds": 0.71,
+   "peak_dbfs": -1.8,
+   "lufs": -18,
+   "sha256": "1c5ed939d81d312e82a684925e575e46956a5aac6efa59c79011ad247ba68f02",
+   "recordings": [
+    {
+     "design": "car_door/slam",
+     "played": "recording 1 of 5",
+     "from": [
+      {
+       "title": "Car door #1",
+       "author": "Joseph Sardin",
+       "page": "https://bigsoundbank.com/car-door-1-s0971.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Car door #1",
+       "author": "Joseph Sardin",
+       "page": "https://bigsoundbank.com/car-door-1-s0971.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Car door #1",
+       "author": "Joseph Sardin",
+       "page": "https://bigsoundbank.com/car-door-1-s0971.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Car door #3",
+       "author": "Joseph Sardin",
+       "page": "https://bigsoundbank.com/car-door-3-s1524.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Car Door #4",
+       "author": "Joseph Sardin",
+       "page": "https://bigsoundbank.com/car-door-4-s1526.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a car door slammed shut",
+    "verdict": "strong",
+    "z": 3.7,
+    "first": "a punchy impact hit",
+    "real": 0.93
+   }
+  },
+  "flame": {
+   "says": "a burst of flame whooshing up",
+   "design": "fire/whoosh",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "fire",
+    "flame",
+    "hot",
+    "real"
+   ],
+   "seconds": 1.25,
+   "peak_dbfs": -10.5,
+   "lufs": -20,
+   "sha256": "13b4d1fb38f3496eee96db0b6e170e40ec38559fc0b2809a6c6f76b97fea4ea2",
+   "recordings": [
+    {
+     "design": "fire/whoosh",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Fire.ogg (by egomassive)",
+       "author": "egomassive",
+       "page": "https://freesound.org/people/egomassive/sounds/536783",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "ESE - WHOOSH - CALM - Fire Flame.wav (by EpicSoundEffects)",
+       "author": "EpicSoundEffects",
+       "page": "https://freesound.org/people/EpicSoundEffects/sounds/475879",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "red whoosh gladiator 04.wav (by martian)",
+       "author": "martian",
+       "page": "https://freesound.org/people/martian/sounds/178886",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a burst of flame whooshing up",
+    "verdict": "strong",
+    "z": 4.6,
+    "first": "a fast whoosh",
+    "real": 0.89
+   }
+  },
+  "split": {
+   "says": "a block of ice cracking",
+   "design": "ice/crack",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "ice",
+    "cold",
+    "real"
+   ],
+   "seconds": 0.82,
+   "peak_dbfs": -5.0,
+   "lufs": -18,
+   "sha256": "bf00d085f5a0df096ed5120c921f11df5c4adb8f2bdb7dfe327cfd7e4019dee1",
+   "recordings": [
+    {
+     "design": "ice/crack",
+     "played": "recording 2 of 2",
+     "from": [
+      {
+       "title": "Cracking ice #2",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cracking-ice-2-s2206.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cracking ice #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cracking-ice-3-s2207.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a block of ice cracking",
+    "verdict": "strong",
+    "z": 3.6,
+    "first": "a squishy wet squelch",
+    "real": 0.99
+   }
+  },
+  "crowd-gasp": {
+   "says": "a crowd gasping in surprise",
+   "recipe": "crowd_gasp",
+   "designs": [
+    "gasp/breath",
+    "gasp/breath",
+    "gasp/breath",
+    "gasp/breath",
+    "gasp/breath",
+    "applause/audience"
+   ],
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "breath",
+    "voice",
+    "people",
+    "real",
+    "crowd",
+    "applause",
+    "clapping"
+   ],
+   "seconds": 0.9,
+   "peak_dbfs": -11.0,
+   "lufs": -22,
+   "sha256": "d82211eeb3c1d9f4e206dd9326e63a97f8f7e28532d405073277df7add218d5e",
+   "recordings": [
+    {
+     "design": "gasp/breath",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    },
+    {
+     "design": "gasp/breath",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    },
+    {
+     "design": "gasp/breath",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    },
+    {
+     "design": "gasp/breath",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    },
+    {
+     "design": "gasp/breath",
+     "from": [
+      {
+       "title": "Male Gasp 1.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344407/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Male Gasp 4.wav",
+       "author": "jawbutch",
+       "page": "https://freesound.org/people/jawbutch/sounds/344415/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Gasp 4.wav",
+       "author": "jayfrosting",
+       "page": "https://freesound.org/people/jayfrosting/sounds/333396/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    },
+    {
+     "design": "applause/audience",
+     "from": [
+      {
+       "title": "Applause concert bar #5",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/applause-concert-bar-5-s2483.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Applause Concert Bar #4",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/applause-concert-bar-4-s2482.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Applause concert bar #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/applause-concert-bar-3-s2481.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a crowd gasping in surprise",
+    "verdict": "strong",
+    "z": 4.0,
+    "first": "a snare hit",
+    "real": 0.96
+   }
+  },
+  "glass": {
+   "says": "a glass breaking",
+   "design": "glass/break",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "glass",
+    "break",
+    "shatter",
+    "real"
+   ],
+   "seconds": 0.77,
+   "peak_dbfs": -1.7,
+   "lufs": -18,
+   "sha256": "f2108f067679b3dffad40d061b21831b71a3b87e07357d2420191b1d1d86614f",
+   "recordings": [
+    {
+     "design": "glass/break",
+     "played": "recording 2 of 2",
+     "from": [
+      {
+       "title": "Broken glass",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/broken-glass-s0771.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Glass breaking_northern87",
+       "author": "northern87",
+       "page": "https://freesound.org/people/northern87/sounds/369987/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a glass breaking",
+    "verdict": "strong",
+    "z": 3.8,
+    "first": "keys jingling",
+    "real": 0.98
+   }
+  },
+  "ticks": {
+   "says": "a clock ticking",
+   "design": "clock/mechanical",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "mechanical",
+    "dry",
+    "real"
+   ],
+   "seconds": 3.6,
+   "peak_dbfs": -12.7,
+   "lufs": -26,
+   "sha256": "7e2658c9734d9b6dc0bf273df238980ec6666c172d8cff7c4daa7b7caab653a3",
+   "recordings": [
+    {
+     "design": "clock/mechanical",
+     "from": [
+      {
+       "title": "Clock",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/clock-s0007.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a clock ticking",
+    "verdict": "strong",
+    "z": 3.3,
+    "first": "a clock ticking",
+    "real": 0.84
+   }
+  },
+  "alarm": {
+   "says": "an alarm clock ringing",
+   "recipe": {
+    "name": "alarm_clock",
+    "says": "a mechanical alarm clock ringing",
+    "space": "dry",
+    "layers": [
+     {
+      "sound": "bicycle_bell/ring",
+      "cut": [
+       0,
+       0.3
+      ],
+      "events": {
+       "count": 30,
+       "gap": 0.04
+      }
+     }
+    ]
+   },
+   "designs": [
+    "bicycle_bell/ring"
+   ],
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "bell",
+    "bicycle",
+    "metal",
+    "real"
+   ],
+   "seconds": 1.0,
+   "peak_dbfs": -15.0,
+   "lufs": -22,
+   "sha256": "146003e8a7cdd59e65c90da91ece7896fddcf09f2185e27fd20e146a4b2c5747",
+   "recordings": [
+    {
+     "design": "bicycle_bell/ring",
+     "from": [
+      {
+       "title": "Bicycle Bell #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/bicycle-bell-3-s0974.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Bicycle Bell #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/bicycle-bell-3-s0974.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Bell Bike #5",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/bell-bike-5-s1102.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "an alarm clock ringing",
+    "verdict": "strong",
+    "z": 4.5,
+    "first": "a bicycle bell",
+    "real": 0.75
+   }
+  },
+  "switch": {
+   "says": "a light switch flicked",
+   "design": "switch/lamp",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "plastic",
+    "lamp",
+    "real"
+   ],
+   "seconds": 0.18,
+   "peak_dbfs": -4.4,
+   "lufs": -22,
+   "sha256": "8cadbd5d68b09b8b8098148b1bd2b731995cf64d338bff1e672280fcda6b1ed1",
+   "recordings": [
+    {
+     "design": "switch/lamp",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Switch desk lamp",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/switch-desk-lamp-s0036.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Switch desk lamp",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/switch-desk-lamp-s0036.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Switch desk lamp",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/switch-desk-lamp-s0036.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a light switch flicked",
+    "verdict": "plausible",
+    "z": 2.8,
+    "first": "a single mechanical keyboard key press",
+    "real": 0.99
+   }
+  },
+  "snore": {
+   "says": "a man snoring",
+   "design": "snore/person",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "snore",
+    "sleep",
+    "voice",
+    "people",
+    "low",
+    "real"
+   ],
+   "seconds": 1.3,
+   "peak_dbfs": -10.9,
+   "lufs": -22,
+   "sha256": "07ae0d034bb75b9a541ca9b9856345ed869772a754a3290b848f1ffa8ea9e3bb",
+   "recordings": [
+    {
+     "design": "snore/person",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Man Snoring",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/man-snoring-s0170.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a man snoring",
+    "verdict": "strong",
+    "z": 4.1,
+    "first": "a rubber stretch",
+    "real": 0.93
+   }
+  },
+  "curtain": {
+   "says": "a curtain drawn along its rail",
+   "design": "curtain/draw",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "curtain",
+    "house",
+    "cloth",
+    "foley",
+    "real"
+   ],
+   "seconds": 1.2,
+   "peak_dbfs": -2.1,
+   "lufs": -24,
+   "sha256": "6f7bc64eb7ae296cf5d6d4099062c2dd074069b252d8077d551272491cc074bb",
+   "recordings": [
+    {
+     "design": "curtain/draw",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Open Close Curtain.wav",
+       "author": "shelbyshark",
+       "page": "https://freesound.org/people/shelbyshark/sounds/521218/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a curtain drawn along its rail",
+    "verdict": "strong",
+    "z": 3.2,
+    "first": "a body falling on the ground",
+    "real": 0.99
+   }
+  },
+  "rooster": {
+   "says": "a rooster crowing",
+   "design": "rooster/crow",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "rooster",
+    "bird",
+    "farm",
+    "animal",
+    "real"
+   ],
+   "seconds": 1.71,
+   "peak_dbfs": -14.6,
+   "lufs": -22,
+   "sha256": "8f32cf3a85fea9b8064d874673aa5b9cbbddffbaf2ced6c9c97aac29660af531",
+   "recordings": [
+    {
+     "design": "rooster/crow",
+     "played": "recording 2 of 2",
+     "from": [
+      {
+       "title": "Rooster Song",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/song-of-rooster-s0283.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cock Song #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cock-song-1-s0440.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a rooster crowing",
+    "verdict": "strong",
+    "z": 4.9,
+    "first": "a rooster crowing",
+    "real": 0.99
+   }
+  },
+  "birds": {
+   "says": "a bird chirping",
+   "design": "chirp/robin",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "robin",
+    "animal",
+    "high",
+    "real"
+   ],
+   "seconds": 2.13,
+   "peak_dbfs": -19.2,
+   "lufs": -26,
+   "sha256": "257aa63528373bdd8ad3c08ce57056256ec818a39fc771368bffbf5d7653bc0d",
+   "recordings": [
+    {
+     "design": "chirp/robin",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Robin #5",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/robin-5-s1671.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Robin #7",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/robin-7-s1673.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Robin #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/robin-1-s1667.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a bird chirping",
+    "verdict": "strong",
+    "z": 3.6,
+    "first": "birds singing in the morning",
+    "real": 0.95
+   }
+  }
+ }
+}

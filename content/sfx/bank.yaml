@@ -1,0 +1,50 @@
+# The recorded sound effects (tools/trial/foley.py, docs/model.md): the sound of a real thing a sketch shows, one take
+# rendered by earshot (github.com/Leonxlnx/earshot, MIT; the owner pointed to it on 2026-12-03) from a design learned
+# from recordings in the public domain, kept beside this file as <name>.wav (16-bit, mono, 48 kHz) and played by
+# tools/trial/sfx.py under a video: `sfx: [[phone-vibrate, 0.2]]` on a segment, never under a verse or a hadith.
+#
+# - design: an id of earshot's catalogue (`earshot sounds --search <word>`); or recipe: a recipe of its cookbook, or
+#   one written here (layers of designs). Nothing musical: foley.py refuses a note, an instrument, a drum, a synth.
+# - says: what it is, in the words a listening model is asked (`--hear`): a sound enters once it is heard as that
+#   (strong or plausible), or with `unheard: <the reason>`.
+# - lufs: its loudest 400 ms (the voice is at -16, an ambience at -36): about -18 for a short hit a gag lands on,
+#   -22 to -26 for a sound that lasts under the voice.
+# - take: [from, to], the seconds of the render that are kept; fade: seconds to go out (30 ms after a cut).
+# - seed: another take of the same design (0 when absent); events, dur: as earshot's `make` reads them.
+# - for: where it plays, for the reader. rings: said of a thing that has a pitch because it is that thing.
+#
+# After a change: tools/trial/foley.py --only <name> --hear, then commit the file and bank.lock.json with it.
+earshot: 7a7f7c5c70d4a763a1eca4b3666af7c77e313f97
+sounds:
+  phone-vibrate: { design: phone/vibrate, says: "a phone vibrating on a table", lufs: -24, take: [0.24, 1.36], for: "a phone that rings on a table and nobody answers" }
+  coin-rain: { design: coins/floor, says: "coins falling on a floor", lufs: -22, for: "money that rains" }
+  swish: { design: whoosh/stick, says: "a stick swung fast through the air", lufs: -22, for: "a thing thrown" }
+  clatter: { design: can/drop, says: "a tin can falling on the ground", lufs: -20, for: "a small metal thing that lands far away (the alarm clock out of the window)" }
+  hit: { design: impact/car, says: "a heavy impact", lufs: -16, take: [0.17, 0.53], for: "the picture shakes: a shout, a blow" }
+  gasp: { design: gasp/breath, says: "a sharp gasp of surprise", lufs: -22, take: [0.12, 0.62], for: "he steps back" }
+  cork: { design: cork/bottle, says: "a cork pop", lufs: -18, for: "the bubble of imagination bursts" }
+  thunder: { design: thunder/crack, says: "a thunder clap", lufs: -20, take: [0.25, 2.75], fade: 1.2, for: "anger, its lightning" }
+  starter: { design: car_engine/start, says: "a car engine starting", lufs: -22, take: [0.0, 0.7], fade: 0.08, for: "a car that will not start: the starter alone, cut before the engine catches" }
+  thud: { design: car_door/slam, says: "a car door slammed shut", lufs: -18, for: "a kick in a car" }
+  flame: { design: fire/whoosh, says: "a burst of flame whooshing up", lufs: -20, take: [0.0, 1.25], fade: 0.4, for: "a thing that catches fire" }
+  split: { design: ice/crack, says: "a block of ice cracking", lufs: -18, for: "the floor that opens" }
+  crowd-gasp: { recipe: crowd_gasp, says: "a crowd gasping in surprise", lufs: -22, take: [0.1, 1.0], fade: 0.3, for: "the people who see it" }
+  glass: { design: glass/break, says: "a glass breaking", lufs: -18, for: "a screen that breaks" }
+  ticks: { design: clock/mechanical, events: 4, dur: 3.6, says: "a clock ticking", lufs: -26, for: "an hour that passes: four ticks, one every 0.9 s" }
+  alarm:
+    recipe:
+      name: alarm_clock
+      says: a mechanical alarm clock ringing
+      space: dry
+      layers: [{ sound: bicycle_bell/ring, cut: [0, 0.3], events: { count: 30, gap: 0.04 } }]
+    says: "an alarm clock ringing"
+    lufs: -22
+    take: [0.0, 1.0]
+    fade: 0.3
+    rings: "a bell struck 25 times a second: the ring of a mechanical alarm clock, the thing the sketch is about, not a note of music"
+    for: "the alarm clock of « لو الليل ما خلصش؟ »"
+  switch: { design: switch/lamp, says: "a light switch flicked", lufs: -22, take: [0.04, 0.22], for: "the light goes out" }
+  snore: { design: snore/person, says: "a man snoring", lufs: -22, take: [0.0, 1.3], fade: 0.15, for: "he sleeps" }
+  curtain: { design: curtain/draw, says: "a curtain drawn along its rail", lufs: -24, take: [1.5, 2.7], fade: 0.15, for: "a curtain opened" }
+  rooster: { design: rooster/crow, says: "a rooster crowing", lufs: -22, for: "the morning comes back" }
+  birds: { design: chirp/robin, says: "a bird chirping", lufs: -26, for: "the morning, after the rooster" }
