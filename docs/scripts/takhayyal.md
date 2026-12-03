@@ -10,7 +10,8 @@ habits de couleur : pour les personnages inventés des scènes de vie ; personne
 dessiné) ; **tout produire sans attendre** les mesures des dix shorts de bonshommes pas encore sortis. Et sa consigne :
 « les règles d'écriture ne doivent pas être figées, elles doivent être évolutives ».
 
-**Script à valider : aucune requête de voix avant son « je valide le script ».**
+**Script validé par lui le 2026-12-03** (questions à choix : « إلهي… à changer et je valide le reste », puis, pour la
+réplique changée de `daawa`, « «يا رب…» ») ; le nom du héros, « هاني », et « sans le hadith » choisis le même jour.
 
 ## L'idée
 
@@ -34,8 +35,8 @@ sens tient en deux phrases, **le nom du tafsir écrit dessous, jamais dit** ; le
 bruitages et une ambiance ; la phrase qui amène le verset revient d'un épisode à l'autre (« "لو" دي… القرآن جاوب
 عليها: »), c'est la signature de la série.
 
-Le héros : un bonhomme anonyme, le même partout. **Son nom, « هاني », est une proposition** (un prénom courant, sans
-lien avec un prophète ou un Compagnon, et qui veut dire « content » pour quelqu'un qui ne l'est jamais) : à choisir.
+Le héros : un bonhomme anonyme, le même partout. **Son nom, « هاني », choisi par lui le 2026-12-03** (un prénom courant,
+sans lien avec un prophète ou un Compagnon, et qui veut dire « content » pour quelqu'un qui ne l'est jamais).
 
 ## 1 · `tharwa` · « لو صحيت لقيت نفسك غني؟ » · *What if you woke up rich?* (≈ 1:04)
 
@@ -63,7 +64,7 @@ lien avec un prophète ou un Compagnon, et qui veut dire « content » pour quel
 | 0:04 | Le matin, devant chez lui ; le bord de nuage se referme sur l'image. | « هاني جرّب… يوم واحد. » · *Hany tried it… for one day.* |
 | 0:06 | Il tourne la clé : rien. Coup de pied dans le pneu, bulle « يا رب تولّعي! »… le capot prend feu. Ses yeux sortent de la tête. | « الصبح العربية ما دارتش… «يا رب تولّعي!»… فولّعت. » · *Morning: the car wouldn't start… “May you burn!”… and it did.* |
 | 0:11 | En réunion, son téléphone sonne, tous le regardent. Bulle « يا رب الأرض تنشق وتبلعني! »… le sol se fend ; il reste accroché au bord par les doigts : « مش قصدي! ». | « في الشغل اتحرج… «يا رب الأرض تنشق وتبلعني!»… فانشقت. » · *At work he was embarrassed… “May the earth swallow me!”… and it opened.* |
-| 0:16 | Le soir : son petit garçon tient le téléphone, l'écran fissuré, l'air coupable. هاني enfle, ouvre la bouche : « إلهي… ». | « وبالليل ابنه كسر الموبايل… فتح بقه وقال: «إلهي…» » · *At night his son broke his phone… he opened his mouth: “May God…”* |
+| 0:16 | Le soir : son petit garçon tient le téléphone, l'écran fissuré, l'air coupable. هاني enfle, ouvre la bouche : « يا رب… » (« إلهي… » d'abord, changé à sa demande le 2026-12-03). | « وبالليل ابنه كسر الموبايل… فتح بقه وقال: «يا رب…» » · *At night his son broke his phone… he opened his mouth: “O Lord…”* |
 | 0:21 | L'image se fige et passe au gris ; seul le visage inquiet de l'enfant reste en couleur. | « استنى. تخيّل لو دي كمان اتحققت. » · *Wait. Imagine if that one came true as well.* |
 | 0:24 | *(l'image reste)* | « «لو» دي… القرآن جاوب عليها: » · *That “if”… the Quran answered it:* |
 | 0:27 | La journée se rembobine doucement : la bouche se referme, le sol se recoud, le feu s'éteint. | **10:11 récité en entier** par Tawfiq As-Sayegh (texte du mushaf et traduction à l'écran) |
@@ -126,8 +127,7 @@ Les six versets sont coupés dans les sourates de Tawfiq As-Sayegh et vérifiés
    par deux des tafsirs, n'est pas repris : il est hors de la politique des hadiths.
 2. **`daawa` : le hadith n'est ni cité ni affiché.** Il est dans Sahih Muslim (le long hadith de Jabir, entre les
    numéros 3005 et 3015), mais l'API donne ce bloc sans numéro : l'outil du registre ne sait pas l'inscrire. La mise en
-   garde repose donc sur le passage d'Ibn Kathir. Une carte du hadith (environ 8 s de plus) demande d'abord cet ajout à
-   l'outil : son choix.
+   garde repose donc sur le passage d'Ibn Kathir. **Son choix du 2026-12-03 : sans le hadith.**
 3. **Le troisième « souhait » n'en est pas un** : personne ne souhaite que ses du'as de colère soient exaucés. Le film dit
    donc « tout ce que tu souhaites… et chaque mot dit en colère », pas « trois vœux ».
 4. **10:11 a une seconde moitié** (« فنذر الذين لا يرجون لقاءنا… ») : récitée et traduite à l'écran avec le reste, la
@@ -144,7 +144,7 @@ Les six versets sont coupés dans les sourates de Tawfiq As-Sayegh et vérifiés
    et 87 % des vues de la chaîne viennent du fil des Shorts. Le film sert surtout de vidéo longue vers laquelle les trois
    shorts renvoient ; il se mesurera comme les autres.
 
-## La voix (après son « je valide le script »)
+## La voix
 
 Quatre requêtes : une par short, une pour les répliques propres au film. Le ton demandé change pour cette série (un
 conteur vif, le sourire dans la voix, qui joue les exclamations du héros, puis calme à partir de la phrase qui amène le

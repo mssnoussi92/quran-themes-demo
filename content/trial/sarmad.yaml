@@ -5,6 +5,7 @@
 #   غير الله يأتيكم بضياء تستضيئون به »).
 # - « إلى يوم القيامة » du verset n'est pas dessiné : la fenêtre reste noire, puis une ligne de lumière.
 id: sarmad
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « إلهي… à changer et je valide le reste » (la réplique changée est dans daawa)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 138-trial-sarmad

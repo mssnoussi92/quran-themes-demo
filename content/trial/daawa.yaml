@@ -1,6 +1,7 @@
 # Série « تخيّل لو… » (docs/scripts/takhayyal.md), short 2 : le du'a dit en colère, 10:11. Trois scènes, une par chose
 # qu'on invoque contre soi d'après le tafsir : son bien (la voiture), soi-même (le sol qui s'ouvre), son enfant (la
-# phrase n'est jamais finie : l'image se fige sur « إلهي… », notre voix ne dit aucun du'a contre un enfant).
+# phrase n'est jamais finie : l'image se fige sur « يا رب… », notre voix ne dit aucun du'a contre un enfant ; « إلهي… »,
+# écrit d'abord, changé à sa demande le 2026-12-03 : content/wording.yaml, `ilahi`).
 # - Le sens repose sur Ibn Kathir (« لا يستجيب لهم إذا دعوا على أنفسهم أو أموالهم أو أولادهم في حال ضجرهم وغضبهم… يعلم منهم
 #   عدم القصد… لطفا ورحمة ») ; la mise en garde aussi (« ولكن لا ينبغي الإكثار من ذلك », et le hadith de Jabir qu'il cite :
 #   « لا توافقوا من الله ساعة فيها إجابة »), pour que le short ne laisse pas croire qu'un du'a de colère n'est jamais exaucé.
@@ -10,6 +11,7 @@
 # - Le verset est récité entier : sa seconde moitié (« فنذر الذين لا يرجون لقاءنا… ») s'affiche avec sa traduction, la
 #   réplique de sens ne porte que sur la première.
 id: daawa
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # questions à choix du 2026-12-03 : « إلهي… à changer et je valide le reste », puis « «يا رب…» » pour la réplique changée ; sans le hadith de Muslim (son choix)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 137-trial-daawa
@@ -49,8 +51,8 @@ segments:
     scene: kid
     sfx: [[knock, 1.6]]
     lines:
-      - ar: "وبالليل ابنه كسر الموبايل… فتح بقه وقال: «إلهي…»"
-        en: "At night his son broke his phone… he opened his mouth: “May God…”"
+      - ar: "وبالليل ابنه كسر الموبايل… فتح بقه وقال: «يا رب…»"
+        en: "At night his son broke his phone… he opened his mouth: “O Lord…”"
   - narration: stop
     scene: freeze
     lines:

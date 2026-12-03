@@ -71,3 +71,10 @@ refused:
     patterns: ["(?:[وفبل]|ال|وال|بال|فال|لل)?بلحه", "(?:[وفبل]|ال|وال|بال|فال|لل)?بلح"]
     instead: "« التمرة », « التمر », « نواة التمرة »"
     why: "he chose it (2026-11-13: « si التمر peut remplacer بلحة, prends-le »); our reading: التمر is the word of every Arabic speaker and of the tafsir (al-Muyassar: نواة التمرة), بلح is Egyptian and, there, the fresh date"
+  - id: ilahi
+    # « إلهي… » : in `daawa` (« تخيّل لو… »), the hero opened a du'a against his child with it, cut before the rest
+    # (« فتح بقه وقال: «إلهي…» »). Changed at his request; he chose « يا رب… », the formula of the two gags before it.
+    patterns: ["الهي"]
+    where: narration
+    instead: "« يا رب… », cut the same way"
+    why: "he asked for the change (2026-12-03: « إلهي… à changer et je valide le reste ») without a reason, and chose « يا رب… » among three; our reading: the word that opens a curse in Egyptian is too heavy for a sketch, where « يا رب… » lets the viewer finish the line"

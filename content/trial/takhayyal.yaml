@@ -14,8 +14,10 @@
 #   types (rien n'y est présenté comme arrivé).
 # - Outils à compléter avant le rendu : tools/trial/film.py ne joue ni `pause` ni `sfx` ; le bonhomme n'a pas encore son
 #   cadre 16:9 ni le visage du style demandé.
-# Script pas encore validé : aucune requête de voix. Le nom « هاني » attend son choix.
+# Script validé par lui le 2026-12-03 (question à choix : « إلهي… à changer et je valide le reste » ; la réplique changée,
+# dans daawa, validée par son choix « «يا رب…» ») ; le nom « هاني » choisi par lui le même jour ; sans le hadith de Muslim.
 id: takhayyal
+script_validated: { by: mssnoussi92, on: 2026-12-03 }
 files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-<id>.mp4
 title: { ar: "تخيّل لو…", en: "Imagine if…" }
 handle: "@quran_words_daily"

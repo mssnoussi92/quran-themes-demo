@@ -1,8 +1,8 @@
 # Série « تخيّل لو… » (docs/scripts/takhayyal.md ; demande du propriétaire, 2026-12-02 : une série très animée, dans le
 # style des sketches de bonshommes à grosse tête qu'il a envoyés, qui fasse aussi un film YouTube). Short 1 : la richesse
 # soudaine, 42:27. Le « لو » est joué dans une bulle d'imagination (rien n'est présenté comme arrivé) ; le héros est un
-# bonhomme anonyme au visage expressif (son choix du même jour : « Expressifs, anonymes seuls ») ; son nom, « هاني », est
-# proposé par la session et attend son choix. Script pas encore validé : aucune requête de voix.
+# bonhomme anonyme au visage expressif (son choix du même jour : « Expressifs, anonymes seuls ») ; son nom, « هاني »,
+# proposé par la session, choisi par lui le 2026-12-03. Script validé le même jour (question à choix).
 # - Le sens repose sur Ibn Kathir (« لو أعطاهم فوق حاجتهم من الرزق ، لحملهم ذلك على البغي والطغيان من بعضهم على بعض ») et
 #   al-Muyassar (« ينزل أرزاقهم بقدر ما يشاء لكفايتهم… خبير بما يصلحهم ») ; la scène du tapis de prière sur as-Sa'di
 #   (« لغفلوا عن طاعة الله »). L'athar « إن من عبادي من لا يصلحه إلا الغنى… », cité par deux de ces passages, n'est pas
@@ -10,6 +10,7 @@
 # - La fin est la nôtre : elle garde « اسعى واطلب » (le short ne dit ni que la richesse est un mal, ni pourquoi quelqu'un
 #   est pauvre).
 id: tharwa
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « إلهي… à changer et je valide le reste » (la réplique changée est dans daawa)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 136-trial-tharwa
