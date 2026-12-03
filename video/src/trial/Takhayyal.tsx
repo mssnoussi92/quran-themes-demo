@@ -4,11 +4,14 @@
 // painted set (content/sets/takhayyal.yaml, video/public/takhayyal/), a big yellow title on the first frame, speech
 // bubbles, and a cloud border around everything that is imagined.
 // The hero, « هاني », is nobody: an invented man of a life scene. Nobody of the Quran or of a hadith is drawn.
-// This file starts with the style images the owner validates before anything is animated (TakhayyalStyle).
+// The style images the owner validates before anything is animated (TakhayyalStyle), then the shorts, scene by scene
+// (hard cuts, a gag timed on each phrase of the voice, the narration as a subtitle: `sketch`, at the end of the file).
 import React from "react";
-import { AbsoluteFill, staticFile } from "remotion";
+import { AbsoluteFill, Easing, interpolate, staticFile } from "remotion";
 import { FONT, loadFonts } from "../fonts";
+import { keyed, walking } from "./Hooks";
 import type { Pose } from "./Hooks";
+import type { Drawn, LayoutOverride } from "./Trial";
 
 loadFonts();
 
@@ -31,7 +34,7 @@ const rnd = (i: number) => {
 
 // ------------------------------------------------------------------------------------------------------------ the face
 
-export type Eyes = "open" | "bulge" | "squint" | "closed" | "happy" | "half";
+export type Eyes = "open" | "bulge" | "squint" | "closed" | "happy" | "half" | "shades";
 export type Brows = "none" | "up" | "angry" | "worried" | "one";
 export type Mouth = "smile" | "grin" | "shout" | "scream" | "gasp" | "flat" | "frown" | "grit" | "wobble" | "sleep";
 export type FaceSpec = {
@@ -80,6 +83,14 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
   const eye = (side: -1 | 1) => {
     const cx = side * ex;
     switch (face.eyes) {
+      case "shades":
+        return (
+          <g key={side}>
+            {side === -1 ? <path d={`M ${-ex + 40} ${ey - 6} L ${ex - 40} ${ey - 6} M ${-ex - 58} ${ey - 8} L ${-R + 6} ${ey - 26} M ${ex + 58} ${ey - 8} L ${R - 6} ${ey - 26}`} stroke={INK} strokeWidth={10} strokeLinecap="round" /> : null}
+            <path d={`M ${cx - 58} ${ey - 30} L ${cx + 58} ${ey - 30} Q ${cx + 60} ${ey + 44} ${cx} ${ey + 46} Q ${cx - 60} ${ey + 44} ${cx - 58} ${ey - 30} Z`} fill="#20222b" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+            <path d={`M ${cx - 34} ${ey - 14} L ${cx - 10} ${ey + 22}`} stroke="#8fd3ff" strokeWidth={9} strokeLinecap="round" />
+          </g>
+        );
       case "closed":
         return <path key={side} d={`M ${cx - 40} ${ey + 8} Q ${cx} ${ey + 34} ${cx + 40} ${ey + 8}`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />;
       case "happy":
@@ -241,11 +252,13 @@ type HanyProps = { x: number; y: number; s?: number; pose: Pose; face: FaceSpec;
   /** Sitting cross-legged (on a bed, on the floor): a lap and two feet instead of the legs. */
   sit?: boolean;
   /** Something held against the chest, in the figure's own units from his feet: over the shirt, under the arms. */
-  front?: React.ReactNode };
+  front?: React.ReactNode;
+  /** The head alone, larger (it swells with his anger). */
+  big?: number };
 
 /** The figure seen from the front, its feet at (x, y): thin ink limbs, a shirt and shorts in colour, round hands, the big
  * head on a short neck. The same angles as the rig of Hooks.tsx (`Pose`), other proportions. */
-export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = LOOKS.hany, t = 0, flip, right, left, shadow = true, half, sit, front }) => {
+export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = LOOKS.hany, t = 0, flip, right, left, shadow = true, half, sit, front, big = 1 }) => {
   const [L1, L2, TORSO, A1, A2, NECK] = [98, 96, 212, 104, 100, 134];
   const hip: [number, number] = [0, -(L1 + L2) + 6 - p.lift];
   const up = (len: number, a: number): [number, number] => [hip[0] + Math.sin(rad(a)) * len, hip[1] - Math.cos(rad(a)) * len];
@@ -302,7 +315,7 @@ export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = L
       {ink([sh(-1), eL, hL])}{ink([sh(1), eR, hR])}
       {cloth(sh(-1), eL, 0.5, 30, look.shirt)}{cloth(sh(1), eR, 0.5, 30, look.shirt)}
       {hand(hL, left)}{hand(hR, right)}
-      <g transform={`translate(${head[0]} ${head[1]}) rotate(${p.lean + p.head}) scale(${flip ? -HEAD : HEAD} ${HEAD})`}>
+      <g transform={`translate(${head[0]} ${head[1]}) rotate(${p.lean + p.head}) scale(${(flip ? -HEAD : HEAD) * big} ${HEAD * big})`}>
         <BigHead face={face} hair={look.hair} skin={look.skin} t={t} />
       </g>
     </g>
@@ -340,7 +353,7 @@ export const SketchTitle: React.FC<{ x: number; y: number; lines: { text: string
 
 /** What a figure says: a white balloon with a tail towards (tx, ty), heavy letters. */
 export const Say: React.FC<{ x: number; y: number; text: string; to: [number, number]; size?: number; shout?: boolean }> = ({ x, y, text, to, size = 62, shout }) => {
-  const w = Math.max(240, text.length * size * 0.47 + 110);
+  const w = Math.max(240, text.replace(/[\u064b-\u0652]/g, "").length * size * 0.55 + 120);
   const h = size * 1.9;
   const [tx, ty] = [to[0] - x, to[1] - y];
   const base = Math.max(-w / 2 + 70, Math.min(w / 2 - 70, tx * 0.35));
@@ -421,7 +434,7 @@ const Phone: React.FC<{ glow?: string; cracked?: boolean }> = ({ glow = "#b9f0c8
 );
 
 /** The bank's message, out of the phone: the amount in 123. */
-const Deposit: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+const Deposit: React.FC<{ x: number; y: number; s?: number; amount?: string; colour?: string }> = ({ x, y, s = 1, amount = "+10,000,000", colour = "#16a34a" }) => (
   <g transform={`translate(${x} ${y}) rotate(4) scale(${s})`}>
     <path d="M -150 80 L -196 168 L -70 80 Z" fill="#fff" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
     <rect x={-250} y={-92} width={500} height={184} rx={34} fill="#fff" stroke={INK} strokeWidth={10} />
@@ -429,7 +442,7 @@ const Deposit: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }
     <circle cx={-176} cy={0} r={50} fill="#f6c343" stroke={INK} strokeWidth={8} /><circle cx={-176} cy={0} r={32} fill="none" stroke="#c98d12" strokeWidth={6} />
     <text x={-176} y={18} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={48} fill="#a36d00">$</text>
     <text x={60} y={-22} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={40} fill="#5d6270" style={{ direction: "rtl" }}>رصيدك دلوقتي</text>
-    <text x={60} y={58} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={70} fill="#16a34a" style={{ direction: "ltr" }}>+10,000,000</text>
+    <text x={60} y={58} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={70} fill={colour} style={{ direction: "ltr" }}>{amount}</text>
   </g>
 );
 
@@ -513,7 +526,8 @@ const Zzz: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 
 /** A painted set, full frame (video/public/takhayyal/<id>-<look>.jpg); a flat light while it is not painted yet. */
 const SetImage: React.FC<{ id: string; look: string; w: number; h: number; painted: boolean; wide?: boolean }> = ({ id, look, w, h, painted, wide }) => {
-  const [a, b] = ({ "bedroom-morning": ["#ffe9b8", "#f3b27a"], "bedroom-night": ["#141a3c", "#3a3f78"], "street-morning": ["#9fd4ff", "#f4dfb0"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
+  const [a, b] = ({ "bedroom-morning": ["#ffe9b8", "#f3b27a"], "bedroom-night": ["#141a3c", "#3a3f78"], "street-morning": ["#9fd4ff", "#f4dfb0"],
+    terrace: ["#7fd0ff", "#ffe6a8"], "villa-door": ["#ffd9a0", "#e8a268"], "salon-gold": ["#f6d27a", "#b9822e"], "bedroom-dawn": ["#b7c9ee", "#f7c9a0"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
   return painted ? (
     <image href={staticFile(`takhayyal/${id}${wide ? "-wide" : ""}-${look}.jpg`)} x={0} y={0} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
   ) : (
@@ -637,3 +651,362 @@ export const TakhayyalStyleWide: React.FC<Omit<TakhayyalStyleProps, "shot">> = (
   );
 };
 export { Zzz, Ringing };
+
+// ---------------------------------------------------------------------------------------------------------- the shorts
+
+const [W, H] = [1080, 1920];
+/** The floor of a scene: the narration is written under it, as a subtitle (LAYOUT). */
+const F = 1350;
+/** The look of the painted sets (`cartoon` or `paint`: the owner's choice), and the sets painted so far. */
+export const SET_LOOK = "paint";
+export const PAINTED = new Set<string>([]);
+const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
+/** 0 → 1 from the second `a`, past 1 and back: something pops. */
+const pop = (u: number, a: number, d = 0.4) => {
+  const k = Math.max(0, Math.min(1, (u - a) / d));
+  return k === 0 ? 0 : 1 - Math.pow(1 - k, 3) * Math.cos(k * Math.PI * 2.2);
+};
+const Pop: React.FC<{ x: number; y: number; k: number; r?: number; children: React.ReactNode }> = ({ x, y, k, r = 0, children }) =>
+  k <= 0.001 ? null : <g transform={`translate(${x} ${y}) rotate(${r}) scale(${k}) translate(${-x} ${-y})`}>{children}</g>;
+
+/** When a scene happens (« أول يوم », « بعد شهر »): a red band that pops as the voice says it. */
+const Tag: React.FC<{ text: string; k: number; x?: number; y?: number }> = ({ text, k, x = 540, y = 470 }) => (
+  <Pop x={x} y={y} k={k}><SketchTitle x={x} y={y} lines={[{ text, band: true, size: 100 }]} /></Pop>
+);
+
+/** A window on the wall: a morning sky, or a field under a fine steady rain (42:27, « بقدر »; `grown`: its shoots, 0 to 1). */
+const Window: React.FC<{ x: number; y: number; w?: number; h?: number; view?: "sky" | "rain"; t?: number; grown?: number }> = ({ x, y, w = 280, h = 330, view = "sky", t = 0, grown = 0 }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-w / 2 - 22} y={-h / 2 - 22} width={w + 44} height={h + 44} rx={14} fill="#8a5a3c" stroke={INK} strokeWidth={9} />
+    <clipPath id={`win-${view}`}><rect x={-w / 2} y={-h / 2} width={w} height={h} /></clipPath>
+    <g clipPath={`url(#win-${view})`}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={view === "sky" ? "#8fd3ff" : "#a9bdd3"} />
+      {view === "sky" ? (
+        <>
+          <circle cx={-w * 0.22} cy={-h * 0.2} r={40} fill="#ffe36b" stroke={INK} strokeWidth={6} />
+          <path d={`M ${-w / 2 - 10} ${h * 0.32} q ${w * 0.3} -70 ${w * 0.55} -14 q ${w * 0.25} -44 ${w * 0.55} 16 L ${w / 2 + 10} ${h / 2 + 10} L ${-w / 2 - 10} ${h / 2 + 10} Z`} fill="#7ccf7a" stroke={INK} strokeWidth={6} />
+        </>
+      ) : (
+        <>
+          <path d={`M ${-w / 2 - 10} ${-h * 0.2} q 60 -50 130 -16 q 50 -44 120 -6 q 60 -30 ${w * 0.5} 16 L ${w / 2 + 10} ${-h / 2 - 10} L ${-w / 2 - 10} ${-h / 2 - 10} Z`} fill="#8497ad" />
+          <path d={`M ${-w / 2 - 10} ${h * 0.16} q ${w * 0.3} -40 ${w * 0.55} -6 q ${w * 0.25} -30 ${w * 0.55} 10 L ${w / 2 + 10} ${h / 2 + 10} L ${-w / 2 - 10} ${h / 2 + 10} Z`} fill="#8a6b45" stroke={INK} strokeWidth={6} />
+          {Array.from({ length: 9 }, (_, i) => {
+            const [px, py] = [-w / 2 + 26 + ((i * 53) % (w - 40)), h * 0.26 + ((i * 37) % (h * 0.2))];
+            const g = Math.max(0, Math.min(1, grown * 1.6 - rnd(i + 3) * 0.6));
+            return <path key={`g${i}`} d={`M ${px} ${py} q -4 ${-22 * g} -14 ${-34 * g} M ${px} ${py} q 4 ${-22 * g} 14 ${-30 * g} M ${px} ${py} l 0 ${-40 * g}`} stroke="#3fae52" strokeWidth={7} fill="none" strokeLinecap="round" />;
+          })}
+          {Array.from({ length: 26 }, (_, i) => {
+            const px = -w / 2 + rnd(i) * w;
+            const py = ((rnd(i + 30) * h + t * 430) % (h + 40)) - h / 2 - 20;
+            return <path key={i} d={`M ${px} ${py} l -5 26`} stroke="#f2f9ff" strokeWidth={3.5} strokeLinecap="round" />;
+          })}
+        </>
+      )}
+    </g>
+    <rect x={-w / 2} y={-h / 2} width={w} height={h} fill="none" stroke={INK} strokeWidth={7} />
+    <rect x={-w / 2 - 44} y={h / 2 + 12} width={w + 88} height={26} rx={10} fill="#a8734f" stroke={INK} strokeWidth={8} />
+  </g>
+);
+
+/** A big phone that rings, its screen to us: who calls, two buttons; `missed`: the calls he did not take, counted. */
+const Ringer: React.FC<{ x: number; y: number; name: string; ring: number; t: number; missed: number }> = ({ x, y, name, ring, t, missed }) => (
+  <g transform={`translate(${x} ${y}) rotate(${6 + Math.sin(t * 46) * 3.5 * ring})`}>
+    <rect x={-170} y={-300} width={340} height={600} rx={46} fill="#22242c" stroke={INK} strokeWidth={11} />
+    <rect x={-146} y={-270} width={292} height={540} rx={26} fill={missed > 0 ? "#3a3d47" : "#e9f7ee"} />
+    <g transform="translate(0 -150) scale(0.5)" opacity={missed > 0 ? 0.55 : 1}><BigHead face={FACES.calm} hair="tuft" skin="#eef0f3" /></g>
+    <text y={18} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={54} fill={missed > 0 ? "#c9ccd3" : INK} style={{ direction: "rtl" }}>{name}</text>
+    {missed > 0 ? (
+      <path d="M -54 100 L 54 208 M 54 100 L -54 208" stroke={RED} strokeWidth={26} strokeLinecap="round" />
+    ) : (
+      <>
+        <circle cx={-76} cy={170} r={52} fill={RED} stroke={INK} strokeWidth={8} /><path d="M -100 170 q 24 -22 48 0" stroke="#fff" strokeWidth={13} fill="none" strokeLinecap="round" />
+        <circle cx={76} cy={170} r={52} fill="#22b455" stroke={INK} strokeWidth={8} /><path d="M 56 152 q -6 30 40 36" stroke="#fff" strokeWidth={13} fill="none" strokeLinecap="round" />
+      </>
+    )}
+    {missed > 0 ? (
+      <g transform={`translate(150 -280) scale(${1 + 0.12 * Math.abs(Math.sin(missed * Math.PI))})`}>
+        <circle r={62} fill={RED} stroke={INK} strokeWidth={9} />
+        <text y={22} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={64} fill="#fff">{Math.max(1, Math.floor(missed))}</text>
+      </g>
+    ) : null}
+  </g>
+);
+
+/** A deckchair from the side, its feet on y. */
+const Deckchair: React.FC<{ x: number; y: number }> = ({ x, y }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M -250 0 L -150 -150 M 240 0 L 150 -130 M -60 0 L -60 -130" stroke={INK} strokeWidth={20} strokeLinecap="round" />
+    <path d="M -330 -360 L -220 -380 L -120 -150 L 280 -128 L 284 -84 L -150 -100 Z" fill="#ffcf3f" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M -292 -312 L -186 -326 M -262 -250 L -158 -262 M -232 -190 L -130 -200 M 20 -142 L 20 -94 M 150 -134 L 150 -88" stroke="#e3262d" strokeWidth={14} strokeLinecap="round" />
+  </g>
+);
+
+/** A parcel held against the chest. */
+const Parcel: React.FC = () => (
+  <g transform="translate(0 -300)">
+    <rect x={-92} y={-70} width={184} height={140} rx={10} fill="#d9a066" stroke={INK} strokeWidth={9} />
+    <path d="M 0 -70 L 0 70 M -92 -10 L 92 -10" stroke="#a8713a" strokeWidth={12} />
+  </g>
+);
+
+/** The prayer rug, rolled and left standing in a corner; `dust`: 0 to 1, what has settled on it. */
+const RolledRug: React.FC<{ x: number; y: number; dust: number; t: number }> = ({ x, y, dust, t }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <ellipse cx={30} cy={8} rx={170} ry={26} fill="rgba(30,18,10,.3)" />
+    <g transform="rotate(9)">
+      <rect x={-82} y={-640} width={164} height={640} rx={30} fill="#9a2c3a" stroke={INK} strokeWidth={11} />
+      {[-520, -400, -280, -160].map((yy) => <path key={yy} d={`M -82 ${yy} q 82 34 164 0 M -82 ${yy + 44} q 82 34 164 0`} stroke="#e8b84a" strokeWidth={9} fill="none" />)}
+      <path d="M -82 -70 L 82 -70 M -70 -30 l 0 44 M -35 -30 l 0 50 M 0 -30 l 0 52 M 35 -30 l 0 50 M 70 -30 l 0 44" stroke="#e8b84a" strokeWidth={8} strokeLinecap="round" />
+      <ellipse cx={0} cy={-640} rx={82} ry={30} fill="#c2495a" stroke={INK} strokeWidth={10} />
+      <path d="M 44 -640 q -10 -18 -44 -16 q -40 4 -34 20 q 8 14 34 10 q 22 -4 14 -12" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+      <g opacity={dust}>
+        <rect x={-82} y={-640} width={164} height={640} rx={30} fill="#b9b3a8" opacity={0.5} />
+        <ellipse cx={0} cy={-640} rx={82} ry={30} fill="#c9c3b7" opacity={0.85} />
+        <path d="M -70 -652 q 22 -26 50 -8 q 26 -22 54 0 q 22 -10 34 10" fill="#d8d2c6" stroke="#8d877c" strokeWidth={5} strokeLinejoin="round" />
+      </g>
+    </g>
+    {/* the cobweb, from the corner of the wall to the rug */}
+    <g stroke="#f4f4f4" strokeWidth={5} fill="none" opacity={0.35 + 0.6 * dust} strokeLinecap="round">
+      <path d="M 330 -900 L 96 -660 M 330 -900 L 150 -540 M 330 -900 L 250 -500 M 330 -900 L 40 -780" />
+      <path d="M 268 -836 q -14 26 6 44 M 216 -784 q -30 40 12 86 q 30 34 66 30 M 150 -716 q -44 60 30 130 q 44 44 96 46 M 78 -700 q -20 20 -14 -74" />
+    </g>
+    <g transform={`translate(250 ${-900 + 250 * dust + Math.sin(t * 2) * 8})`} opacity={dust}>
+      <path d={`M 0 ${-250 * dust} L 0 0`} stroke="#f4f4f4" strokeWidth={4} />
+      <circle r={20} fill={INK} /><path d="M -18 -6 l -22 -14 M -20 4 l -26 2 M -16 14 l -20 18 M 18 -6 l 22 -14 M 20 4 l 26 2 M 16 14 l 20 18" stroke={INK} strokeWidth={5} strokeLinecap="round" />
+    </g>
+  </g>
+);
+
+/** The rug on the floor, seen from the side, unrolled over `open` (0 to 1) from its left end. */
+const FloorRug: React.FC<{ x: number; y: number; open: number }> = ({ x, y, open }) => {
+  const len = 60 + 300 * open;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      <path d={`M 0 0 L ${len} 0 L ${len + 70} 62 L 50 62 Z`} fill="#9a2c3a" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {open > 0.5 ? <path d={`M 60 14 L ${len - 10} 14 L ${len + 34} 50 L 96 50 Z`} fill="none" stroke="#e8b84a" strokeWidth={7} strokeLinejoin="round" opacity={(open - 0.5) * 2} /> : null}
+      {open < 0.98 ? <g transform={`translate(${len + 36} 20)`}><circle r={46 - 26 * open} fill="#c2495a" stroke={INK} strokeWidth={9} /><circle r={Math.max(4, 20 - 14 * open)} fill="none" stroke={INK} strokeWidth={5} /></g> : null}
+    </g>
+  );
+};
+
+const POSE = {
+  /** The right arm up and back, something in the hand: about to throw. */
+  wind: P([-34, -22], [165, 20], [-10, 4], [10, -4], -8, -4),
+  /** The arm flung out to the right. */
+  thrown: P([-44, 34], [80, 8], [-14, 4], [20, -8], 12, 6),
+  /** A phone held to the mouth. */
+  call: P([-18, 12], [48, 128], [-8, 2], [8, -2], -3, -4),
+  /** Lying back, the right arm out to something beside him. */
+  reach: P([-40, -80], [92, -6], [-8, 2], [8, -2], -6, -6),
+  lounge: P([-150, -150], [30, 60], [-8, 2], [8, -2], -10, -8),
+  /** A finger raised at someone. */
+  finger: P([-30, 20], [120, 10], [-10, 4], [12, -4], 6, 4),
+  /** Backing away, hands up. */
+  recoil: P([-96, -70], [96, 70], [-22, 6], [2, 4], -14, -6),
+  /** Bent to the floor on his right. */
+  bend: P([-10, 30], [52, 10], [-12, 14], [14, 10], 26, 10),
+  /** Both palms up in front of the chest. */
+  ask: P([-50, -170], [50, 170], [-8, 2], [8, -2], 0, -6),
+} satisfies Record<string, Pose>;
+
+/** A scene of a sketch: its painted set and what is drawn on it. `u`: seconds since the scene began; `at(n)`: seconds
+ * since the voice began the n-th phrase of the scene's narration (negative before); `cover`: the still of a cover, which
+ * writes its own title. `imagined`: inside the cloud border; `wakes`: the second the border bursts (the dream ends);
+ * `still`: the second of the scene a cover shows. */
+type Scene = { set: string; imagined?: boolean; wakes?: number; still?: number; draw: (u: number, t: number, at: (n: number) => number, cover: boolean) => React.ReactNode };
+
+const sketch = (scenes: Record<string, Scene>): Drawn => ({ t, show, since, phrase }) => {
+  const ids = Object.keys(scenes);
+  const cover = since(ids[0]) === since(ids[ids.length - 1]);
+  // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
+  const now = ids.reduce((best, id) => (show(id) > show(best) ? id : best), ids[0]);
+  const scene = scenes[now];
+  const u = cover ? scene.still ?? 2 : t - since(now);
+  const at = (n: number) => (cover ? u : t - (phrase ? phrase(now, n) : since(now) + n));
+  const push = cover ? 1 : 1.05 - 0.05 * ease(u, -0.2, 0.22);
+  const burst = scene.wakes === undefined || cover ? 1 : ease(u, scene.wakes, scene.wakes + 0.35);
+  return (
+    <>
+      <g transform={`translate(540 960) scale(${push}) translate(-540 -960)`}>
+        <SetImage id={scene.set} look={SET_LOOK} w={W} h={H} painted={PAINTED.has(scene.set)} />
+        {scene.draw(u, t, at, cover)}
+      </g>
+      {scene.imagined ? <Imagined w={W} h={H} /> : burst < 1 ? (
+        <g transform={`translate(540 960) scale(${1 + burst * 0.45}) translate(-540 -960)`}><Imagined w={W} h={H} o={1 - burst} /></g>
+      ) : null}
+    </>
+  );
+};
+
+/** Bank notes that rain over the whole frame. */
+const rain = (u: number): [number, number, number, number][] =>
+  Array.from({ length: 12 }, (_, i) => [70 + rnd(i) * 940, ((rnd(i + 40) * 1500 + (u + 0.4) * 560) % 1500) + 180, rnd(i + 7) * 70 - 35, 0.9 + rnd(i + 11) * 0.3]);
+
+// « لو صحيت لقيت نفسك غني؟ » (42:27): the wish, granted, and what it does to him.
+const THARWA: Record<string, Scene> = {
+  hook: { set: "bedroom-morning", imagined: true, still: 1, draw: (_u, t, at, cover) => (
+    <>
+      <Bills at={[[150, 600, -24, 1.05], [960, 560, 28, 1.1], [930, 1090, -38, 1.1], [130, 1130, 22, 1], [700, 1200, 14, 0.9]]} t={t} />
+      <Bed x={520} y={F + 30} part="under" />
+      <Hany x={450} y={F + 96} pose={POSES.hold} face={{ ...FACES.shock, look: at(1) > 0 ? [0, 0.1] : [0.75, -0.2] }} look={LOOKS.pyjama} t={t} half right={<Phone />} />
+      <Bed x={520} y={F + 30} part="over" />
+      <Marks x={450} y={F - 438} r={200} n={4} from={-178} span={62} />
+      <Pop x={765} y={830} k={1 + 0.035 * Math.sin(t * 7)}><Deposit x={765} y={830} s={0.72} /></Pop>
+      {cover ? null : <SketchTitle x={540} y={376} lines={[{ text: "لو صحيت", size: 106 }, { text: "لقيت نفسك", size: 106 }, { text: "غني؟!", band: true, size: 138 }]} />}
+    </>
+  ) },
+  wake: { set: "bedroom-morning", imagined: true, draw: (u, t) => {
+    const j = Math.abs(Math.sin(Math.max(0, u + 0.15) * 5.4));           // he jumps on the bed
+    return (
+      <>
+        <Bed x={520} y={F + 30} part="under" />
+        <Bed x={520} y={F + 30} part="over" />
+        <Hany x={520} y={F - 150} s={0.94} pose={{ ...POSES.cheer, lift: 20 + j * 170, armL: [-112 - j * 20, -24], armR: [112 + j * 20, 24] }} face={FACES.joy} look={LOOKS.pyjama} t={t} shadow={false} />
+        <Marks x={520} y={F - 660 - j * 160} r={196} n={6} from={-160} span={140} />
+        <Bills at={rain(u)} t={t} />
+      </>
+    );
+  } },
+  quit: { set: "bedroom-morning", imagined: true, draw: (u, t, at) => {
+    const call = u - at(2);                                                // the second the voice says « وساب الشغل »
+    const fly = Math.max(0, Math.min(1, (u - 0.62) / 0.42));              // the alarm in the air (its whoosh is at 0.6)
+    const pose = keyed(u, [[0.05, POSES.stand], [0.5, POSE.wind], [0.72, POSE.thrown], [1.3, POSE.thrown], [call + 0.1, POSE.call]]);
+    const face = u < 0.6 ? FACES.fury : u < call ? { ...FACES.joy, look: [0.8, -0.3] as [number, number] } : FACES.smug;
+    return (
+      <>
+        <Window x={860} y={650} t={t} />
+        <Bed x={520} y={F + 30} part="under" />
+        <Bed x={520} y={F + 30} part="over" />
+        <Hany x={330} y={F + 30} s={0.95} pose={pose} face={face} look={LOOKS.pyjama} t={t}
+          right={u < 0.62 ? <g transform="translate(0 -40)"><Alarm s={0.42} ring={1} t={t} scared /></g> : u > call ? <Phone /> : null} />
+        {fly > 0 && fly < 1 ? (
+          <g transform={`translate(${lerp(400, 860, fly)} ${lerp(880, 650, fly) - Math.sin(fly * Math.PI) * 170}) rotate(${fly * 560}) scale(${lerp(1, 0.4, fly)})`}>
+            <Alarm s={0.42} scared />
+          </g>
+        ) : null}
+        {fly > 0.1 && fly < 1 ? <path d={`M 420 870 Q ${lerp(420, 640, fly)} ${700 - 150 * fly} ${lerp(400, 860, fly) - 40} ${lerp(880, 650, fly) - Math.sin(fly * Math.PI) * 170 + 20}`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" strokeDasharray="26 22" opacity={0.85} /> : null}
+        <Pop x={860} y={650} k={u > 1.04 && u < 1.6 ? pop(u, 1.04, 0.3) * (1 - ease(u, 1.35, 1.6)) : 0}><Marks x={860} y={650} r={60} n={8} from={0} span={315} /></Pop>
+        <Tag text="أول يوم" x={360} y={480} k={pop(at(0), 0) * (1 - ease(u, call - 0.15, call))} />
+        <Pop x={470} y={640} k={pop(u, call + 0.25)} r={-4}><Say x={470} y={640} text="مش جاي!" to={[400, 850]} size={96} shout /></Pop>
+      </>
+    );
+  } },
+  decline: { set: "terrace", imagined: true, draw: (u, t, at) => {
+    const no = u - at(2);                                                  // « ومش بيرد »
+    const missed = u < no ? 0 : 1 + ease(u, no + 0.15, no + 1.1) * 11;
+    return (
+      <>
+        <circle cx={900} cy={470} r={86} fill="#ffe36b" stroke={INK} strokeWidth={9} />
+        <Deckchair x={390} y={F + 40} />
+        <Hany x={330} y={F + 56} s={0.9} pose={u < no - 0.2 ? POSE.lounge : keyed(u, [[no - 0.2, POSE.lounge], [no, POSE.reach], [no + 0.5, POSE.reach], [no + 0.9, POSE.lounge]])}
+          face={{ eyes: "shades", brows: u > no - 0.2 ? "one" : "none", mouth: u > no ? "smile" : "flat" }} t={t} sit shadow={false} />
+        <Ringer x={770} y={900} name="صاحب العمر" ring={u > 0.15 && u < no ? 1 : 0} t={t} missed={missed} />
+        {u > 0.15 && u < no ? <Ringing x={770} y={900} r={330} t={t} /> : null}
+        <Tag text="بعد أسبوع" x={390} y={480} k={pop(at(0), 0)} />
+      </>
+    );
+  } },
+  shout: { set: "villa-door", imagined: true, draw: (u, t, at) => {
+    const [rise, cry] = [u - at(1), u - at(2)];                            // « بقى يزعّق في الناس », then his words
+    const k = ease(u, rise, cry + 0.3);
+    const shake = u > cry && u < cry + 0.5 ? Math.sin(u * 70) * 9 * (1 - (u - cry) / 0.5) : 0;
+    return (
+      <g transform={`translate(${shake} 0)`}>
+        <Hany x={820} y={F + 30} s={lerp(0.86, 0.5, k)} pose={k > 0.3 ? POSES.clutch : POSES.stand} face={k > 0.15 ? { ...FACES.scared, look: [-0.7, -0.4] } : { ...FACES.calm, look: [-0.6, 0] }} look={LOOKS.other} t={t} front={<Parcel />} />
+        <Hany x={310} y={F + 30} pose={keyed(u, [[rise - 0.1, POSES.stand], [rise + 0.3, POSES.scold]])}
+          face={k < 0.1 ? { ...FACES.smug, look: [0.7, 0] } : { ...FACES.rage, rage: 0.25 + 0.6 * k, look: [0.7, 0.3] }} t={t} big={1 + 0.3 * k + (u > cry ? Math.sin(u * 30) * 0.015 : 0)} />
+        <Tag text="بعد شهر" x={560} y={470} k={pop(at(0), 0) * (1 - ease(u, cry - 0.2, cry - 0.05))} />
+        <Pop x={600} y={520} k={pop(u, cry, 0.3)} r={-3}><Say x={600} y={520} text="إنت عارف أنا مين؟!" to={[430, 760]} size={84} shout /></Pop>
+      </g>
+    );
+  } },
+  rug: { set: "salon-gold", imagined: true, draw: (u, t, at) => {
+    const dust = ease(u, u - at(1) - 0.3, u - at(1) + 0.9);                // « التراب غطّاها »
+    const k = 1 + 0.06 * ease(u, 0, 2.8);
+    return (
+      <g transform={`translate(540 1000) scale(${k}) translate(-540 -1000)`}>
+        <path d={`M 800 300 L 800 ${F + 40}`} stroke="rgba(60,30,10,.35)" strokeWidth={10} />
+        <RolledRug x={520} y={F + 40} dust={dust} t={t} />
+        {Array.from({ length: 14 }, (_, i) => (
+          <circle key={i} cx={260 + rnd(i) * 560} cy={((rnd(i + 20) * 700 + u * 60) % 700) + 620} r={5 + rnd(i + 5) * 6} fill="#efe9dc" opacity={0.25 + 0.5 * dust} />
+        ))}
+      </g>
+    );
+  } },
+  mirror: { set: "salon-gold", imagined: true, draw: (u, t, at) => {
+    const seen = u - at(1);                                                // « ما عرفش نفسه »
+    const back = ease(u, seen - 0.1, seen + 0.25);
+    return (
+      <>
+        <rect x={500} y={470} width={480} height={860} rx={60} fill="#e8b84a" stroke={INK} strokeWidth={12} />
+        <clipPath id="mirror-glass"><rect x={536} y={506} width={408} height={788} rx={36} /></clipPath>
+        <rect x={536} y={506} width={408} height={788} rx={36} fill="#cfe9f5" stroke={INK} strokeWidth={8} />
+        <g clipPath="url(#mirror-glass)">
+          <path d="M 560 1010 L 760 506 L 860 506 L 660 1010 Z" fill="#fff" opacity={0.5} />
+          <Hany x={740} y={F + 30} s={0.9} pose={POSE.finger} face={{ ...FACES.rage, look: [-0.6, 0.2] }} t={t} flip shadow={false} />
+        </g>
+        <Hany x={250 - back * 50} y={F + 30} s={0.92} pose={keyed(u, [[seen - 0.1, POSES.stand], [seen + 0.25, POSE.recoil]])}
+          face={back > 0.5 ? { ...FACES.scared, look: [0.8, 0] } : u > 0.6 ? { ...FACES.shock, look: [0.8, 0], sweat: 0 } : { ...FACES.smug, look: [0.7, 0] }} t={t} />
+        {back > 0.5 ? <Marks x={250 - back * 50} y={F - 430} r={196} n={5} from={-170} span={110} /> : null}
+      </>
+    );
+  } },
+  // the dream ends: his bed, the night, the phone and what he really has
+  pop: { set: "bedroom-night", wakes: 0.3, draw: (u, t, at) => {
+    const told = u - at(0);
+    const face = u < 0.3 ? { ...FACES.asleep, sweat: 2 } : u < told - 0.5 ? FACES.panic : u < told + 1.2 ? { ...FACES.tired, look: [0.75, -0.2] as [number, number] } : { ...FACES.sad, look: [0, 0] as [number, number] };
+    return (
+      <>
+        <Bed x={520} y={F + 30} part="under" blanket="#5a74c9" />
+        <Hany x={450} y={F + 96} pose={u < 0.3 ? POSES.stand : keyed(u, [[0.3, POSES.dread], [told - 0.7, POSES.dread], [told - 0.35, POSES.hold]])} face={face} look={LOOKS.pyjama} t={t} half
+          right={u > told - 0.5 ? <Phone glow="#dfe6f5" /> : null} />
+        <Bed x={520} y={F + 30} part="over" blanket="#5a74c9" />
+        {u > 0.3 && u < 0.9 ? <Marks x={450} y={F - 438} r={206} n={7} from={-190} span={200} /> : null}
+        <Pop x={765} y={830} k={pop(u, told - 0.3)}><Deposit x={765} y={830} s={0.72} amount="1,250" colour="#5d6270" /></Pop>
+      </>
+    );
+  } },
+  // the verse (a veil under its text), then its meaning: the rain that comes by measure, and what grows from it
+  measure: { set: "bedroom-dawn", draw: (_u, t, at) => {
+    const veil = 0.84 * (1 - ease(at(0), -0.5, 0.2));
+    return (
+      <>
+        <Window x={730} y={760} w={440} h={520} view="rain" t={t} grown={ease(at(1), 0, 5.5)} />
+        <Bed x={330} y={F + 30} w={560} part="under" blanket="#5a74c9" />
+        <Bed x={330} y={F + 30} w={560} part="over" blanket="#5a74c9" />
+        <Hany x={300} y={F + 6} s={0.8} pose={P([-20, 30], [20, -30], [-8, 2], [8, -2], 0, 4)} face={{ ...FACES.calm, look: [0.8, -0.3] }} look={LOOKS.pyjama} t={t} sit shadow={false} />
+        <rect width={W} height={H} fill="#070b1e" opacity={veil} />
+      </>
+    );
+  } },
+  rise: { set: "bedroom-dawn", draw: (u, t, at) => {
+    const ask = u - at(1);                                                 // « وسيب المقدار للي خبير بيك »
+    return (
+      <>
+        <Window x={830} y={640} t={t} />
+        <Bed x={250} y={F + 10} w={440} part="under" />
+        <rect x={190} y={F - 236} width={230} height={78} rx={16} fill="#5a74c9" stroke={INK} strokeWidth={9} /><path d={`M 190 ${F - 198} L 420 ${F - 198}`} stroke={INK} strokeWidth={6} />
+        <FloorRug x={640} y={F + 4} open={ease(u, 0.5, 1.5)} />
+        <Hany x={560} y={F + 30} s={0.9} pose={keyed(u, [[0.1, POSES.stand], [0.5, POSE.bend], [1.4, POSE.bend], [1.9, POSES.stand], [ask - 0.1, POSES.stand], [ask + 0.4, POSE.ask]])}
+          face={u > ask ? { ...FACES.calm, look: [0, -0.5] } : { ...FACES.calm, look: [0.5, 0.6] }} look={LOOKS.pyjama} t={t} />
+      </>
+    );
+  } },
+  walk: { set: "street-morning", draw: (u, t) => (
+    <>
+      <Hany x={540} y={F + 30} s={0.86} pose={walking(u * 0.9, 24)} face={FACES.calm} t={t}
+        left={<g transform="translate(0 20)"><rect x={-48} y={0} width={96} height={76} rx={12} fill="#8a5a3c" stroke={INK} strokeWidth={8} /><path d="M -22 0 q 22 -34 44 0" stroke={INK} strokeWidth={8} fill="none" /></g>} />
+    </>
+  ) },
+};
+
+export const TAKHAYYAL_PICTURES: Record<string, Drawn> = { tharwa: sketch(THARWA) };
+
+/** The texts of a sketch: every narration is a subtitle under the floor, heavy and outlined (no veil over these sets);
+ * the call to follow, the last line, keeps the top of the frame. */
+const LAYOUT: LayoutOverride = {
+  top: 400, size: 92, height: 360,
+  caption: { top: 1412, size: 62, sub: 1600, always: true, face: "sketch" },
+};
+export const TAKHAYYAL_LAYOUTS: Record<string, LayoutOverride> = { tharwa: LAYOUT, daawa: LAYOUT, sarmad: LAYOUT };
