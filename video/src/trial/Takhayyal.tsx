@@ -587,10 +587,10 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
             <BigHead face={FACES[m]} t={t} />
           </g>
         ))}
-        <Hany x={170} y={1820} s={0.62} pose={POSES.stand} face={FACES.calm} t={t} />
-        <Hany x={430} y={1820} s={0.62} pose={POSES.cheer} face={FACES.joy} t={t} />
-        <Hany x={700} y={1820} s={0.62} pose={POSES.scold} face={FACES.rage} t={t} />
-        <Hany x={930} y={1820} s={0.4} pose={POSES.stand} face={FACES.guilty} look={LOOKS.kid} t={t} />
+        <Hany x={150} y={1820} s={0.62} pose={POSES.stand} face={FACES.calm} t={t} />
+        <Hany x={400} y={1820} s={0.62} pose={POSES.cheer} face={FACES.joy} t={t} />
+        <Hany x={650} y={1820} s={0.62} pose={POSES.scold} face={FACES.rage} t={t} />
+        <Hany x={960} y={1820} s={0.4} pose={POSES.stand} face={FACES.guilty} look={LOOKS.kid} t={t} />
       </>
     );
   }
