@@ -15,6 +15,7 @@ handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 140-trial-tharwa
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 80, level: -37 }      # un matin calme (la même que « بس ربنا قال » 2)
 cover: { scene: hook, title: "لو صحيت لقيت نفسك غني؟", tag: "تخيّل لو… · 1", focus: 1000 }
 publish:
   title: { ar: "لو صحيت لقيت نفسك غني؟", en: "What if you woke up rich?" }

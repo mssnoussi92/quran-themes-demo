@@ -16,6 +16,7 @@ handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 141-trial-daawa
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0608", title: "Street and Roads", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/street-and-roads-s0608.html", from: 5, seconds: 80, level: -38 }      # la rue du matin (la même que « الصاحب ساحب » 2)
 cover: { scene: hook, title: "لو دعوة الغضب اتحققت؟", tag: "تخيّل لو… · 2", focus: 1000 }
 publish:
   title: { ar: "لو دعوة الغضب اتحققت؟", en: "What if your angry prayer came true?" }
