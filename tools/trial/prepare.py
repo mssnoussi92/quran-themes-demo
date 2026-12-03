@@ -91,6 +91,14 @@ def silences(path: Path, floor: str = "-38dB", least: float = 0.12) -> list[tupl
     return list(zip(starts, ends))
 
 
+def beside(segments: list[dict], bed: dict | None, out_dir: Path) -> list[tuple[float, Path]]:
+    """What plays beside the sound effects, for tools/trial/sfx.py (an effect never clips with it): the voice of each
+    narration at its second, and the ambience. A verse or a reading has no effect under it: left out."""
+    files = [(s["start"], out_dir / Path(s["file"]).name) for s in segments if s.get("file") and s["kind"] in ("narration", "opening")]
+    files = [(at, path) for at, path in files if path.suffix == ".wav" and path.is_file()]
+    return files + ([(0.0, bed["file"].with_suffix(".wav"))] if bed and bed["file"].with_suffix(".wav").is_file() else [])
+
+
 def sound_at(made: dict, at) -> float:
     """When a sound of a segment plays (`sfx` of its file): `at` seconds after the segment `made` starts (before it
     when negative: the ring that opens a short), or « phrase N » (the N-th phrase of its lines, said or written), or
@@ -543,7 +551,8 @@ def main() -> None:
         import sfx
         events = [(sound_at(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
-        effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial))   # an English version counts its Arabic short's word
+        effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial),   # an English version counts its Arabic short's word
+                            beside=beside(segments, bed, out_dir))
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})
     data = {"trial": args.trial, "voice": args.voice, "voice_name": spec["voices"][args.voice], "handle": spec["handle"],
             "handles": handles,                             # where the page has another name (TikTok): prop `platform`
