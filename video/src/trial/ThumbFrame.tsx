@@ -13,6 +13,7 @@ import { Film } from "./Film";
 import type { FilmData } from "./Film";
 import { GOLD, TRIAL_FPS } from "./Trial";
 import { ThumbArt } from "./ThumbArt";
+import { SKETCH_INK } from "./Takhayyal";
 
 export type ThumbOption = {
   name: string;
@@ -28,6 +29,10 @@ export type ThumbOption = {
   place: "top" | "left" | "right";
   /** 1 by default; more than 1 brightens the picture only, never the text. */
   brightness?: number;
+  /** `sketch` (« تخيّل لو… », 2026-12-03): the hook in the letters of the sketch titles, as on the thumbnails the owner
+   * sent: the first line yellow with a thick dark outline, the second white on a red band, the tag a yellow label; no
+   * veil over the picture (a sketch is bright, its art leaves the side of the text calm). */
+  face?: "sketch";
   file?: string;
 };
 export type ThumbFrameData = { film: FilmData | null; option: ThumbOption };
@@ -85,6 +90,7 @@ export const TrialThumbFrame: React.FC<ThumbFrameProps> = ({ film: id, voice, da
   const block: React.CSSProperties = side
     ? { position: "absolute", top: 120, [option.place]: 40, width: THUMB.width * 0.47, textAlign: "right" }
     : { position: "absolute", top: 26, left: 40, right: 40, textAlign: "center" };
+  const sketch = option.face === "sketch";
   return (
     <AbsoluteFill style={{ background: "#04070f" }}>
       <AbsoluteFill style={{ filter: option.brightness && option.brightness !== 1 ? `brightness(${option.brightness})` : undefined }}>
@@ -96,12 +102,72 @@ export const TrialThumbFrame: React.FC<ThumbFrameProps> = ({ film: id, voice, da
           )}
         </div>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: veil }} />
-      <div style={block}>
-        <Tag text={option.tag} size={50} />
-        <HookLines first={first} second={second} room={room} align={side ? "right" : "center"} />
-      </div>
+      {sketch ? <SketchHook option={option} /> : (
+        <>
+          <AbsoluteFill style={{ background: veil }} />
+          <div style={block}>
+            <Tag text={option.tag} size={50} />
+            <HookLines first={first} second={second} room={room} align={side ? "right" : "center"} />
+          </div>
+        </>
+      )}
     </AbsoluteFill>
+  );
+};
+
+/** The hook of a sketch thumbnail: the tag and the two lines, each as large as its block allows (their widths measured
+ * once the fonts are loaded, as HookLines does), a little tilted. On a side: a block of 45 % of the width, in the lower
+ * two thirds (the art keeps what it shows above it); on top: the whole width, the lines smaller. */
+const SketchHook: React.FC<{ option: ThumbOption }> = ({ option }) => {
+  const { ink, yellow, red, face } = SKETCH_INK;
+  const side = option.place !== "top";
+  const [x0, x1, top, cap] = side ? [option.place === "left" ? 40 : 664, option.place === "left" ? 616 : 1240, 250, 170] : [70, 1210, 20, 100];
+  const texts = [option.tag, ...option.lines];
+  const refs = [useRef<SVGTextElement>(null), useRef<SVGTextElement>(null), useRef<SVGTextElement>(null)];
+  const [em, setEm] = useState<number[] | null>(null);          // the width of each text for a size of 1
+  const [handle] = useState(() => delayRender("thumbnail: measuring the sketch hook"));
+  useLayoutEffect(() => {
+    let live = true;
+    document.fonts.ready.then(() => {
+      if (!live) return;
+      setEm(refs.map((r) => (r.current?.getComputedTextLength() ?? 0) / 100));
+      continueRender(handle);
+    });
+    return () => {
+      live = false;
+    };
+  }, [texts.join("|"), handle]);   // eslint-disable-line react-hooks/exhaustive-deps
+  const room = x1 - x0;
+  const cx = (x0 + x1) / 2;
+  const letters = { fontFamily: face, fontWeight: 900, textAnchor: "middle" as const, style: { direction: "rtl" as const } };
+  if (!em) {
+    return (
+      <svg width={THUMB.width} height={THUMB.height} style={{ position: "absolute", inset: 0, opacity: 0 }}>
+        {texts.map((text, i) => <text key={i} ref={refs[i]} {...letters} fontSize={100}>{text}</text>)}
+      </svg>
+    );
+  }
+  const tagSize = 46;
+  const [first, second] = [Math.min(cap, (room - 40) / em[1]), Math.min(cap, (room - 110) / em[2])];
+  const tagW = em[0] * tagSize + 56;
+  const y1 = top + (side ? 96 : 76) + first * 0.86;                // the baseline of the first line, under the tag and clear of it
+  const y2 = y1 + second * 1.3;
+  const w2 = em[2] * second;
+  return (
+    <svg width={THUMB.width} height={THUMB.height} viewBox={`0 0 ${THUMB.width} ${THUMB.height}`} style={{ position: "absolute", inset: 0 }}>
+      <g transform={`translate(${cx} ${top + 34}) rotate(-3)`}>
+        <rect x={-tagW / 2} y={-34} width={tagW} height={68} rx={18} fill={yellow} stroke={ink} strokeWidth={7} />
+        <text y={16} {...letters} fontSize={tagSize} fill={ink}>{option.tag}</text>
+      </g>
+      <g transform={`translate(${cx - 8} ${y1}) rotate(-4)`}>
+        <text {...letters} fontSize={first} fill={yellow} stroke={ink} strokeWidth={first * 0.16} strokeLinejoin="round" paintOrder="stroke">{option.lines[0]}</text>
+      </g>
+      <g transform={`translate(${cx + 8} ${y2}) rotate(-2)`}>
+        <path d={`M ${-w2 / 2 - 44} ${-second * 0.84} L ${w2 / 2 + 30} ${-second * 0.94} L ${w2 / 2 + 52} ${-second * 0.3} L ${w2 / 2 + 28} ${second * 0.36} L ${-w2 / 2 - 30} ${second * 0.42} L ${-w2 / 2 - 56} ${-second * 0.2} Z`}
+          fill={red} stroke={ink} strokeWidth={8} strokeLinejoin="round" />
+        <text {...letters} fontSize={second} fill="#fff" stroke={ink} strokeWidth={second * 0.16} strokeLinejoin="round" paintOrder="stroke">{option.lines[1]}</text>
+      </g>
+    </svg>
   );
 };
 

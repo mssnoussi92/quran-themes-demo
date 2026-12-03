@@ -793,7 +793,7 @@ class Checker:
     def thumbnail_options(self, file: str, spec: dict) -> None:
         """`thumbnail.options` (the dedicated thumbnails, TrialThumbFrame, 2026-11-21): a name, a scene drawn for the thumbnail
         (`art`, ThumbArt.tsx: the owner's choice, « entièrement dessinée ») or a moment of the film (`at`), two lines of hook, a
-        tag, a place; `thumbnail.use`: the option YouTube gets, once the owner chose it. The lines are the owner's titles, not
+        tag, a place, `face: sketch` for the hook in the letters of the sketch titles; `thumbnail.use`: the option YouTube gets, once the owner chose it. The lines are the owner's titles, not
         citations: only the refused wording applies."""
         options = get(spec, "thumbnail.options")
         if options is None:
@@ -836,7 +836,9 @@ class Checker:
             brightness = option.get("brightness")
             if brightness is not None and not (isinstance(brightness, (int, float)) and not isinstance(brightness, bool) and 0.3 <= brightness <= 2):
                 self.out.error(file, f"{where}: `brightness` is a number between 0.3 and 2")
-            unknown = set(option) - {"name", "at", "art", "lines", "tag", "place", "brightness", "file"}
+            if option.get("face") not in (None, "sketch"):
+                self.out.error(file, f"{where}: `face` is sketch (the letters of the sketch titles) or nothing, not {option.get('face')!r}")
+            unknown = set(option) - {"name", "at", "art", "lines", "tag", "place", "brightness", "file", "face"}
             if unknown:
                 self.out.error(file, f"{where}: unknown field(s) {', '.join(sorted(unknown))}")
         use = get(spec, "thumbnail.use")

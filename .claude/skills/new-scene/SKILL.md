@@ -169,6 +169,15 @@ looped (`from`, `seconds`) and its `level`.
 - You cannot hear it. Say so to the owner, and say which choices you trust least (a high-pitched
   sound under a grave story, a wind that can pass for hiss): they judge it by ear on the videos.
 
+**The sound of an action** (`sfx` of a segment, `docs/model.md`): a thing the picture shows doing
+something (a phone that vibrates, a glass that breaks, a door kicked) takes a recorded sound of the
+bank, `content/sfx/bank.yaml`; a sound that is only a movement of the picture (a card that comes in, a
+counter) takes a made one (`tools/trial/sfx.py`). Place it on the word (`"phrase 2"`), not on a second
+counted by hand. A sound the bank lacks: one line in `bank.yaml`, `tools/trial/foley.py --only <name>
+--hear`, and take it only if the listening model hears it as what you asked for (strong or
+plausible): seven sounds picked blind were something else. Nothing musical, never under a verse or a
+hadith (the tools stop), and few: a sound on every gesture is noise. The owner's ear judges them.
+
 ## 6. Record it
 
 - The clip and the recording in the catalogs of `docs/model.md` (what it shows or sounds like, what is

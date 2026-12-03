@@ -1,7 +1,7 @@
 // Thumbnails drawn for themselves (owner, 2026-11-21: « il ne faut pas toujours choisir des images du film, on essaie de
 // créer une » image ; his choice among three: « entièrement dessinée »). A scene drawn for the 16:9 thumbnail alone: a vivid
 // sky, ONE thing in large, the light made for a picture seen 170 px wide; the film's own silhouettes (Qarnayn.tsx) drawn
-// bigger and brighter. Nobody drawn, nothing unseen. Drawn in 1920x1080 (TrialThumbFrame scales it to 1280x720); the text
+// bigger and brighter. Nobody drawn (but هاني, the anonymous figure of the sketches, on theirs), nothing unseen. Drawn in 1920x1080 (TrialThumbFrame scales it to 1280x720); the text
 // side of the option (`place`) is left calm, and the bottom right corner holds nothing that matters (YouTube's duration).
 import { Boat } from "./Boat";
 import { KAHF_WIDE } from "./Kahf";
@@ -10,6 +10,7 @@ import { Village, Wall } from "./Wall";
 import { Chair, Cup, Jacket, Pendant } from "./Hayyin";
 import { Praying, QIYAM } from "./Sahw";
 import { POSES, Stick } from "./Sahib";
+import { TAKHAYYAL_ART } from "./Takhayyal";
 import { FONT } from "../fonts";
 
 const W = 1920;
@@ -378,6 +379,10 @@ const SahwDoubt: React.FC = () => (
   </svg>
 );
 
+// The sketches (« تخيّل لو… »): big heads and flat rays, drawn with the film's own figure (Takhayyal.tsx).
+const TakhayyalRich = TAKHAYYAL_ART.rich;
+const TakhayyalThree = TAKHAYYAL_ART.three;
+
 const ART: Record<string, React.FC> = {
   "hayyin-chair": HayyinChair,
   "sual-bed": SualBed,
@@ -391,6 +396,8 @@ const ART: Record<string, React.FC> = {
   "moussa-boat": MoussaBoat,
   "moussa-wall": MoussaWall,
   "moussa-home": MoussaHome,
+  "takhayyal-rich": TakhayyalRich,
+  "takhayyal-three": TakhayyalThree,
 };
 
 export const ART_NAMES = Object.keys(ART);

@@ -12,6 +12,10 @@ export const FONT = {
   /** The chalk style's hand (docs/styles.md): ruqaa, the handwriting of Egyptians. An Arabic subset
    * (letters, the digits ٠ to ٩, « ، ؟ ! »): the other signs (… . : « ») fall back to Amiri. */
   ruqaa: "Aref Ruqaa",
+  /** The titles and speech bubbles of the sketches (« تخيّل لو… », Takhayyal.tsx): Cairo Black, heavy as on the sketch
+   * thumbnails the owner sent. Two subsets, two families: the Arabic one, then the Latin one for digits and signs. */
+  sketch: "Cairo",
+  sketchLatin: "Cairo Latin",
 } as const;
 
 const FILES = [
@@ -21,6 +25,8 @@ const FILES = [
   { family: FONT.latin, file: "Lora.ttf", weight: "400" },
   { family: FONT.ruqaa, file: "lab/aref-ruqaa-arabic-400-normal.woff2", weight: "400" },
   { family: FONT.ruqaa, file: "lab/aref-ruqaa-arabic-700-normal.woff2", weight: "700" },
+  { family: FONT.sketch, file: "lab/cairo-arabic-900-normal.woff2", weight: "900" },
+  { family: FONT.sketchLatin, file: "lab/cairo-latin-900-normal.woff2", weight: "900" },
 ];
 
 let loading: Promise<void[]> | null = null;

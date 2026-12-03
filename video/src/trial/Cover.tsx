@@ -9,7 +9,7 @@
 import type { CalculateMetadataFunction } from "remotion";
 import { AbsoluteFill, Sequence, staticFile, useVideoConfig } from "remotion";
 import { FONT, loadFonts } from "../fonts";
-import { Clip, GOLD, H, PICTURES, W } from "./Trial";
+import { Clip, GOLD, H, LAYOUTS, NAMED, PICTURES, SeriesBadge, W, ring } from "./Trial";
 import type { TrialData } from "./Trial";
 
 loadFonts();
@@ -25,7 +25,7 @@ const load = async (trial: string, voice: string, signal: AbortSignal) => {
 /** The picture of a short at one of its scenes: its clip, what is drawn over it, the same veil as in the video.
  * `cover.at`: the second of the clip, as the short plays it, that the cover shows (the sun of the first short of
  * Dhul-Qarnayn is above the frame when the clip starts, and low over the water a minute and a half later). */
-const Scene: React.FC<{ data: TrialData; scene: string; cast?: string }> = ({ data, scene, cast }) => {
+const Scene: React.FC<{ data: TrialData; scene: string; cast?: string; titled?: boolean }> = ({ data, scene, cast, titled }) => {
   const picture = data.picture ?? {};
   const { fps } = useVideoConfig();
   const Drawing = PICTURES[data.drawing ?? data.trial];      // an English version draws what its Arabic short draws
@@ -36,7 +36,7 @@ const Scene: React.FC<{ data: TrialData; scene: string; cast?: string }> = ({ da
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
       </Sequence>
       <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-        <Drawing t={2} show={(id) => (id === scene ? 1 : 0)} since={() => 0} horizon={picture.horizon ?? 1300} cast={cast} lang={data.lang ?? "ar"} />
+        <Drawing t={2} show={(id) => (id === scene ? 1 : 0)} since={() => 0} horizon={picture.horizon ?? 1300} cast={cast} lang={data.lang ?? "ar"} titled={titled} />
       </svg>
     </AbsoluteFill>
   );
@@ -62,6 +62,23 @@ export const TrialCover: React.FC<CoverProps> = ({ data, cast, platform }) => {
   const handle = platform ? data.handles?.[platform] : data.handle;
   if (!handle) throw new Error(`no handle for the platform « ${platform} » (content/publish.yaml, handles)`);
   const { scene, title, tag } = data.cover;
+  // A sketch (« تخيّل لو… », 2026-12-03): its first image is its cover, as on the sketch thumbnails the owner sent: the
+  // scene with the title it draws itself (heavy yellow letters, a red band), the series badge and the page's name as the
+  // video shows them; no veil and no second title (`cover.title` says the same words: publish.py and the page read it).
+  if (LAYOUTS[data.drawing ?? data.trial]?.caption?.face === "sketch") {
+    const named = NAMED[data.trial];
+    return (
+      <AbsoluteFill style={{ background: "#04070f" }}>
+        <Scene data={data} scene={scene} cast={cast} titled />
+        {named ? (
+          <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+            <SeriesBadge name={named[0]} n={named[1]} sketch />
+          </svg>
+        ) : null}
+        <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: "#fff", textShadow: ring(4) }}>{handle}</div>
+      </AbsoluteFill>
+    );
+  }
   // A title may be cut in two lines by « \n » (the long quote of quiz 11 was half the size of the others): its size
   // is that of its longest line. A title without one is sized as before.
   const longest = Math.max(...title.split("\n").map((line) => line.length));

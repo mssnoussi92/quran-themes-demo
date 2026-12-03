@@ -259,6 +259,21 @@ def left_out(spec: dict) -> tuple[set[str], set[tuple[str, int]]]:
     return whole, lines
 
 
+MARK = "tools/trial/script.py"          # every page this tool writes names it (the first paragraph)
+
+
+def page(asked: Path | None, film: str) -> Path:
+    """Where the page goes: docs/scripts/<film>.md, or --out. A page written by hand (twelve of them on 2026-12-03: the
+    script the owner validated, with his choices and the pictures) does not name this tool, and is never written over:
+    on 2026-12-03 a run of this tool replaced the validated page of « تخيّل لو… » (restored from git)."""
+    out = asked or ROOT / "docs" / "scripts" / f"{film}.md"
+    if out.is_file() and MARK not in out.read_text(encoding="utf-8"):
+        sys.exit(f"error: {out.name} was written by hand, not by this tool (the script the owner validated): "
+                 "give --out <another file> to read this tool's page")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    return out
+
+
 def main() -> None:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("--film", required=True, help="the film's id (content/trial/<id>.yaml)")
@@ -322,8 +337,7 @@ def main() -> None:
     if series:
         doc += ["| | Short | Durée estimée | Récitation | Hadith lu | Répliques nouvelles | Reprises |", "| --- | --- | --- | --- | --- | --- | --- |", *summary, ""]
         doc += bodies
-        out = args.out or ROOT / "docs" / "scripts" / f"{args.film}.md"
-        out.parent.mkdir(parents=True, exist_ok=True)
+        out = page(args.out, args.film)
         out.write_text("\n".join(doc), encoding="utf-8")
         shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
         print(f"{shown}: " + ", ".join(f"{k} {stamp(v)}" for k, v in lengths.items()) + " (a series: no film)")
@@ -354,6 +368,9 @@ def main() -> None:
                 in_short = any(s.get("verses") == seg["verses"] and s.get("upto") == seg.get("upto") for sp in shorts.values() for s in sp["segments"])
                 body += [f"- {stamp(t)} · {first}"] if in_short else [f"**{stamp(t)}** · {text}", ""]
                 recited += seconds
+            elif "pause" in seg:
+                seconds = float(seg["pause"])
+                body.append(f"- {stamp(t)} · moment sans texte, {seconds:g} s" + (f" (image : `{seg['scene']}`)" if seg.get("scene") else ""))
             else:
                 text, seconds = quote(seg.get("verse") or seg["reading"], sources, cuts, seg.get("part"))
                 first = text.split("  \n")[0]
@@ -370,8 +387,7 @@ def main() -> None:
     doc += [f"## Le film · `{args.film}`", "",
             f"Environ **{stamp(total)}**, dont {film.get('outro', 0)} s d'image calme à la fin · {stamp(recited)} de récitation, {stamp(read)} de hadith lu. "
             "Il reprend les shorts réplique par réplique (sans leurs appels à suivre) ; seules ses répliques propres sont écrites ici en entier.", "", *body]
-    out = args.out or ROOT / "docs" / "scripts" / f"{args.film}.md"
-    out.parent.mkdir(parents=True, exist_ok=True)
+    out = page(args.out, args.film)
     out.write_text("\n".join(doc), encoding="utf-8")
     shown = out.relative_to(ROOT) if out.is_relative_to(ROOT) else out
     print(f"{shown}: " + ", ".join(f"{k} {stamp(v)}" for k, v in lengths.items()) + f", film {stamp(total)}")

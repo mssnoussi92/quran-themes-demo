@@ -1252,3 +1252,313 @@ La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
 - **La grille de la semaine** de `calendar.md` nomme le dimanche du bonhomme (6 au 27 décembre) : elle disait encore « rien ».
 - Les shorts du matin (7 au 13 décembre) sont dans `calendar-matin.md`, que la page ne lit pas : leurs cartes y sont, sans
   ligne au calendrier de la page.
+
+## « تخيّل لو… » : une série de sketches et son film ; les règles d'écriture évoluent (2026-12-02)
+
+Le propriétaire : « une nouvelle idée de série thématique très bien animée qui peut être un très bon film sur YouTube »,
+puis trois vignettes de sketches égyptiens en bonshommes à grosse tête : « si possible utiliser ce style ». La session a
+d'abord dit ce que disent les mesures (les films 16:9 font 3 à 297 vues sur YouTube, les shorts thématiques 414 en
+médiane, 87 % des vues viennent du fil des Shorts ; dix shorts de bonshommes validés ne sont pas encore sortis), puis
+proposé trois idées. **Ses choix, par des questions à choix** : les trois (« تخيّل لو… » d'abord, les paraboles jouées,
+Yusuf en trois chemises) ; des visages très expressifs pour les anonymes seuls ; tout produire sans attendre les mesures
+(contre l'avis de la session). Pendant l'écriture, sa consigne : « les règles d'écriture ne doivent pas être figées, elles
+doivent être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries » : écrite dans `CLAUDE.md` et en
+tête du skill `write-hook` (les temps d'un short sont l'état validé d'un modèle, pas une loi ; les règles obligatoires, le
+« je valide le script » avant la voix et les mots refusés ne bougent pas ; chaque série écrit ce qu'elle change).
+
+Fait : la fiche des trois idées (`docs/themes.md`) ; « تخيّل لو… » écrit dans sa forme (le souhait en titre, un sketch
+dans une bulle d'imagination, le verset entier, deux phrases de sens) : `content/trial/takhayyal.yaml`, `tharwa`,
+`daawa`, `sarmad`, les quatre textes de voix (136 à 139, renumérotés 140 à 143 le 2026-12-03 : une autre session avait pris ces numéros), le story-board `docs/scripts/takhayyal.md` ; six versets et dix
+passages de tafsir au registre (proposés), les six coupes de récitation vérifiées ; `rules.py --draft` : 0 erreur.
+Estimations : 1:04, 1:09, 1:02, le film 5:20. **Envoyé à valider le 2026-12-02 ; aucune requête de voix.** Le hadith de
+Muslim sur le du'a de colère n'est pas cité : hadith-api le donne sans numéro, l'outil du registre ne sait pas l'inscrire.
+
+## « تخيّل لو… » : le script validé, la voix des trois shorts (2026-12-03)
+
+**Ses réponses, par des questions à choix** : pour le script, « إلهي… a changé et je valide le reste », lu comme
+« إلهي… » à changer et tout le reste validé (dit ainsi dans la conversation, sans objection) ; le héros : « هاني » ; le
+hadith de Muslim sur le du'a de colère : « sans le hadith ». Il n'a pas dit pourquoi « إلهي… » le gênait : trois
+remplacements proposés, **son choix : « يا رب… »**, la formule des deux gags d'avant, coupée de même (`daawa`, réplique
+`kid`). Le refus est noté dans `content/wording.yaml` (`ilahi`) et dans la table du skill `write-hook`, avec notre
+lecture donnée comme telle.
+
+Fait : `script_validated` inscrit dans `tharwa`, `daawa`, `sarmad` et `takhayyal` ; les textes de voix renumérotés 140 à
+143 (une autre session avait pris 136 à 139 sur sa branche le même matin) ; **quatre requêtes de voix demandées, trois
+faites** (run `voice-test` 47068644784 : `tharwa` 43,9 s, `daawa` 46,5 s, `sarmad` 41,5 s ; chaque phrase retrouvée par
+`align.py`, rien dit hors du texte, la voix s'arrête bien après la phrase qui amène le verset). La quatrième, les
+répliques propres au film, a été refusée (429 : dix requêtes par jour ; l'autre session en avait fait six à 00:06, heure
+du Pacifique). **Redemandée seule 25 minutes plus tard, elle est passée** (run 47072321144 : 76,0 s, chaque phrase
+retrouvée, rien dit hors du texte) : le compteur du palier gratuit n'est pas strict, comme le dit le skill
+`narration-takes`. Dix requêtes dans la journée, dont quatre ici. Reste : les images de style du nouveau bonhomme, à lui
+montrer avant d'animer.
+
+## « تخيّل لو… » : le film sait jouer un sketch, le premier short animé en brouillon (2026-12-03)
+
+Sans attendre les décors peints (deux runs `sets`, plus d'une heure sur le runner), le travail qui ne dépend pas de son
+choix :
+
+- **Le film** joue ce que les sketches demandent : un moment sans texte (`pause`) et les bruitages (`sfx`) d'un segment,
+  repris d'un short avec sa réplique (`tools/trial/film.py`, `Film.tsx`) ; un bruitage nouveau, `crack` (l'écran qui
+  casse), et un test qui refuse un son qu'aucun code ne fait ; `script.py` liste la pause d'un film. Le film se prépare en
+  brouillon (5:30) ; chaque réplique reprise nomme sa scène.
+- **Une ambiance du catalogue** sous chaque short (le vent dans un arbre, une rue, la campagne la nuit).
+- **Le style** : `video/src/trial/Takhayyal.tsx` (la tête ronde et ses treize visages, le corps, les titres jaunes et
+  rouges, les bulles, la bordure de nuages, les accessoires), la police Cairo Black (OFL) ; cinq images de style envoyées
+  sur fond uni. Les premières avaient « ؟ » au lieu du « ؟! » du story-board validé et la scène de la supplication sous le
+  titre du short 3 : corrigé (les premières images comme le story-board, le gag à part).
+- **Le short 1 animé en brouillon**, ses onze scènes calées sur les phrases de la voix (`sketch()`, `docs/model.md`) :
+  toute la narration en sous-titre, coupes franches, la bordure de nuages qui éclate au réveil, un voile sous le verset
+  seulement. Sur fonds unis en attendant son choix du rendu des décors (dessin animé ou peinture).
+
+Rien n'est validé par lui : le style, les décors et l'animation lui sont montrés ensemble.
+
+
+## « تخيّل لو… » : les shorts 2 et 3 animés, les décors peints dans deux rendus (2026-12-03)
+
+- **Les shorts 2 et 3 animés en brouillon** (`DAAWA`, `SARMAD` de `Takhayyal.tsx`) : la colère qui gonfle la tête, la
+  voiture qui prend feu au mot « فولّعت », le sol qui s'ouvre, l'image arrêtée en gris où seul l'enfant garde ses
+  couleurs (« استنى. »), le verset sur un voile, puis le câlin ; la nuit qui dure (le réveil endormi qu'il supplie, la
+  plante fanée, la fenêtre où le jour revient avec le sens du verset). Ce que le moule a gagné : `dreams`, `grey`, `veil`,
+  et `said` (une phrase comptée sur toutes les narrations d'une scène). Les gags et leurs bruits sont posés sur la phrase
+  de la voix (`at(n)`, `"phrase N"`), plus sur une seconde comptée avant la prise.
+- **Corrigé sur les planches** : le titre de la première image passait sous le badge de la série (descendu à 470) ; la
+  dernière réplique s'écrivait sur la tête ou la fenêtre (rien au-dessus de 780 dans cette scène) ; les mains du trou
+  cachées derrière la tête ; l'horloge derrière la tête ; la plante sous la bordure.
+- **Les trois premiers décors peints** (run 47069717621, deux rendus chacun : `cartoon`, `paint`) sous les images de
+  style. Vu là : chaque décor peint avait son lit, sa fenêtre et son réveil, et la scène dessine les siens : **en double**.
+  Les décors des scènes animées sont donc repeints sans eux (`room-morning`, `room-night`, `room-dawn`), avec les cinq qui
+  manquaient (`terrace`, `villa-door`, `salon-gold`, `meeting-room`, `living-night`) : run 47081251676, les deux rendus.
+  La rue peinte en `paint` a une voiture au fond malgré la consigne : à repeindre s'il choisit ce rendu.
+- **Brouillons de textes** : une accroche par short (`publish.hook`, non validée) et la description du film.
+
+Rien n'est validé par lui : le style du héros, le rendu des décors et l'animation lui sont montrés ensemble.
+
+
+## « تخيّل لو… » : le film prêt à jouer en 16:9 et en vertical, sur fonds unis (2026-12-03)
+
+- **Le film préparé avec sa voix** (5:08, quatre prises : les trois shorts et ses répliques propres) et regardé d'un
+  bout à l'autre sur des planches (une image toutes les 1,5 s en 16:9, toutes les 3 s en vertical).
+- **Le cadre 16:9** : la scène du short à 0,78 au milieu d'un décor large (à 0,83 les titres et les badges sortaient
+  en haut), la bordure de nuages plus fine, le sous-titre ancré en bas sur une ligne (`caption.flow`), le chapitre et
+  le nom de la page cernés ; le titre de la première image, trop haut, se pose à côté du héros (`wide`).
+- **Corrigé sur les planches** : aucun voile sous les versets du film (le voile est maintenant automatique sous tout
+  verset, `reciting`, dans les shorts aussi) ; un gag décalé d'une phrase quand le film dit sa propre réplique avant
+  celle du short (`reused`) ; l'histoire suivante visible 0,35 s avant sa phrase (coupe nette) ; **la scène du jour
+  sans fin, propre au film, n'était pas dessinée** (40 s sur la première image du short) : `noon` (le soleil qui ne
+  bouge pas, l'horloge qui tourne, les piles de travail, l'oreiller sur la tête).
+- **La référence du tafsir sous une réplique de sens** s'écrit maintenant dans ce film (`refs`). **Constaté** : les
+  films d'avant ne l'écrivent pas (seuls leurs shorts) ; laissés tels quels, à lui dire.
+- **Limite dite franchement** : ce 16:9 est la scène du short au milieu d'un décor large (le héros fait environ 44 %
+  de la hauteur). Des scènes recomposées pour le 16:9, le héros plus grand, feraient un meilleur film YouTube, pour
+  environ une journée de travail : sa décision, sur images.
+- Le film vertical (Facebook) joue les mêmes scènes dans le cadre du short ; son chapitre et le nom de la page cernés.
+
+Rien n'est validé par lui. Les décors peints sans meubles (run 47081251676) attendent derrière le décor large d'essai
+(run 47069735693).
+
+
+## « تخيّل لو… » : la caméra du film, et ce qu'ont appris les premiers décors peints (2026-12-03)
+
+- **La limite dite au-dessus est levée** (sans le lui demander : dans le sens de son choix d'avant, « dessins refaits
+  en 16:9 » ; à lui montrer sur images) : chaque scène du film a son plan (`cam: [z, x, y]`, `toward` pour passer d'un
+  plan à un autre sur un mot), et ce que le short pose au-dessus de la tête (étiquette, bulle, fenêtre, horloge) se
+  pose à côté du héros dans le film (`film` de `draw`, `Tag wide`, `InFilm`). Le héros fait 60 à 65 % de la hauteur au
+  lieu de 44 %. Le short et le film vertical sont inchangés (revus sur planches).
+- **Ce que la première passe a raté**, vu sur les planches : titres, bulles et cheveux coupés par la bordure de nuages
+  (comptée 40 px, elle en couvre 70 : la règle est y − 490/z) ; « تالت يوم » coupé en haut ; la dernière réplique du
+  film écrite sur la fenêtre de `rise` (fenêtre poussée à droite, plan gardé large) ; la bulle « مش جاي! » sur la tête.
+  La règle pour cadrer est dans `docs/model.md`.
+- **Le film vertical** : le chapitre et le nom de la page, en or pâle, se perdaient sur les décors clairs ; blancs
+  cernés, comme dans les shorts.
+- **Les seize premiers décors peints** (run 47081251676, huit décors en deux rendus) : douze bons, quatre à refaire.
+  « moonlight » a peint une fenêtre et une lampe allumée dans la chambre de nuit, aux murs clairs ; « rainy » de la
+  pluie dans la chambre ; « framed pictures » deux portraits de personnes ; un salon doré est venu avec des lettres.
+  Consignes refaites (`content/sets/takhayyal.yaml` : la nuit dite sombre sans nommer de lumière, un cadre dit ce
+  qu'il montre, des lettres → une autre graine) et relancées (run 47111746958), avec **les neuf décors larges du
+  film** (`content/sets/takhayyal-wide.yaml`, run 47111773385 : les meubles aux bords, le milieu nu).
+- **Les deux rendus comparés sous de vraies scènes** (cinq scènes des shorts, A dessin animé, B peint) et envoyés.
+  Avis de la session : A, le rendu de ses vignettes de référence, un seul monde à l'encre avec le héros ; B cache
+  mieux le flou d'un plan serré et c'est celui qu'il a choisi pour « بس ربنا قال ». Son choix, sur images.
+
+- **Couvertures et vignette redessinées** (vues en les rendant : l'ancien gabarit, un titre fin sur un voile sombre,
+  n'avait rien du style demandé, et la vignette à trois panneaux était illisible à 170 px) : la couverture d'un short
+  est sa première image, avec le titre que la scène dessine (`titled`) ; deux vignettes dessinées pour le film
+  (`takhayyal-rich`, `takhayyal-three`), l'accroche dans les lettres des sketches (`face: sketch` d'une option). Les
+  mots proposés (« 3 أمنيات · تخيّل لو · اتحققت كلها؟! ») et le dessin sont à choisir par lui.
+- **Ni jumeaux TikTok** : `platforms: [facebook, instagram, youtube]` (la Page a quitté TikTok le 2026-11-29) ; le film
+  vertical d'un film sans TikTok se rend seul (`videos.py`, `only: tall`).
+
+Rien n'est validé par lui : le style du héros, le rendu des décors, la vignette et les vidéos attendent sa parole.
+
+## « تخيّل لو… » : des bruitages enregistrés (earshot), une seule chambre sous trois lumières (2026-12-03)
+
+Le propriétaire indique un dépôt : « https://github.com/Leonxlnx/earshot I think this one can be helpful and u can
+continue ».
+
+- **Ce que c'est** : des effets sonores pour un agent qui n'entend pas (MIT, v1.0.0, commit `7a7f7c5`) : 922 sons
+  rendus par du code, dont 309 appris d'enregistrements du domaine public (rien n'est livré en audio), et deux modèles
+  d'écoute ouverts (CLAP, AST) qui disent ce qu'un fichier donne à entendre. Sans clé, sur un processeur, gratuit.
+  Lu avant d'être lancé (réseau : le téléchargement des modèles et une critique par Gemini, en option) ; installé à
+  part, hors du dépôt.
+- **Avis de la session** : utile là où les sketches étaient faibles. Leurs sons étaient du bruit filtré (`whoosh`,
+  `buzz`, `impact`…), deux à quatre par short, et rien dans la première demi-seconde. Un sketch vit de bruitages
+  justes sur des actions visibles.
+- **Fait** : une banque de 21 sons enregistrés (`content/sfx/`, `tools/trial/foley.py`, `docs/model.md`), posés sur
+  les scènes des trois shorts (le film les reprend) : `tharwa` 9, `daawa` 10, `sarmad` 7. Chaque short s'ouvre sur un
+  son (le téléphone qui vibre, le tonnerre, le réveil), 0,45 s avant le premier mot. Jamais sous un verset : les
+  outils s'arrêtent, vérifié en préparant les trois shorts et le film.
+- **Ce que l'écoute a refusé** : sept sons choisis à l'aveugle (un tissu entendu comme des pièces, un soupir comme une
+  explosion, un bâillement, une chute, une porte, un ballon, un tic d'horloge seul) : remplacés ou abandonnés.
+  « un réveil qui sonne » donnait un marimba : la sonnerie est une recette écrite dans la banque (un timbre de vélo
+  frappé 25 fois par seconde), le seul son qui a une hauteur, parce que c'est un réveil (`rings`).
+- **Ce qui n'est pas pris** : la critique par Gemini (sa clé, son quota, un son envoyé dehors), le serveur MCP, tout
+  son musical (refusé par `foley.py`), et earshot dans le rendu : les 21 fichiers sont commités avec leur origine.
+- **Les limites** : les modèles disent si un son est bien la chose nommée, pas s'il est bon ni drôle (son auteur le
+  dit) ; les niveaux sont réglés par la mesure ; les sons humains refaits (le sursaut, le ronflement, la foule) sont
+  ceux qu'il faut écouter d'abord. **Son oreille décide, sur les vidéos** : garder, en retirer, ou revenir aux sons
+  d'avant (les sons faits sont toujours là, les autres séries ne changent pas).
+- **Un nom pris** : le premier `coins` enregistré portait le nom d'un son fait, que `sfx.py` joue d'abord : il
+  n'aurait jamais été entendu. Renommé `coin-rain` ; `tests/test_foley.py` refuse la collision.
+- **Des fichiers que git ignorait** : `*.wav` est ignoré dans ce dépôt ; la banque est partie avec sa liste et son
+  verrou, sans un son, et le workflow `film` s'est arrêté sur « no sound » (run 47123421217). `content/sfx/*.wav` est
+  gardé (`.gitignore`), et un test refuse un fichier de la banque que git ignore ou ne tient pas.
+- **Un bruitage couvre-t-il un mot ?** Essayé dans la session, sans outil au dépôt : chaque réplique sous laquelle un
+  son joue, transcrite par Whisper seule puis avec ses bruitages (17 répliques). Les mêmes mots dans les deux cas ;
+  quatre écarts d'orthographe sur des mots que Whisper écrit déjà mal sans bruitage (« يزعّق », « رمى »). Ce n'est pas
+  une écoute : un indice qu'aucun mot n'est couvert, rien de plus.
+- **Une fausse alerte, corrigée** : en additionnant les pistes d'un short (voix, ambiance, effets), deux moments de
+  `tharwa` passaient la pleine échelle (+1,0 dB). La session a écrit un garde-fou dans `sfx.py`, puis mesuré la
+  vidéo rendue : -2,0 dBFS. Le rendu joue les pistes mono 3 dB plus bas en stéréo ; rien ne saturait. Garde-fou
+  retiré (un commit et son retour), run de trop annulé ; ce qui reste : la mesure se fait sur la vidéo (`docs/model.md`).
+- **Une seule chambre** : les quatre décors repeints (run 47111746958) passent les règles (ni fenêtre, ni lampe, ni
+  personne, ni lettre, une nuit sombre), mais la chambre de nuit et celle du matin gris sont venues avec d'autres
+  meubles que celle du matin : la chambre du héros changeait d'une scène à l'autre. La nuit et le matin gris sont
+  désormais **la peinture du matin, étalonnée** (`grade` d'un décor, `tools/trial/sets.py --grade`, `docs/model.md`),
+  dans les deux rendus ; les décors larges du film feront de même.
+- **Une chambre nue** : vue sous les scènes, l'armoire de la chambre peinte est là où chaque scène dessine sa fenêtre
+  (une fenêtre devant une armoire). Une scène apporte tous ses meubles : la chambre est redemandée nue, en deux
+  prises (run 47123426344, annulé, puis 47128306443) ; d'ici là les shorts jouent sur la chambre à l'armoire.
+
+**Ses quatre réponses, le même jour**, les trois shorts rendus et envoyés (run 47124524713 ; images de comparaison des
+deux rendus et des deux vignettes), par questions à choix :
+
+- le son : « Keep them as placed » : les bruitages enregistrés restent tels que posés ;
+- les décors : « A · cartoon » : le rendu B (peint) sort des fichiers de peinture et du dépôt, les prochains décors
+  se peignent en un seul rendu (deux fois moins de temps) ;
+- le héros : « I validate هاني as drawn » ;
+- la vignette du film : « 1 · the rich man, these words » : `thumbnail.use: rich`, « 3 أمنيات · تخيّل لو · اتحققت كلها؟! ».
+
+Les vidéos elles-mêmes ne sont pas validées : la chambre nue et le film sur ses décors larges restent à rendre.
+
+## « تخيّل لو… » : les décors larges sous le film, sa fin dans la rue (2026-12-03)
+
+Après ses quatre réponses, ce qui restait avant de rendre le film : ses décors en 16:9 (run 47111773385, neuf décors,
+lancé avant son choix du rendu A : seules les images `cartoon` servent).
+
+- **Six décors larges posés** (`video/public/takhayyal/<id>-wide-cartoon.jpg`, `PAINTED`) : la villa, la terrasse, le
+  salon doré, le bureau, le salon du soir, la rue. Chacun regardé seul (ni personne, ni lettre), puis sous les plans du
+  film sur des images tirées du film préparé (17 puis 11 puis 8 images) : rien de dessiné ne tombe sur un meuble peint.
+- **La chambre large, elle, est refusée** : « at the far right » n'a pas tenu l'armoire hors des plans (une caméra de
+  1,3 montre les trois quarts du décor), et quatre scènes dessinaient leur fenêtre dessus, comme dans les shorts. Elle
+  est redemandée nue, en deux prises (run 47132886607, après celui de la chambre des shorts) ; les chambres de nuit et
+  du matin gris en seront étalonnées.
+- **La fin du film** : sa dernière réplique, écrite en grand, tombait sur la fenêtre de la chambre, et le nom de la
+  page sur les cheveux du héros (film vertical). Ses deux dernières répliques se jouent désormais dans la rue du matin,
+  comme la fin de chaque short (`film-send`, scène `walk`) : mêmes mots, même prise, seule l'image change. Et le héros
+  **entre et s'arrête** au lieu de marcher sur place : tenue quinze secondes sous l'appel puis sous l'écran de fin,
+  une marche sur place est un tapis roulant. Les trois shorts finissent de même. En 16:9 ce plan est plus large que
+  les autres, pour que la réplique écrite en grand reste au-dessus de ses cheveux.
+- **Une page écrasée, rendue** : `tools/trial/script.py --film takhayyal`, relancé pour voir les durées, a remplacé la
+  page du script qu'il a validée, écrite à la main (`docs/scripts/takhayyal.md` ; restaurée de git, rien n'est parti
+  au dépôt). L'outil refuse désormais d'écrire sur une page qui ne le nomme pas (douze pages à la main sur
+  vingt-sept) : `--out <autre fichier>` pour lire la sienne (`tests/test_script_page.py`).
+
+À faire : choisir la chambre nue des shorts et celle du film quand elles sont peintes, rendre les trois shorts, le
+film en 16:9 et en vertical, les lui envoyer avec les textes à valider et la question du calendrier.
+
+## « تخيّل لو… » : la chambre dessinée, plus peinte (2026-12-03)
+
+La chambre nue des shorts est revenue en deux prises (run 47128306443), **refusées toutes les deux** : la première un
+coin de pièce, la plinthe en biais, le sol entre 75 et 83 % de la hauteur selon le côté ; la seconde de face, mais le
+sol à 85 % de la hauteur (les pieds des personnages sont à 72 %), une porte à gauche et un tableau au milieu, sous la
+fenêtre des scènes et sous le titre de la première image. Sur l'une comme sur l'autre, le lit dessiné à plat tenait
+sur le mur. Recadrer, étirer ou redresser l'image : écartés (un décor de 576 px de large ne supporte ni l'un ni l'autre).
+
+- **Décision de la session** (ce qui ne touche pas un choix de lui : il a choisi le rendu « A · cartoon », et la
+  chambre dessinée est dans ce rendu, à plat et cernée) : **la chambre est dessinée** (`ROOMS`, `Room` de
+  `video/src/trial/Takhayyal.tsx`) : un mur, une plinthe, un plancher, le bord du plafond, aux couleurs du matin, de la
+  nuit et du matin gris ; la jonction du mur et du sol juste au-dessus des pieds, la même dans le short et dans le
+  film. Aucun tableau au mur : chaque place tombait sous une fenêtre, une horloge ou le titre d'une scène.
+- **Regardée sous ses scènes** : seize images des shorts `tharwa` et `sarmad`, douze du film en 16:9, six du film
+  vertical : le lit, la table de nuit, le tapis et les piles tiennent sur le sol dans les trois lumières. Ce qu'on y
+  perd, dit franchement : la chambre est plus simple que les décors peints (la villa, le salon) ; c'est aussi ce que
+  montrent les miniatures qu'il a envoyées, un fond uni derrière le personnage.
+- **Ce qui part** : les trois images peintes de la chambre (`room-*-cartoon.jpg`), ses lignes dans les deux fichiers de
+  décors, `grades`. L'étalonnage d'un décor d'après un autre reste dans l'outil pour un autre lieu ; son test a son
+  propre fichier (`tools/trial/sets.py` lit aussi un fichier par son chemin). Le run 47132886607 (la chambre large
+  nue) ne sert plus : ses images restent des candidates dans la pré-release, aucune n'entre au dépôt.
+- **Un plan du film corrigé au passage** : après le verset de « le jour sans fin » (`noon`), la caméra montait
+  l'horloge du mur sous le nom du chapitre ; plan `[1.4, 520, 992]` au lieu de `[1.5, 520, 1020]`.
+
+- **Rendus** (workflow `film`, runs 47140327439 et 47140333927, neuf minutes chacun) : les trois shorts (1:03, 1:07,
+  1:04), le film en 16:9 (5:08) et en vertical, les couvertures, la vignette `rich` ; chaque vidéo regardée sur ses
+  planches (format, durée, −16,1 LUFS).
+- **Un défaut vu sur la planche du film vertical, corrigé** : sa deuxième réplique (« فلوس من غير حساب… », 62 lettres)
+  prenait trois rangées, l'anglais écrit sur la troisième. La règle de taille comptait la surface (1,85 rangée : deux
+  rangées), pas les mots : aucune coupe entre deux mots ne donnait deux rangées qui tiennent. `captionSize` pose
+  désormais les mots rangée après rangée pour le sous-titre des sketches (0,54 em par lettre). **Mesuré, pas estimé** :
+  les 82 répliques des trois shorts et du film posées dans Chromium avec Cairo Black et Amiri (une lettre fait de 0,44 à
+  0,57 em selon la réplique) ; l'ancienne règle en laissait deux sur trois rangées, toutes deux dans le film vertical
+  (l'ouverture, et « يعني الإنسان ساعات بيدعي بالشر… ») ; la nouvelle aucune, pour 2 à 4 px de moins sur une douzaine de
+  répliques. Les trois shorts tenaient déjà ; ils sont rendus de nouveau pour que chaque fichier soit celui du code.
+  Le film en 16:9 n'emploie pas cette règle (`caption.flow`).
+
+À faire : les lui envoyer avec les textes à valider et la question du calendrier.
+
+## « تخيّل لو… » : validée par le propriétaire (2026-12-03)
+
+Envoyés : les trois shorts (1:03, 1:07, 1:04), le film en 16:9 et le film vertical (5:08), rendus depuis `670f6fd`
+(runs 47145567963 et 47145573350), la vignette `rich`, les trois couvertures, `publication-takhayyal.md` et son
+`-9x16.md`. Quatre questions à choix ; ses réponses :
+
+- **« I validate the 5 videos »** : les trois shorts, le film en 16:9 et le film vertical tels qu'envoyés (voix, dessins,
+  la chambre dessinée, bruitages, ambiance, les trois couvertures) : `validated` de `tharwa`, `daawa`, `sarmad` et
+  `takhayyal`, `tall.validated` (`montage`).
+- **« I validate all the texts »** : titres, accroches des shorts, descriptions YouTube : `publish` dans `validated`,
+  `hook.validated` des trois shorts, `publish.film_validated`.
+- **« I validate the 15 sources »** : 42:27, 10:11, 28:71, 28:72, 28:73, 17:11 et les neuf passages d'Ibn Kathir et
+  d'al-Muyassar que les répliques de sens nomment : `status: validated`. `tafsir.saadi.42.27` (la scène du tapis ;
+  aucune réplique ne le nomme) n'était pas dans la question : il reste `proposed`.
+- Le calendrier : **« Let's avance this in the schedule after the مخير او مسير »**, sa réponse à lui, aucune des options
+  (la session recommandait le lundi 4 janvier, premier lundi sans film). Lu ainsi : le film le lundi 14 décembre, ses
+  shorts du 15 au 17. Ce que cela déplace n'est pas dit : la grille exacte lui est demandée avant tout changement de
+  `docs/retention/calendar.md`.
+
+**Une erreur de la session, trouvée en inscrivant.** Le texte Facebook du film vertical, tel qu'envoyé, était la forme
+longue (titre, description entière, crédits : environ 1 700 caractères) : le fichier du film n'avait pas d'accroche
+(`publish.hook`), et `publish.py --tall` retombe alors sur la légende du premier film. Sa règle du 2026-11-22 est
+400 caractères au plus ; `tests/test_facebook_length.py` ne mesure pas une légende à crédits, il n'a rien vu. Son « all
+the texts » ne vaut donc pas pour ce texte-là : une légende courte est proposée (`publish.hook` du film, reprise de la
+description, 313 caractères avec le titre et les hashtags), `tall.validated` ne porte que `montage` jusqu'à sa parole,
+et le texte dit « pas encore validé » (quran-reels n'en publie rien). Un test de plus : seule la première histoire
+(publiée avant la règle) garde une légende Facebook à crédits.
+
+## « تخيّل لو… » : au calendrier le 14 décembre, sa légende Facebook, vers `main` (2026-12-03)
+
+Trois questions à choix, après l'entrée précédente ; ses réponses :
+
+- **« 14 Dec, the rest +1 week »** : le film le lundi 14 décembre, ses shorts du 15 au 17 (Facebook, Instagram, YouTube).
+  Les trois films d'après gardent leur ordre, une semaine plus tard chacun : « وتحسبونه هيّنًا » du 21 au 24 décembre,
+  « سؤال صعب » du 28 au 31, « إزاي أعملها؟ » du 4 au 8 janvier. « لاحظت الفرق؟ » 3 retrouve le vendredi 1er janvier ;
+  les huit shorts de janvier suivent dans le même ordre, le stock finit le samedi 16 janvier (le mardi 12 avant).
+  L'autre grille proposée (seul « وتحسبونه هيّنًا » reculait, au 4 janvier) et le maintien du 4 janvier : non retenus.
+  La session a dit le prix (trois films finis attendent une semaine de plus) et n'avait pas d'objection.
+- **« A · the three wishes »** : la légende courte du film vertical, « فلوس من غير حساب، دعوة الغضب، وليل ما بيخلصش… هاني
+  جرّب التلاتة. » / « Money without count, an angry prayer, a night that never ends… Hany tried all three. » (313
+  caractères avec le titre, la ligne de la voix IA et les hashtags) : `publish.hook.validated`, `tall.validated` avec
+  `publish`.
+- **« Open and merge the PR »** : `main` fusionné dans la branche (30 commits, dont « فاهمينها غلط » : les deux séries
+  gardées dans `Trial.tsx` et dans la table des bruitages, `rewind` et `clock` ajoutés à `SOUNDS` ; les sources et cette
+  histoire, ajoutées des deux côtés, mises bout à bout), puis la PR, ses checks, la fusion, `page-files` pour
+  `takhayyal` et `takhayyal-9x16`, sa page.
+

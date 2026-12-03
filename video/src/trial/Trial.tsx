@@ -35,6 +35,7 @@ import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
 import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
+import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
 
 loadFonts();
 
@@ -165,6 +166,15 @@ export const Clip: React.FC<{ src: string; clipSeconds: number; picture: Picture
   );
 };
 
+/** How much a verse is being recited at time t, 0 to 1: a sketch darkens under its text (its sets are bright, nothing
+ * veils them otherwise), from the cut that brings the verse's scene until the voice comes back. */
+export const reciting = (segments: { kind: string; start: number; seconds: number }[], t: number) => {
+  const verse = segments.find((s) => s.kind === "verse" && t >= s.start - 0.45 && t < s.start + s.seconds + 0.6);
+  if (!verse) return 0;
+  const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+  return Math.min(interpolate(t, [verse.start - 0.45, verse.start - 0.2], [0, 1], clamp), interpolate(t, [verse.start + verse.seconds, verse.start + verse.seconds + 0.6], [1, 0], clamp));
+};
+
 /** How much of a scene shows at time t: scenes follow one another with a cross-fade. */
 export const sceneOpacity = (segments: { scene: string; start: number }[], id: string, t: number) => {
   let shown = 0;
@@ -184,7 +194,14 @@ export const sceneOpacity = (segments: { scene: string; start: number }[], id: s
  * seconds; a drawing that does not get it (a cover, the film) falls back on its own times. */
 /** `lang`: the language of the short (`ar`; `en`, an English version of the TikTok channel): a drawing that writes words
  * of its own (the badge of a series, the labels of a timeline) leaves them out of a version in another language. */
-export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string; lang?: string }>;
+export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string; lang?: string;
+  /** When the voice begins the n-th phrase said on a scene, over every narration of that scene (`phrase` knows the first
+   * narration only): the sketches time a gag on it. */
+  said?: (id: string, n: number) => number;
+  /** `reciting` now: a verse is being recited (a sketch veils itself under it). */
+  recited?: number;
+  /** A cover that keeps what the scene writes itself (a sketch's drawn title): the cover of its short, not a panel. */
+  titled?: boolean }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -500,7 +517,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -576,7 +593,7 @@ export const OVERLAYS: Record<string, Drawn> = { ...SIGNS_OVERLAYS, ...KALIMA_OV
  * every series drawn with its own badge (« سؤال صعب », « كلمة من القرآن »…). The owner, 2026-11-21: « il manque parfois le nom
  * de la série, même sur certaines vidéos que j'ai validées », then « partout où il manque » (question à choix): the shorts
  * that had none. */
-const NAMED: Record<string, [string, string]> = {
+export const NAMED: Record<string, [string, string]> = {
   caravan: ["آية وحكايتها", "1"], duha: ["آية وحكايتها", "2"], hope: ["آية وحكايتها", "3"], forgive: ["آية وحكايتها", "4"],
   blackout: ["بص تاني", "1"], drought: ["بص تاني", "2"], scroll: ["بص تاني", "3"],
   sahun: ["إزاي أعملها؟", "1"], khams: ["إزاي أعملها؟", "2"], nasit: ["إزاي أعملها؟", "3"], shakk: ["إزاي أعملها؟", "4"],
@@ -589,13 +606,22 @@ const NAMED: Record<string, [string, string]> = {
   // numbered in the order they go out (the owner, 2026-12-02): the hook pilot's four come out 8-12 December, between
   // the first (6 December) and the others (13, 20, 27 December)
   fursa: ["بس ربنا قال", "1"], daqat: ["بس ربنا قال", "6"], qalaq: ["بس ربنا قال", "7"], saay: ["بس ربنا قال", "8"],
+  // « تخيّل لو… », the sketches (2026-12-03)
+  tharwa: ["تخيّل لو…", "1"], daawa: ["تخيّل لو…", "2"], sarmad: ["تخيّل لو…", "3"],
   // the hook pilot (docs/scripts/accroches.md, 2026-12-02): two names, the owner's choice of the same day: the four with a
   // verse go on « بس ربنا قال » (2 to 5), the two with a hadith alone get their own (« mais Allah a dit » would not be true there)
   ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
 };
 
-const SeriesBadge: React.FC<{ name: string; n: string }> = ({ name, n }) => (
+export const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
+  // over a bright sketch: white heavy letters with a dark outline, the number in a yellow disc
+  <g fontFamily={`${FONT.sketch}, ${FONT.arabic}`} fontWeight={900}>
+    <circle cx={116} cy={268} r={26} fill="#ffd81f" stroke="#15161c" strokeWidth={6} />
+    <text x={116} y={280} textAnchor="middle" fontSize={32} fill="#15161c">{n}</text>
+    <text x={158} y={281} textAnchor="end" fontSize={36} fill="#fff" stroke="#15161c" strokeWidth={9} strokeLinejoin="round" paintOrder="stroke" style={{ direction: "rtl" }}>{name}</text>
+  </g>
+) : (
   <g>
     <circle cx={114} cy={268} r={24} fill="none" stroke={GOLD} strokeWidth={2.5} />
     <text x={114} y={281} textAnchor="middle" fontFamily={FONT.arabic} fontWeight={700} fontSize={30} fill={GOLD}>{n}</text>
@@ -629,7 +655,15 @@ export type Layout = {
    * keeps the middle of the frame (the owner, 2026-11-20, on « آية وحكايتها »: « on écrit ce que le narrateur dit »).
    * `top`: the top of the Arabic; `size`: its largest size (smaller to stay on two rows); `sub`: the top of the English.
    * The call to follow, the last line of the short, keeps its large place: it is a card, not a subtitle. */
-  caption?: { top: number; size: number; sub: number; credit?: number };
+  caption?: { top: number; size: number; sub: number; credit?: number;
+    /** « تخيّل لو… » (2026-12-03): every narration is a subtitle, from the first line (the picture is a sketch, its first
+     * frame carries its own title); `face: "sketch"`: the heavy face of the sketch titles, white with a dark outline, over
+     * a bright set with no veil; the page's name and the series' name are outlined the same way. */
+    always?: boolean; face?: "sketch";
+    /** The film of the sketches (16:9): the subtitle, its English and its reference are one block that sits this far
+     * from the bottom of the frame and grows upward (one row when the line fits, two for the few long ones), so that a
+     * short line does not leave an empty row over its English; `top` and `sub` are not read then. */
+    flow?: number };
   /** The narration in a speech bubble (« بس ربنا قال », 2026-11-30, the owner's reference: a stickman reel): `fill` the
    * bubble, `ink` its text, `point` the colour of a line's last phrase; the English is inside, under the Arabic. */
   bubble?: { fill: string; ink: string; point: string };
@@ -653,7 +687,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -690,10 +724,25 @@ const subSize = (text: string, layout: Layout) => {
 const FORMULAS = ["صلى الله عليه وسلم", "عليه السلام", "عليهم السلام", "رضي الله عنه", "رضي الله عنها", "رضي الله عنهم"];
 const whole = (text: string) => FORMULAS.reduce((out, formula) => out.split(formula).join(formula.replace(/ /g, " ")), text);
 
+/** The sketch face of a subtitle (« تخيّل لو… »): the heavy letters of the sketch titles, and a dark outline made of
+ * shadows all around (a text stroke would eat the letters). */
+export const SKETCH_FACE = `${FONT.sketch}, ${FONT.arabic}`;
+export const ring = (w: number, colour = "#15161c") =>
+  Array.from({ length: 16 }, (_, i) => `${(Math.cos((i * Math.PI) / 8) * w).toFixed(1)}px ${(Math.sin((i * Math.PI) / 8) * w).toFixed(1)}px 0 ${colour}`).join(", ") + `, 0 ${w + 3}px 0 ${colour}`;
+
 /** The size of a subtitle: its largest, or smaller so that the line stays on two rows. */
-const captionSize = (text: string, layout: Layout, largest: number) => {
-  const width = layout.width - layout.left - layout.right;
-  for (let size = largest; size > 40; size -= 2) if (Math.ceil((text.length * 0.41 * size) / (width * 0.94)) <= 2) return size;
+const captionSize = (text: string, layout: Layout, largest: number, em = 0.41, words?: number) => {
+  const width = (layout.width - layout.left - layout.right) * 0.94;
+  // `words` (the sketches, 2026-12-03): two rows by the area are not two rows by the words. A line of 62 letters held
+  // in 1.85 row, and no cut between two of its words gave two rows that fit: it took three, the English written over
+  // the third (the film in 9:16, its opening). So the words are laid row after row, as the browser does, each letter
+  // `words` em wide: 0.54 for Cairo Black, whose lines measure 0.44 to 0.57 em a letter (82 lines measured in Chromium:
+  // none takes three rows at the size this gives, 0.50 left one).
+  const rows = (size: number) => text.split(" ").reduce(([r, x], w) => {
+    const [word, gap] = [w.length * (words ?? em) * size, (words ?? em) * size];
+    return x === 0 ? [r, word] : x + gap + word <= width ? [r, x + gap + word] : [r + 1, word];
+  }, [1, 0])[0];
+  for (let size = largest; size > 40; size -= 2) if (Math.ceil((text.length * em * size) / width) <= 2 && (words === undefined || rows(size) <= 2)) return size;
   return 40;
 };
 
@@ -715,23 +764,52 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
   const show = interpolate(local, [opening ? -10 : lineStart - 0.25, opening ? -9 : lineStart - 0.05, lineEnd - 0.2, lineEnd], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const size = Math.round(narrationSize(line.phrases.map((p) => p.text), layout, said.em) * said.scale);
   const caption = low && layout.caption && !(last && index === seg.lines.length - 1) ? layout.caption : null;
-  if (caption) {
-    // A subtitle: the phrases on one row after the other, each as the voice reaches it, the last one in gold.
-    const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size) * said.scale);
+  if (caption && caption.flow !== undefined) {
+    const sketch = caption.face === "sketch";
+    const width = layout.width - layout.left - layout.right;
+    const text = line.phrases.map((p) => p.text).join(" ");
+    // a letter of the heavy face with its spaces is about 0.56 em wide: one row if a slightly smaller size holds it
+    const small = [0, 2, 4, 6, 8].map((d) => caption.size - d).find((s) => text.length * 0.56 * s <= width * 0.96) ?? caption.size - 4;
+    const english = Math.max(28, Math.min(layout.sub.size, Math.floor((width * 0.96) / (0.47 * Math.max(1, line.en.length)))));
     return (
-      <>
-        <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: small, lineHeight: 1.45, color: "#fff", textShadow: SHADOW, textWrap: "balance" }}>
+      <div style={{ position: "absolute", left: layout.left, right: layout.right, bottom: caption.flow, display: "flex", flexDirection: "column", alignItems: "center" }}>
+        <div dir={said.dir} lang={said.lang} style={{ textAlign: "center", opacity: show, fontFamily: sketch && !latin ? SKETCH_FACE : said.fontFamily, fontWeight: sketch ? 900 : said.fontWeight, fontSize: small, lineHeight: 1.4, color: "#fff", textShadow: sketch ? ring(6) : SHADOW, textWrap: "balance" }}>
           {line.phrases.map((phrase, i) => {
             const k = spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
             const point = line.phrases.length > 1 && i === line.phrases.length - 1;
-            return <span key={i} style={{ opacity: k, color: point ? GOLD : "#fff" }}>{whole(phrase.text)}{i < line.phrases.length - 1 ? " " : ""}</span>;
+            return <span key={i} style={{ opacity: k, color: point ? (sketch ? "#ffd81f" : GOLD) : "#fff" }}>{whole(phrase.text)}{i < line.phrases.length - 1 ? " " : ""}</span>;
           })}
         </div>
-        <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: caption.sub, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: Math.min(38, layout.sub.size, Math.floor((2 * (layout.width - layout.sub.left - layout.sub.right) * 0.9) / (0.49 * Math.max(1, line.en.length)))), lineHeight: 1.35, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
+        <div lang={latin ? "fr" : "en"} style={{ textAlign: "center", marginTop: 6, opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: english, lineHeight: 1.35, color: sketch ? "#fff" : "rgba(255,255,255,.92)", textShadow: sketch ? ring(4) : SHADOW, textWrap: "balance" }}>
           <English text={line.en} />
         </div>
         {seg.refs ? (
-          <div style={{ position: "absolute", top: caption.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+          <div style={{ textAlign: "center", fontSize: layout.credit.size, lineHeight: 1.3, color: sketch ? "#fff" : "rgba(255,255,255,.62)", textShadow: sketch ? ring(3) : SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
+            {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
+            <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
+          </div>
+        ) : null}
+      </div>
+    );
+  }
+  if (caption) {
+    // A subtitle: the phrases on one row after the other, each as the voice reaches it, the last one in gold.
+    const sketch = caption.face === "sketch";
+    const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size, sketch && !latin ? 0.5 : 0.41, sketch && !latin ? 0.54 : undefined) * said.scale);
+    return (
+      <>
+        <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: sketch && !latin ? SKETCH_FACE : said.fontFamily, fontWeight: sketch ? 900 : said.fontWeight, fontSize: small, lineHeight: 1.45, color: "#fff", textShadow: sketch ? ring(7) : SHADOW, textWrap: "balance" }}>
+          {line.phrases.map((phrase, i) => {
+            const k = spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
+            const point = line.phrases.length > 1 && i === line.phrases.length - 1;
+            return <span key={i} style={{ opacity: k, color: point ? (sketch ? "#ffd81f" : GOLD) : "#fff" }}>{whole(phrase.text)}{i < line.phrases.length - 1 ? " " : ""}</span>;
+          })}
+        </div>
+        <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: caption.sub, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: Math.min(38, layout.sub.size, Math.floor((2 * (layout.width - layout.sub.left - layout.sub.right) * 0.9) / (0.49 * Math.max(1, line.en.length)))), lineHeight: 1.35, color: sketch ? "#fff" : "rgba(255,255,255,.92)", textShadow: sketch ? ring(4) : SHADOW, textWrap: "balance" }}>
+          <English text={line.en} />
+        </div>
+        {seg.refs ? (
+          <div style={{ position: "absolute", top: caption.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: sketch ? "#fff" : "rgba(255,255,255,.62)", textShadow: sketch ? ring(3) : SHADOW, opacity: interpolate(local, [0, 0.4, seg.seconds - 0.1, seg.seconds + 0.25], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) }}>
             {latin ? null : <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>}
             <span style={{ fontFamily: FONT.latin }}>{latin ? seg.refs.en : `  ·  ${seg.refs.en}`}</span>
           </div>
@@ -778,16 +856,18 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
       </>
     );
   }
+  // The sketches: their only large line is the call to follow, in the heavy outlined face of their titles.
+  const heavy = layout.caption?.face === "sketch";
   return (
     <>
-      <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: layout.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: said.fontFamily, fontWeight: said.fontWeight, fontSize: size, lineHeight: 1.5, color: "#fff", textShadow: SHADOW }}>
+      <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: layout.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: heavy && !latin ? SKETCH_FACE : said.fontFamily, fontWeight: heavy ? 900 : said.fontWeight, fontSize: heavy ? Math.round(size * 0.86) : size, lineHeight: 1.5, color: "#fff", textShadow: heavy ? ring(9) : SHADOW }}>
         {line.phrases.map((phrase, i) => {
           // The very first phrase of the video is on its first frame; the others come as the voice reaches them.
           const first = opening && i === 0;
           const k = first ? 1 : spring({ frame: Math.round((local - phrase.start + 0.1) * fps), fps, config: { damping: 200 }, durationInFrames: 8 });
           const point = line.phrases.length > 1 && i === line.phrases.length - 1;
           return (
-            <div key={i} style={{ opacity: k, transform: `translateY(${(1 - k) * 18}px)`, color: point ? GOLD : "#fff", textWrap: "balance" }}>
+            <div key={i} style={{ opacity: k, transform: `translateY(${(1 - k) * 18}px)`, color: point ? (heavy ? "#ffd81f" : GOLD) : "#fff", textWrap: "balance" }}>
               {whole(phrase.text)}
             </div>
           );
@@ -799,7 +879,7 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
           </div>
         ) : null}
       </div>
-      <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: subSize(line.en, layout), lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
+      <div lang={latin ? "fr" : "en"} style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: subSize(line.en, layout), lineHeight: 1.4, color: heavy ? "#fff" : "rgba(255,255,255,.92)", textShadow: heavy ? ring(4) : SHADOW, textWrap: "balance" }}>
         <English text={line.en} />
       </div>
       {/* What these lines rest on, where a verse has its credit: there for the whole segment, not line by line. */}
@@ -1162,7 +1242,10 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   if (!Drawing) throw new Error(`no picture is drawn for the trial « ${art} »`);
   const Overlay = OVERLAYS[art];
   const layout = layoutOf(art);
-  const zoom = interpolate(frame, [0, durationInFrames], [1, 1.07]);
+  // A sketch (« تخيّل لو… »): bright painted sets cut one after the other, each with its own small push; no slow growth
+  // of the whole picture (its cloud border would leave the frame) and no dark veil over it.
+  const sketch = layout.caption?.face === "sketch";
+  const zoom = sketch ? 1 : interpolate(frame, [0, durationInFrames], [1, 1.07]);
   // The word's screen (`opening`): what the first scene draws and writes over its clip waits until the screen is gone
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];
@@ -1177,17 +1260,19 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
     const said = seg ? seg.lines.flatMap((l) => l.phrases) : [];
     return seg && said[n] ? seg.start + said[n].start : since(id) + n;
   };
+  const saidOn = (id: string, n: number) =>
+    data.segments.flatMap((s) => (s.scene === id && s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start)) : []))[n] ?? since(id) + n;
   return (
     <AbsoluteFill style={{ background: picture.ground ?? "#04070f" }}>
       {/* the picture: it grows slowly around the horizon, the texts never move */}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>
-      <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.78 * (picture.veil ?? 1)}) 0%, rgba(4,7,20,${0.45 * (picture.veil ?? 1)}) 30%, rgba(4,7,20,.05) 52%, rgba(4,7,20,.38) 100%)` }} />
+      {sketch ? null : <AbsoluteFill style={{ background: `linear-gradient(180deg, rgba(4,7,20,${0.78 * (picture.veil ?? 1)}) 0%, rgba(4,7,20,${0.45 * (picture.veil ?? 1)}) 30%, rgba(4,7,20,.05) 52%, rgba(4,7,20,.38) 100%)` }} />}
       {Overlay ? (
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
           <Overlay t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
@@ -1195,7 +1280,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       ) : null}
       {NAMED[data.trial] ? (
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-          <SeriesBadge name={NAMED[data.trial][0]} n={NAMED[data.trial][1]} />
+          <SeriesBadge name={NAMED[data.trial][0]} n={NAMED[data.trial][1]} sketch={sketch} />
         </svg>
       ) : null}
       {data.ambience ? <Html5Audio src={staticFile(data.ambience)} /> : null}
@@ -1214,13 +1299,13 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
           low={data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse")} />
       ) : current.kind === "narration" ? (
         <NarrationText seg={current} t={t} last={current === data.segments[data.segments.length - 1]} handle={handle} layout={layout} lang={lang}
-          low={data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse")} />
+          low={!!layout.caption?.always || (data.segments.findIndex((s) => s.kind === "verse") >= 0 && data.segments.indexOf(current) > data.segments.findIndex((s) => s.kind === "verse"))} />
       ) : current.kind === "verse" ? (
         <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
         <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && lang !== "ar" ? latest : undefined} />
       ) : null}
-      <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: GOLD, opacity: 0.9, textShadow: SHADOW }}>
+      <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: sketch ? 1 : 0.9, textShadow: sketch ? ring(4) : SHADOW }}>
         {handle}
       </div>
     </AbsoluteFill>

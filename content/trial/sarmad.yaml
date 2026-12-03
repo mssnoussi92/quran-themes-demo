@@ -1,0 +1,88 @@
+# Série « تخيّل لو… » (docs/scripts/takhayyal.md), short 3 : la nuit qui ne finit pas, 28:71. Le verset pose lui-même la
+# question (« قل أرأيتم إن جعل الله عليكم الليل سرمدا… ») : la phrase qui l'amène le dit. Le film ajoute le jour sans fin
+# (28:72) et le verset qui réunit les deux (28:73).
+# - Le sens repose sur Ibn Kathir (« لو جعل الليل دائما عليهم… لأضر ذلك بهم ولسئمته النفوس ») et al-Muyassar (« مَن إله
+#   غير الله يأتيكم بضياء تستضيئون به »).
+# - « إلى يوم القيامة » du verset n'est pas dessiné : la fenêtre reste noire, puis une ligne de lumière.
+id: sarmad
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « إلهي… à changer et je valide le reste » (la réplique changée est dans daawa)
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-03 : « I validate the 5 videos » (les trois shorts, le film en 16:9 et le film vertical tels qu'envoyés : voix, dessins, la chambre dessinée, bruitages, ambiance, les trois couvertures), « I validate all the texts » (titres, accroches, descriptions YouTube)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 142-trial-sarmad
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 80, level: -38 }      # une nuit qui dure : les grillons
+cover: { scene: hook, title: "لو الليل ما خلصش؟", tag: "تخيّل لو… · 3", focus: 1000 }
+publish:
+  title: { ar: "لو الليل ما خلصش؟", en: "What if the night never ended?" }
+  part: 3
+  hashtags: ["#نعمة_الصبح", "#سورة_القصص"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-03 (« I validate all the texts »)
+    ar: "كل يوم بنتمنى الليل يطول… طب لو طال وما خلصش؟"
+    en: "Every day we wish the night were longer… what if it never ended?"
+    validated: 2026-12-03
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-03 ; sans texte de verset tapé à la main
+    ar: "كل يوم بنتمنى الليل يطول… طب لو طال وما خلصش؟ ربنا سأل السؤال ده في سورة القصص (28:71)."
+    en: "Every morning we wish the night were longer… what if it never ended? Allah asks that very question in Surah Al-Qasas (28:71)."
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[alarm, -0.45]]      # the video opens on the alarm clock, before the voice
+    lines:
+      - ar: "لو المنبّه ما رنّش… والصبح ما جاش خالص؟"
+        en: "What if the alarm never rang… and morning never came?"
+  - narration: try
+    scene: wish
+    sfx: [[switch, "phrase 1"]]      # the night falls like a light put out
+    lines:
+      - ar: "هاني اتمنى كده… واتحققت."
+        en: "Hany wished for it… and it came true."
+  - narration: sleep
+    scene: sleep
+    sfx: [[snore, 0.3]]
+    lines:
+      - ar: "أول يوم: أحلى نومة في حياته."
+        en: "Day one: the best sleep of his life."
+  - narration: dark
+    scene: dark
+    sfx: [[curtain, "phrase 2"]]
+    lines:
+      - ar: "تالت يوم: شبع نوم… وفتح الشباك: لسه ليل."
+        en: "Day three: he'd slept enough… opened the window: still night."
+  - narration: plant
+    scene: plant
+    lines:
+      - ar: "بعد أسبوعين: الزرع دبل… وهو قاعد مستني الشمس."
+        en: "Two weeks on: the plants wilted… and he sat waiting for the sun."
+  - narration: beg
+    scene: beg
+    lines:
+      - ar: "ومسك المنبّه يترجّاه: «رنّ… أبوس إيدك رنّ!»"
+        en: "He held the alarm clock and begged: “Ring… please, ring!”"
+  - narration: turn
+    scene: beg
+    lines:
+      - ar: "«لو» دي… ربنا سألها في القرآن:"
+        en: "That “if”… Allah asked it in the Quran:"
+  - verse: quran.28.71
+    scene: window
+  - narration: meaning
+    scene: window
+    sources: [tafsir.ibn-kathir.28.71, tafsir.muyassar.28.71]
+    lines:
+      - ar: "يعني لو الليل دام علينا… كنا اتأذينا وزهقنا منه."
+        en: "Meaning: if night stayed over us for good… it would harm us and we'd be sick of it."
+      - ar: "ومفيش غير ربنا… يجيب لنا النور."
+        en: "And none but Allah… could bring us light."
+  - narration: close
+    scene: sunrise
+    sfx: [[rooster, 0.1], [birds, 1.9]]
+    lines:
+      - ar: "الصبح اللي بتزهق منه… نعمة بتتجدد لك كل يوم."
+        en: "The morning you grumble at… is a blessing renewed for you every day."
+  - narration: share
+    scene: sunrise
+    sfx: [[alarm, 2.25]]      # after the last word: the alarm clock he begged for
+    lines:
+      - ar: "ابعتها لحد بيكره المنبّه."
+        en: "Send it to someone who hates their alarm clock."

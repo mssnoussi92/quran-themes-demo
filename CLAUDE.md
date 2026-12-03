@@ -10,6 +10,8 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 
 **L'amélioration continue** (demande du propriétaire, 2026-11-21 : « le workflow est censé évoluer, pas l'utiliser tel qu'il est ; il faut que toutes les sessions sachent ça ; s'il trouve des optimisations, des améliorations ou un besoin d'ajouter, il n'hésite pas : on est dans l'amélioration continue, on tire les stats petit à petit et on continue de produire de meilleures choses ») : workflows, outils, gabarits, vignettes, titres sont faits pour évoluer, ici comme dans quran-reels. Ce que tu vois de mieux à faire, dis-le et propose-le, avec sa raison et les chiffres quand il y en a (page « Statistiques » de quran-reels, `insights.yml` avec `youtube_detail`) ; ce qui touche sa décision (un script, un texte, une vidéo, le calendrier) lui est demandé comme toujours, le reste se fait (PR, checks, fusion). Chaque changement part des mesures, et se mesure ensuite.
 
+**Les règles d'écriture évoluent aussi** (propriétaire, 2026-12-02 : « les règles d'écriture ne doivent pas être figées, elles doivent être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries ») : les temps d'un short, sa longueur, son ton, sa façon de finir (skill `write-hook`) sont l'état validé d'un modèle, pas une loi. Une série nouvelle peut proposer sa propre forme ; ne la fais pas rentrer de force dans celle d'avant. Ce qui ne bouge pas : les règles obligatoires ci-dessous, son « je valide le script » avant toute voix, les mots qu'il a refusés. Écris ce que chaque série change dans sa fiche (`docs/themes.md`), pour que les mesures comparent.
+
 **Ce fichier reste court** (décision du propriétaire, 2026-11-11) : il dit ce qu'une session doit savoir avant d'agir. Ce qui a été fait, essayé et décidé, avec ses chiffres, est dans `docs/history.md` : une tâche finie s'y ajoute (une entrée à la fin), pas ici. Ici, on met à jour « Où on en est » et on corrige une règle quand elle change.
 
 | Pour… | Lire |
@@ -73,6 +75,8 @@ content/
   voice-test/*.txt       textes dits par la voix (NN-trial-<id>.txt : identiques aux répliques du fichier)
   policy.yaml            politique des sources      publish.yaml   pages, limites des plateformes, lignes fixes
   wording.yaml           mots refusés par le propriétaire          dialect.yaml   arabe standard à ne pas dire en égyptien
+  sfx/                   les bruitages enregistrés (bank.yaml, un .wav par son, bank.lock.json : d'où il vient, ce qu'un
+                         modèle d'écoute y a entendu) ; faits par tools/trial/foley.py, joués par sfx.py
   episodes/, audio/, characters.yaml, backgrounds.yaml, pronunciation.yaml      l'ancien circuit
 tools/trial/             script.py (le script en une page, à valider), rules.py (les règles sur les fichiers), clip.py (chercher,
                          regarder, préparer un clip), sources.py (une source du registre, prête à jouer), prepare.py (un short ;
@@ -213,7 +217,7 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   type `fiqh` du registre). **Tout validé par lui les 17 et 18 novembre** (script, montage, vidéos après ses corrections :
   le sujud refait, deux coquilles anglaises corrigées au registre ; sources ; accroches et textes :
   `docs/retention/publication-sahw.md`) ; release brouillon `sahw-candidate`, fichiers publics `page-sahw` (PR #52, fusionnée le
-  2026-11-18). **Au calendrier du lundi 4 au jeudi 7 janvier** (son choix). Fiche : `docs/themes.md`.
+  2026-11-18). **Au calendrier** : le film le lundi 4 janvier, ses quatre shorts du 5 au 8 (`docs/retention/calendar.md`). Fiche : `docs/themes.md`.
 - **Une dixième série, « وتحسبونه هيّنًا »** (son idée, 2026-11-17 : الغيبة، النميمة، الرياء… ; « حسناتك ممكن تمشي لحد انت
   اغتبته ») : trois shorts sans film, chacun ouvert par une scène type jouée (la chaise vide, la capture transférée, la
   charité filmée), titre de 24:15 ; ses quatre choix le même jour (titre, forme, ouvertures, scripts tout de suite). Son idée
@@ -233,9 +237,30 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   planifiée des vidéos thématiques tourne aussi le dimanche) (`docs/scripts/bonhomme.md`, `docs/history.md`).
 - **Le pilote des accroches** (sa demande, 2026-12-02 : d'autres styles, surtout pour le hook, des idées de book-vs-science) : six shorts, trois accroches (le défi, la croyance, l'aveu) en bonhomme puis dans un autre style (écran partagé, typographie animée), `video/src/trial/Hooks.tsx` ; **tout validé par lui le 2026-12-02** (vidéos, couvertures, textes, sources). Deux noms (son choix) : « بس ربنا قال » 2 à 5 (`accroches.yaml`), « والنبي ﷺ علّمنا » 1 et 2 (`nabi.yaml`, les deux qui n'ont qu'un hadith) ; numérotés dans l'ordre de sortie, les bonshommes des 13, 20 et 27 décembre deviennent 6, 7 et 8. **À 10 h (7 h 30 jusqu'à sa décision du même soir), à la place du reel, les 7 à 10, 12 et 13 décembre** (sa décision : une semaine sans reel de récitation ; `docs/retention/calendar-matin.md`, publié par quran-reels, `page: matin`). Versions anglaises pour TikTok **validées par lui le 2026-12-03**, au calendrier TikTok du 9 au 14 décembre (« Short 10 » à « 15 »). Leur carte de hadith muette, comme celle des quatre shorts arabes qui en ont une, est refaite dite par le narrateur (sa réponse du 2026-12-03 : « Oui, les 8, avant le 7 ») : **les quatre arabes validés le 2026-12-03** ; les anglais refaits avec la ligne française du narrateur sous la carte (son choix), **validés le même jour** (`docs/scripts/accroches.md`, `docs/history.md`).
 - **Une treizième série, « فاهمينها غلط »** (son idée, 2026-12-02 : l'accroche « لو… يبقى انت غلط ») : quatre shorts joués, figés, tamponnés « غلط », rembobinés, puis la bonne version pendant le verset (`qawi`, `yasal`, `sadaqa`, `miskin` ; `video/src/trial/Ghalat.tsx`). Le « non » est celui du texte. **Tout validé par lui le 2026-12-03** : vidéos, textes, nom anglais « Got It Wrong », 12 sources. La carte du hadith est dite par le narrateur, jamais muette (sa demande, `on_card`). Sa date se choisit à la revue du 13 décembre (`docs/themes.md`, `docs/history.md`).
+- **Une série de sketches, « تخيّل لو… », et son film** (sa demande, 2026-12-02 : une série très animée dans le style des
+  sketches de bonshommes à grosse tête, qui fasse aussi un film YouTube) : des « لو » que le Coran pose lui-même, joués
+  dans une bulle d'imagination par un bonhomme anonyme au visage très expressif (son choix : « Expressifs, anonymes
+  seuls »), puis le verset entier et deux phrases de sens. Trois shorts (`tharwa` 42:27, `daawa` 10:11, `sarmad` 28:71) et
+  le film `takhayyal` (≈ 5:20, avec 28:72-73 et 17:11) ; **script validé par lui le 2026-12-03** (`docs/scripts/takhayyal.md` ; une réplique de `daawa` changée à sa demande :
+  « يا رب… » au lieu de « إلهي… », `content/wording.yaml`) ; le héros s'appelle « هاني » et le hadith de Muslim n'est pas cité
+  (ses choix du même jour) ; **les quatre voix sont faites** (`content/trial/takes/` : trois shorts et les répliques propres au film) ;
+  **animés** (`video/src/trial/Takhayyal.tsx`) : les trois shorts et le film (5:08 ; en 16:9 chaque scène a son plan de caméra,
+  `docs/model.md`) jouent d'un bout à l'autre, vus sur planches ; décors peints en deux rendus (workflow `sets`,
+  `content/sets/takhayyal.yaml` et `-wide.yaml`) ; **des bruitages enregistrés** sur les actions visibles et sur la première
+  demi-seconde de chaque short (earshot, le dépôt qu'il a indiqué le 2026-12-03 : `content/sfx/`, `docs/model.md`).
+  **Ses choix du 2026-12-03, sur les trois shorts rendus** : le héros « هاني » validé tel que dessiné, les décors en A (dessin
+  animé), la vignette 1 (l'homme riche) et ses mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! », les bruitages gardés tels que posés.
+  **Tout validé par lui le 2026-12-03** (« I validate the 5 videos », « … all the texts », « … the 15 sources ») : les trois shorts,
+  le film en 16:9 et le film vertical (la chambre dessinée, plus peinte), titres, accroches des shorts, descriptions YouTube,
+  sources (`docs/retention/publication-takhayyal.md`). La légende courte du film vertical sur Facebook
+  (`publish.hook` du film ; le texte envoyé d'abord dépassait ses 400 caractères) validée le même jour (« A · the three wishes »).
+  **Au calendrier** (sa demande : « after the مخير او مسير », puis son choix « 14 Dec, the rest +1 week ») : le film le lundi
+  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
+  « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
-  « وتحسبونه هيّنًا » le 14 décembre (24:15, Bukhari 6478 lu), « سؤال صعب » le 21 (13:28), « سجود السهو » le 28 (la carte qui
+  « وتحسبونه هيّنًا » le 21 décembre (24:15, Bukhari 6478 lu), « سؤال صعب » le 28 (13:28), « سجود السهو » le 4 janvier (la carte qui
   récapitule). Voix faite ; **le 16:9 redessiné** (son choix : `HAYYIN_WIDE`, `wideTall`, `BLEED` ; `docs/history.md`) ; rendus par
   le workflow `film` (16:9, vertical, TikTok ; releases brouillon `<film>-candidate` et `<film>-9x16-candidate`). **Tout validé par
   lui le 2026-11-21** : les douze vidéos (les trois films en 16:9, 9:16 et TikTok, les shorts de « وتحسبونه هيّنًا » avec le nom de la

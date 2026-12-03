@@ -1371,6 +1371,95 @@ ne se voit que dans le bon arbre) ; 92:5-10 (dans « مخيّر ولا مسيّ�
 - Aussi : Bukhari 6011, Muslim 2586 (le corps qui veille et a de la fièvre ; 49:10, 10,9 s) ; Bukhari 6114 et 3:134
   (21,6 s : le fort est celui qui se maîtrise) ; Muslim 2626 (le visage souriant).
 
+## Séries dans le style des sketches de bonshommes à grosse tête (2026-12-02)
+
+**Sa demande (2026-12-02)** : « une nouvelle idée de série thématique très bien animée qui peut être un très bon film sur
+YouTube », puis une image de référence, « si possible utiliser ce style » : trois vignettes de sketches égyptiens en
+bonshommes (grosse tête ronde, visage très expressif, les yeux exorbités, la sueur, la bouche qui crie ; habits de
+couleur, décors détaillés et colorés ; un titre en gros, jaune et rouge : « لما أمك تقولك الضيوف جايين!! », « لما تفتح
+المنهج لأول مرة ليلة الامتحان!! », « عمر اكتشف إن عنده قوة خارقة… »).
+
+**Ce que la session lui a dit avant, avec les mesures** (YouTube, relevés du 2 décembre) : nos films 16:9 font 3 à 297
+vues (Moussa et al-Khadir 297, dont 71 % venues d'une vidéo associée ; le du'a 27, Dhul-Qarnayn 30, la caverne 3 après
+2 jours) ; nos shorts thématiques 81 à 1 024, 414 en médiane sur 13 ; 87 % des vues de la chaîne viennent du fil des
+Shorts, 10 % de la recherche, et tous les mots cherchés sont des noms de sourates. « Un très bon film » ne se décide donc
+pas au format : il lui faut des shorts qui y renvoient, et un titre qu'on cherche. Dix shorts de bonshommes sont validés
+et aucun n'est sorti (le premier le dimanche 6 décembre) : la session recommandait d'en lire les mesures avant de produire.
+
+**Ses décisions (2026-12-02, questions à choix)** :
+- **Les trois idées** proposées (« Les 3 ») : « تخيّل لو… » d'abord, puis les paraboles jouées et Yusuf en trois chemises.
+- **Les visages** : « Expressifs, anonymes seuls » : le visage très expressif de sa référence (yeux, sourcils, bouche,
+  sueur, habits de couleur) pour les personnages inventés des scènes de vie ; un prophète, un Compagnon, une personne
+  connue et les gens d'un récit du Coran ou d'un hadith ne sont toujours pas dessinés.
+- **Le rythme** : « Tout produire sans attendre » les mesures des bonshommes (contre l'avis de la session).
+- **Sa consigne** : « les règles d'écriture ne doivent pas être figées, elles doivent être évolutives, et c'est pour ça que
+  j'explore toujours de nouvelles séries » (écrite dans `CLAUDE.md` et le skill `write-hook`).
+
+### Fiche : « تخيّل لو… » (`takhayyal` ; shorts `tharwa`, `daawa`, `sarmad`)
+
+**L'idée** : des « لو » que le Coran pose lui-même, chacun joué comme un sketch dans une bulle d'imagination (ce qu'on
+souhaite tous, exaucé d'un coup, et ce qui arriverait), puis le verset récité et son sens en deux phrases. Story-board,
+sources et avis : `docs/scripts/takhayyal.md`. **Script validé par lui le 2026-12-03** (questions à choix : « إلهي… à changer et je valide le reste », puis « «يا رب…» »
+pour la réplique changée de `daawa`) ; les quatre voix faites le même jour (shorts : 43,9 s, 46,5 s, 41,5 s ;
+répliques propres au film : 76,0 s).
+
+| Short | Le « لو » | Verset (Tawfiq As-Sayegh) | Le sens repose sur |
+| --- | --- | --- | --- |
+| `tharwa` | la richesse soudaine | 42:27 (16,2 s) | Ibn Kathir, al-Muyassar |
+| `daawa` | le du'a de colère exaucé | 10:11 (19,5 s) | Ibn Kathir (le sens et la mise en garde), al-Muyassar |
+| `sarmad` | la nuit qui ne finit pas | 28:71 (20,0 s) | Ibn Kathir, al-Muyassar |
+| le film (≈ 5:20) | + le jour sans fin, la conclusion | 28:72 (24,0 s), 28:73 (14,1 s), 17:11 (11,3 s) | Ibn Kathir, al-Muyassar |
+
+**Ce que la série change, pour que les mesures comparent** : le souhait en titre sur la première image (au lieu du fait
+étrange d'un récit) ; un sketch de 3 à 5 gags, une phrase par gag (au lieu de la question, du sens développé et de
+l'exemple de vie) ; un héros anonyme qui revient, au visage très expressif ; environ 1:05 par short ; le film écrit
+d'abord, 5:20 ; une voix plus vive. À lire sur la page « Statistiques » : l'accroche à 3 s, la durée regardée, les
+partages, contre « بس ربنا قال » (bonhomme sobre, 30 s) et les shorts d'histoire (1:30 à 2:05).
+
+**Où en est l'image** (2026-12-03) : les trois shorts et le film (5:08) sont animés et joués d'un bout à l'autre sur
+planches ; le film a sa caméra en 16:9 et sa version verticale ; la couverture d'un short est sa première image ; deux
+vignettes dessinées pour le film. **Ses quatre choix du 2026-12-03, sur les trois shorts rendus** (questions à choix) :
+le héros « هاني » validé tel que dessiné ; les décors en **A, dessin animé** ; la vignette **1, l'homme riche**, avec les
+mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! » (`thumbnail.use: rich`) ; **les bruitages enregistrés gardés tels que posés**
+(`content/sfx/`). **Tout validé par lui le 2026-12-03** (questions à choix) : les cinq vidéos telles qu'envoyées (les
+trois shorts, le film en 16:9, le film vertical ; la chambre dessinée, les bruitages, l'ambiance, les couvertures), les
+textes (titres, accroches des shorts, descriptions YouTube : `docs/retention/publication-takhayyal.md`) et ses quinze
+sources ; puis la légende courte du film vertical sur Facebook (`publish.hook` du film : le texte envoyé d'abord dépassait
+ses 400 caractères ; son choix « A · the three wishes »). **Au calendrier** (sa demande, « after the مخير او مسير », et son
+choix de la grille) : le film le lundi 14 décembre, les shorts du 15 au 17 ; les films d'après une semaine plus tard.
+Sur Facebook, Instagram et YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix,
+2026-12-03).
+
+**Le hadith du du'a de colère** (« لا تدعوا على أنفسكم ولا تدعوا على أولادكم ولا تدعوا على أموالكم… ») : dans Sahih Muslim,
+le long hadith de Jabir ; hadith-api le donne sans numéro (l'enregistrement 7512, entre 3005 et 3015, `arabicnumber`
+absent), donc `tools/sources/fetch.py` ne sait pas l'inscrire. **Son choix du 2026-12-03 : sans le hadith** (la mise en
+garde repose sur Ibn Kathir, qui le cite) ; Muslim 920 est un autre hadith (le du'a auprès d'un mort).
+
+**En réserve, d'autres « لو » du Coran** (lus sur l'API le 2026-12-02, à inscrire et à relire avant tout script) : 17:100
+(les trésors de la miséricorde, 19,0 s), 23:71 (si la vérité suivait leurs désirs, 19,1 s), 16:61 (50,3 s), 43:33
+(24,1 s), 8:63 (23,3 s), 11:118 (10,2 s), 15:14-15 (19,6 s) ; 3:159 (30,5 s) s'adresse au Prophète ﷺ : pas pour un sketch.
+2:216 écarté pour la conclusion (son contexte est le combat, et il conclut déjà le premier film).
+
+### Fiche : les paraboles jouées (à écrire après « تخيّل لو… »)
+
+Une parabole du Coran ou de la Sunna jouée telle qu'elle est dite, puis son sens. Candidates trouvées : Bukhari 2493 (le
+bateau : ceux du haut et ceux du bas), Muslim 2747 (la monture perdue dans le désert et retrouvée : la joie d'Allah du
+repentir de Son serviteur ; plusieurs narrations, `2747a`…) ; et, déjà en réserve plus haut, Bukhari 79 (une pluie, trois
+terres), 2:261 (un grain, sept épis). **Une question pour lui avant tout script** : les gens d'une parabole (« كمثل
+قوم… », des personnes supposées, pas réelles) peuvent-ils être des bonshommes ? Sa règle dit que les gens d'un récit du
+Coran ou d'un hadith ne sont pas dessinés ; la session ne tranche pas. Sans personne : 2:261 et Bukhari 79 se jouent
+entièrement en choses.
+
+### Fiche : Yusuf en trois chemises (à écrire ensuite ; pas en bonshommes)
+
+L'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »). Racontée par un objet, personne
+n'est dessiné : la chemise au faux sang (12:18, 22,6 s ; Ibn Kathir : « نسوا أن يخرقوه », al-Muyassar : « لأن القميص لم
+يُمَزَّقْ »), la chemise déchirée par derrière (12:26-28, 43,9 s : le raisonnement du témoin), la chemise qui rend la vue
+(12:93-96, 53,2 s ; as-Sa'di : « كل داء يداوى بضده » ; Ibn Kathir sur 12:94 : « مسيرة ثمانية أيام »). Pour le film : 12:4
+(15,4 s), 12:84 (11,4 s, déjà au registre), 12:100 (46,4 s) ; environ 3:36 de versets, un film d'environ 7 minutes.
+Hadiths trouvés : Bukhari 3390, Bukhari 3372. Trois chemises, trois fois une preuve : le mensonge, l'innocence, la
+bonne nouvelle.
+
 ## Faits (ancien circuit)
 
 Format `misconceptions` (avant l'exemple de vie ajouté au format le 2026-11-08) :

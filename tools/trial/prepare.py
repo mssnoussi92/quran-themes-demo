@@ -93,6 +93,19 @@ def silences(path: Path, floor: str = "-38dB", least: float = 0.12) -> list[tupl
     return list(zip(starts, ends))
 
 
+def sound_at(made: dict, at) -> float:
+    """When a sound of a segment plays (`sfx` of its file): `at` seconds after the segment `made` starts (before it
+    when negative: the ring that opens a short), or « phrase N » (the N-th phrase of its lines, said or written), or
+    « phrase N +0.3 » (that long after it, « -0.3 » before). A short and the film count the same way."""
+    if isinstance(at, str):
+        said = [ph for line in made.get("lines", []) for ph in line["phrases"]]
+        words = at.split()
+        if words[0] != "phrase" or len(words) not in (2, 3) or not 0 <= int(words[1]) < len(said):
+            sys.exit(f"error: a sound at « {at} »: « phrase N » or « phrase N +0.3 », N from 0 to {len(said) - 1}")
+        return made["start"] + said[int(words[1])]["start"] + (float(words[2]) if len(words) == 3 else 0.0)
+    return made["start"] + at
+
+
 def pauses(path: Path, count: int) -> list[tuple[float, float]]:
     """The `count` longest pauses inside a take, in order: the pauses between its phrases."""
     total = seconds(path)
@@ -544,13 +557,7 @@ def main() -> None:
     effects = None
     if any(seg.get("sfx") for seg in spec["segments"]):
         import sfx
-        def when(made: dict, at) -> float:
-            """`at`: seconds after the segment starts, or « phrase N » (the N-th phrase of its lines, said or written)."""
-            if isinstance(at, str):
-                said = [ph for line in made.get("lines", []) for ph in line["phrases"]]
-                return made["start"] + said[int(at.split()[1])]["start"]
-            return made["start"] + at
-        events = [(when(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
+        events = [(sound_at(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
         effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial))   # an English version counts its Arabic short's word
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})

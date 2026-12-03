@@ -113,7 +113,7 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `upto: N` sur un segment `verses` d'un seul verset : il n'en récite que les N premiers mots, jusqu'à un signe de
   pause (la signature : 41:53 jusqu'à « أنه الحق ۗ ») ; dans un short comme dans un film (`film.py`, 2026-11-15 : le film de la caverne
   s'arrête dans 18:21 avant la mosquée bâtie sur eux).
-- `pause: N` avec `scene` (et des `sfx` si besoin) : un moment sans aucun texte, le dessin seul et ses bruitages (« الصاحب ساحب », 2026-11-19 : les moments joués sans un mot) ; l'ambiance continue dessous, comme sous une narration.
+- `pause: N` avec `scene` (et des `sfx` si besoin) : un moment sans aucun texte, le dessin seul et ses bruitages (« الصاحب ساحب », 2026-11-19 : les moments joués sans un mot) ; l'ambiance continue dessous, comme sous une narration. Dans un film aussi depuis « تخيّل لو… » (`film.py`, 2026-12-03 : `{ pause: N, picture, scene }`).
 - `silent: true` sur un segment de narration (le début rapide de « خريطة كلمة », demande du propriétaire, 2026-11-14) :
   la réplique est écrite à l'écran, aucune voix ne la dit, elle n'est pas dans le texte de la voix ; minutée d'après sa
   longueur, comme un brouillon, et `hold: N` la tient au moins N secondes, le temps de la lire. `at_once: true` l'écrit
@@ -121,7 +121,30 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `sfx: [[son, secondes]]` sur un segment : des effets sonores (`tools/trial/sfx.py` : `scan`, les tics du compteur
   sur la grille ; `impact`, le nombre qui tombe ; `whoosh` ; `pops` ; `click` ; `lock`), faits par le code (rien à
   créditer), **aucun son musical**, **jamais sous un verset ni un hadith** (l'outil s'arrête plutôt) ; une piste
-  jouée sous la vidéo comme l'ambiance.
+  jouée sous la vidéo comme l'ambiance. La liste entière est en tête de `sfx.py` (`crack`, l'écran qui se casse, ajouté
+  le 2026-12-03) ; un son que rien ne fait est refusé par `tests/test_sfx.py`. **Dans un film** (2026-12-03) : les
+  `sfx` d'un segment du film, et, pour un `reuse` de toutes les répliques d'un segment de short, ceux que ce segment a
+  dans son short (`sfx: []` sur le segment du film : aucun) ; `scan` n'y est pas encore joué.
+  **Le niveau se lit sur la vidéo rendue, pas sur la somme des pistes** (2026-12-03) : la voix et les effets sont
+  mono, et le rendu les joue 3 dB plus bas dans chaque canal stéréo (la sonie ne change pas). Un coup tombé sur un
+  mot fait +1 dB au-dessus de la pleine échelle dans la somme brute et -2,0 dBFS dans la vidéo : la ligne « peak »
+  de `check.py` dit ce qui est vrai.
+  **Les sons enregistrés** (2026-12-03, `content/sfx/`) : le bruit d'une chose vraie que l'image montre (un téléphone
+  qui vibre sur une table, une voiture qui ne démarre pas, un verre qui casse, un coq) ne se fait pas avec du bruit
+  filtré. `content/sfx/bank.yaml` nomme chaque son, `tools/trial/foley.py` le rend avec earshot
+  (github.com/Leonxlnx/earshot, MIT, que le propriétaire a indiqué ; épinglé par son commit dans la banque), le coupe
+  et l'écrit en `content/sfx/<nom>.wav` (16 bits, mono, 48 kHz ; 21 sons, 2,3 Mo) ; `sfx.py` joue le fichier tel quel,
+  sous le même nom qu'un son fait (`sfx: [[glass, 1.6]]`) : préparer une vidéo ne demande ni earshot ni réseau.
+  `bank.lock.json` dit d'où vient chaque son (le modèle d'earshot, les enregistrements du domaine public dont il est
+  appris, tous CC0 : rien à créditer), l'empreinte du fichier, et **ce qu'un modèle d'écoute a entendu** (`--hear`) :
+  une session n'entend pas, un son n'entre que si le modèle l'entend comme ce que la banque dit (`says` ; sept
+  candidats choisis à l'aveugle ont été refusés ainsi). Ce modèle dit si le son est bien cette chose, pas s'il est
+  bon : l'oreille du propriétaire juge, sur les vidéos. **Rien de musical** : `foley.py` refuse une note, un
+  instrument, une percussion, un synthétiseur (la sonnerie du réveil, une chose qui sonne, le dit par `rings`).
+  Niveaux (`lufs`, les 400 ms les plus forts ; la voix est à -16) : -18 pour un coup sur lequel tombe un gag, -22 à
+  -26 pour un son qui dure sous la voix. Un son de plus : une ligne dans `bank.yaml`, `foley.py --only <nom> --hear`
+  (la commande est en tête de l'outil), le fichier et le verrou commités ; un nom déjà pris par un son fait est
+  refusé (`tests/test_foley.py`).
 - `casts: [pov, figure]` dans le fichier d'une série (« une image, puis le verset », 2026-11-15 : « je veux qu'on essaye
   A et B ») : chaque short est dessiné deux fois, la prop `cast` choisit le dessin (`pov` : le spectateur est la
   caméra ; `figure` : une silhouette anonyme sans visage, `Figure` de `video/src/trial/Lens.tsx`, ses poses et sa
@@ -182,6 +205,63 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `caption` du layout d'un short (`LAYOUTS` de `Trial.tsx` ; « آية وحكايتها » 2 à 4, 2026-11-20) : la narration après le
   premier verset en sous-titre, en bas et plus petite (deux lignes au plus), l'anglais dessous ; le dessin garde le
   milieu. L'accroche (avant le verset) et l'appel à s'abonner (la dernière réplique, son choix) gardent leur place en grand.
+  **Les sketches** (« تخيّل لو… », 2026-12-03) : `caption: { …, always: true, face: "sketch" }` : toute la narration en
+  sous-titre dès la première réplique (la première image porte son propre titre, dessiné), dans la police épaisse des
+  titres (Cairo Black, blanc cerné de noir, la dernière phrase en jaune) ; plus de voile ni de zoom lent sur l'image (des
+  décors clairs, des coupes franches avec une petite poussée à chaque scène) ; le nom de la page et celui de la série
+  cernés de même ; l'appel à suivre garde le haut du cadre, dans la même police. Les scènes : `sketch()` de
+  `video/src/trial/Takhayyal.tsx` (un décor peint et un dessin par scène, `at(n)` : depuis la n-ième phrase de la voix,
+  comptée sur toutes les narrations de la scène, `said` de `Trial.tsx` ; `imagined` : la bordure de nuages ; `dreams` : la
+  seconde où elle se referme, `wakes` : celle où elle éclate ; `grey` : le décor sans ses couleurs, l'image arrêtée ;
+  le sol à 1350, le sous-titre dessous). **Sous un verset, le voile est automatique** (`reciting` de `Trial.tsx`, reçu
+  par le dessin en `recited`) : un voile sombre sur toute l'image, sa bordure comprise, de 0,45 s avant le verset à
+  0,6 s après, dans le short comme dans le film ; une scène n'a rien à déclarer.
+  Un gag et son bruit tombent sur le mot : `at(n)` pour l'image, `sfx: [[impact, "phrase 2"]]` pour le son, jamais une
+  seconde comptée à la main (elle bouge avec la prise) ; « phrase 2 +0.3 » : un peu après le mot (la foule qui voit le
+  sol s'ouvrir) ; un nombre négatif : avant le segment (le son de la toute première image, à -0.45 : il s'entend
+  avant le premier mot). Le titre de la première image commence sous la ligne du badge
+  (y ≥ 470), et rien ne monte au-dessus de 780 dans la scène de la dernière réplique : l'appel à suivre s'écrit là.
+  Un décor ne contient rien de ce qu'une scène dessine elle-même (lit, fenêtre, réveil, bureau, voiture) : il serait
+  en double (`content/sets/takhayyal.yaml`). **Dans le film** (16:9) : les mêmes scènes, à 0,78 au milieu d'un décor
+  peint en large (`sketch(scenes, FILM)`, `TAKHAYYAL_WIDE` ; `WIDE_K`, `WIDE_TOP` : la zone 272 à 1657 du short, de
+  −691 à 1771 en largeur), la bordure plus fine (`WIDE_PUFF`) et le voile à la taille du film ; `Film.tsx` les joue
+  sans clip et sans zoom (`SKETCHES`), chaque histoire coupée net juste avant son premier plan, la narration en
+  sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
+  l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
+  haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`).
+  Le sous-titre d'un sketch tient sur deux rangées dans le short et dans le film vertical : `captionSize` pose ses mots
+  rangée après rangée (0,54 em par lettre de Cairo Black, mesuré sur 82 répliques, 2026-12-03) ; une réplique du film
+  de plus de 60 lettres s'y écrit plus petit (48 à 52 px), jamais sur trois rangées avec l'anglais dessus.
+  **La caméra du film** (2026-12-03) : sans elle le héros ne fait que 44 % de la hauteur du 16:9 et tout se joue dans
+  le tiers du milieu. Une scène donne `cam: (u, at) => [z, x, y]` : z fois plus près, le point (x, y) de la scène posé
+  au point (960, 464) du cadre, borné pour que le décor couvre toujours l'image ; `toward(a, b, k)` passe d'un plan à
+  un autre sur un mot (`ease(at(n), …)`). **La règle pour cadrer** : à z, l'image montre de y − 490/z (sous la bordure
+  de nuages, qui mange environ 70 px ; y − 595/z sans bordure) à y + 585/z (où commence le sous-titre), et 1135/z de
+  chaque côté ; un personnage debout sans rien au-dessus de la tête : `[1.45, x, 1015]` (il fait alors 60 à 65 % de la
+  hauteur). Ce que le short pose au-dessus de la tête (étiquette, bulle, fenêtre, horloge) se pose **à côté** du
+  personnage dans le film : `draw` reçoit `film` en cinquième paramètre, `Tag` prend `wide: [x, y]`, les éléments
+  partagés lisent `InFilm`. Le short et le film vertical n'en voient rien (`cam` ne sert qu'au cadre large, jamais à
+  une couverture). Une scène dont la dernière réplique s'écrit en grand en haut reste large (`rise` : z 1,1). Chaque
+  plan se règle sur des images (`npx remotion still TrialFilm169 … --frame=N`), jamais de tête. **Les décors larges**
+  (`content/sets/takhayyal-wide.yaml`, 1024×576 agrandis à 1920×1080, `<id>-wide-<rendu>.jpg`) : les meubles nommés
+  « at the far left / far right », le milieu nu (la scène s'y dessine) ; sous un plan à 1,45 ils sont un peu flous,
+  ce qui passe derrière un dessin net. **Un décor que les scènes meublent se dessine, il ne se peint pas** (2026-12-03) :
+  la chambre du héros (`ROOMS`, `Room` : un mur, une plinthe, un plancher, aux couleurs du matin, de la nuit et du matin
+  gris, la même dans le short et dans le film). Peinte trois fois, elle gênait : une armoire là où chaque scène dessine sa
+  fenêtre ; puis, demandée nue, un coin en perspective, ou un sol à 85 % de la hauteur quand les personnages sont à 72 %
+  (un lit dessiné à plat tenait sur le mur). Un décor peint sert là où la scène ne pose que des personnages (la villa,
+  le salon, la rue, le bureau). **Un même lieu peint sous une autre lumière ne se peint pas deux fois** : peintes à part,
+  la chambre de nuit et celle du matin gris avaient d'autres meubles que celle du matin ; un décor
+  `grade: { of: <décor>, as: night }` est l'image de l'autre, étalonnée par ffmpeg (`grades` du fichier,
+  `tools/trial/sets.py <nom> --grade video/public/<nom>`), jamais envoyé à peindre (aucun fichier ne s'en sert depuis
+  que la chambre est dessinée ; `tests/test_sets.py` le tient). Les gags
+  tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
+  répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
+  film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
+  table des scènes de son short, sinon `sketch()` montre la première scène à sa place. **La référence du tafsir sous
+  une réplique de sens** (`sources:` d'une narration du film, ou celles de la réplique reprise) est écrite par
+  `film.py` (`refs`) et montrée par le film des sketches seulement : les films d'avant ne l'écrivent pas (constaté le
+  2026-12-03, laissés tels quels). Le film vertical joue les mêmes scènes dans le cadre et avec le layout du short.
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri
@@ -276,6 +356,7 @@ ligne dépasserait son bloc). Le coin en bas à droite reste vide (YouTube y éc
 | `place` | `top` (centré en haut), `left` ou `right` (un bloc d'environ 45 % de la largeur de ce côté, texte aligné à droite) |
 | `brightness` | facultatif, 1 par défaut : éclaircit l'image seulement (1,3), jamais le texte |
 | `file` | facultatif : un autre nom de fichier |
+| `face` | facultatif, `sketch` (« تخيّل لو… », 2026-12-03) : l'accroche dans les lettres des titres de sketches, comme sur les vignettes qu'il a envoyées : l'étiquette jaune, la première ligne jaune cernée de noir, la seconde blanche sur un bandeau rouge, chacune aussi grande que son bloc le permet (largeurs mesurées) ; aucun voile sur l'image |
 
 Les options passent par `video/public/trial/<film>.json` (écrit par `prepare.py --film`, avec `thumbnail.options`) ; la
 composition lit aussi la ligne de temps `<film>-<voix>.json`. Le workflow `film` les rend avec `only: all` ou `film`, à côté
@@ -296,6 +377,14 @@ silhouettes du film (`Qarnayn.tsx`) en plus grand et plus clair, personne dessin
 demande aucun clip : elle se rend dans la session (`npx remotion still … TrialThumbFrame … --props='{"film": …, "option": …,
 "data": {"film": null, "option": {…}}}'`), et le voile sous le texte y est plus léger. Le moment du film (`at`) reste
 possible quand une image du film est la plus forte.
+
+**Les sketches** (2026-12-03) : **la couverture d'un short est sa première image** (`TrialCover916` : la scène avec le titre
+qu'elle dessine elle-même, le badge de la série et le nom de la page comme dans la vidéo, ni voile ni second titre ; `titled`
+des dessins ; `cover.title` dit les mêmes mots, pour `publish.py` et la page). L'ancien gabarit (un titre fin sur un voile
+sombre) était loin du style demandé. **Les vignettes du film** : deux scènes dessinées (`takhayyal-rich` : هاني de près, le
+virement sur son téléphone ; `takhayyal-three` : les trois vœux, une tête chacun), des rayons à plat derrière une grande tête,
+l'accroche en `face: sketch` ; lues à 170 px avant d'être proposées (l'ancienne, trois panneaux sous un titre fin, y est
+illisible). Les mots et le dessin se choisissent par lui (`thumbnail.use`).
 
 ```bash
 uv run --with pyyaml python3 tools/trial/videos.py --film <film> --only thumbnail --stills   # ce qui serait rendu

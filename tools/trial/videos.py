@@ -115,6 +115,10 @@ def listing(film_id: str, voice: str, only: str) -> tuple[list[dict], list[dict]
         # with the account of someone else).
         twin = [{"name": f"{files}-film-9x16-tiktok", "composition": "TrialFilm916", "props": compact({**props, "platform": "tiktok"}),
                  "timeline": timeline, "kind": "tall-tiktok"}]
+        if not twins:                           # the Page left TikTok (2026-11-29): a film whose `platforms` have no tiktok has no twin
+            if only == "tall-tiktok":
+                sys.exit(f"error: --only tall-tiktok: the platforms of {film_id} have no tiktok, its vertical film has no TikTok twin")
+            return tall, []
         return (tall + twin if only == "tall" else twin), []
     # Same rule as publish.py: only the first film's videos (`ambience_after`: the ambience mixed under them
     # after the render) carry the ambience in their name, once the owner validated it.

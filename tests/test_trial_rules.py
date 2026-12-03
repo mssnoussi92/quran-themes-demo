@@ -777,6 +777,19 @@ def test_a_drawn_thumbnail_and_the_chosen_one_are_checked(copy):
     assert "thumbnail.options[1]" not in done.stdout
 
 
+def test_the_hook_of_a_thumbnail_may_take_the_sketch_letters_and_no_other(copy):
+    """2026-12-03 (« تخيّل لو… »): `face: sketch` writes the hook in the letters of the sketch titles; the scenes drawn for
+    the sketches' film are among those `art` may name; any other face is refused."""
+    spec = copy.load("content/trial/takhayyal.yaml")
+    assert {(o["art"], o["face"]) for o in spec["thumbnail"]["options"]} == {("takhayyal-rich", "sketch"), ("takhayyal-three", "sketch")}
+    assert "thumbnail.options" not in copy.rules("--film", "takhayyal").stdout          # the real file passes
+    spec["thumbnail"]["options"][1]["face"] = "comic"
+    copy.dump("content/trial/takhayyal.yaml", spec)
+    done = copy.rules("--film", "takhayyal")
+    refused(done, "thumbnail.options[2]: `face` is sketch")
+    assert "thumbnail.options[1]" not in done.stdout
+
+
 def test_the_word_of_an_opening_comes_from_a_verse_the_short_recites(copy):
     """The word's screen (`opening`, owner's trial of 2026-11-29): the word is taken from the registry by id and place,
     and its verse is recited in the short, where the question gets its answer."""

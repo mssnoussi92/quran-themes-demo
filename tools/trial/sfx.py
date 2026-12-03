@@ -23,11 +23,17 @@ The events come from the short's file, `sfx` of a segment: `[sound, seconds afte
   buzz     a phone that vibrates: two short rattles
   engine   a bus that comes and goes: a low rumble that swells and fades
   coins    coins on a counter: a few bright dry ticks
+  crack    a screen that breaks (« تخيّل لو… »): a short dull hit, then dry splinters that thin out
   rewind   the picture runs backwards (« فاهمينها غلط »): a band of noise that climbs and chatters faster and faster, like a
            tape wound back, then a dry stop (1.7 s; never a whistle: no note)
   clock    a wall clock, time that passes and nobody calls: tick, tock, two a second for three seconds
   count    the countdown of « معاك 5 ثواني »: five ticks, one a second, the last ones a little louder (its time 0 is the
            first tick, when the five seconds start; video/src/trial/Quiz.tsx empties its ring over the same five seconds)
+
+A file may also name a recorded sound (2026-12-03, « تخيّل لو… »): the sound of a real thing the picture shows (a phone
+on a table, a car starter, a glass that breaks, a rooster), kept as content/sfx/<name>.wav and described in
+content/sfx/bank.yaml (tools/trial/foley.py makes them, from recordings in the public domain; nothing musical there
+either). It plays as it is stored, at the loudness its bank entry asks. Same rule: never under a verse.
 
 Called by tools/trial/prepare.py; alone, to listen: python3 tools/trial/sfx.py --word qalb --out <file.wav>
 """
@@ -43,6 +49,7 @@ from pathlib import Path
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[2]
+BANK = ROOT / "content" / "sfx"     # the recorded sounds (bank.yaml, tools/trial/foley.py)
 RATE = 48000
 SCAN_LEAD = 0.5       # the scan starts this long before its segment: at the first frame of the video
 SCAN = 3.3            # seconds the scan takes from the top of the grid to the bottom
@@ -206,6 +213,20 @@ def coins() -> np.ndarray:
     return out
 
 
+def crack() -> np.ndarray:
+    n = int(0.55 * RATE)
+    out = np.zeros(n)
+    hit = knock()[: int(0.12 * RATE)] * 0.5
+    hit *= np.linspace(1.0, 0.0, len(hit)) ** 0.5            # cut short without a click
+    out[: len(hit)] += hit
+    r = rng(131)
+    for k, at in enumerate(np.sort(r.uniform(0.01, 0.4, 12))):
+        c = tick(140 + k, r.uniform(0.5, 1.2) * (1 - at))    # the splinters thin out
+        i = int(at * RATE)
+        out[i:i + len(c)] += c[: n - i]
+    return out
+
+
 def count() -> np.ndarray:
     """Five dry ticks one second apart, a clock that counts down; the last two a little louder."""
     out = np.zeros(int(4.1 * RATE))
@@ -263,11 +284,31 @@ def scan(word: str) -> tuple[np.ndarray, int]:
     return out, len(times)
 
 
+def recorded(name: str) -> np.ndarray | None:
+    """A recorded sound of the bank (content/sfx/<name>.wav, tools/trial/foley.py), as it is stored; None: no such file."""
+    path = BANK / f"{name}.wav"
+    if not path.is_file():
+        return None
+    with wave.open(str(path)) as w:
+        if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, RATE):
+            raise SystemExit(f"error: {path.name} is not 16-bit mono at {RATE} Hz (tools/trial/foley.py writes it)")
+        return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768.0
+
+
+def names() -> set[str]:
+    """Every sound a file may name in `sfx`: the made ones, « scan », and the recorded ones of the bank."""
+    return {"scan", *SOUNDS, *(path.stem for path in BANK.glob("*.wav"))}
+
+
+# Every sound made here that a file may name in `sfx` (and « scan », which needs the word of its short).
+SOUNDS = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock": lock, "count": count,
+          "sizzle": sizzle, "shimmer": shimmer, "puff": puff, "pop": lambda: 1.4 * pop(5), "buzz": buzz, "engine": engine,
+          "coins": coins, "crack": crack, "rewind": rewind, "clock": clock}
+
+
 def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:
     """The track of `events` ((seconds, sound)), `total` seconds long, written to `out`. `quiet`: the verses."""
-    made = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock": lock, "count": count,
-            "sizzle": sizzle, "shimmer": shimmer, "puff": puff, "pop": lambda: 1.4 * pop(5), "buzz": buzz, "engine": engine, "coins": coins,
-            "rewind": rewind, "clock": clock}
+    made = SOUNDS
     audio = np.zeros(int((total + 1) * RATE))
     counts: dict[str, int] = {}
     for at, sound in sorted(events):
@@ -278,7 +319,9 @@ def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], tot
         elif sound in made:
             clip = made[sound]()
         else:
-            raise SystemExit(f"error: no sound « {sound} » (scan, {', '.join(made)})")
+            clip = recorded(sound)
+            if clip is None:
+                raise SystemExit(f"error: no sound « {sound} » ({', '.join(sorted(names()))})")
         begin, end = at, at + len(clip) / RATE
         hit = next(((a, b) for a, b in quiet if begin < b + 0.1 and end > a - 0.1), None)
         if hit:

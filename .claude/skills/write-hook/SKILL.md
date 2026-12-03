@@ -5,6 +5,14 @@ description: Write or rewrite the script of a short and of a film's own lines in
 
 # Write the script
 
+**These rules evolve** (owner, 2026-12-02: « les règles d'écriture ne doivent pas être figées, elles doivent
+être évolutives, et c'est pour ça que j'explore toujours de nouvelles séries »). The beats below are the
+validated state of the story model, not a law: a new series may bring its own form (shorter, played, almost
+without narration, the film written first…). Do not force it into these beats; propose the form that serves
+it, say what it changes, and write that in its sheet (`docs/themes.md`) so the statistics can compare. What
+does not move: the mandatory rules of `CLAUDE.md`, « je valide le script » before any voice request, the
+words the owner refused (below), and the honesty of every example.
+
 The owner judged the first short of the model twice (2026-11-11). On the picture and the rhythm:
 good. On the script: **not attractive enough, above all the lesson at the end**; the story is about
 decree, « not everything we see as bad is bad »; **develop the lesson with a good example, and end by
@@ -205,6 +213,7 @@ In the film the shorts' follow calls are left out (`reuse` with `lines:`).
 | « تحت إيدك », « تحت إيدنا », said in several lines | « تقدر على حد », « مصير قوم كاملين… بكلمة منه » | repeated and flat (2026-11-11): he asked for more telling words; one image said once, not a filler said four times |
 | « ابن كثير قال… », « السعدي قال… », « والتفسير الميسر قال… »: the tafsir named by the narration | the line says the meaning (« معناها… », « يعني… »); the tafsir's name is written under it on screen | he asked for it (2026-11-13): the written reference is enough. Worded as an explanation, never as « the verse says », so the viewer does not take a scholar's reading for the Quran's words. A scholar who is part of the story (Ibn Kathir writing without a microscope, in `womb`) may still be named |
 | « نواية », « بلحة », « نواية بلحة واحدة » | « النواة », « التمرة », « نواة التمرة » | he found « نواية بلحة واحدة » difficult and chose the words (2026-11-13); النواة and التمر are understood by every Arabic speaker, and they are the tafsir's words (al-Muyassar: نواة التمرة) |
+| « إلهي… » opening a du'a against someone, said by a character of a sketch (`daawa`) | « يا رب… », cut the same way | he asked for the change (2026-12-03) without a reason and chose « يا رب… », the formula of the two gags before it; our reading: the word that opens a curse in Egyptian is too heavy for a sketch |
 | an ending without a call | « تابعنا عشان تعرف بقية القصة. » as the last line | he wants the call said |
 | an ending that only teases | how the wisdom showed here, then what differs next | what tells the parts apart is the reason to follow |
 

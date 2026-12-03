@@ -141,36 +141,42 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ven. 11 déc. | « آية وحكايتها » 4 : 24:22, le pardon à un proche | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 4 » |
 | sam. 12 déc. | « سنريهم آياتنا » 4 : l'embryon | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 4 » |
 | dim. 13 déc. | « بس ربنا قال » 6 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 6 » |
-| lun. 14 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
-| mar. 15 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
-| mer. 16 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
-| jeu. 17 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |
+| lun. 14 déc. | « تخيّل لو… » : le film (42:27, 10:11, 28:71-73, 17:11) | YouTube (16:9) ; Facebook (vertical) | releases `takhayyal-candidate`, `takhayyal-9x16-candidate` | `publication-takhayyal.md` : « Le film » ; `publication-takhayyal-9x16.md` |
+| mar. 15 déc. | « تخيّل لو… », short 1 : لو صحيت لقيت نفسك غني؟ (42:27) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 1 » |
+| mer. 16 déc. | « تخيّل لو… », short 2 : لو دعوة الغضب اتحققت؟ (10:11) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 2 » |
+| jeu. 17 déc. | « تخيّل لو… », short 3 : لو الليل ما خلصش؟ (28:71) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 3 » |
 | ven. 18 déc. | « لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
 | sam. 19 déc. | « سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`) | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
 | dim. 20 déc. | « بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
-| lun. 21 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
-| mar. 22 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
-| mer. 23 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
-| jeu. 24 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |
+| lun. 21 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
+| mar. 22 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
+| mer. 23 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
+| jeu. 24 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |
 | ven. 25 déc. | « لاحظت الفرق؟ » 2 : l'adab (18:79 et 18:82) | les quatre | release `farq-candidate` | « Short 2 » |
 | sam. 26 déc. | « كلمة من القرآن » 1 : الكنود (100:1-8) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
 | dim. 27 déc. | « بس ربنا قال » 8 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 8 » |
-| lun. 28 déc. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
-| mar. 29 déc. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
-| mer. 30 déc. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |
-| jeu. 31 déc. | « إزاي أعملها؟ » 3 : قمت من غير ما تقعد للتشهد؟ (le « comment faire », 33:21) | les quatre | release `sahw-candidate` | « Short 3 » |
-| ven. 1 janv. | « إزاي أعملها؟ » 4 : صلّيت تلاتة ولا أربعة؟ (Muslim 571, 114:4-6) | les quatre | release `sahw-candidate` | « Short 4 » |
-| sam. 2 janv. | « لاحظت الفرق؟ » 3 : la justice (4:135 et 5:8) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 3 » |
-| lun. 4 janv. | « كلمة من القرآن » 2 : نواة التمرة (فتيل، نقير، قطمير) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 2 » |
-| mar. 5 janv. | « كلمة من القرآن » 3 : هلوع (70:19-23) | les quatre | release `kalima-candidate` | « Short 3 » |
-| mer. 6 janv. | « بص تاني » 1 : كل حاجة ضلمت فجأة؟ (94:5-6), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 1 » |
-| jeu. 7 janv. | « خريطة كلمة » 1 : القلب (132 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 1 » |
-| ven. 8 janv. | « خريطة كلمة » 2 : النور (43 fois) | les quatre | release `map-candidate` | « Short 2 » |
-| sam. 9 janv. | « خريطة كلمة » 3 : الصدر (44 fois) | les quatre | release `map-candidate` | « Short 3 » |
-| lun. 11 janv. | « بص تاني » 2 : مستني حاجة… ومش بتيجي؟ (42:28), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 2 » |
-| mar. 12 janv. | « بص تاني » 3 : قلّبت كام ساعة النهارده؟ (103:1-3), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 3 » |
+| lun. 28 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
+| mar. 29 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
+| mer. 30 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
+| jeu. 31 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |
+| ven. 1 janv. | « لاحظت الفرق؟ » 3 : la justice (4:135 et 5:8) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 3 » |
+| sam. 2 janv. | « كلمة من القرآن » 2 : نواة التمرة (فتيل، نقير، قطمير) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 2 » |
+| lun. 4 janv. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
+| mar. 5 janv. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
+| mer. 6 janv. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |
+| jeu. 7 janv. | « إزاي أعملها؟ » 3 : قمت من غير ما تقعد للتشهد؟ (le « comment faire », 33:21) | les quatre | release `sahw-candidate` | « Short 3 » |
+| ven. 8 janv. | « إزاي أعملها؟ » 4 : صلّيت تلاتة ولا أربعة؟ (Muslim 571, 114:4-6) | les quatre | release `sahw-candidate` | « Short 4 » |
+| sam. 9 janv. | « كلمة من القرآن » 3 : هلوع (70:19-23) | les quatre | release `kalima-candidate` | « Short 3 » |
+| lun. 11 janv. | « بص تاني » 1 : كل حاجة ضلمت فجأة؟ (94:5-6), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 1 » |
+| mar. 12 janv. | « خريطة كلمة » 1 : القلب (132 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 1 » |
+| mer. 13 janv. | « خريطة كلمة » 2 : النور (43 fois) | les quatre | release `map-candidate` | « Short 2 » |
+| jeu. 14 janv. | « خريطة كلمة » 3 : الصدر (44 fois) | les quatre | release `map-candidate` | « Short 3 » |
+| ven. 15 janv. | « بص تاني » 2 : مستني حاجة… ومش بتيجي؟ (42:28), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 2 » |
+| sam. 16 janv. | « بص تاني » 3 : قلّبت كام ساعة النهارده؟ (103:1-3), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 3 » |
 
 **Un film chaque lundi** (décision du propriétaire, 2026-11-21, questions à choix : « continuer d'avoir un film chaque lundi », puis « avancer aussi le film du 28 décembre » et la grille proposée par la session, validée telle quelle) : le lundi le film, du mardi au jeudi ses shorts. « مخيّر ولا مسيّر؟ » passe au 7 décembre ; trois films sont faits des séries qui forment un tout, à produire (leurs répliques propres, leur ouverture et leur fin à valider avant toute voix) : « وتحسبونه هيّنًا » le 14 décembre (sortie de la réserve, avec 24:15, le verset de son nom, et Bukhari 6478), « سؤال صعب » le 21 (13:28 en conclusion), « إزاي أعملها؟ » le 28, « سجود السهو » (la carte qui récapitule, le comment faire, une ouverture sur les oublis du Prophète ﷺ dans sa prière). « كلمة من القرآن », « خريطة كلمة » et « بص تاني » prennent les samedis libres et la semaine du 4 janvier ; le lundi 4 janvier n'a pas encore de film : à décider à la revue. Le paragraphe suivant dit la grille d'avant.
+
+**« تخيّل لو… » le lundi 14 décembre, les films suivants une semaine plus tard** (décision du propriétaire, 2026-12-03 : « Let's avance this in the schedule after the مخير او مسير », puis la grille choisie par question à choix, « 14 Dec, the rest +1 week » ; la session recommandait le lundi 4 janvier, premier lundi sans film) : son film le lundi 14, ses trois shorts du 15 au 17, sur Facebook, Instagram et YouTube (pas de TikTok : la Page l'a quitté). Les trois films d'après gardent leur ordre : « وتحسبونه هيّنًا » du 21 au 24 décembre, « سؤال صعب » du 28 au 31, « إزاي أعملها؟ » du 4 au 8 janvier (le film, puis ses quatre shorts). « لاحظت الفرق؟ » 3 retrouve le vendredi (1er janvier) ; les huit shorts de janvier suivent dans le même ordre (« كلمة من القرآن » 2 et 3 les samedis 2 et 9, puis « بص تاني » et « خريطة كلمة » du 11 au 16) : le stock finit le samedi 16 janvier, quatre jours plus tard qu'avant. Les dates du paragraphe ci-dessus sont celles d'avant ce choix.
 
 « كلمة من القرآن », « خريطة كلمة » et « سؤال صعب » prennent les lundis, mardis et mercredis des semaines du 7, du 14 et du 21 décembre (« سؤال صعب » : décision du propriétaire, 2026-11-15 ; chaque épisode annonce le suivant, trois jours de suite tiennent la promesse), où aucun film n'est encore prévu (décision du propriétaire, 2026-11-14, sur la proposition de la session : les deux séries qui attendaient une place, et les moins semblables) ; « خريطة كلمة », le format le plus éloigné de ce qui est mesuré (un début muet, des effets sonores), passe après trois semaines de mesures. Une histoire nouvelle, si elle est prête, peut reprendre ces semaines : à décider avec les mesures.
 
