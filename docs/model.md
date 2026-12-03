@@ -185,6 +185,13 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `caption` du layout d'un short (`LAYOUTS` de `Trial.tsx` ; « آية وحكايتها » 2 à 4, 2026-11-20) : la narration après le
   premier verset en sous-titre, en bas et plus petite (deux lignes au plus), l'anglais dessous ; le dessin garde le
   milieu. L'accroche (avant le verset) et l'appel à s'abonner (la dernière réplique, son choix) gardent leur place en grand.
+  **Les sketches** (« تخيّل لو… », 2026-12-03) : `caption: { …, always: true, face: "sketch" }` : toute la narration en
+  sous-titre dès la première réplique (la première image porte son propre titre, dessiné), dans la police épaisse des
+  titres (Cairo Black, blanc cerné de noir, la dernière phrase en jaune) ; plus de voile ni de zoom lent sur l'image (des
+  décors clairs, des coupes franches avec une petite poussée à chaque scène) ; le nom de la page et celui de la série
+  cernés de même ; l'appel à suivre garde le haut du cadre, dans la même police. Les scènes : `sketch()` de
+  `video/src/trial/Takhayyal.tsx` (un décor peint et un dessin par scène, `at(n)` : depuis la n-ième phrase de la voix ;
+  `imagined` : la bordure de nuages ; `wakes` : la seconde où elle éclate ; le sol à 1350, le sous-titre dessous).
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri

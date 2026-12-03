@@ -1204,3 +1204,24 @@ du Pacifique). **Redemandée seule 25 minutes plus tard, elle est passée** (run
 retrouvée, rien dit hors du texte) : le compteur du palier gratuit n'est pas strict, comme le dit le skill
 `narration-takes`. Dix requêtes dans la journée, dont quatre ici. Reste : les images de style du nouveau bonhomme, à lui
 montrer avant d'animer.
+
+## « تخيّل لو… » : le film sait jouer un sketch, le premier short animé en brouillon (2026-12-03)
+
+Sans attendre les décors peints (deux runs `sets`, plus d'une heure sur le runner), le travail qui ne dépend pas de son
+choix :
+
+- **Le film** joue ce que les sketches demandent : un moment sans texte (`pause`) et les bruitages (`sfx`) d'un segment,
+  repris d'un short avec sa réplique (`tools/trial/film.py`, `Film.tsx`) ; un bruitage nouveau, `crack` (l'écran qui
+  casse), et un test qui refuse un son qu'aucun code ne fait ; `script.py` liste la pause d'un film. Le film se prépare en
+  brouillon (5:30) ; chaque réplique reprise nomme sa scène.
+- **Une ambiance du catalogue** sous chaque short (le vent dans un arbre, une rue, la campagne la nuit).
+- **Le style** : `video/src/trial/Takhayyal.tsx` (la tête ronde et ses treize visages, le corps, les titres jaunes et
+  rouges, les bulles, la bordure de nuages, les accessoires), la police Cairo Black (OFL) ; cinq images de style envoyées
+  sur fond uni. Les premières avaient « ؟ » au lieu du « ؟! » du story-board validé et la scène de la supplication sous le
+  titre du short 3 : corrigé (les premières images comme le story-board, le gag à part).
+- **Le short 1 animé en brouillon**, ses onze scènes calées sur les phrases de la voix (`sketch()`, `docs/model.md`) :
+  toute la narration en sous-titre, coupes franches, la bordure de nuages qui éclate au réveil, un voile sous le verset
+  seulement. Sur fonds unis en attendant son choix du rendu des décors (dessin animé ou peinture).
+
+Rien n'est validé par lui : le style, les décors et l'animation lui sont montrés ensemble.
+
