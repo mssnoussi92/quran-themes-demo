@@ -1185,3 +1185,20 @@ dans une bulle d'imagination, le verset entier, deux phrases de sens) : `content
 passages de tafsir au registre (proposés), les six coupes de récitation vérifiées ; `rules.py --draft` : 0 erreur.
 Estimations : 1:04, 1:09, 1:02, le film 5:20. **Envoyé à valider le 2026-12-02 ; aucune requête de voix.** Le hadith de
 Muslim sur le du'a de colère n'est pas cité : hadith-api le donne sans numéro, l'outil du registre ne sait pas l'inscrire.
+
+## « تخيّل لو… » : le script validé, la voix des trois shorts (2026-12-03)
+
+**Ses réponses, par des questions à choix** : pour le script, « إلهي… a changé et je valide le reste », lu comme
+« إلهي… » à changer et tout le reste validé (dit ainsi dans la conversation, sans objection) ; le héros : « هاني » ; le
+hadith de Muslim sur le du'a de colère : « sans le hadith ». Il n'a pas dit pourquoi « إلهي… » le gênait : trois
+remplacements proposés, **son choix : « يا رب… »**, la formule des deux gags d'avant, coupée de même (`daawa`, réplique
+`kid`). Le refus est noté dans `content/wording.yaml` (`ilahi`) et dans la table du skill `write-hook`, avec notre
+lecture donnée comme telle.
+
+Fait : `script_validated` inscrit dans `tharwa`, `daawa`, `sarmad` et `takhayyal` ; les textes de voix renumérotés 140 à
+143 (une autre session avait pris 136 à 139 sur sa branche le même matin) ; **quatre requêtes de voix demandées, trois
+faites** (run `voice-test` 47068644784 : `tharwa` 43,9 s, `daawa` 46,5 s, `sarmad` 41,5 s ; chaque phrase retrouvée par
+`align.py`, rien dit hors du texte, la voix s'arrête bien après la phrase qui amène le verset). La quatrième, les
+répliques propres au film, a été refusée (429 : dix requêtes par jour ; l'autre session en avait fait six à 00:06, heure
+du Pacifique) : à redemander, ce texte seul. Reste : les images de style du nouveau bonhomme, à lui montrer avant
+d'animer.

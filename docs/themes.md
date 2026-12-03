@@ -1399,7 +1399,9 @@ et aucun n'est sorti (le premier le dimanche 6 décembre) : la session recommand
 
 **L'idée** : des « لو » que le Coran pose lui-même, chacun joué comme un sketch dans une bulle d'imagination (ce qu'on
 souhaite tous, exaucé d'un coup, et ce qui arriverait), puis le verset récité et son sens en deux phrases. Story-board,
-sources et avis : `docs/scripts/takhayyal.md`. **Script envoyé le 2026-12-02, pas encore validé ; aucune voix.**
+sources et avis : `docs/scripts/takhayyal.md`. **Script validé par lui le 2026-12-03** (questions à choix : « إلهي… à changer et je valide le reste », puis « «يا رب…» »
+pour la réplique changée de `daawa`) ; voix des trois shorts faite le même jour (43,9 s, 46,5 s, 41,5 s), celle des
+répliques propres au film à redemander (quota du jour atteint).
 
 | Short | Le « لو » | Verset (Tawfiq As-Sayegh) | Le sens repose sur |
 | --- | --- | --- | --- |
@@ -1415,12 +1417,12 @@ d'abord, 5:20 ; une voix plus vive. À lire sur la page « Statistiques » : l'a
 partages, contre « بس ربنا قال » (bonhomme sobre, 30 s) et les shorts d'histoire (1:30 à 2:05).
 
 **Avant le rendu** : des images de style à faire valider (le nouveau bonhomme, son cadre 16:9, les décors peints) ;
-`tools/trial/film.py` à compléter (`pause`, `sfx`) ; le nom du héros (« هاني » proposé) est son choix.
+`tools/trial/film.py` à compléter (`pause`, `sfx`). Le héros s'appelle « هاني » (son choix, 2026-12-03).
 
 **Le hadith du du'a de colère** (« لا تدعوا على أنفسكم ولا تدعوا على أولادكم ولا تدعوا على أموالكم… ») : dans Sahih Muslim,
 le long hadith de Jabir ; hadith-api le donne sans numéro (l'enregistrement 7512, entre 3005 et 3015, `arabicnumber`
-absent), donc `tools/sources/fetch.py` ne sait pas l'inscrire. Pas cité tant que l'outil n'accepte pas ce cas ; Muslim
-920 est un autre hadith (le du'a auprès d'un mort).
+absent), donc `tools/sources/fetch.py` ne sait pas l'inscrire. **Son choix du 2026-12-03 : sans le hadith** (la mise en
+garde repose sur Ibn Kathir, qui le cite) ; Muslim 920 est un autre hadith (le du'a auprès d'un mort).
 
 **En réserve, d'autres « لو » du Coran** (lus sur l'API le 2026-12-02, à inscrire et à relire avant tout script) : 17:100
 (les trésors de la miséricorde, 19,0 s), 23:71 (si la vérité suivait leurs désirs, 19,1 s), 16:61 (50,3 s), 43:33
