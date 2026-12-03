@@ -194,12 +194,15 @@ def film_data(film_id: str, folder: Path, out: Path, release: str | None, tall: 
         k = n // per if series else n - 1       # which short this is (the film, when there is one, comes first)
         section = sections[k] if series else sections[n]
         cast = casts[n % per] if series else None
-        slug = f"{film.get('files', film_id)}-{'film' if wide else 'short-' + str(k + 1)}" + (f"-{cast}" if cast else "")
+        # A short's number is the one it is published under (`publish.part`: « بس ربنا قال » 1, 6, 7, 8, 2026-12-02), which
+        # the calendar's « Short N » names, not its place in the file.
+        part = shorts[k]["publish"].get("part", k + 1) if not wide else None
+        slug = f"{film.get('files', film_id)}-{'film' if wide else f'short-{part}'}" + (f"-{cast}" if cast else "")
         preview(src, media / f"{slug}.mp4", wide, film=wide)
         still(image, media / f"{slug}.jpg", 960 if wide else 540)
         spec = film if wide else shorts[k]
         title = spec["publish"]["title"]
-        cards.append({"wide": wide, "slug": slug, "file": f"{video['name']}.mp4", "twin": None if wide else f"{twins[n if series else k]}.mp4",
+        cards.append({"wide": wide, "slug": slug, "file": f"{video['name']}.mp4", "twin": None if wide or not twins else f"{twins[n if series else k]}.mp4",
                       "cast": CASTS.get(cast or "", cast),
                       "image": picture["name"], "length": stamp(seconds(src)), "ar": title["ar"], "en": title["en"],
                       "blocks": section["blocks"], "notes": section["notes"]})
@@ -591,6 +594,12 @@ def main() -> int:
         film_id, _, folder = item.partition("=")
         print(f"{film_id}:", flush=True)
         films.append(film_data(film_id, Path(folder), args.out, releases.get(film_id), talls.get(film_id), releases.get(f"{film_id}-9x16")))
+    # Two files of the same series (« بس ربنا قال »: the Sunday stickmen and the morning hooks, 2026-12-02) would share
+    # their section's anchor: the second takes its file's id after it.
+    seen = set()
+    for f in films:
+        f["anchor"] = f"{f['anchor']}-{f['id']}" if f["anchor"] in seen else f["anchor"]
+        seen.add(f["anchor"])
     from datetime import date
     args.out.mkdir(parents=True, exist_ok=True)
     cal = None if args.calendar == "none" else calendar(Path(args.calendar), films)

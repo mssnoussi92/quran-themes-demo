@@ -1226,3 +1226,28 @@ La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
 
 **La date de « فاهمينها غلط »** se choisit à la revue du 13 décembre (son choix du 2).
 
+
+## Sa page mise à jour : le calendrier barré jusqu'au 2 décembre, les séries nouvelles ajoutées (2026-12-03)
+
+- **Sa demande** : « Can u update the artifact » (la page « Films et shorts à publier »).
+- **Vérifié dans `themes.json`** (branche `state` de quran-reels) : tout est publié du 27 novembre au 2 décembre. Ces dates
+  sont barrées : le 27 (« آية وحكايتها » 2), le 28 (« سنريهم آياتنا » 2), le 30 (le film de la caverne et le quiz 2), le
+  1er et le 2 décembre (les shorts 1 et 2 de la caverne). Leurs vidéos sortent de la page (14 médias retirés). Le short 3 de
+  la caverne sort à 16 h le jour même : sa ligne reste à barrer.
+- **Ajoutées**, depuis leurs fichiers publics `page-<doc>` :
+  - « بس ربنا قال », le bonhomme du dimanche (shorts 1, 6, 7, 8) ;
+  - ses shorts du matin, 2 à 5, et « والنبي ﷺ علّمنا » 1 et 2, avec la carte du hadith dite ;
+  - « فاهمينها غلط » (4) ;
+  - « الصاحب ساحب » (3), validée le 19 novembre, en réserve, qui n'y était pas.
+- **Rafraîchis** : les shorts refaits avec l'écran du mot (le 29 novembre) : `kanud`, `haluu`, `womb`. Les autres vidéos
+  déjà sur la page n'ont pas changé : vidéos-témoins de la bonne durée, jamais envoyées. Seuls `index.html` et 46 médias
+  sont envoyés.
+- **`gallery.py`** :
+  - un short prend le numéro sous lequel il est publié (`publish.part` : le dimanche 1, 6, 7, 8, que nomme le « Short 6 »
+    du calendrier), pas sa place dans le fichier ;
+  - une série sans TikTok ne nomme plus de jumeau ;
+  - deux fichiers de la même série (« بس ربنا قال ») ont chacun leur ancre ;
+  - test : `tests/test_gallery_calendar.py`.
+- **La grille de la semaine** de `calendar.md` nomme le dimanche du bonhomme (6 au 27 décembre) : elle disait encore « rien ».
+- Les shorts du matin (7 au 13 décembre) sont dans `calendar-matin.md`, que la page ne lit pas : leurs cartes y sont, sans
+  ligne au calendrier de la page.
