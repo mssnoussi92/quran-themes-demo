@@ -181,6 +181,13 @@ chapters:
         lines:
           - ar: "اطلب من ربنا كل اللي نفسك فيه… وسيب الاختيار للي خبير بيك."
             en: "Ask Allah for all you long for… and leave the choice to the One who knows you best."
+      # Les deux dernières répliques sur la rue du matin, comme la fin de chaque short (2026-12-03) : dans la chambre,
+      # la dernière réplique, écrite en grand, tombait sur la fenêtre et le nom de la page sur ses cheveux (film vertical).
+      # Mêmes mots, même prise : seule l'image change.
+      - narration: film-send
+        picture: tharwa
+        scene: walk
+        lines:
           - ar: "والمرة الجاية اللي تقول فيها «لو»… افتكر هاني."
             en: "And next time you say “if only”… remember Hany."
           - ar: "ابعته لحد دايمًا يقول «لو»."

@@ -41,7 +41,11 @@ sets:
   # the style image of the film (2026-12-03); not used by a scene: it holds a bed, a window and an alarm clock
   - { id: bedroom-morning, short: [tharwa, sarmad], seed: 121, prompt: "a small modest bedroom in the morning, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with bright morning sunlight and curtains, a wardrobe, a patterned rug on the floor" }
   # the scenes of the film
-  - { id: room-morning, short: [tharwa, sarmad], seed: 242, prompt: "the interior of a modest room in an old Egyptian apartment in the morning, a long plain painted wall, a tall wooden wardrobe at the far right, a small chest of drawers with a vase at the far left, two small framed paintings of palm trees and sand dunes high on the wall, warm morning sunlight falling on the wall and on the wooden floor" }
+  # The room is bare here too (2026-12-03): « at the far right » did not keep the wardrobe of the first painting out of
+  # the shots (a camera of 1.3 shows three quarters of the set), and the scenes drew their window over it. A scene brings
+  # all its furniture. Two takes of the same prompt; the better one becomes `room-morning` and the other line goes.
+  - { id: room-morning, short: [tharwa, sarmad], seed: 243, prompt: "the interior of a small empty room in an old Egyptian apartment in the morning, one long bare plain painted wall with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high at the far left of the wall, nothing else in the room, no furniture, warm morning sunlight on the wall and on the wooden floor" }
+  - { id: room-morning-b, short: [tharwa, sarmad], seed: 252, prompt: "the interior of a small empty room in an old Egyptian apartment in the morning, one long bare plain painted wall with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high at the far left of the wall, nothing else in the room, no furniture, warm morning sunlight on the wall and on the wooden floor" }
   - { id: room-night, short: [tharwa, sarmad], grade: { of: room-morning, as: night } }
   - { id: room-dawn, short: tharwa, grade: { of: room-morning, as: dawn } }
   - { id: street-morning, short: daawa, seed: 231, prompt: "a quiet residential street in an Egyptian city in the morning, old apartment buildings with balconies and laundry, a building entrance with a few steps at the far left, a palm tree at the far right, an empty sidewalk and an empty road in front, bright blue sky" }

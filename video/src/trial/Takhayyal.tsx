@@ -669,7 +669,9 @@ const F = 1350;
 /** The look of the painted sets: `cartoon`, the owner's choice of 2026-12-03 (« A · cartoon », over `paint`), and the
  * sets painted so far. */
 export const SET_LOOK = "cartoon";
-export const PAINTED = new Set<string>(["room-morning", "room-night", "room-dawn", "street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night"]);
+export const PAINTED = new Set<string>(["room-morning", "room-night", "room-dawn", "street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night",
+  // the sets of the film (16:9); its room waits for a bare painting, like the room of the shorts (content/sets/takhayyal-wide.yaml)
+  "villa-door-wide", "living-night-wide", "salon-gold-wide", "terrace-wide", "street-morning-wide", "meeting-room-wide"]);
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
 /** 0 → 1 from the second `a`, past 1 and back: something pops. */
@@ -1055,9 +1057,12 @@ const THARWA: Record<string, Scene> = {
       </>
     );
   } },
-  walk: { set: "street-morning", draw: (u, t) => (
+  /** The last image of a video, held under its call to send it and, in the film, under the end screen: he walks in from
+   * the left and stops in the middle (held for fifteen seconds, a walk on the spot is a treadmill). In the film the shot
+   * is wider than the others: the last line is written large above him, his hair stays under it (30 % of the height). */
+  walk: { set: "street-morning", cam: () => [1.15, 540, 934], draw: (u, t) => (
     <>
-      <Hany x={540} y={F + 30} s={0.86} pose={walking(u * 0.9, 24)} face={FACES.calm} t={t}
+      <Hany x={lerp(330, 540, ease(u, 0, 2.2))} y={F + 30} s={0.86} pose={walking(u * 0.9, 24 * (1 - ease(u, 1.7, 2.4)))} face={FACES.calm} t={t}
         left={<g transform="translate(0 20)"><rect x={-48} y={0} width={96} height={76} rx={12} fill="#8a5a3c" stroke={INK} strokeWidth={8} /><path d="M -22 0 q 22 -34 44 0" stroke={INK} strokeWidth={8} fill="none" /></g>} />
     </>
   ) },
