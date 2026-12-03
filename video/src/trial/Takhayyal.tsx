@@ -473,7 +473,7 @@ const Car: React.FC<{ x: number; y: number; s?: number; fire?: number; t?: numbe
 );
 
 /** The alarm clock: two bells, a face that shows the hour, legs; `ring`: it shakes and rings. */
-const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; scared?: boolean }> = ({ s = 1, hour = "6:00", ring = 0, t = 0, scared }) => (
+const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; scared?: boolean; asleep?: boolean }> = ({ s = 1, hour = "6:00", ring = 0, t = 0, scared, asleep }) => (
   <g transform={`scale(${s}) rotate(${Math.sin(t * 40) * 5 * ring})`}>
     <path d="M -70 86 L -96 128 M 70 86 L 96 128" stroke={INK} strokeWidth={16} strokeLinecap="round" />
     <path d="M -108 -70 A 60 60 0 0 1 -22 -122 Z" fill="#e3262d" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
@@ -486,8 +486,10 @@ const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; sc
         <ellipse cx={-30} cy={-22} rx={15} ry={20} fill="#fff" stroke={INK} strokeWidth={5} /><ellipse cx={30} cy={-22} rx={15} ry={20} fill="#fff" stroke={INK} strokeWidth={5} />
         <circle cx={-30} cy={-18} r={5} fill={INK} /><circle cx={30} cy={-18} r={5} fill={INK} />
       </>
+    ) : asleep ? (
+      <path d="M -46 -22 q 16 14 32 0 M 14 -22 q 16 14 32 0" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
     ) : null}
-    <text y={scared ? 56 : 24} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={scared ? 46 : 64} fill={INK} style={{ direction: "ltr" }}>{hour}</text>
+    <text y={scared || asleep ? 56 : 24} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={scared || asleep ? 46 : 64} fill={INK} style={{ direction: "ltr" }}>{hour}</text>
   </g>
 );
 
@@ -542,7 +544,7 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
         <Bed x={520} y={FLOOR + 40} part="over" />
         <Marks x={450} y={FLOOR - 500} r={236} n={4} from={-178} span={62} />
         <Deposit x={790} y={905} s={0.8} />
-        <SketchTitle x={540} y={372} lines={[{ text: "لو صحيت", size: 132 }, { text: "لقيت نفسك", size: 132 }, { text: "غني؟!", band: true, size: 170 }]} />
+        <SketchTitle x={540} y={372} lines={[{ text: "لو صحيت", size: 132 }, { text: "لقيت نفسك", size: 132 }, { text: "غني؟", band: true, size: 170 }]} />
         <Imagined w={W} h={H} />
       </>
     );
@@ -559,16 +561,17 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
       </>
     );
   } else if (shot === "sarmad") {
-    // The first frame of short 3: 6:00, the alarm screams, هاني red-eyed with both hands on it.
+    // The gag of short 3 (scene `beg`): the night does not end, the alarm sleeps, and هاني begs it to ring.
     body = (
       <>
         <SetImage id="bedroom-night" look={look} w={W} h={H} painted={painted} />
         <Bed x={520} y={FLOOR + 40} part="under" blanket="#5a74c9" />
         <Bed x={520} y={FLOOR + 40} part="over" blanket="#5a74c9" />
-        <Hany x={500} y={FLOOR + 50} s={1.12} pose={POSES.clutch} face={{ ...FACES.fury, look: [0, 0.7] }} look={LOOKS.pyjama} t={t} sit shadow={false}
-          front={<g transform="translate(0 -240)"><Alarm s={1.3} ring={1} t={t} scared /></g>} />
-        <Ringing x={500} y={FLOOR - 219} r={214} t={t} />
-        <SketchTitle x={540} y={430} lines={[{ text: "لو الليل", size: 150 }, { text: "ما خلصش؟!", band: true, size: 150 }]} />
+        <Hany x={500} y={FLOOR + 50} s={1.12} pose={POSES.clutch} face={{ ...FACES.plead, look: [0, 0.7] }} look={LOOKS.pyjama} t={t} sit shadow={false}
+          front={<g transform="translate(0 -240)"><Alarm s={1.3} hour="3:00" asleep /></g>} />
+        <Zzz x={770} y={1330} />
+        <Say x={540} y={705} text="رنّ… أبوس إيدك رنّ!" to={[590, 880]} size={78} />
+        <SketchTitle x={540} y={330} lines={[{ text: "لو الليل", size: 150 }, { text: "ما خلصش؟", band: true, size: 150 }]} />
         <Imagined w={W} h={H} />
       </>
     );
@@ -619,4 +622,4 @@ export const TakhayyalStyleWide: React.FC<Omit<TakhayyalStyleProps, "shot">> = (
     </AbsoluteFill>
   );
 };
-export { Zzz };
+export { Zzz, Ringing };
