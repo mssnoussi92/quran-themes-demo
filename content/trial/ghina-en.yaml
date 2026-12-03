@@ -5,6 +5,7 @@ drawing: ghina
 lang: en
 subtitles: fr
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, cover, ambience, publish] }   # « Vidéos, textes, 9 au 14 déc. (Recommandé) » (question à choix du 2026-12-03 : les 6 vidéos envoyées, run 47067917367, leurs couvertures, leurs légendes TikTok, une par jour du 9 au 14 décembre) ; refaite avec la carte du hadith dite et la ligne française du narrateur dessous (run 47079700495), validée le 2026-12-03 : « Je valide les 4 et la PR #114 »
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 131-tiktok-ghina
@@ -13,7 +14,7 @@ ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", aut
 cover: { scene: hook, title: "They say money can't buy happiness… really?", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "They say money can't buy happiness… really?", fr: "On dit que l'argent ne fait pas le bonheur… vraiment ?" }
-  part: 6
+  part: 11
 segments:
   - narration: hook
     scene: hook
@@ -43,6 +44,7 @@ segments:
     scene: table
   - narration: hadith
     scene: table
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »), validated on 2026-12-03
     sources: [hadith.bukhari.6446]
     lines:
       - en: "And the Prophet ﷺ told us that true wealth is not in having many things… but in a content soul."

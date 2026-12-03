@@ -20,7 +20,7 @@ shorts) est dans l'historique git ; il l'a trouvée à revoir.
 | mardi, mercredi, jeudi | ses trois shorts, un par jour, sur les quatre plateformes |
 | vendredi | « آية وحكايتها » : un épisode |
 | samedi | « سنريهم آياتنا » : un épisode |
-| dimanche | rien : le jour pour rattraper un retard sans casser la grille |
+| dimanche | « بس ربنا قال », le bonhomme, les 6, 13, 20 et 27 décembre (Facebook, Instagram, YouTube) ; sinon rien : le jour pour rattraper un retard sans casser la grille |
 
 Pourquoi :
 
@@ -123,13 +123,13 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ~~mar. 24 nov.~~ | ~~Dhul-Qarnayn, short 1 : le couchant~~ | les quatre | release `qarnayn-candidate` | `publication-qarnayn.md` : « Short 1 » |
 | ~~mer. 25 nov.~~ | ~~Dhul-Qarnayn, short 2 : l'argent refusé~~ | les quatre | release `qarnayn-candidate` | « Short 2 » |
 | ~~jeu. 26 nov.~~ | ~~Dhul-Qarnayn, short 3 : le barrage~~ | les quatre | release `qarnayn-candidate` | « Short 3 » |
-| ven. 27 nov. | « آية وحكايتها » 2 : الضحى | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 2 » |
-| sam. 28 nov. | « سنريهم آياتنا » 2 : le cosmos | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 2 » |
-| lun. 30 nov., soir | Les gens de la caverne : le film | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `kahf-film-9x16-tiktok.mp4`) | releases `kahf-candidate`, `kahf-9x16-candidate` | `publication-kahf.md` : « Le film » ; `publication-kahf-9x16.md` |
-| lun. 30 nov. | « معاك 5 ثواني » 2 : تفتكر الآية دي خلصت بإيه؟ (5:118) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 2 » |
-| mar. 1 déc. | Les gens de la caverne, short 1 : la fuite | les quatre | release `kahf-candidate` | `publication-kahf.md` : « Short 1 » |
-| mer. 2 déc. | Les gens de la caverne, short 2 : le soleil | les quatre | release `kahf-candidate` | « Short 2 » |
-| jeu. 3 déc. | Les gens de la caverne, short 3 : le réveil | les quatre | release `kahf-candidate` | « Short 3 » |
+| ~~ven. 27 nov.~~ | ~~« آية وحكايتها » 2 : الضحى~~ | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 2 » |
+| ~~sam. 28 nov.~~ | ~~« سنريهم آياتنا » 2 : le cosmos~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 2 » |
+| ~~lun. 30 nov., soir~~ | ~~Les gens de la caverne : le film~~ | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `kahf-film-9x16-tiktok.mp4`) | releases `kahf-candidate`, `kahf-9x16-candidate` | `publication-kahf.md` : « Le film » ; `publication-kahf-9x16.md` |
+| ~~lun. 30 nov.~~ | ~~« معاك 5 ثواني » 2 : تفتكر الآية دي خلصت بإيه؟ (5:118)~~ | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 2 » |
+| ~~mar. 1 déc.~~ | ~~Les gens de la caverne, short 1 : la fuite~~ | les quatre | release `kahf-candidate` | `publication-kahf.md` : « Short 1 » |
+| ~~mer. 2 déc.~~ | ~~Les gens de la caverne, short 2 : le soleil~~ | les quatre | release `kahf-candidate` | « Short 2 » |
+| ~~jeu. 3 déc.~~ | ~~Les gens de la caverne, short 3 : le réveil~~ | les quatre | release `kahf-candidate` | « Short 3 » |
 | ven. 4 déc. | « آية وحكايتها » 3 : l'espoir | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 3 » |
 | sam. 5 déc. | « سنريهم آياتنا » 3 : le ciel | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 3 » |
 | dim. 6 déc. | « بس ربنا قال » 1 : حسّيت إن الفرصة راحت منك؟ (57:23) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 1 » |

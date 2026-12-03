@@ -24,6 +24,9 @@ The events come from the short's file, `sfx` of a segment: `[sound, seconds afte
   engine   a bus that comes and goes: a low rumble that swells and fades
   coins    coins on a counter: a few bright dry ticks
   crack    a screen that breaks (« تخيّل لو… »): a short dull hit, then dry splinters that thin out
+  rewind   the picture runs backwards (« فاهمينها غلط »): a band of noise that climbs and chatters faster and faster, like a
+           tape wound back, then a dry stop (1.7 s; never a whistle: no note)
+  clock    a wall clock, time that passes and nobody calls: tick, tock, two a second for three seconds
   count    the countdown of « معاك 5 ثواني »: five ticks, one a second, the last ones a little louder (its time 0 is the
            first tick, when the five seconds start; video/src/trial/Quiz.tsx empties its ring over the same five seconds)
 
@@ -234,6 +237,36 @@ def count() -> np.ndarray:
     return out
 
 
+def rewind() -> np.ndarray:
+    """A tape wound back: noise whose band climbs (400 Hz to 4 kHz) and whose chatter speeds up (18 to 60 a second), then
+    the dry stop of the reels."""
+    seconds = 1.55
+    n = int(seconds * RATE)
+    t = np.arange(n) / RATE
+    rise = np.clip(t / seconds, 0, 1)
+    noise = rng(131).standard_normal(n)
+    band = lowpass(noise, 400 + 3600 * rise ** 1.4) - lowpass(noise, 150 + 900 * rise)
+    chatter = 0.55 + 0.45 * np.sign(np.sin(2 * np.pi * np.cumsum(18 + 42 * rise) / RATE))
+    swell = np.clip(t / 0.12, 0, 1) * (0.5 + 0.5 * rise)
+    out = band * chatter * swell
+    out = 0.42 * out / max(1e-9, float(np.max(np.abs(out))))
+    stop = click(141) * 1.3
+    full = np.zeros(n + len(stop))
+    full[:n] += out
+    full[n:] += stop
+    return full
+
+
+def clock() -> np.ndarray:
+    """Tick, tock: two a second for three seconds, the tock a little lower and softer."""
+    out = np.zeros(int(3.1 * RATE))
+    for k in range(6):
+        c = tick(150 + k, 0.9) if k % 2 == 0 else lowpass(tick(160 + k, 1.2), 2200.0)
+        i = int(k * 0.5 * RATE)
+        out[i:i + len(c)] += c
+    return out
+
+
 def scan(word: str) -> tuple[np.ndarray, int]:
     """The ticks of the scan and the breath under it; returns the sound and how many ticks it has. Its time 0 is the
     start of the scan (SCAN_LEAD before its segment)."""
@@ -270,7 +303,7 @@ def names() -> set[str]:
 # Every sound made here that a file may name in `sfx` (and « scan », which needs the word of its short).
 SOUNDS = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock": lock, "count": count,
           "sizzle": sizzle, "shimmer": shimmer, "puff": puff, "pop": lambda: 1.4 * pop(5), "buzz": buzz, "engine": engine,
-          "coins": coins, "crack": crack}
+          "coins": coins, "crack": crack, "rewind": rewind, "clock": clock}
 
 
 def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:

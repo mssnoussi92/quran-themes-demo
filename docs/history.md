@@ -1166,6 +1166,93 @@ Fait : quran-reels (PR #148 : `config/schedule.yaml`, `config/themes.yaml`, `con
 `docs/scripts/accroches.md` et ce fichier. Les fichiers des accroches (`page-accroches`, `page-nabi`) et des bonshommes
 renumérotés (`page-bonhomme` : 1, 6, 7, 8) sont publics le même soir.
 
+## « فاهمينها غلط » : produite et validée ; la carte d'un hadith dite, plus muette (2026-12-03)
+
+**Ce qu'il a validé le 2026-12-03**, par des questions à choix :
+- **Les quatre shorts** de « فاهمينها غلط » (القوي, اللي يسأل عليّا, الصدقة, المسكين), produits après les story-boards du 2 :
+  - voix (4 requêtes, run 47063552550) ;
+  - décors peints ;
+  - rendus.
+- **Leurs textes** et le nom anglais « Got It Wrong ».
+- **Leurs 12 sources.**
+- **Les six accroches en anglais** de la chaîne TikTok (Short 10 à 15, numérotés après le stock) : vidéos, légendes et dates,
+  une par jour du 9 au 14 décembre (`calendar-tiktok.md`).
+
+**Sa correction sur les vidéos** : « J'ai des doutes que la carte qui affiche le hadith silencieux peut être mauvais ; pourquoi
+pas on affiche le hadith et le narrateur dit ce qu'il dit maintenant [dans] la scène suivante ».
+- **La session était d'accord** : la carte muette durait de 4,4 à 12,8 s (Bukhari 1479).
+- **Fait** : une narration qui suit une carte peut porter `on_card: true` (`tools/trial/prepare.py`, `Trial.tsx`). Elle est dite
+  pendant que la carte reste à l'écran :
+  - la carte dure le temps de la voix, 0,6 s avant et 1 s après ;
+  - ses répliques ne s'écrivent pas ;
+  - la traduction du hadith avance sous lui.
+- **Le prix, dit au propriétaire** : sans le son, on lit le hadith et sa traduction, plus notre reformulation.
+- **Durées** :
+
+  | Short | Avant | Après |
+  | --- | --- | --- |
+  | القوي | 1:02 | 0:57 |
+  | اللي يسأل عليّا | 0:52 | 0:47 |
+  | الصدقة | 0:58 | 0:55 |
+  | المسكين | 1:16 | 1:04 |
+
+- **Vidéos refaites validées** : « Je valide les 4 et la PR #112 ».
+
+**Le même défaut dans le pilote des accroches** : quatre shorts arabes déjà validés avaient une carte muette de 4 à 8 s, ainsi que
+leurs quatre versions anglaises :
+- juhr et istikhara (« والنبي ﷺ علّمنا ») ;
+- ghina et huzn (« بس ربنا قال »).
+
+La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
+- **Refaits** sans requête de voix (mêmes prises, `on_card`), contrôlés sur leurs images :
+
+  | Short | Avant | Après |
+  | --- | --- | --- |
+  | juhr | 0:32 | 0:29 |
+  | istikhara | 0:30 | 0:25 |
+  | ghina | 0:39 | 0:35 |
+  | huzn | 0:49 | 0:42 |
+  | juhr, ghina, huzn, istikhara en anglais | 0:30, 0:43, 0:54, 0:32 | 0:27, 0:40, 0:48, 0:28 |
+
+- **Les quatre arabes validés** le même jour : « Je valide les 4 et la PR #113 » ; fichiers publics (`page-nabi`,
+  `page-accroches`) avant le 7.
+- **Les versions anglaises : un défaut signalé par la session**. Partout ailleurs, la phrase du narrateur a sa ligne française
+  sous l'anglaise ; pendant la carte, on ne lisait plus que l'arabe et la traduction anglaise du hadith : un spectateur qui ne
+  lit que le français perdait environ 5 s de sens, sur une chaîne faite pour les musulmans d'Europe. Sa réponse : « Ajouter
+  la ligne française ». Fait : sous la traduction anglaise de la carte, la ligne française du narrateur, plus petite, phrase
+  par phrase quand il la dit (`ReadingText`, `told`) ; les quatre rendus refaits (run 47079700495 : 0:26, 0:39, 0:47,
+  0:27), validés le même jour : « Je valide les 4 et la PR #114 » ; publics dans `page-tiktok` à la place des versions à
+  carte muette.
+
+**La date de « فاهمينها غلط »** se choisit à la revue du 13 décembre (son choix du 2).
+
+
+## Sa page mise à jour : le calendrier barré jusqu'au 2 décembre, les séries nouvelles ajoutées (2026-12-03)
+
+- **Sa demande** : « Can u update the artifact » (la page « Films et shorts à publier »).
+- **Vérifié dans `themes.json`** (branche `state` de quran-reels) : tout est publié du 27 novembre au 2 décembre. Ces dates
+  sont barrées : le 27 (« آية وحكايتها » 2), le 28 (« سنريهم آياتنا » 2), le 30 (le film de la caverne et le quiz 2), le
+  1er et le 2 décembre (les shorts 1 et 2 de la caverne). Leurs vidéos sortent de la page (14 médias retirés). Le 3, le
+  short 3 de la caverne, publié à 15:41 (le run de 15:40, `early_minutes`), barré dans la foulée : la caverne est sortie de
+  la page.
+- **Ajoutées**, depuis leurs fichiers publics `page-<doc>` :
+  - « بس ربنا قال », le bonhomme du dimanche (shorts 1, 6, 7, 8) ;
+  - ses shorts du matin, 2 à 5, et « والنبي ﷺ علّمنا » 1 et 2, avec la carte du hadith dite ;
+  - « فاهمينها غلط » (4) ;
+  - « الصاحب ساحب » (3), validée le 19 novembre, en réserve, qui n'y était pas.
+- **Rafraîchis** : les shorts refaits avec l'écran du mot (le 29 novembre) : `kanud`, `haluu`, `womb`. Les autres vidéos
+  déjà sur la page n'ont pas changé : vidéos-témoins de la bonne durée, jamais envoyées. Seuls `index.html` et 46 médias
+  sont envoyés.
+- **`gallery.py`** :
+  - un short prend le numéro sous lequel il est publié (`publish.part` : le dimanche 1, 6, 7, 8, que nomme le « Short 6 »
+    du calendrier), pas sa place dans le fichier ;
+  - une série sans TikTok ne nomme plus de jumeau ;
+  - deux fichiers de la même série (« بس ربنا قال ») ont chacun leur ancre ;
+  - test : `tests/test_gallery_calendar.py`.
+- **La grille de la semaine** de `calendar.md` nomme le dimanche du bonhomme (6 au 27 décembre) : elle disait encore « rien ».
+- Les shorts du matin (7 au 13 décembre) sont dans `calendar-matin.md`, que la page ne lit pas : leurs cartes y sont, sans
+  ligne au calendrier de la page.
+
 ## « تخيّل لو… » : une série de sketches et son film ; les règles d'écriture évoluent (2026-12-02)
 
 Le propriétaire : « une nouvelle idée de série thématique très bien animée qui peut être un très bon film sur YouTube »,

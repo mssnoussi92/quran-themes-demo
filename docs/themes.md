@@ -1779,3 +1779,121 @@ sources au registre. Voix : quatre requêtes, une journée. Rendu : le workflow 
 
 - **Sur `main`** (PR #52, fusionnée le 2026-11-18) ; **fichiers publics** `page-sahw` (workflow `page-files`) : les quatre shorts,
   leurs versions TikTok et leurs couvertures, ceux que quran-reels publie du 4 au 7 janvier.
+
+## Série : « فاهمينها غلط », l'accroche « لو… يبقى انت غلط » (idée du propriétaire, 2026-12-02)
+
+**Sa demande** : « explorer une série avec le hook لو بتعمل كذا أو لو بتقول كذا أو لو بتفكر… ف انت غلط ». Fiche de la session
+(skill `choose-format`).
+
+**Le genre** : `misconceptions`, en shorts qui tiennent seuls, sans film (comme « بس ربنا قال »). Ce que l'ancien circuit en a fait
+(`dua`, `sabr`, `tawba`, `muqarana`, `tawakkul`, cinq de suite) a donné la même structure partout ; ce qui change ici : l'accroche
+directe, une idée par short, la scène jouée plutôt que dite.
+
+**La règle qui rend « انت غلط » vrai** : le « non » est celui du texte, jamais le nôtre. Seuls les textes qui corrigent eux-mêmes une
+idée : « ليس… ولكن / إنما » dans un hadith, un verset qui dit l'idée puis la dément, un tafsir de la politique qui dit « فلا تتوهموا… ».
+L'accroche ne dit jamais plus que le texte (comme « hook ≤ verdict » de book-vs-science).
+
+**Écartés** :
+- tout acte où les écoles divergent (« لو بتصلي كذا… انت غلط » serait une fatwa ; la série de سجود السهو montre les quatre écoles
+  pour cette raison) ;
+- une accroche plus grosse que le texte (« لو بتدّي اللي بيشحت… انت غلط » est faux : Bukhari 1479 dit qui est le vrai pauvre,
+  il n'interdit pas de donner) ;
+- les hadiths inventés qui circulent : les réfuter demanderait de les citer, hors de la politique ;
+- 89:15-17 (« كلا », le « non » le plus net du Coran) : `muqarana`, publié en novembre, a déjà réfuté « qui a plus est plus aimé de
+  Dieu » avec ces versets.
+
+**La forme d'un short (40 à 50 s)** :
+1. L'accroche, dite et écrite sur la première image : « لو [فاكر / بتقول / بتعمل] … يبقى انت غلط. »
+2. La mauvaise version jouée sans un mot par un bonhomme anonyme (6 à 8 s, bruitages).
+3. L'image se fige, un tampon « غلط », un rembobinage.
+4. Le hadith : sa carte, et son sens dit par le narrateur (décision du 2026-11-30), ou une vraie lecture si on la trouve.
+5. « وربنا قال: », le verset récité en entier pendant que la bonne version se joue.
+6. Le sens en une phrase, le tafsir nommé à l'écran.
+7. L'appel au partage.
+
+**Le pilote recommandé : un verbe par short** (les trois de son accroche ; trois vidéos ne prouvent rien, elles donnent une piste) :
+
+| Verbe | Accroche (à écrire) | Texte qui dit « non » | Verset (Tawfiq As-Sayegh) | Le tafsir le dit |
+| --- | --- | --- | --- | --- |
+| بتفكر | « لو فاكر إن القوي هو اللي بيكسب الخناقة… » | Bukhari 6114, « ليس الشديد بالصرعة، إنما الشديد الذي يملك نفسه عند الغضب » | 3:134, 21,6 s | al-Muyassar : « يمسكون ما في أنفسهم من الغيظ بالصبر » |
+| بتقول | « لو بتقول: اللي يسأل عليّا أسأل عليه… » | Bukhari 5991, « ليس الواصل بالمكافئ… » | 41:34, 15,7 s | as-Sa'di : « خصوصًا من له حق كبير عليك كالأقارب… فإن قطعك فصله… وإن هجرك وترك خطابك فطيّب له الكلام » |
+| بتعمل | « لو بتمسك إيدك عن الصدقة عشان فلوسك ما تقلّش… » | Muslim 2588, « ما نقصت صدقة من مال » (sa première phrase, `part:`) | 34:39, 21,4 s | as-Sa'di : « فلا تتوهموا أن الإنفاق مما ينقص الرزق » ; al-Muyassar : « يعوضه لكم في الدنيا بالبدل، وفي الآخرة بالثواب » |
+
+Les trois hadiths ont été vérifiés dans hadith-api sous ces numéros le 2026-12-02 ; aucun n'est encore au registre, ni ces trois
+versets, ni leurs tafsirs.
+
+**Scènes (bonhomme, décors peints)** :
+- القوي : on le bouscule dans une file, il pousse, gagne, montre ses muscles ; rembobiné : la colère monte en vapeur rouge
+  au-dessus de sa tête, il respire, elle retombe, il recule.
+- اللي يسأل عليّا : le téléphone, les jours qui passent, il le retourne et croise les bras ; rembobiné : il appelle le premier,
+  le bloc de glace entre eux fond.
+- الصدقة : il serre son portefeuille devant quelqu'un dans le besoin ; rembobiné : il donne, le compteur baisse puis se remplit, une
+  lumière en plus. **Piège** : jamais « donne et tu t'enrichiras » : le remplacement est ici-bas ou dans l'au-delà (al-Muyassar).
+
+**En réserve** :
+- المسكين : Bukhari 1479 et 2:273, 30,4 s ; le verset dit lui-même « يحسبهم الجاهل أغنياء ».
+- « العفو ذل؟ » : la deuxième phrase de Muslim 2588.
+- « أنا أحسن من غيري » : 53:32, 33,3 s.
+- 89:15-17 : quand `muqarana` sera réécrit, ou jamais.
+
+**À faire** :
+- au registre : trois hadiths, trois versets, leurs tafsirs ;
+- les décors : trois paires peintes (workflow `sets`) ;
+- le figé, le tampon et le rembobinage (`Bonhomme.tsx`) ;
+- les bruitages (`sfx.py`) ;
+- les lectures des hadiths : à chercher, ou la carte et le sens dit.
+
+**Le budget** :
+- voix : 3 requêtes (un jour) après le script validé, et 3 pour les versions anglaises de TikTok ;
+- rendu : le workflow `film`, environ une heure.
+
+**Quand** : le stock des vidéos thématiques tient jusqu'au 12 janvier, et le pilote des accroches (dont « بيقولوا… بجد؟ », la version
+douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé : écrire et produire maintenant, placer à la revue du
+13 décembre, pour comparer l'accroche dure à la douce.
+
+### Ses choix (2026-12-02, questions à choix)
+
+- **Les sujets : les quatre**, soit un pilote de 4 shorts : « القوي » (Bukhari 6114, 3:134), « اللي يسأل عليّا » (Bukhari 5991,
+  41:34), « الصدقة » (Muslim 2588, 34:39) et « المسكين » (Bukhari 1479, 2:273).
+- **Le style : joué, figé, rembobiné** : le bonhomme joue la mauvaise version sans un mot, l'image se fige, un tampon rouge
+  « غلط », un rembobinage, puis la bonne version pendant le verset.
+- **Le nom : « فاهمينها غلط »** : l'accroche accuse, le nom inclut tout le monde.
+- **Quand : produire maintenant**, le script validé avant toute voix ; la date se choisit à la revue du 13 décembre, avec les
+  chiffres du pilote des accroches.
+
+### Où on en est (2026-12-02, soir)
+
+- **Story-boards validés par lui** le 2026-12-02 (« Je valide القوي », « … اللي يسأل عليّا », « … الصدقة », « … المسكين ») :
+  `docs/scripts/ghalat.md`, `script_validated` des quatre fichiers (`content/trial/qawi.yaml`, `yasal`, `sadaqa`, `miskin` ;
+  la série : `ghalat.yaml`).
+- **Fait** :
+  - le registre ;
+  - les coupes de Tawfiq As-Sayegh ;
+  - les textes de voix 136 à 139 ;
+  - deux bruitages faits de bruit (`rewind`, `clock`) ;
+  - deux visages pour notre bonhomme (`angry`, `shout`) ;
+  - les dessins (`video/src/trial/Ghalat.tsx` : `rewinder` fige, tamponne et rembobine la mauvaise version) ;
+  - les décors `bakery-front` et `stair-landing` peints ; `mosque-street` repeint (le premier avait une tour de clocher à drapeau au lieu
+    d'un minaret).
+- **Deux écarts au story-board, à lui dire** :
+  - la carte de Muslim 2588 ne montre que « ما نقصت صدقة من مال » (une `part` copiée du texte par script) ;
+  - « يبقى انت غلط. » est dans la bulle dès la première image, comme toutes les accroches.
+- **Durées en brouillon** : 0:59, 0:53, 0:56, 1:18 (la carte entière de Bukhari 1479, 12,8 s, et 2:273, 30,4 s).
+- **Reste** :
+  - la voix, 4 requêtes le 3 décembre après 9 h ;
+  - le rendu (workflow `film`), les couvertures, les textes à valider ;
+  - la date, à la revue du 13.
+
+### Où on en est (2026-12-03)
+
+- **Tout est validé par lui le 2026-12-03** :
+  - les textes et le nom anglais « Got It Wrong » (`publication-ghalat.md`) ;
+  - les 12 sources citées ;
+  - puis les quatre vidéos refaites (« Je valide les 4 et la PR #112 ») : 0:57, 0:47, 0:55, 1:04 (run 47072354237, release
+    brouillon `ghalat-candidate`, fichiers publics `page-ghalat`).
+- **Sa correction** : la carte du hadith montrée muette (4 à 13 s) perdait le spectateur. « on affiche le hadith et le narrateur
+  dit ce qu'il dit » : la narration porte `on_card: true`, la carte reste à l'écran le temps de la voix (`docs/model.md`) ;
+  même correction ensuite pour les accroches qui avaient une carte (sa réponse : « Oui, les 8, avant le 7 »).
+- **Les décors** : la rue de la mosquée refaite (un vieux bâtiment à porte en arc et moucharabieh, pas une mosquée reconnaissable ;
+  un mât d'antenne qui faisait une croix effacé du ciel), la boîte fixée au mur peint.
+- **Reste** : la date, à la revue du 13 décembre (son choix).

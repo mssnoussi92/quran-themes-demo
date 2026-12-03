@@ -34,6 +34,7 @@ import { QUIZ_LAYOUTS, QUIZ_OVERLAYS, QUIZ_PICTURES } from "./Quiz";
 import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
 import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
+import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
 
 loadFonts();
@@ -60,7 +61,9 @@ type Line = { ar: string; en: string; phrases: Phrase[]; end: number };
 /** `file` is null in a draft: the script and the scenes are looked at before any voice says them. */
 /** `refs`: what the lines rest on (the report the narration tells in its own words, the tafsir its meaning comes
  * from): a reference written small while they are said, never read (tools/trial/sources.py, `references`). */
-export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean };
+/** `on_card`: said while the hadith's card just before it stays on screen (« فاهمينها غلط », 2026-12-03): the card is
+ * drawn, not the lines. */
+export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean };
 /** `verses`: a passage (verses recited without a break, tools/trial/sources.py `passage`): where each verse starts
  * and ends among the words, and its translation. The pages turn between two verses. */
 export type Verse = {
@@ -514,7 +517,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...TAKHAYYAL_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -684,7 +687,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...TAKHAYYAL_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -1119,7 +1122,7 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
 };
 
 /** A hadith read by a real voice: its words between « », its reference above, the reader and the translator under. */
-export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }> = ({ seg, t, layout = PORTRAIT }) => {
+export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout; told?: Narration }> = ({ seg, t, layout = PORTRAIT, told }) => {
   const local = t - seg.start;
   const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // The translation in short chunks, each for its share of the reading (there are no word times for a reader).
@@ -1129,6 +1132,9 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
   const cue = chunks.find((c) => (done += c.length) / total > local / seg.seconds) ?? chunks[chunks.length - 1];
   // A hadith of a few words (« الدعاء هو العبادة ») is read in under two seconds: written large, it is read at a glance.
   const brief = seg.text.replace(/[^\u0621-\u064A]/g, "").length <= 24;
+  // An English version tells the card in the narrator's words (`on_card`): his French subtitle, phrase by phrase as the
+  // voice says it, written small under the card's English (the owner, 2026-12-03: « Ajouter la ligne française »).
+  const french = told ? toldFrench(told, t) : null;
   return (
     <div style={{ opacity: show }}>
       <div style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: 30, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
@@ -1139,6 +1145,11 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
       </div>
       <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
         <English text={cue} />
+        {french ? (
+          <div lang="fr" style={{ marginTop: 16, fontSize: Math.round(layout.sub.size * 0.8), lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
+            <English text={french} />
+          </div>
+        ) : null}
       </div>
       <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW }}>
         {seg.credit}
@@ -1146,6 +1157,17 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
       {seg.card && (seg.label || seg.count) ? <CardCount seg={seg} local={local} layout={layout} /> : null}
     </div>
   );
+};
+
+/** The French subtitle of the phrase the narrator says now (its line cut where the English one is, as PhraseText does). */
+const toldFrench = (seg: Narration, t: number): string | null => {
+  const local = t - seg.start;
+  if (local < -0.1) return null;
+  const index = seg.lines.findIndex((l, i) => local < l.end || i === seg.lines.length - 1);
+  const line = seg.lines[index];
+  const k = Math.max(0, line.phrases.findIndex((_, i) => i === line.phrases.length - 1 || local < line.phrases[i + 1].start - 0.05));
+  const fr = piecesOf(line.en);
+  return fr.length === line.phrases.length ? fr[k] : line.en;
 };
 
 /** A dhikr to read has the middle of the frame to itself (nothing is drawn there): from under its reference down to its
@@ -1228,7 +1250,9 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];
   const opened = first.kind === "opening" ? interpolate(t, [first.seconds - 0.35, first.seconds + 0.1], [1, 0], CLAMP) : 0;
-  const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  const latest = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  // A narration said over a hadith's card (`on_card`): the card goes on being drawn while the voice tells it.
+  const current = latest.kind === "narration" && latest.on_card ? data.segments[data.segments.indexOf(latest) - 1] : latest;
   const show = (id: string) => sceneOpacity(data.segments, id, t);
   const since = (id: string) => data.segments.find((s) => s.scene === id)?.start ?? 0;
   const phrase = (id: string, n: number) => {
@@ -1279,7 +1303,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       ) : current.kind === "verse" ? (
         <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
-        <ReadingText seg={current} t={t} layout={layout} />
+        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && lang !== "ar" ? latest : undefined} />
       ) : null}
       <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: sketch ? 1 : 0.9, textShadow: sketch ? ring(4) : SHADOW }}>
         {handle}

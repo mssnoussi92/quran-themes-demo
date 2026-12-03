@@ -5,6 +5,7 @@ drawing: huzn
 lang: en
 subtitles: fr
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, cover, ambience, publish] }   # « Vidéos, textes, 9 au 14 déc. (Recommandé) » (question à choix du 2026-12-03 : les 6 vidéos envoyées, run 47067917367, leurs couvertures, leurs légendes TikTok, une par jour du 9 au 14 décembre) ; refaite avec la carte du hadith dite et la ligne française du narrateur dessous (run 47079700495), validée le 2026-12-03 : « Je valide les 4 et la PR #114 »
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 133-tiktok-huzn
@@ -13,7 +14,7 @@ ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucin
 cover: { scene: hook, title: "They say a believer never gets sad… really?", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "They say a believer never gets sad… really?", fr: "On dit qu'un croyant n'est jamais triste… vraiment ?" }
-  part: 8
+  part: 13
 segments:
   - narration: hook
     scene: hook
@@ -28,6 +29,7 @@ segments:
     scene: tears
   - narration: tears
     scene: tears
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »), validated on 2026-12-03
     sources: [hadith.bukhari.1303]
     lines:
       - en: "The Prophet ﷺ wept when his son Ibrahim died… and told us the eyes shed tears and the heart grieves, and we say only what pleases our Lord."
