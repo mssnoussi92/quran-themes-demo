@@ -1421,9 +1421,13 @@ planches ; le film a sa caméra en 16:9 et sa version verticale ; la couverture 
 vignettes dessinées pour le film. **Ses quatre choix du 2026-12-03, sur les trois shorts rendus** (questions à choix) :
 le héros « هاني » validé tel que dessiné ; les décors en **A, dessin animé** ; la vignette **1, l'homme riche**, avec les
 mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! » (`thumbnail.use: rich`) ; **les bruitages enregistrés gardés tels que posés**
-(`content/sfx/`). **Restent à lui** : les vidéos finies (la chambre dessinée, le film sur ses décors larges), les accroches,
-les textes. Sur Facebook, Instagram et
-YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix, 2026-12-03).
+(`content/sfx/`). **Tout validé par lui le 2026-12-03** (questions à choix) : les cinq vidéos telles qu'envoyées (les
+trois shorts, le film en 16:9, le film vertical ; la chambre dessinée, les bruitages, l'ambiance, les couvertures), les
+textes (titres, accroches des shorts, descriptions YouTube : `docs/retention/publication-takhayyal.md`) et ses quinze
+sources. **Reste à lui** : la légende courte du film vertical sur Facebook (`publish.hook` du film, proposée : le texte
+envoyé dépassait ses 400 caractères) et la grille exacte du calendrier (sa demande : « after the مخير او مسير »).
+Sur Facebook, Instagram et YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix,
+2026-12-03).
 
 **Le hadith du du'a de colère** (« لا تدعوا على أنفسكم ولا تدعوا على أولادكم ولا تدعوا على أموالكم… ») : dans Sahih Muslim,
 le long hadith de Jabir ; hadith-api le donne sans numéro (l'enregistrement 7512, entre 3005 et 3015, `arabicnumber`

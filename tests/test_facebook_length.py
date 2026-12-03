@@ -13,6 +13,7 @@ import yaml
 ROOT = Path(__file__).resolve().parents[1]
 CARD = re.compile(r"\*\*Facebook · (Titre|Description|Hashtags|Crédits)[^*]*\*\*")
 PUBLISHED_BEFORE = {("trailer-9x16", "Le film")}     # 408 characters, published on 2026-11-22 at 14:00
+LONG_FORM = {"moussa-khidr", "moussa-khidr-9x16"}     # the first film, published on 2026-11-12 and 13: a caption with credits
 
 
 def most() -> int:
@@ -54,6 +55,15 @@ def test_every_facebook_short_caption_holds_in_400_characters():
     over = [(doc, section, size) for doc, section, size in captions()
             if size > limit and (doc, section) not in PUBLISHED_BEFORE]
     assert not over, f"Facebook captions over {limit} characters: {over}"
+
+
+def test_only_the_first_film_keeps_a_facebook_caption_with_credits():
+    """A caption with credits is the long form, which the test above does not measure. A vertical film whose file has no
+    `publish.hook` gets it from publish.py --tall (2026-12-03: the film of « تخيّل لو… », about 1,700 characters, sent to
+    the owner before anyone saw it): give the film a hook, the caption is then the short one."""
+    long = sorted(path.stem.removeprefix("publication-") for path in (ROOT / "docs" / "retention").glob("publication-*.md")
+                  if "**Facebook · Crédits**" in path.read_text(encoding="utf-8"))
+    assert set(long) <= LONG_FORM, f"Facebook captions with credits (over 400 characters): {sorted(set(long) - LONG_FORM)}"
 
 
 def test_the_facebook_line_of_the_ai_voice_still_declares_it():

@@ -11,6 +11,7 @@
 #   est pauvre).
 id: tharwa
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « إلهي… à changer et je valide le reste » (la réplique changée est dans daawa)
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-03 : « I validate the 5 videos » (les trois shorts, le film en 16:9 et le film vertical tels qu'envoyés : voix, dessins, la chambre dessinée, bruitages, ambiance, les trois couvertures), « I validate all the texts » (titres, accroches, descriptions YouTube)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 140-trial-tharwa
@@ -21,10 +22,11 @@ publish:
   title: { ar: "لو صحيت لقيت نفسك غني؟", en: "What if you woke up rich?" }
   part: 1
   hashtags: ["#الرزق", "#سورة_الشورى"]
-  hook:      # légende courte de Facebook et Instagram ; brouillon de la session, pas encore validée par le propriétaire
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-03 (« I validate all the texts »)
     ar: "لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟"
     en: "If you woke up rich… would you still be the same?"
-  description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
+    validated: 2026-12-03
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-03 ; sans texte de verset tapé à la main
     ar: "لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟ هاني جرّب في خياله، والقرآن جاوب في سورة الشورى (42:27): الرزق بينزل بقدر، من خبير بعباده."
     en: "If you woke up rich… would you stay the same? Hany tried it in his imagination, and the Quran answers in Surah Ash-Shuraa (42:27): provision comes down in measure, from the One who knows His servants."
 segments:

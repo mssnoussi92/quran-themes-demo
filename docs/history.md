@@ -1427,3 +1427,32 @@ sur le mur. Recadrer, étirer ou redresser l'image : écartés (un décor de 576
   Le film en 16:9 n'emploie pas cette règle (`caption.flow`).
 
 À faire : les lui envoyer avec les textes à valider et la question du calendrier.
+
+## « تخيّل لو… » : validée par le propriétaire (2026-12-03)
+
+Envoyés : les trois shorts (1:03, 1:07, 1:04), le film en 16:9 et le film vertical (5:08), rendus depuis `670f6fd`
+(runs 47145567963 et 47145573350), la vignette `rich`, les trois couvertures, `publication-takhayyal.md` et son
+`-9x16.md`. Quatre questions à choix ; ses réponses :
+
+- **« I validate the 5 videos »** : les trois shorts, le film en 16:9 et le film vertical tels qu'envoyés (voix, dessins,
+  la chambre dessinée, bruitages, ambiance, les trois couvertures) : `validated` de `tharwa`, `daawa`, `sarmad` et
+  `takhayyal`, `tall.validated` (`montage`).
+- **« I validate all the texts »** : titres, accroches des shorts, descriptions YouTube : `publish` dans `validated`,
+  `hook.validated` des trois shorts, `publish.film_validated`.
+- **« I validate the 15 sources »** : 42:27, 10:11, 28:71, 28:72, 28:73, 17:11 et les neuf passages d'Ibn Kathir et
+  d'al-Muyassar que les répliques de sens nomment : `status: validated`. `tafsir.saadi.42.27` (la scène du tapis ;
+  aucune réplique ne le nomme) n'était pas dans la question : il reste `proposed`.
+- Le calendrier : **« Let's avance this in the schedule after the مخير او مسير »**, sa réponse à lui, aucune des options
+  (la session recommandait le lundi 4 janvier, premier lundi sans film). Lu ainsi : le film le lundi 14 décembre, ses
+  shorts du 15 au 17. Ce que cela déplace n'est pas dit : la grille exacte lui est demandée avant tout changement de
+  `docs/retention/calendar.md`.
+
+**Une erreur de la session, trouvée en inscrivant.** Le texte Facebook du film vertical, tel qu'envoyé, était la forme
+longue (titre, description entière, crédits : environ 1 700 caractères) : le fichier du film n'avait pas d'accroche
+(`publish.hook`), et `publish.py --tall` retombe alors sur la légende du premier film. Sa règle du 2026-11-22 est
+400 caractères au plus ; `tests/test_facebook_length.py` ne mesure pas une légende à crédits, il n'a rien vu. Son « all
+the texts » ne vaut donc pas pour ce texte-là : une légende courte est proposée (`publish.hook` du film, reprise de la
+description, 313 caractères avec le titre et les hashtags), `tall.validated` ne porte que `montage` jusqu'à sa parole,
+et le texte dit « pas encore validé » (quran-reels n'en publie rien). Un test de plus : seule la première histoire
+(publiée avant la règle) garde une légende Facebook à crédits.
+

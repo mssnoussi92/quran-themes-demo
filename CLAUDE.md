@@ -249,8 +249,11 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   demi-seconde de chaque short (earshot, le dépôt qu'il a indiqué le 2026-12-03 : `content/sfx/`, `docs/model.md`).
   **Ses choix du 2026-12-03, sur les trois shorts rendus** : le héros « هاني » validé tel que dessiné, les décors en A (dessin
   animé), la vignette 1 (l'homme riche) et ses mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! », les bruitages gardés tels que posés.
-  **Les vidéos ne sont pas validées** : la chambre est dessinée (plus peinte), le film a ses décors larges ; restent les rendus, les
-  accroches, les textes (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  **Tout validé par lui le 2026-12-03** (« I validate the 5 videos », « … all the texts », « … the 15 sources ») : les trois shorts,
+  le film en 16:9 et le film vertical (la chambre dessinée, plus peinte), titres, accroches des shorts, descriptions YouTube,
+  sources (`docs/retention/publication-takhayyal.md`). **Restent à lui** : la légende courte du film vertical sur Facebook
+  (`publish.hook` du film, proposée ; le texte envoyé dépassait ses 400 caractères) et la grille exacte du calendrier (sa
+  demande du même jour : « after the مخير او مسير », lu : film le lundi 14 décembre ; `docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
   trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

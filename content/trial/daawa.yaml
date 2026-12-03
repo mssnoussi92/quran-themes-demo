@@ -12,6 +12,7 @@
 #   réplique de sens ne porte que sur la première.
 id: daawa
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # questions à choix du 2026-12-03 : « إلهي… à changer et je valide le reste », puis « «يا رب…» » pour la réplique changée ; sans le hadith de Muslim (son choix)
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-03 : « I validate the 5 videos » (les trois shorts, le film en 16:9 et le film vertical tels qu'envoyés : voix, dessins, la chambre dessinée, bruitages, ambiance, les trois couvertures), « I validate all the texts » (titres, accroches, descriptions YouTube)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 141-trial-daawa
@@ -22,10 +23,11 @@ publish:
   title: { ar: "لو دعوة الغضب اتحققت؟", en: "What if your angry prayer came true?" }
   part: 2
   hashtags: ["#الدعاء", "#سورة_يونس"]
-  hook:      # légende courte de Facebook et Instagram ; brouillon de la session, pas encore validée par le propriétaire
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-03 (« I validate all the texts »)
     ar: "لو كل دعوة بتقولها وإنت متعصّب اتحققت… كان زمانك فين؟"
     en: "If every prayer you said in anger came true… where would you be now?"
-  description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
+    validated: 2026-12-03
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-03 ; sans texte de verset tapé à la main
     ar: "تخيّل لو كل دعوة بتقولها وإنت متعصّب اتحققت… القرآن جاوب في سورة يونس (10:11): ربنا حليم بينا، عارف إننا مش قاصدين."
     en: "Imagine if every prayer you said in anger came true… The Quran answers in Surah Yunus (10:11): Allah is forbearing with us, He knows we don't mean it."
 segments:
