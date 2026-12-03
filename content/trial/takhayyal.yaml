@@ -24,12 +24,13 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }
 # accroches des shorts, descriptions YouTube) ; « I validate the 15 sources ». La vignette `rich` et ses mots : son choix
 # du même jour (« 1 · the rich man, these words »).
 validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, sound, ambience, thumbnail, publish] }
-# Le film vertical (Facebook) : la vidéo est validée (« the vertical film exactly as sent »). Son texte Facebook, lui, ne
-# l'est pas : tel qu'envoyé (titre, description entière, crédits : ≈ 1 700 caractères) il dépasse les 400 caractères de sa
-# règle du 2026-11-22 (la liste de qualité de Meta) : erreur de la session, qui n'avait pas donné d'accroche au film
-# (`publish.hook`, comme les films d'avant). Une légende courte est proposée ; `publish` s'ajoute ici sur sa parole.
+# Le film vertical (Facebook) : la vidéo est validée (« the vertical film exactly as sent »). Son texte Facebook tel
+# qu'envoyé (titre, description entière, crédits : ≈ 1 700 caractères) dépassait les 400 caractères de sa règle du
+# 2026-11-22 (la liste de qualité de Meta) : erreur de la session, qui n'avait pas donné d'accroche au film (`publish.hook`,
+# comme les films d'avant). La légende courte proposée ensuite est validée par lui le même jour (question à choix qui la
+# citait : « A · the three wishes »).
 tall:
-  validated: { by: mssnoussi92, on: 2026-12-03, what: [montage] }
+  validated: { by: mssnoussi92, on: 2026-12-03, what: [montage, publish] }
 files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-<id>.mp4
 title: { ar: "تخيّل لو…", en: "Imagine if…" }
 handle: "@quran_words_daily"
@@ -51,13 +52,14 @@ thumbnail:
     - { name: three, art: takhayyal-three, lines: ["تخيّل لو", "اتحققت كلها؟!"], tag: "3 أمنيات", place: top, face: sketch }
 publish:
   out: docs/retention/publication-takhayyal.md
-  film_validated: 2026-12-03      # les textes du film en 16:9 (titre, description, chapitres) : « I validate all the texts » ; l'accroche du film vertical n'en est pas (`hook`, plus bas)
+  film_validated: 2026-12-03      # les textes du film en 16:9 (titre, description, chapitres) : « I validate all the texts » ; l'accroche du film vertical est validée à part (`hook`, plus bas)
   title: { ar: "تخيّل لو كل أمنياتك اتحققت… القرآن جاوب", en: "Imagine all your wishes came true… the Quran answered" }
   series: { ar: "تخيّل لو…", en: "Imagine if…" }
   hashtags: ["#تخيل_لو", "#تدبر_القرآن"]
-  hook:      # légende courte du film vertical sur Facebook ; proposée par la session le 2026-12-03 (reprise de la description), pas encore validée par le propriétaire
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de la description), validée par le propriétaire le 2026-12-03 (« A · the three wishes »)
     ar: "فلوس من غير حساب، دعوة الغضب، وليل ما بيخلصش… هاني جرّب التلاتة."
     en: "Money without count, an angry prayer, a night that never ends… Hany tried all three."
+    validated: 2026-12-03
   description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-03 (« I validate all the texts ») ; sans texte de verset tapé à la main
     ar: "تخيّل لو كل حاجة بتتمناها اتحققت فورًا: فلوس من غير حساب، كل دعوة بتقولها وإنت متعصّب، وليل ما بيخلصش. هاني جرّب التلاتة… والقرآن كان قايل هيحصل إيه (42:27 · 10:11 · 17:11 · 28:71-73)."
     en: "Imagine everything you wish for came true at once: money without count, every prayer said in anger, a night that never ends. Hany tried all three… and the Quran had already said what would happen (42:27 · 10:11 · 17:11 · 28:71-73)."
