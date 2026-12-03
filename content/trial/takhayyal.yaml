@@ -13,7 +13,7 @@
 # - Répliques de la session sans tafsir : l'ouverture, les liaisons, « تلات مرات… », la fin ; les sketches sont des scènes
 #   types (rien n'y est présenté comme arrivé).
 # - Outils : tools/trial/film.py joue `pause` et `sfx` depuis le 2026-12-03 (les bruitages d'un segment repris en entier
-#   viennent de son short) ; le bonhomme a ses images de style (video/src/trial/Takhayyal.tsx), pas encore ses scènes.
+#   viennent de son short) ; le bonhomme, ses scènes, la caméra du film et ses vignettes : video/src/trial/Takhayyal.tsx.
 # Script validé par lui le 2026-12-03 (question à choix : « إلهي… à changer et je valide le reste » ; la réplique changée,
 # dans daawa, validée par son choix « «يا رب…» ») ; le nom « هاني » choisi par lui le même jour ; sans le hadith de Muslim.
 id: takhayyal
@@ -21,6 +21,7 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }
 files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-<id>.mp4
 title: { ar: "تخيّل لو…", en: "Imagine if…" }
 handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]  # pas TikTok : une chaîne à part depuis le 2026-11-29 (sa décision), comme « بس ربنا قال » ; ni jumeaux TikTok
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 143-trial-takhayyal
 outro: 12

@@ -22,3 +22,17 @@ def test_tall_tiktok_lists_the_twin_alone():
     rows, _ = videos.listing("qarnayn", "D", "tall-tiktok")
     assert [r["name"] for r in rows] == ["qarnayn-film-9x16-tiktok"]
     assert all(r["composition"] == "TrialFilm916" for r in rows)
+
+
+def test_a_film_of_a_page_that_left_tiktok_has_no_twin():
+    """2026-12-03: the Page left TikTok on 2026-11-29 (a channel apart); the film of the sketches lists no tiktok in its
+    `platforms`, so its vertical version is rendered once, and asking for the twin alone is an error."""
+    rows, stills = videos.listing("takhayyal", "D", "tall")
+    assert [r["name"] for r in rows] == ["takhayyal-film-9x16"] and stills == []
+    try:
+        videos.listing("takhayyal", "D", "tall-tiktok")
+    except SystemExit as stop:
+        assert "no TikTok twin" in str(stop)
+    else:
+        raise AssertionError("the twin of a film that is not on TikTok was listed")
+    assert not [r for r in videos.listing("takhayyal", "D", "all")[0] if r["kind"] == "tiktok"]
