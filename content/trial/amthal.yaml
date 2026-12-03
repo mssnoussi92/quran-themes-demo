@@ -1,0 +1,151 @@
+# Le film « واضرب لهم مثلًا » · A Parable et ses trois shorts (safina, rahila, khama). Ses choix du 2026-12-02 (« Les 3 » :
+# après « تخيّل لو… », les paraboles jouées, puis Yusuf en trois chemises) et du 2026-12-03 (« Yes continue writing » ; sa
+# décision sur les gens d'une parabole ; le script et le nom de la série validés par questions à choix).
+# Fiche : docs/themes.md ; story-board, sources et avis : docs/scripts/amthal.md.
+# - L'idée : trois paraboles enseignées par le Prophète ﷺ, chacune jouée pendant qu'une vraie voix lit le hadith, rejouée
+#   aujourd'hui en sketch par هاني, puis un verset récité en entier qui conclut (« والقرآن قال: »).
+# - Trois liens : toi et les autres (le bateau), toi et ton Seigneur (la monture), toi et ce qui t'arrive (la tige).
+# - La conclusion : 39:27 (as-Sa'di : la parabole rapproche le sens et le fait retenir).
+# - Répliques de la session sans tafsir : l'ouverture, les deux liaisons, « ليه أمثال؟ », la fin. « اشترك… عشان المثل
+#   الجاي » engage la série à continuer (en réserve : docs/themes.md).
+# - Les lectures des trois hadiths (`bukhari_audiobook`, archive.org) sont `proposed` : à lui faire entendre dans les vidéos.
+id: amthal
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script »
+files: amthal                 # amthal-film-16x9.mp4, amthal-short-<n>-<id>.mp4
+title: { ar: "واضرب لهم مثلًا", en: "A Parable" }
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]  # pas TikTok : une chaîne à part depuis le 2026-11-29 (sa décision)
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 147-trial-amthal
+outro: 12
+shorts: [safina, rahila, khama]
+thumbnail:      # la vignette du film : à dessiner et à lui montrer (un dessin par parabole, ou le bateau seul)
+  title: "3 أمثال… عنك إنت"
+  tag: "واضرب لهم مثلًا"
+  panels: [safina, rahila, khama]
+publish:
+  out: docs/retention/publication-amthal.md
+  title: { ar: "3 أمثال ضربها النبي ﷺ… عنك إنت", en: "3 parables the Prophet ﷺ told… about you" }
+  series: { ar: "واضرب لهم مثلًا", en: "A Parable" }
+  hashtags: ["#أمثال_النبي", "#حديث_نبوي"]
+  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    ar: "تلات أمثال ضربها النبي ﷺ: سفينة هتتخرم من تحت، راجل ضاع منه جمله في الصحرا، وزرعة قدام أرزة. كل مثل اتمثّل زي ما اتقال، وهاني عاشه النهارده… والقرآن قال (8:25 · 42:25 · 2:155 · 39:27). الأحاديث: صحيح البخاري 2493 · 6308 · 5644."
+    en: "Three parables told by the Prophet ﷺ: a ship about to be holed from below, a man whose camel is lost in the desert, and a stalk before a cedar. Each is played as it was told, Hany lives it today… and the Quran speaks (8:25 · 42:25 · 2:155 · 39:27). Hadiths: Sahih al-Bukhari 2493 · 6308 · 5644."
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+chapters:
+  - id: open
+    title: { ar: "3 أمثال", en: "3 parables" }
+    segments:
+      - narration: film-open
+        shots: [{ picture: safina, scene: hook }, { picture: rahila, scene: hook }, { picture: khama, scene: hook }]
+        lines:
+          - ar: "سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة."
+            en: "A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar."
+      - narration: film-three
+        picture: safina
+        scene: trio
+        lines:
+          - ar: "تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك."
+            en: "Three parables told by the Prophet ﷺ… and each one is about you."
+      - narration: film-picture
+        picture: safina
+        scene: page
+        lines:
+          - ar: "المثل صورة… تشوفها مرة، ما تنساهاش."
+            en: "A parable is a picture… see it once, and you never forget it."
+  - id: safina
+    number: 1
+    title: { ar: "السفينة", en: "The ship" }
+    segments:
+      - { reuse: safina.hook, picture: safina, scene: hook }
+      - { reuse: safina.intent, picture: safina, scene: intent }
+      - { reuse: safina.intro, picture: safina, scene: away }
+      - { reading: hadith.bukhari.2493, picture: safina, scene: parable }
+      - { reuse: safina.water, picture: safina, scene: water }
+      - { reuse: safina.drill, picture: safina, scene: drill }
+      - { reuse: safina.flood, picture: safina, scene: flood }
+      - { reuse: safina.hands, picture: safina, scene: hands }
+      - { reuse: safina.hole, picture: safina, scene: hole }
+      - { reuse: safina.turn, picture: safina, scene: hole }
+      - { verse: quran.8.25, picture: safina, scene: sea }
+      - { reuse: safina.meaning, picture: safina, scene: sea }
+      - { reuse: safina.close, picture: safina, scene: mend }
+      - narration: film-people
+        picture: safina
+        scene: leave
+        lines:
+          - ar: "ده مثل عنك وعن الناس. اللي جاي… عنك وعن ربنا."
+            en: "That one was about you and people. The next… is about you and your Lord."
+  - id: rahila
+    number: 2
+    title: { ar: "الراحلة", en: "The lost mount" }
+    segments:
+      - { reuse: rahila.hook, picture: rahila, scene: hook }
+      - { reuse: rahila.intro, picture: rahila, scene: tracks }
+      - { reading: hadith.bukhari.6308, picture: rahila, scene: parable }
+      - { reuse: rahila.lost, picture: rahila, scene: lost }
+      - { reuse: rahila.search, picture: rahila, scene: search }
+      - { reuse: rahila.ring, picture: rahila, scene: ring }
+      - { reuse: rahila.joy, picture: rahila, scene: joy }
+      - { reuse: rahila.turn, picture: rahila, scene: joy }
+      - { verse: quran.42.25, picture: rahila, scene: dawn }
+      - { reuse: rahila.meaning, picture: rahila, scene: dawn }
+      - { reuse: rahila.close, picture: rahila, scene: rug }
+      - narration: film-return
+        picture: khama
+        scene: green
+        subscribe: true
+        lines:
+          - ar: "ولما ترجع… الدنيا مش هتبقى سهلة. المثل التالت عن كده."
+            en: "And once you return… life won't turn easy. The third parable is about that."
+  - id: khama
+    number: 3
+    title: { ar: "الزرعة والأرزة", en: "The stalk and the cedar" }
+    segments:
+      - { reuse: khama.hook, picture: khama, scene: hook }
+      - { reuse: khama.intro, picture: khama, scene: wind }
+      - { reading: hadith.bukhari.5644, picture: khama, scene: parable }
+      - { reuse: khama.both, picture: khama, scene: both }
+      - { reuse: khama.bends, picture: khama, scene: bends }
+      - { reuse: khama.rises, picture: khama, scene: rises }
+      - { reuse: khama.stalk, picture: khama, scene: shadow }
+      - { reuse: khama.cedar, picture: khama, scene: cedar }
+      - { reuse: khama.turn, picture: khama, scene: cedar }
+      - { verse: quran.2.155, picture: khama, scene: morning }
+      - { reuse: khama.meaning, picture: khama, scene: morning }
+      - { reuse: khama.close, picture: khama, scene: walk }
+  - id: close
+    title: { ar: "ليه أمثال؟", en: "Why parables?" }
+    segments:
+      - narration: film-why
+        picture: safina
+        scene: page
+        lines:
+          - ar: "طب ليه أمثال؟ ليه مش كلام مباشر؟"
+            en: "But why parables? Why not say it straight?"
+      - narration: film-quran
+        picture: safina
+        scene: book
+        lines:
+          - ar: "القرآن نفسه مليان أمثال… وقال ليه:"
+            en: "The Quran itself is full of parables… and it said why:"
+      - { verse: quran.39.27, picture: safina, scene: book }
+      - narration: film-near
+        picture: safina
+        scene: book
+        sources: [tafsir.saadi.39.27]
+        lines:
+          - ar: "عشان المثل بيقرّب المعنى… وبيفكّرك بيه."
+            en: "Because a parable brings the meaning close… and makes you remember it."
+      - narration: film-all
+        shots: [{ picture: safina, scene: sea }, { picture: rahila, scene: dawn }, { picture: khama, scene: morning }]
+        lines:
+          - ar: "سفينة واحدة… باب مفتوح… وريح بتعدّي."
+            en: "One ship… an open door… and a wind that passes."
+      - narration: film-end
+        picture: safina
+        scene: end
+        subscribe: true
+        lines:
+          - ar: "اشترك… عشان المثل الجاي."
+            en: "Subscribe… for the next parable."

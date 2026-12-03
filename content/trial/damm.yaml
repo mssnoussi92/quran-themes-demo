@@ -1,0 +1,91 @@
+# Série « تلات قمصان » · Three Shirts : l'histoire de Yusuf عليه السلام par ses trois chemises (docs/scripts/yusuf.md ; ses
+# choix du 2026-12-02, « Les 3 », et du 2026-12-03 : le script et les deux noms). Short 1 : la chemise au faux sang, 12:18.
+# Personne n'est dessiné : la chemise seule, des lieux, et pour l'exemple de vie un objet lui aussi (un écran, un message,
+# un téléphone). Chaque verset est récité en entier ; les versets que la narration raconte avec ses mots ont leur numéro
+# écrit sous la réplique (`sources: [quran.12.N]`), jamais leurs mots dans notre voix.
+# L'image (décors peints ou clips filmés) est à lui montrer avant toute voix : aucune requête avant son mot.
+# - « نسيوا يقطّعوه » repose sur Ibn Kathir sur 12:18 (« نسوا أن يخرقوه » ; Ibn Abbas : « لو أكله السبع لخرق القميص ») ;
+#   « هو اللي كشفهم » et « وما اشتكاش غير لربنا » sur al-Muyassar (« فكان دليلا على كذبهم », « لا شكوى معه لأحد من الخلق »).
+# - Notre voix ne dit jamais les mots du verset (« صبر جميل »). L'exemple (le message « كنت نايم ») est une scène type ;
+#   « الكدب دايمًا بينسى حاجة » est de nous.
+id: damm
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script » (les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3, les exemples de vie montrés par des objets)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 148-trial-damm
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -38 }
+cover: { scene: hook, title: "قميص عليه دم… ومفيهوش قطع واحد", tag: "تلات قمصان · 1 من 3", focus: 1000 }
+publish:
+  title: { ar: "قميص عليه دم… ومفيهوش قطع واحد", en: "A shirt covered in blood… without a single tear" }
+  part: 1
+  hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "قميص عليه دم… ومفيهوش قطع واحد. القميص ده كشف كدبة."
+    en: "A shirt covered in blood… without a single tear. That shirt exposed a lie."
+  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    ar: "إخوات يوسف عليه السلام رجعوا لأبوهم بقميصه وعليه دم… بس القميص نفسه كشفهم. أول قميص من تلاتة في قصة سيدنا يوسف (سورة يوسف 12:18)."
+    en: "Yusuf's brothers came back to their father with his shirt, stained with blood… but the shirt itself exposed them. The first of three shirts in the story of Yusuf (Surah Yusuf 12:18)."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "قميص عليه دم… ومفيهوش قطع واحد."
+        en: "A shirt covered in blood… without a single tear."
+  - narration: brothers
+    scene: well
+    sources: [quran.12.15]
+    lines:
+      - ar: "إخوات يوسف عليه السلام رموه في البير… ورجعوا لأبوهم بالقميص ده."
+        en: "Yusuf's brothers, peace be upon him, threw him into the well… and came back to their father with this shirt."
+  - narration: wolf
+    scene: stain
+    sources: [quran.12.17]
+    lines:
+      - ar: "وقالوا… الديب أكله."
+        en: "And they said… the wolf ate him."
+  - narration: but
+    scene: lamp
+    lines:
+      - ar: "بس القميص… كان بيقول حاجة تانية."
+        en: "But the shirt… was saying something else."
+  - verse: quran.12.18
+    scene: verse
+  - narration: forgot
+    scene: seams
+    sources: [tafsir.ibn-kathir.12.18, tafsir.muyassar.12.18]
+    lines:
+      - ar: "الديب لو كان أكله… كان قطّع القميص. نسيوا يقطّعوه."
+        en: "Had a wolf eaten him… it would have torn the shirt. They forgot to tear it."
+  - narration: proof
+    scene: seams
+    sources: [tafsir.muyassar.12.18]
+    lines:
+      - ar: "الدليل اللي جابوه عشان يتصدّقوا… هو اللي كشفهم."
+        en: "The proof they brought to be believed… is what exposed them."
+  - narration: online
+    scene: phone
+    lines:
+      - ar: "زي اللي يبعتلك: «كنت نايم والله»… وهو «متصل الآن»."
+        en: "Like someone who texts you “I swear I was asleep”… while showing “online”."
+  - narration: lie
+    scene: phone
+    lines:
+      - ar: "الكدب دايمًا بينسى حاجة."
+        en: "A lie always forgets something."
+  - narration: yaqub
+    scene: door
+    sources: [tafsir.muyassar.12.18]
+    lines:
+      - ar: "ويعقوب عليه السلام فهم… وما اشتكاش غير لربنا."
+        en: "And Yaqub, peace be upon him, understood… and complained to none but his Lord."
+  - narration: next
+    scene: second
+    lines:
+      - ar: "ده قميص كشف كدبة. القميص التاني… هيبرّأ يوسف نفسه."
+        en: "This shirt exposed a lie. The second shirt… will clear Yusuf himself."
+  - narration: follow
+    scene: end
+    lines:
+      - ar: "تابعنا عشان تعرف بقية القصة."
+        en: "Follow us for the rest of the story."

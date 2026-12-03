@@ -1,0 +1,89 @@
+# Série « تلات قمصان » · Three Shirts : l'histoire de Yusuf عليه السلام par ses trois chemises (docs/scripts/yusuf.md ; ses
+# choix du 2026-12-02, « Les 3 », et du 2026-12-03 : le script et les deux noms). Short 3 : la chemise qui rend la vue, 12:94-96 (récités d'une traite ; 12:93 est dit par la narration, récité dans le film).
+# Personne n'est dessiné : la chemise seule, des lieux, et pour l'exemple de vie un objet lui aussi (un écran, un message,
+# un téléphone). Chaque verset est récité en entier ; les versets que la narration raconte avec ses mots ont leur numéro
+# écrit sous la réplique (`sources: [quran.12.N]`), jamais leurs mots dans notre voix.
+# L'image (décors peints ou clips filmés) est à lui montrer avant toute voix : aucune requête avant son mot.
+# - « 8 أيام » est une parole d'Ibn Abbas rapportée par Ibn Kathir sous 12:94 (« مسيرة ثمانية أيام »), pas le texte du
+#   Coran : dit au propriétaire, gardé par sa validation, son nom écrit sous la réplique. « اللي جاب القميص ده هو نفسه… »
+#   est l'avis de Mujahid et d'as-Suddi chez Ibn Kathir sous 12:96 : notre voix dit « واتقال ».
+# - « كل داء دواه في ضده » repose sur as-Sa'di sur 12:93 ; « بيشم الفرج قبل ما يوصل » et « تلات قمصان: … » sont de nous.
+# - « تابعنا عشان القصة الجاية » engage une histoire suivante.
+id: rih
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script » (les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3, les exemples de vie montrés par des objets)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 150-trial-rih
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
+cover: { scene: hook, title: "أب شمّ ريحة ابنه… من 8 أيام سفر", tag: "تلات قمصان · 3 من 3", focus: 1000 }
+publish:
+  title: { ar: "أب شمّ ريحة ابنه… من 8 أيام سفر", en: "A father caught his son's scent… 8 days away" }
+  part: 3
+  hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "أب شمّ ريحة ابنه… والقميص لسه على بُعد 8 أيام."
+    en: "A father caught his son's scent… with the shirt still 8 days away."
+  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    ar: "يعقوب عليه السلام شمّ ريحة يوسف والقميص لسه في الطريق… ولما وصل، رجّعله بصره. آخر قميص من تلاتة في قصة سيدنا يوسف (سورة يوسف 12:94-96)."
+    en: "Yaqub, peace be upon him, caught Yusuf's scent while the shirt was still on the road… and when it arrived, it gave him back his sight. The last of three shirts in the story of Yusuf (Surah Yusuf 12:94-96)."
+segments:
+  - narration: hook
+    scene: hook
+    sources: [tafsir.ibn-kathir.12.94]
+    lines:
+      - ar: "أب شمّ ريحة ابنه… والقميص لسه على بُعد 8 أيام."
+        en: "A father caught his son's scent… with the shirt still 8 days away."
+  - narration: father
+    scene: window
+    sources: [quran.12.84]
+    lines:
+      - ar: "الأب يعقوب عليه السلام… بصره راح من الحزن على يوسف."
+        en: "The father is Yaqub, peace be upon him… his sight was gone from grief over Yusuf."
+  - narration: sent
+    scene: saddle
+    sources: [quran.12.93]
+    lines:
+      - ar: "ويوسف عليه السلام بقى عزيز مصر… وبعتله قميصه."
+        en: "And Yusuf, peace be upon him, now Egypt's minister… sent him his shirt."
+  - verses: [quran.12.94, quran.12.95, quran.12.96]
+    scene: journey
+  - narration: cure
+    scene: lit
+    sources: [tafsir.saadi.12.93]
+    lines:
+      - ar: "الحزن على يوسف خد بصره… فريحة يوسف رجّعته. كل داء دواه في ضده."
+        en: "Grief over Yusuf took his sight… so Yusuf's scent brought it back. Every ailment is cured by its opposite."
+  - narration: bearer
+    scene: two
+    sources: [tafsir.ibn-kathir.12.96]
+    lines:
+      - ar: "واتقال إن اللي جاب القميص ده… هو نفسه اللي جاب قميص الدم."
+        en: "And it is said that the one who carried this shirt… was the very one who had brought the bloodied shirt."
+      - ar: "عايز يمسح ده بده."
+        en: "He wanted to wipe that out with this."
+  - narration: waiting
+    scene: phone
+    lines:
+      - ar: "زي أب مستني مكالمة من ابنه… من سنين."
+        en: "Like a father who has been waiting for his son's call… for years."
+  - narration: call
+    scene: rings
+    lines:
+      - ar: "لو أبوك أو أمك مستنيين… اتصل النهارده."
+        en: "If your father or your mother is waiting… call today."
+  - narration: relief
+    scene: wind
+    lines:
+      - ar: "واللي واثق في ربنا… بيشم الفرج قبل ما يوصل."
+        en: "Whoever trusts Allah… catches the scent of relief before it arrives."
+  - narration: three
+    scene: three
+    lines:
+      - ar: "تلات قمصان: واحد كدبوا بيه… واحد برّأه… وواحد رجّع النور."
+        en: "Three shirts: one they lied with… one that cleared him… and one that brought back the light."
+  - narration: follow
+    scene: end
+    lines:
+      - ar: "تابعنا عشان القصة الجاية."
+        en: "Follow us for the next story."

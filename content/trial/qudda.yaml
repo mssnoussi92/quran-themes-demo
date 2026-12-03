@@ -1,0 +1,92 @@
+# Série « تلات قمصان » · Three Shirts : l'histoire de Yusuf عليه السلام par ses trois chemises (docs/scripts/yusuf.md ; ses
+# choix du 2026-12-02, « Les 3 », et du 2026-12-03 : le script et les deux noms). Short 2 : la chemise déchirée par derrière, 12:26-28 (récités d'une traite : le raisonnement du témoin).
+# Personne n'est dessiné : la chemise seule, des lieux, et pour l'exemple de vie un objet lui aussi (un écran, un message,
+# un téléphone). Chaque verset est récité en entier ; les versets que la narration raconte avec ses mots ont leur numéro
+# écrit sous la réplique (`sources: [quran.12.N]`), jamais leurs mots dans notre voix.
+# L'image (décors peints ou clips filmés) est à lui montrer avant toute voix : aucune requête avant son mot.
+# - Notre voix dit seulement « اتّهم ظلم » : c'est le verset, récité, qui dit le reste ; rien n'est décrit ni dessiné que
+#   la chemise et la porte. Le témoin : nos tafsirs rapportent deux avis (un homme de sa famille ; un enfant au berceau),
+#   notre voix ne tranche pas (« حد من أهلها »).
+# - « كان بيهرب » repose sur as-Sa'di sur 12:27 (« يدل على هروبه منها ») ; « للحق علامات… » et « فربنا خلّى القميص يشهد »
+#   (notre façon de le dire) sur as-Sa'di sur 12:26 ; « واتسجن برضه » sur 12:35 et al-Muyassar (« من بعد ما رأوا الأدلة على
+#   براءة يوسف »). L'exemple (le message daté) est une scène type.
+id: qudda
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script » (les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3, les exemples de vie montrés par des objets)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 149-trial-qudda
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
+cover: { scene: hook, title: "قميص مقطوع من ورا… برّأ نبي", tag: "تلات قمصان · 2 من 3", focus: 1000 }
+publish:
+  title: { ar: "قميص مقطوع من ورا… برّأ نبي", en: "A shirt torn from behind… cleared a prophet" }
+  part: 2
+  hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+    ar: "قميص مقطوع من ورا… هو اللي برّأ يوسف عليه السلام."
+    en: "A shirt torn from behind… is what cleared Yusuf, peace be upon him."
+  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    ar: "يوسف عليه السلام اتّهم ظلم، ومفيش شهود… لحد ما قميصه نفسه شهد. تاني قميص من تلاتة في قصة سيدنا يوسف (سورة يوسف 12:26-28)."
+    en: "Yusuf, peace be upon him, was falsely accused, with no witnesses… until his own shirt bore witness. The second of three shirts in the story of Yusuf (Surah Yusuf 12:26-28)."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "قميص مقطوع من ورا… برّأ نبي."
+        en: "A shirt torn from behind… cleared a prophet."
+  - narration: accused
+    scene: hall
+    lines:
+      - ar: "يوسف عليه السلام اتّهم ظلم في بيت عزيز مصر… وما كانش فيه شهود."
+        en: "Yusuf, peace be upon him, was falsely accused in the house of Egypt's minister… and there were no witnesses."
+  - narration: word
+    scene: bubbles
+    lines:
+      - ar: "كلمته… قصاد كلمتها."
+        en: "His word… against hers."
+  - narration: spoke
+    scene: third
+    lines:
+      - ar: "لحد ما حد من أهلها هي… اتكلم."
+        en: "Until someone from her own family… spoke."
+  - verses: [quran.12.26, quran.12.27, quran.12.28]
+    scene: turn
+  - narration: ran
+    scene: back
+    sources: [tafsir.saadi.12.27]
+    lines:
+      - ar: "من ورا… يعني هو اللي كان بيهرب."
+        en: "From behind… meaning he was the one running away."
+  - narration: witness
+    scene: back
+    sources: [tafsir.saadi.12.26]
+    lines:
+      - ar: "ما كانش فيه شهود… فربنا خلّى القميص يشهد."
+        en: "There were no witnesses… so Allah made the shirt bear witness."
+  - narration: message
+    scene: phone
+    lines:
+      - ar: "زي لما تتّهم ظلم… وكلمتك قصاد كلمته… وبعدين رسالة قديمة بتاريخها تبرّأك."
+        en: "Like when you're falsely accused… your word against theirs… and then an old message, with its date, clears you."
+  - narration: signs
+    scene: date
+    sources: [tafsir.saadi.12.26]
+    lines:
+      - ar: "للحق علامات… ساعات بنشوفها، وساعات لأ."
+        en: "Truth has its signs… sometimes we see them, sometimes we don't."
+  - narration: jailed
+    scene: bars
+    sources: [quran.12.35, tafsir.muyassar.12.35]
+    lines:
+      - ar: "والغريب؟ البراءة بانت… واتسجن برضه."
+        en: "And the strange part? His innocence was plain… and he was jailed anyway."
+  - narration: why
+    scene: last
+    lines:
+      - ar: "ليه؟ الحكاية لسه ما خلصتش… وفاضل قميص."
+        en: "Why? The story isn't over… one shirt is left."
+  - narration: follow
+    scene: end
+    lines:
+      - ar: "تابعنا عشان تعرف بقية القصة."
+        en: "Follow us for the rest of the story."

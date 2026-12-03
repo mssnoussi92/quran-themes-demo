@@ -386,12 +386,25 @@ class Checker:
         elif rec.get("status") != "validated" and f"reading of {name}" not in self.unvalidated:
             self.unvalidated.append(f"reading of {name}")
 
+    def told(self, segments: list[dict]) -> set[str]:
+        """The verses the narrations of these segments tell in their own words (`sources: [quran.S.A]`), as « S:A »."""
+        found = set()
+        for seg in segments:
+            for sid in (seg.get("sources") or []) if "narration" in seg and isinstance(seg.get("sources"), list) else []:
+                src = self.repo.sources.get(sid) if isinstance(sid, str) else None
+                if src and src.get("type") == "ayah":
+                    found.add(f"{src['ref']['surah']}:{src['ref']['ayah']}")
+        return found
+
     def rests_on(self, file: str, seg: dict, recited: set[str], told: dict) -> None:
         """`sources:` of a narration segment: what its lines rest on, written on screen as a reference and listed in
         the description, never read. A hadith of the policy (the report the narration tells in its own words: its
         words go to `told`, so that the voice saying four of them in a row is refused) or the passage of a tafsir
         of the policy about a verse recited in this short (where the meaning said comes from), or a `science` source
-        (a paper or a dataset the claim rests on: it needs its label, no text and no recited verse)."""
+        (a paper or a dataset the claim rests on: it needs its label, no text and no recited verse), or a verse of the
+        registry the narration tells in its own words (a story told between two recitations, « تلات قمصان », 2026-12-03:
+        its number is written, « يوسف 15 »; the voice still says none of its words, checked on every line). `recited`
+        holds the verses recited in the short and those its narrations tell this way: a tafsir explains one of them."""
         where = f"narration {seg.get('narration')}"
         listed = seg.get("sources")
         if not isinstance(listed, list) or not listed or any(not isinstance(i, str) for i in listed):
@@ -416,7 +429,9 @@ class Checker:
             if not src.get("text_ar"):
                 self.out.error(file, f"{where}: source {sid} has no text in the registry (tools/sources/fetch.py)")
                 continue
-            if src.get("type") == "hadith":
+            if src.get("type") == "ayah":
+                pass                                                    # told, its number written; its words are in verse_runs
+            elif src.get("type") == "hadith":
                 if not self.in_policy(file, sid, src, "source"):
                     continue
                 for piece in FORMULA.split(fold(src["text_ar"])):       # the words of the report, its formulas apart
@@ -436,7 +451,7 @@ class Checker:
                     self.out.error(file, f"{where}: source {sid}: fiqh « {src['ref']['edition']} » is outside content/policy.yaml")
                     continue
             else:
-                self.out.error(file, f"{where}: source {sid} is of type « {src.get('type')} »: a narration rests on a hadith, a tafsir or a page of fiqh, or on a science source (a verse is recited: `verse:`)")
+                self.out.error(file, f"{where}: source {sid} is of type « {src.get('type')} »: a narration rests on a hadith, a tafsir, a page of fiqh, a science source, or a verse it tells in its own words")
                 continue
             if src.get("status") != "validated" and f"source {sid}" not in self.unvalidated:
                 self.unvalidated.append(f"source {sid}")
@@ -624,6 +639,7 @@ class Checker:
                     add_reading(hadiths, self.repo.sources[seg["reading"]], seg["reading"])
         if spec.get("opening"):
             self.opening(file, spec["opening"], recited)
+        recited = recited | self.told(segments)
         for seg in segments:
             if "sources" in seg:
                 if "narration" in seg:

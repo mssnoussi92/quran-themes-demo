@@ -255,8 +255,6 @@ def test_a_series_is_checked_with_its_shorts(copy):
 def test_a_narration_rests_on_a_hadith_or_a_tafsir_of_the_policy(copy):
     set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.39.53"])           # the tafsir of a verse another short recites
     refused(copy.rules("--film", "ayah", "--draft"), "which this short does not recite")
-    set_sources(copy, "caravan", "meaning", ["quran.62.11"])                     # a verse is recited, not rested on
-    refused(copy.rules("--film", "ayah", "--draft"), "a narration rests on a hadith, a tafsir or a page of fiqh")
     set_sources(copy, "caravan", "meaning", ["tafsir.razi.62.11"])               # not in the registry
     refused(copy.rules("--film", "ayah", "--draft"), "source tafsir.razi.62.11 is not in the registry")
     set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.62.11"])
@@ -265,6 +263,22 @@ def test_a_narration_rests_on_a_hadith_or_a_tafsir_of_the_policy(copy):
     del policy["tafsir"]["editions"]["muyassar"]
     copy.dump("content/policy.yaml", policy)
     refused(copy.rules("--film", "ayah", "--draft"), "tafsir « muyassar » is outside content/policy.yaml")
+
+
+def test_a_narration_may_name_a_verse_it_tells_in_its_own_words(copy):
+    """« تلات قمصان » (2026-12-03): a story told between two recitations writes the number of the verse it tells
+    (`sources: [quran.S.A]`, « يوسف 15 »). A tafsir of that verse is then accepted in the short, the credits name the
+    verse as told, and the voice still says none of its words (every line is checked against every verse)."""
+    set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.39.53"])           # the tafsir of a verse this short neither recites nor tells
+    refused(copy.rules("--film", "ayah", "--draft"), "which this short does not recite")
+    set_sources(copy, "caravan", "meaning", ["quran.39.53", "tafsir.muyassar.39.53"])   # told here, its number written: its tafsir explains it
+    assert copy.rules("--film", "ayah", "--draft").returncode == 0
+    refs = tool("sources").references(["quran.12.19", "quran.12.21", "tafsir.muyassar.12.19"])
+    assert refs["ar"].startswith("يوسف 19، 21 · ") and refs["en"].startswith("Yusuf 12:19, 12:21 · ")
+    publish = tool("publish")
+    assert publish.quotes_of([{"narration": "x", "sources": ["quran.12.19"]}]) == [("told", "quran.12.19")]
+    lines, hadith, verse = publish.quoted([("told", "quran.12.19")], {"quran.12.19": tool("sources").described("quran.12.19")})
+    assert lines == ["• Surah Yusuf (12:19) (told in the narration's own words) · https://quran.com/12/19"] and not hadith and not verse
 
 
 def test_a_report_outside_the_hadith_policy_is_refused(copy):
