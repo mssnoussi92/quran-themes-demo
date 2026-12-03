@@ -667,8 +667,8 @@ const [W, H] = [1080, 1920];
 /** The floor of a scene: the narration is written under it, as a subtitle (LAYOUT). */
 const F = 1350;
 /** The look of the painted sets (`cartoon` or `paint`: the owner's choice), and the sets painted so far. */
-export const SET_LOOK = "paint";
-export const PAINTED = new Set<string>([]);
+export const SET_LOOK = "cartoon";
+export const PAINTED = new Set<string>(["room-morning", "room-night", "room-dawn", "street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night"]);
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
 /** 0 → 1 from the second `a`, past 1 and back: something pops. */

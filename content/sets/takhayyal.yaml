@@ -46,7 +46,11 @@ sets:
   - { id: bedroom-night, short: sarmad, seed: 121, prompt: "a small modest bedroom at night, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with a dark night sky and a street lamp outside, a wardrobe, a patterned rug on the floor, blue moonlight" }
   - { id: street-morning, short: daawa, seed: 131, prompt: "a quiet residential street in an Egyptian city in the morning, the entrance of an old apartment building with a few steps, balconies with laundry, a palm tree, an empty parking spot along the sidewalk, bright blue sky" }
   # the animated scenes (the three bedrooms above stay for the style images only)
-  - { id: room-morning, short: [tharwa, sarmad], seed: 142, prompt: "the interior of a small modest room in an old Egyptian apartment in the morning, a plain painted wall, a tall wooden wardrobe on the right, a small chest of drawers with a vase on the left, two small framed paintings of palm trees and sand dunes on the wall, warm morning sunlight falling on the wall and on the wooden floor" }
+  # Seen under the scenes (2026-12-03): the wardrobe of the first room stood where every scene draws its window, and its
+  # chest where the bed is. The room is bare: a scene brings all its furniture. Two takes of the same prompt, painted
+  # side by side; the better one becomes `room-morning` and the other line goes.
+  - { id: room-morning, short: [tharwa, sarmad], seed: 143, prompt: "the corner of a small empty room in an old Egyptian apartment in the morning, bare plain painted walls with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high on the left wall, nothing else in the room, warm morning sunlight on the wall and on the wooden floor" }
+  - { id: room-morning-b, short: [tharwa, sarmad], seed: 151, prompt: "the corner of a small empty room in an old Egyptian apartment in the morning, bare plain painted walls with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high on the left wall, nothing else in the room, warm morning sunlight on the wall and on the wooden floor" }
   - { id: room-night, short: [tharwa, sarmad], grade: { of: room-morning, as: night } }
   - { id: room-dawn, short: tharwa, grade: { of: room-morning, as: dawn } }
   - { id: terrace, short: tharwa, seed: 151, prompt: "the sunny terrace of a luxury villa by the sea, a blue swimming pool, potted palm trees, a low white wall, the sea and a bright blue sky behind, white stone floor" }
