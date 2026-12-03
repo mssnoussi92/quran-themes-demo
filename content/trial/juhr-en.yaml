@@ -5,7 +5,7 @@ drawing: juhr
 lang: en
 subtitles: fr
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
-validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, cover, ambience, publish] }   # « Vidéos, textes, 9 au 14 déc. (Recommandé) » (question à choix du 2026-12-03 : les 6 vidéos envoyées, run 47067917367, leurs couvertures, leurs légendes TikTok, une par jour du 9 au 14 décembre)
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, cover, ambience, publish] }   # « Vidéos, textes, 9 au 14 déc. (Recommandé) » (question à choix du 2026-12-03 : les 6 vidéos envoyées, run 47067917367, leurs couvertures, leurs légendes TikTok, une par jour du 9 au 14 décembre) ; refaite avec la carte du hadith dite et la ligne française du narrateur dessous (run 47079700495), validée le 2026-12-03 : « Je valide les 4 et la PR #114 »
 handle: "@quran.words.daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 130-tiktok-juhr
@@ -34,7 +34,7 @@ segments:
     scene: walk
   - narration: meaning
     scene: walk
-    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »): to be validated again, the validated version (silent card) stays in page-tiktok until then
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »), validated on 2026-12-03
     sources: [hadith.bukhari.6133]
     lines:
       - en: "The Prophet ﷺ told us that a believer is not stung twice from the same hole."
