@@ -322,6 +322,7 @@ ligne dépasserait son bloc). Le coin en bas à droite reste vide (YouTube y éc
 | `place` | `top` (centré en haut), `left` ou `right` (un bloc d'environ 45 % de la largeur de ce côté, texte aligné à droite) |
 | `brightness` | facultatif, 1 par défaut : éclaircit l'image seulement (1,3), jamais le texte |
 | `file` | facultatif : un autre nom de fichier |
+| `face` | facultatif, `sketch` (« تخيّل لو… », 2026-12-03) : l'accroche dans les lettres des titres de sketches, comme sur les vignettes qu'il a envoyées : l'étiquette jaune, la première ligne jaune cernée de noir, la seconde blanche sur un bandeau rouge, chacune aussi grande que son bloc le permet (largeurs mesurées) ; aucun voile sur l'image |
 
 Les options passent par `video/public/trial/<film>.json` (écrit par `prepare.py --film`, avec `thumbnail.options`) ; la
 composition lit aussi la ligne de temps `<film>-<voix>.json`. Le workflow `film` les rend avec `only: all` ou `film`, à côté
@@ -342,6 +343,14 @@ silhouettes du film (`Qarnayn.tsx`) en plus grand et plus clair, personne dessin
 demande aucun clip : elle se rend dans la session (`npx remotion still … TrialThumbFrame … --props='{"film": …, "option": …,
 "data": {"film": null, "option": {…}}}'`), et le voile sous le texte y est plus léger. Le moment du film (`at`) reste
 possible quand une image du film est la plus forte.
+
+**Les sketches** (2026-12-03) : **la couverture d'un short est sa première image** (`TrialCover916` : la scène avec le titre
+qu'elle dessine elle-même, le badge de la série et le nom de la page comme dans la vidéo, ni voile ni second titre ; `titled`
+des dessins ; `cover.title` dit les mêmes mots, pour `publish.py` et la page). L'ancien gabarit (un titre fin sur un voile
+sombre) était loin du style demandé. **Les vignettes du film** : deux scènes dessinées (`takhayyal-rich` : هاني de près, le
+virement sur son téléphone ; `takhayyal-three` : les trois vœux, une tête chacun), des rayons à plat derrière une grande tête,
+l'accroche en `face: sketch` ; lues à 170 px avant d'être proposées (l'ancienne, trois panneaux sous un titre fin, y est
+illisible). Les mots et le dessin se choisissent par lui (`thumbnail.use`).
 
 ```bash
 uv run --with pyyaml python3 tools/trial/videos.py --film <film> --only thumbnail --stills   # ce qui serait rendu

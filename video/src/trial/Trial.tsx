@@ -196,7 +196,9 @@ export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (
    * narration only): the sketches time a gag on it. */
   said?: (id: string, n: number) => number;
   /** `reciting` now: a verse is being recited (a sketch veils itself under it). */
-  recited?: number }>;
+  recited?: number;
+  /** A cover that keeps what the scene writes itself (a sketch's drawn title): the cover of its short, not a panel. */
+  titled?: boolean }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -588,7 +590,7 @@ export const OVERLAYS: Record<string, Drawn> = { ...SIGNS_OVERLAYS, ...KALIMA_OV
  * every series drawn with its own badge (« سؤال صعب », « كلمة من القرآن »…). The owner, 2026-11-21: « il manque parfois le nom
  * de la série, même sur certaines vidéos que j'ai validées », then « partout où il manque » (question à choix): the shorts
  * that had none. */
-const NAMED: Record<string, [string, string]> = {
+export const NAMED: Record<string, [string, string]> = {
   caravan: ["آية وحكايتها", "1"], duha: ["آية وحكايتها", "2"], hope: ["آية وحكايتها", "3"], forgive: ["آية وحكايتها", "4"],
   blackout: ["بص تاني", "1"], drought: ["بص تاني", "2"], scroll: ["بص تاني", "3"],
   sahun: ["إزاي أعملها؟", "1"], khams: ["إزاي أعملها؟", "2"], nasit: ["إزاي أعملها؟", "3"], shakk: ["إزاي أعملها؟", "4"],
@@ -609,7 +611,7 @@ const NAMED: Record<string, [string, string]> = {
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
 };
 
-const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
+export const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
   // over a bright sketch: white heavy letters with a dark outline, the number in a yellow disc
   <g fontFamily={`${FONT.sketch}, ${FONT.arabic}`} fontWeight={900}>
     <circle cx={116} cy={268} r={26} fill="#ffd81f" stroke="#15161c" strokeWidth={6} />

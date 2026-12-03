@@ -832,8 +832,8 @@ const POSE = {
 } satisfies Record<string, Pose>;
 
 /** A scene of a sketch: its painted set and what is drawn on it. `u`: seconds since the scene began; `at(n)`: seconds
- * since the voice began the n-th phrase of the scene's narration (negative before); `cover`: the still of a cover, which
- * writes its own title. `imagined`: inside the cloud border; `dreams`: the second the border closes in (the dream
+ * since the voice began the n-th phrase of the scene's narration (negative before); `cover`: the bare still of a
+ * thumbnail's panel, which writes its own title (the cover of a short keeps the scene's drawn title: `titled`). `imagined`: inside the cloud border; `dreams`: the second the border closes in (the dream
  * begins); `wakes`: the second it bursts (the dream ends); `grey`: the set without its colours (the picture frozen);
  * `still`: the second of the scene a cover shows. `film`: drawn in the film's frame (16:9), where a scene has room beside
  * its figure and little above it: what the short puts over the head (a tag, a balloon, a window) stands beside it there.
@@ -865,7 +865,7 @@ const shot = ([z, x, y]: Cam, frame: Frame) => {
   return `translate(${tx} ${ty}) scale(${z})`;
 };
 
-const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited }) => {
+const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited, titled }) => {
   const ids = Object.keys(scenes);
   const cover = !said && !phrase;                                         // a cover's still: no voice to time anything
   // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
@@ -886,7 +886,7 @@ const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({
         <g filter={scene.grey ? "url(#tk-grey)" : undefined}>
           <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />
         </g>
-        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}>{scene.draw(u, t, at, cover, frame.wide)}</InFilm.Provider></g>
+        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide)}</InFilm.Provider></g>
       </g>
       {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} k={frame.wide ? WIDE_PUFF : 1} /></g> : null}
       {/* a verse is recited: a dark veil over the whole picture, its border too, under the verse's text */}
@@ -1413,6 +1413,63 @@ const SARMAD: Record<string, Scene> = {
     </>
   ) },
 };
+
+// ------------------------------------------------------------------------------------------------ the film's thumbnails
+// Drawn for the 16:9 thumbnail alone (ThumbArt.tsx, 1920x1080; the hook is written over them by ThumbFrame.tsx, `face:
+// "sketch"`), as the sketch thumbnails the owner sent: a big head with a face that says it all, flat bright rays behind
+// it, the side of the text left calm, nothing that matters in the bottom right corner (YouTube writes the duration there).
+
+export const SKETCH_INK = { ink: INK, yellow: YELLOW, red: RED, face: SKETCH };
+
+/** Flat rays in two tones turning around (cx, cy), inside the band from x to x + w. */
+const Rays: React.FC<{ id: string; cx: number; cy: number; a: string; b: string; n?: number; x?: number; w?: number }> = ({ id, cx, cy, a, b, n = 16, x = 0, w = 1920 }) => (
+  <g>
+    <defs><clipPath id={id}><rect x={x} y={0} width={w} height={1080} /></clipPath></defs>
+    <g clipPath={`url(#${id})`}>
+      <rect x={x} y={0} width={w} height={1080} fill={a} />
+      {Array.from({ length: n }, (_, i) => {
+        const [a0, a1] = [rad((i * 360) / n), rad(((i + 0.5) * 360) / n)];
+        return <path key={i} d={`M ${cx} ${cy} L ${cx + Math.cos(a0) * 2600} ${cy + Math.sin(a0) * 2600} L ${cx + Math.cos(a1) * 2600} ${cy + Math.sin(a1) * 2600} Z`} fill={b} />;
+      })}
+    </g>
+  </g>
+);
+
+/** « rich »: هاني close on the left, the deposit out of his phone, bank notes in the air; the hook keeps the right. */
+const ThumbRich: React.FC = () => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+    <Rays id="tk-rays-rich" cx={430} cy={560} a="#ffb229" b="#ffc957" />
+    <Bills at={[[1640, 150, 24, 1.7], [1830, 380, -30, 1.4], [96, 170, -24, 1.6], [880, 960, 28, 1.7], [1330, 1010, -16, 1.5], [70, 820, 20, 1.5]]} t={0.4} />
+    <g transform="translate(430 560) scale(1.3)"><Marks x={0} y={0} r={262} n={3} from={-168} span={40} /></g>
+    <Hany x={430} y={1655} s={2.05} pose={POSES.hold} face={{ ...FACES.shock, look: [0.75, -0.2] }} look={LOOKS.pyjama} t={0.4} shadow={false} right={<Phone />} />
+    <Deposit x={1070} y={222} s={1.3} />
+  </svg>
+);
+
+/** « three »: the three wishes side by side, a head each (the first on the right, as Arabic is read): rich and stunned,
+ * red with anger, sleepless in a night that does not end; the hook keeps the top. */
+const ThumbThree: React.FC = () => {
+  const head = (x: number, face: FaceSpec, k = 1.35) => <g transform={`translate(${x} 822) scale(${k})`}><BigHead face={face} t={0.4} /></g>;
+  return (
+    <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+      <Rays id="tk-rays-night" cx={330} cy={822} a="#1f2760" b="#283275" x={0} w={660} />
+      <Rays id="tk-rays-storm" cx={960} cy={822} a="#5f7fe0" b="#7693ea" x={640} w={660} />
+      <Rays id="tk-rays-gold" cx={1590} cy={822} a="#ffb229" b="#ffc957" x={1280} w={640} />
+      {/* the night: a crescent and a few stars, no sun to come */}
+      <path transform="translate(96 96) scale(1.5)" d="M 0 0 a 74 74 0 1 0 96 96 a 60 60 0 1 1 -96 -96 Z" fill="#ffe9a8" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[[420, 110, 9], [330, 250, 7], [70, 430, 8], [520, 300, 6], [590, 120, 7], [250, 60, 6]].map(([x, y, r], i) => <circle key={i} cx={x} cy={y} r={r} fill="#fff6d0" />)}
+      <Bolt x={676} y={900} s={1.15} /><Bolt x={1244} y={900} s={1.15} flip />
+      <Bills at={[[1790, 150, 26, 1.5], [1420, 250, -24, 1.4], [1860, 620, -30, 1.3], [1330, 660, 22, 1.2]]} t={0.4} />
+      {[640, 1280].map((x) => <path key={x} d={`M ${x + 16} 0 L ${x - 16} 1080`} stroke={INK} strokeWidth={14} strokeLinecap="round" />)}
+      {head(330, { ...FACES.tired, eyes: "bulge", look: [0, 0.2] })}
+      {head(960, { ...FACES.rage, mouth: "scream" })}
+      {head(1590, { ...FACES.shock, look: [0, -0.1] })}
+    </svg>
+  );
+};
+
+/** What `thumbnail.options[].art` may name for the film of the sketches (ThumbArt.tsx lists them in its ART table). */
+export const TAKHAYYAL_ART = { rich: ThumbRich, three: ThumbThree };
 
 export const TAKHAYYAL_PICTURES: Record<string, Drawn> = { tharwa: sketch(THARWA), daawa: sketch(DAAWA), sarmad: sketch(SARMAD) };
 /** The same scenes in the film's frame (Film.tsx: no clip, no veil, no slow zoom under them). */
