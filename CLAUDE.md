@@ -241,7 +241,10 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   le film `takhayyal` (≈ 5:20, avec 28:72-73 et 17:11) ; **script validé par lui le 2026-12-03** (`docs/scripts/takhayyal.md` ; une réplique de `daawa` changée à sa demande :
   « يا رب… » au lieu de « إلهي… », `content/wording.yaml`) ; le héros s'appelle « هاني » et le hadith de Muslim n'est pas cité
   (ses choix du même jour) ; **les quatre voix sont faites** (`content/trial/takes/` : trois shorts et les répliques propres au film) ;
-  ensuite, des images de style à valider avant d'animer (`TakhayyalStyle`, `video/src/trial/Takhayyal.tsx`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  **animés** (`video/src/trial/Takhayyal.tsx`) : les trois shorts et le film (5:08 ; en 16:9 chaque scène a son plan de caméra,
+  `docs/model.md`) jouent d'un bout à l'autre, vus sur planches ; décors peints en deux rendus (workflow `sets`,
+  `content/sets/takhayyal.yaml` et `-wide.yaml`). **Rien n'est validé de l'image** : le style du héros et le rendu des décors
+  (A dessin animé, B peint) lui sont demandés sur images, puis les rendus, les couvertures, les textes (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
   trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
