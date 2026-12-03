@@ -666,7 +666,8 @@ export { Zzz, Ringing };
 const [W, H] = [1080, 1920];
 /** The floor of a scene: the narration is written under it, as a subtitle (LAYOUT). */
 const F = 1350;
-/** The look of the painted sets (`cartoon` or `paint`: the owner's choice), and the sets painted so far. */
+/** The look of the painted sets: `cartoon`, the owner's choice of 2026-12-03 (« A · cartoon », over `paint`), and the
+ * sets painted so far. */
 export const SET_LOOK = "cartoon";
 export const PAINTED = new Set<string>(["room-morning", "room-night", "room-dawn", "street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night"]);
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;

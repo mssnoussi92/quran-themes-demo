@@ -1418,8 +1418,11 @@ partages, contre « بس ربنا قال » (bonhomme sobre, 30 s) et les shorts
 
 **Où en est l'image** (2026-12-03) : les trois shorts et le film (5:08) sont animés et joués d'un bout à l'autre sur
 planches ; le film a sa caméra en 16:9 et sa version verticale ; la couverture d'un short est sa première image ; deux
-vignettes dessinées pour le film. **À lui, sur images** : le style du héros, le rendu des décors peints (A dessin
-animé, B peint), la vignette et ses mots ; puis les vidéos, les accroches, les textes. Sur Facebook, Instagram et
+vignettes dessinées pour le film. **Ses quatre choix du 2026-12-03, sur les trois shorts rendus** (questions à choix) :
+le héros « هاني » validé tel que dessiné ; les décors en **A, dessin animé** ; la vignette **1, l'homme riche**, avec les
+mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! » (`thumbnail.use: rich`) ; **les bruitages enregistrés gardés tels que posés**
+(`content/sfx/`). **Restent à lui** : les vidéos finies (la chambre nue, le film sur ses décors larges), les accroches,
+les textes. Sur Facebook, Instagram et
 YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix, 2026-12-03).
 
 **Le hadith du du'a de colère** (« لا تدعوا على أنفسكم ولا تدعوا على أولادكم ولا تدعوا على أموالكم… ») : dans Sahih Muslim,

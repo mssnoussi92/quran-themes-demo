@@ -24,11 +24,11 @@ models:                       # Hugging Face files; sha256 = the file's LFS id (
 size: [576, 1024]             # width, height: scaled to 1080x1920 under the figures
 steps: 4
 
-# Two looks for the owner to compare (as on 2026-11-30: two versions a set, he chooses): `cartoon` is the look of the
-# sketch thumbnails he sent (flat, bright, outlined); `paint` is the one he chose for « بس ربنا قال ».
+# One look: `cartoon`, the look of the sketch thumbnails he sent (flat, bright, outlined). Chosen by the owner on
+# 2026-12-03 (« A · cartoon ») over `paint`, the look of « بس ربنا قال », after both were painted for every set and
+# compared under real scenes.
 styles:
   cartoon: "flat colorful 2D cartoon background of a comedy animated series, bold clean dark outlines, bright saturated flat colors, simple shapes, cel shading, vector illustration"
-  paint: "hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated film"
 
 # Said after every set: the figures are ours, and the lower half stays free for them.
 always: "vertical composition, empty floor in the lower half of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos"

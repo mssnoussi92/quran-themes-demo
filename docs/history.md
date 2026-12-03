@@ -1352,4 +1352,13 @@ continue ».
   (une fenêtre devant une armoire). Une scène apporte tous ses meubles : la chambre est redemandée nue, en deux
   prises (run 47123426344) ; d'ici là les shorts jouent sur la chambre à l'armoire.
 
-Rien n'est validé par lui : ni l'image, ni le son.
+**Ses quatre réponses, le même jour**, les trois shorts rendus et envoyés (run 47124524713 ; images de comparaison des
+deux rendus et des deux vignettes), par questions à choix :
+
+- le son : « Keep them as placed » : les bruitages enregistrés restent tels que posés ;
+- les décors : « A · cartoon » : le rendu B (peint) sort des fichiers de peinture et du dépôt, les prochains décors
+  se peignent en un seul rendu (deux fois moins de temps) ;
+- le héros : « I validate هاني as drawn » ;
+- la vignette du film : « 1 · the rich man, these words » : `thumbnail.use: rich`, « 3 أمنيات · تخيّل لو · اتحققت كلها؟! ».
+
+Les vidéos elles-mêmes ne sont pas validées : la chambre nue et le film sur ses décors larges restent à rendre.

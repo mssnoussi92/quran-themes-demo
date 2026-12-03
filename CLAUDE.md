@@ -246,9 +246,11 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   **animés** (`video/src/trial/Takhayyal.tsx`) : les trois shorts et le film (5:08 ; en 16:9 chaque scène a son plan de caméra,
   `docs/model.md`) jouent d'un bout à l'autre, vus sur planches ; décors peints en deux rendus (workflow `sets`,
   `content/sets/takhayyal.yaml` et `-wide.yaml`) ; **des bruitages enregistrés** sur les actions visibles et sur la première
-  demi-seconde de chaque short (earshot, le dépôt qu'il a indiqué le 2026-12-03 : `content/sfx/`, `docs/model.md`), que seule
-  son oreille peut juger. **Rien n'est validé de l'image** : le style du héros et le rendu des décors
-  (A dessin animé, B peint) lui sont demandés sur images, puis les rendus, les couvertures, les textes (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  demi-seconde de chaque short (earshot, le dépôt qu'il a indiqué le 2026-12-03 : `content/sfx/`, `docs/model.md`).
+  **Ses choix du 2026-12-03, sur les trois shorts rendus** : le héros « هاني » validé tel que dessiné, les décors en A (dessin
+  animé), la vignette 1 (l'homme riche) et ses mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! », les bruitages gardés tels que posés.
+  **Les vidéos ne sont pas validées** : la chambre est repeinte nue, le film attend ses décors larges ; puis les rendus, les
+  accroches, les textes (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
   trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

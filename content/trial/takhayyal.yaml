@@ -31,7 +31,9 @@ thumbnail:
   tag: "3 أمنيات"
   panels: [tharwa, daawa, sarmad]
   # Proposées par la session (2026-12-03), dans le style des vignettes de sketches qu'il a envoyées (une grande tête, des
-  # lettres épaisses cernées, un bandeau rouge) ; les mots et le dessin sont à choisir par le propriétaire (`use`).
+  # lettres épaisses cernées, un bandeau rouge). **Son choix du 2026-12-03** (question à choix : « 1 · the rich man,
+  # these words ») : le dessin `rich` et les mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! ».
+  use: rich
   options:
     - { name: rich, art: takhayyal-rich, lines: ["تخيّل لو", "اتحققت كلها؟!"], tag: "3 أمنيات", place: right, face: sketch }
     - { name: three, art: takhayyal-three, lines: ["تخيّل لو", "اتحققت كلها؟!"], tag: "3 أمنيات", place: top, face: sketch }
