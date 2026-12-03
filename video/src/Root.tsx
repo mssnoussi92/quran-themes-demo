@@ -18,6 +18,8 @@ import type { ThumbFrameProps } from "./trial/ThumbFrame";
 import { Film, FilmTall, filmMetadata } from "./trial/Film";
 import type { FilmProps } from "./trial/Film";
 import { SahibStyle } from "./trial/Sahib";
+import { TakhayyalStyle, TakhayyalStyleWide } from "./trial/Takhayyal";
+import type { TakhayyalStyleProps } from "./trial/Takhayyal";
 import { TIKTOK_HANDLE, TRAILER_FPS, TRAILER_FRAMES, TRAILER_HANDLE, Trailer } from "./trial/Trailer";
 import type { TrailerProps } from "./trial/Trailer";
 import type { SahibStyleProps } from "./trial/Sahib";
@@ -55,6 +57,8 @@ export const RemotionRoot: React.FC = () => (
     {/* Trial short of 2026-11-11 (docs/retention.md): filmed sea, drawn silhouette, the verse over the scene.
         Session only (tools/trial/prepare.py). */}
     <Still id="SahibStyle" component={SahibStyle} width={1080} height={1920} defaultProps={{ shot: "jalis" } as SahibStyleProps} />
+    <Still id="TakhayyalStyle" component={TakhayyalStyle} width={1080} height={1920} defaultProps={{ shot: "tharwa", look: "cartoon", painted: false } as TakhayyalStyleProps} />
+    <Still id="TakhayyalStyleWide" component={TakhayyalStyleWide} width={1920} height={1080} defaultProps={{ look: "cartoon", painted: false }} />
     <Composition id="Trial916" component={Trial} fps={TRIAL_FPS} durationInFrames={1} width={1080} height={1920}
       defaultProps={{ trial: "boat", voice: "D", data: null } satisfies TrialProps} calculateMetadata={trialMetadata} />
     {/* Covers of the trial videos, proposed: one 9:16 cover per short, the 16:9 thumbnail of the long film. Their
