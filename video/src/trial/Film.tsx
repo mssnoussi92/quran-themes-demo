@@ -18,6 +18,7 @@ import { Barrier, Chest, Cliffs, Dwellings } from "./Qarnayn";
 import { KAHF_WIDE } from "./Kahf";
 import { QADAR_WIDE } from "./Qadar";
 import { HAYYIN_WIDE } from "./Hayyin";
+import { AMTHAL_WIDE } from "./Amthal";
 import { TAKHAYYAL_WIDE } from "./Takhayyal";
 
 loadFonts();
@@ -301,10 +302,11 @@ const WIDE: Record<string, Drawn> = {
   ...SUAL_WIDE,
   ...SAHW_WIDE,
   ...TAKHAYYAL_WIDE,
+  ...AMTHAL_WIDE,
 };
 /** The sketches (« تخيّل لو… », 2026-12-03): a picture that fills the wide frame with its own painted set and cuts hard.
  * No filmed clip under it, no veil, no slow zoom; its narration is a subtitle, as in its short (SKETCH_LAYOUT). */
-const SKETCHES = new Set(Object.keys(TAKHAYYAL_WIDE));
+const SKETCHES = new Set([...Object.keys(TAKHAYYAL_WIDE), ...Object.keys(AMTHAL_WIDE)]);
 
 /** When the n-th phrase is said of the narration a scene is shown on (its last time so far in this stretch), as a short's
  * `phrase` (Trial.tsx): what a short's drawing times by the words (a figure that turns, a row of a table) keeps its time. */
@@ -317,12 +319,19 @@ const phraseIn = (shots: Shot[], segments: FilmSegment[], t: number, from: numbe
   return seg && said[n] ? seg.start + said[n].start : shot.start + n;
 };
 
+/** How long two stretches of a film cross: each one stays that long under the next. */
+const CROSS = 0.7;
+
 /** When the voice begins the n-th phrase said on a scene in this stretch (a short's `said`, Trial.tsx): a sketch's gag
  * keeps its word. The phrases are those of the short's own lines shown on the scene (`reused`), so a line the film adds
  * before them (« الأولى… ») does not shift the count; a scene the film alone narrates counts the film's lines. */
 const saidIn = (shots: Shot[], segments: FilmSegment[], from: number, until: number) => (id: string, n: number) => {
   const shown = (at: number) => [...shots].reverse().find((s) => s.start <= at + 0.05)?.scene;
-  const on = segments.flatMap((s) => ((s.kind === "narration" || (s.kind === "reading" && s.phrases)) && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
+  const all = segments.flatMap((s) => ((s.kind === "narration" || (s.kind === "reading" && s.phrases)) && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
+  // a stretch stays CROSS seconds under the next one, whose first line begins then: it is not this scene's when the scene
+  // has lines of its own (a liaison the film alone narrates took the next short's first phrases, 2026-12-03)
+  const own = all.filter((s) => s.start < until - CROSS - 0.05);
+  const on = own.length ? own : all;
   const short = on.filter((s) => s.kind === "reading" || s.reused);
   // a reading played phrase by phrase counts its own phrases, as in its short (a parable's drawing follows the hadith)
   const starts = (short.length ? short : on).flatMap((s) => (s.kind === "reading" ? (s.phrases ?? []).map((ph) => s.start + ph.start) : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)) : []));
@@ -412,7 +421,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
     if (last && last.name === shot.picture) last.shots.push(shot);
     else runs.push({ name: shot.picture, from: shot.start, shots: [shot] });
   }
-  const FADE = 0.7;
+  const FADE = CROSS;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
   const sketchy = SKETCHES.has(shot.picture);
@@ -550,7 +559,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
     if (last && last.name === shot.picture) last.shots.push(shot);
     else runs.push({ name: shot.picture, from: shot.start, shots: [shot] });
   }
-  const FADE = 0.7;
+  const FADE = CROSS;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
   const chapter = [...data.chapters].reverse().find((c) => t >= c.start) ?? data.chapters[0];

@@ -135,8 +135,8 @@ export const YusufStyle: React.FC<YusufStyleProps> = ({ shot, look }) => {
         {shot === "damm" ? (
           // the shirt laid on the doorstep, whole, stained; the lamp's light on it
           <g>
-            <ellipse cx={520} cy={1330} rx={330} ry={46} fill="#05060e" opacity={0.5} />
-            <g transform="translate(520 1140) rotate(-7) scale(1 0.5)"><Shirt x={0} y={0} s={0.98} stained spread={1} glow={0.9} /></g>
+            <ellipse cx={450} cy={1352} rx={300} ry={34} fill="#05060e" opacity={0.5} />
+            <g transform="translate(450 1158) rotate(-7) scale(1 0.5)"><Shirt x={0} y={0} s={0.98} stained spread={1} glow={0.9} /></g>
           </g>
         ) : shot === "qudda" ? (
           // the shirt hung in the hall, seen from behind: one long tear from top to bottom

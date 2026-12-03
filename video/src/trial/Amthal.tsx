@@ -1090,20 +1090,32 @@ const Stalk: React.FC<{ x: number; y?: number; bend?: number; h?: number; dew?: 
 };
 
 /** The cedar, its foot at (x, y): heavy, in flat tiers. `crack`: the break at its foot (0 to 1); `fall`: 0 standing, 1
- * down in one piece, to the right; `shade`: only its shadow. */
+ * down in one piece, to the right, lying on its branches (what is under the trunk is pressed flat on the ground, so the
+ * tree stays above the texts); `shade`: only its shadow. */
 const Cedar: React.FC<{ x: number; y?: number; s?: number; fall?: number; crack?: number; shade?: string }> = ({ x, y = GROUND, s = 0.8, fall = 0, crack = 0, shade }) => {
   const tier = (i: number) => {
     const [w, ty] = [[310, 280, 228, 166, 100][i], -246 - i * 94];
     return <path key={i} d={`M ${-w} ${ty} Q ${-w * 0.5} ${ty - 80} 0 ${ty - 86} Q ${w * 0.5} ${ty - 80} ${w} ${ty} Q ${w * 0.5} ${ty + 28} 0 ${ty + 24} Q ${-w * 0.5} ${ty + 28} ${-w} ${ty} Z`}
       fill={shade ?? (i % 2 ? "#4c6848" : "#557450")} stroke={shade ? "none" : INK} strokeWidth={8} strokeLinejoin="round" />;
   };
+  const tree = (
+    <g transform={`translate(38 -24) rotate(${fall * 86}) translate(-38 24)`}>
+      <path d="M -38 0 L -26 -330 L 26 -330 L 38 0 Z" fill={shade ?? "#6f4d35"} stroke={shade ? "none" : INK} strokeWidth={8} strokeLinejoin="round" />
+      {[0, 1, 2, 3, 4].map(tier)}
+    </g>
+  );
+  const pressed = lerp(1, 0.1, ease(fall, 0.55, 1));         // how much is left of what ends under the trunk
   return (
     <g transform={`translate(${x} ${y}) scale(${s})`}>
       {fall > 0.02 && !shade ? <path d="M -38 0 L -36 -30 l 16 12 l 12 -18 l 18 16 l 14 -14 L 38 0 Z" fill="#6f4d35" stroke={INK} strokeWidth={8} strokeLinejoin="round" /> : null}
-      <g transform={`translate(38 -24) rotate(${fall * 86}) translate(-38 24)`}>
-        <path d="M -38 0 L -26 -330 L 26 -330 L 38 0 Z" fill={shade ?? "#6f4d35"} stroke={shade ? "none" : INK} strokeWidth={8} strokeLinejoin="round" />
-        {[0, 1, 2, 3, 4].map(tier)}
-      </g>
+      {fall > 0.02 ? (
+        <>
+          <clipPath id="cedar-above"><rect x={-1200} y={-1400} width={2400} height={1410} /></clipPath>
+          <clipPath id="cedar-under"><rect x={-1200} y={10} width={2400} height={1400} /></clipPath>
+          <g transform={`translate(0 10) scale(1 ${pressed}) translate(0 -10)`}><g clipPath="url(#cedar-under)">{tree}</g></g>
+          <g clipPath="url(#cedar-above)">{tree}</g>
+        </>
+      ) : tree}
       {crack > 0 && fall < 0.02 ? <path d="M -48 -22 l 20 -12 l 12 14 l 18 -14 l 14 12 l 22 -10" stroke={shade ? "#ffffff" : INK} strokeWidth={7} fill="none" strokeLinecap="round" strokeLinejoin="round" opacity={crack} /> : null}
     </g>
   );
@@ -1154,7 +1166,7 @@ const fieldParable = (t: number, at: (n: number) => number) => {
   const fall = Math.pow(Math.min(1, Math.max(0, (v - 0.75) / 0.75)), 2.3);
   return pair(
     <>
-      <Stalk x={STALK} bend={0.7 * (1 - ease(v, 1.3, 2.3))} />
+      <Stalk x={STALK} bend={-0.7 * (1 - ease(v, 1.3, 2.3))} />
       <Cedar x={CEDAR} crack={ease(v, 0.15, 0.5)} fall={fall} />
       <Burst x={CEDAR + 260} y={GROUND - 10} v={v - 1.5} wide={420} />
     </>,
@@ -1285,9 +1297,183 @@ const KHAMA: Record<string, Scene> = {
   end: { set: "field", back: fieldBack(true), over: border, cam: () => [1.05, 540, 960], draw: (_u, t) => nearer(<Stalk x={STALK} dew bend={0.03 * Math.sin(t * 1.2)} />, STALK, 1.15) },
 };
 
+// ------------------------------------------------------------------------------------------ the film's own pictures
+// What the film adds to its three shorts (content/trial/amthal.yaml): the opening, the two liaisons, the conclusion. In the
+// film's frame a drawing has the short's x from -690 to 1770 and, above its subtitles, the short's y from 272 to 1360.
+
+/** Each parable as one picture: the mark in the hold, the prints in the sand, the stalk before the cedar. `at`: the
+ * point of the short's drawing that comes to the middle of a card. */
+const EMBLEMS: { id: string; at: [number, number]; draw: (t: number) => React.ReactNode }[] = [
+  { id: "ship", at: [540, 1000], draw: (t) => (
+    <>
+      <Sea t={t} />
+      <Ship sail={0.5} t={t}>
+        {crew([{ pose: lookDown }, { pose: lookDown }, { pose: lookDown }])}
+        <Ring x={MARK[0]} y={MARK[1]} t={t} w={11} />
+      </Ship>
+    </>
+  ) },
+  { id: "sand", at: [790, 1040], draw: (t) => <><Desert t={t} sun={1.2} /><Tracks k={[2, 0.55]} /></> },
+  { id: "field", at: [430, 950], draw: (t) => <><Field /><Cedar x={CEDAR} /><Stalk x={STALK} bend={0.05 * Math.sin(t * 1.4)} /></> },
+];
+
+/** One parable as a card: a window of w × h onto its picture, k times its size, a white edge around it. */
+const Card: React.FC<{ n: number; x: number; y: number; w: number; h: number; k: number; r?: number; t: number; o?: number }> = ({ n, x, y, w, h, k, r = 0, t, o = 1 }) => {
+  const e = EMBLEMS[n];
+  return o <= 0.01 ? null : (
+    <g transform={`translate(${x} ${y}) rotate(${r})`} opacity={o}>
+      <rect x={-w / 2 - 18} y={-h / 2 - 18} width={w + 36} height={h + 36} rx={30} fill="#fffaf0" stroke={INK} strokeWidth={8} />
+      <clipPath id={`am-card-${e.id}`}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} /></clipPath>
+      <g clipPath={`url(#am-card-${e.id})`}><g transform={`scale(${k}) translate(${-e.at[0]} ${-e.at[1]})`}>{e.draw(t)}</g></g>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={16} fill="none" stroke={GOLD} strokeWidth={5} />
+    </g>
+  );
+};
+
+type Spot = { x: number; y: number; w: number; h: number; k: number; r: number };
+const SIDE_BY_SIDE: Spot[] = [-250, 540, 1330].map((x) => ({ x, y: 846, w: 690, h: 850, k: 0.62, r: 0 }));
+const ON_A_PAGE: Spot[] = [{ x: -150, y: 770, r: -5 }, { x: 540, y: 830, r: 2 }, { x: 1230, y: 780, r: 5 }].map((c) => ({ ...c, w: 470, h: 600, k: 0.42 }));
+const between2 = (a: Spot, b: Spot, k: number): Spot => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k), k: lerp(a.k, b.k, k), r: lerp(a.r, b.r, k) });
+
+/** A page of a notebook on a desk: where three pictures are kept. */
+const Page: React.FC<{ o?: number }> = ({ o = 1 }) => (
+  <g opacity={o}>
+    <rect x={X0} y={0} width={X1 - X0} height={Y1} fill="#b89468" />
+    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M ${X0} ${330 + i * 230} L ${X1} ${318 + i * 230}`} stroke="#a47f55" strokeWidth={6} opacity={0.7} />)}
+    <g transform="translate(540 806) rotate(-1.5)">
+      <rect x={-1116} y={-486} width={2260} height={1000} rx={14} fill="#00000030" />
+      <rect x={-1130} y={-500} width={2260} height={1000} rx={14} fill="#fbf6e6" stroke={INK} strokeWidth={7} />
+      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <path key={i} d={`M -1090 ${-400 + i * 104} L 1090 ${-400 + i * 104}`} stroke="#d9d2bd" strokeWidth={4} />)}
+    </g>
+  </g>
+);
+/** The pencil lines under a picture kept on the page: a caption nobody has to read. */
+const Scribble: React.FC<{ x: number; y: number; r: number; o: number }> = ({ x, y, r, o }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} stroke="#8d8672" strokeWidth={9} strokeLinecap="round" fill="none">
+    <path d="M -150 364 q 40 -12 80 0 t 80 0 t 80 0 t 60 0" /><path d="M -90 404 q 40 -12 80 0 t 80 0 t 30 0" />
+  </g>
+);
+const page = (k: number, t: number) => (
+  <>
+    <Page o={k} />
+    {ON_A_PAGE.map((spot, n) => <Scribble key={`s${n}`} x={spot.x} y={spot.y} r={spot.r} o={ease(k, 0.7, 1)} />)}
+    {SIDE_BY_SIDE.map((from, n) => <Card key={n} n={n} t={t} {...between2(from, ON_A_PAGE[n], k)} />)}
+  </>
+);
+
+/** An open mushaf on its stand. No hand; no word is drawn on its pages, lines only. */
+const Mushaf: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({ x, y, s = 1, glow = 0 }) => {
+  const edge = (px: number, f: number) => -160 - (66 / 384) * px - f * 244;        // a point of the right page, f up its height
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {glow > 0 ? [1, 0.82, 0.64, 0.46].map((k) => <ellipse key={k} cx={0} cy={-250} rx={700 * k} ry={440 * k} fill="#fff6d8" opacity={0.2 * glow} />) : null}
+      <ellipse cx={0} cy={252} rx={330} ry={26} fill="#00000026" />
+      <path d="M -292 -70 L 150 250 L 216 250 L -226 -70 Z" fill="#7d5837" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M 292 -70 L -150 250 L -216 250 L 226 -70 Z" fill="#94703f" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      {[-1, 1].map((side) => (
+        <g key={side} transform={`scale(${side} 1)`}>
+          <path d="M 0 -130 L 404 -200 L 404 -236 L 0 -166 Z" fill="#2f6b4f" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          <path d={`M 0 -160 Q 190 -236 384 -226 L 384 -470 Q 190 -480 0 -404 Z`} fill="#fbf5e3" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+          <path d={`M 34 ${edge(34, 0.1) - 14} Q 190 ${edge(190, 0.1) - 40} 352 ${edge(352, 0.1)} L 352 ${edge(352, 0.9)} Q 190 ${edge(190, 0.9) - 40} 34 ${edge(34, 0.9) - 14} Z`} fill="none" stroke={GOLD} strokeWidth={5} strokeLinejoin="round" />
+          {[0.24, 0.37, 0.5, 0.63, 0.76].map((f) => (
+            <path key={f} d={`M 64 ${edge(64, f) - 20} Q 190 ${edge(190, f) - 40} 322 ${edge(322, f) - 4}`} stroke="#bfb28e" strokeWidth={7} fill="none" strokeLinecap="round" />
+          ))}
+        </g>
+      ))}
+      <path d="M 0 -404 L 0 -150" stroke={INK} strokeWidth={8} strokeLinecap="round" />
+      <path d="M 6 -150 q 22 60 -4 128 l -16 -22 l -14 20 q 22 -62 6 -126 Z" fill={RED} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    </g>
+  );
+};
+
+const SAFINA_FILM: Record<string, Scene> = {
+  // the opening, a picture per phrase: « سفينة هتتخرم من تحت… »
+  first: { set: "sea", back: seaBack(), over: border, cam: (u) => [lerp(1.25, 1.45, ease(u, 0, 4)), 550, 1090], draw: (_u, t) => EMBLEMS[0].draw(t) },
+  // « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. »: the three pictures side by side
+  trio: { set: "paper", over: border, back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t) => (
+    <>
+      {SIDE_BY_SIDE.map((spot, n) => {
+        const k = pop(u, 0.05 + n * 0.28, 0.4);
+        return <Card key={n} n={n} t={t} {...spot} w={spot.w * k} h={spot.h * k} k={spot.k * k} o={k > 0.05 ? 1 : 0} />;
+      })}
+    </>
+  ) },
+  // « المثل صورة… تشوفها مرة، ما تنساهاش. »: the three become three small drawings kept on a page
+  page: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t) => page(ease(u, 0.1, 1.1), t) },
+  // « طب ليه أمثال؟ ليه مش كلام مباشر؟ »: the same page; a question over it
+  why: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (_u, t, at) => (
+    <>
+      {page(1, t)}
+      <Pop x={885} y={830} k={pop(at(0), 0.1, 0.35)} r={8}>
+        <text x={885} y={920} textAnchor="middle" fontFamily="Cairo, sans-serif" fontWeight={900} fontSize={270} fill={RED} stroke={INK} strokeWidth={12} paintOrder="stroke" strokeLinejoin="round">؟</text>
+      </Pop>
+    </>
+  ) },
+  // the liaison: the ship goes away; the sand arrives. « ده مثل عنك وعن الناس. اللي جاي… عنك وعن ربنا. »
+  leave: { set: "sea", back: seaBack(), over: border, draw: (u, t, at) => {
+    const gone = ease(u, 0, 6);
+    const sand = ease(at(1), 0, 1.5);
+    const edge = lerp(X1 + 320, X0 - 420, sand);
+    return (
+      <>
+        <Placed x={lerp(620, 1380, gone)} k={lerp(0.66, 0.3, gone)}>
+          <Ship cut={0} sail={1} t={t}>{ALL.map((x) => <Man key={x} x={x} floor={DECK} />)}</Ship>
+        </Placed>
+        {sand > 0 ? (
+          <>
+            <clipPath id="am-sand"><path d={`M ${edge} 0 Q ${edge - 300} 520 ${edge + 40} 1000 T ${edge - 160} ${Y1} L ${X1 + 400} ${Y1} L ${X1 + 400} 0 Z`} /></clipPath>
+            <g clipPath="url(#am-sand)"><Desert t={t} /><Tracks /></g>
+          </>
+        ) : null}
+      </>
+    );
+  } },
+  // « القرآن نفسه مليان أمثال… وقال ليه: », 39:27 recited, « عشان المثل بيقرّب المعنى… »: an open mushaf, set down; no hand
+  book: { set: "paper", over: border, cam: (u) => [lerp(1.02, 1.1, ease(u, 0, 30)), 540, 820],
+    back: (f) => (
+      <Wide f={f}>
+        <Paper id="book" a="#efe6cf" b="#dcc9a0" />
+        <rect x={X0} y={1318} width={X1 - X0} height={Y1 - 1318} fill="#b89468" /><path d={`M ${X0} 1318 L ${X1} 1318`} stroke={INK} strokeWidth={6} opacity={0.6} />
+      </Wide>
+    ),
+    draw: (u) => <Mushaf x={540} y={1066} s={1.12} glow={0.6 + 0.4 * ease(u, 0, 2)} /> },
+};
+const RAHILA_FILM: Record<string, Scene> = {
+  // « راجل ضاع منه جمله في الصحرا… »
+  first: { set: "desert", over: border, cam: (u) => [lerp(1.1, 1.25, ease(u, 0, 4)), 760, 1060],
+    back: (f, _u, t) => <Wide f={f}><Desert t={t} sun={1.2} /></Wide>, draw: () => <Tracks k={[2, 0.55]} /> },
+};
+const KHAMA_FILM: Record<string, Scene> = {
+  // « وزرعة واقفة قدام أرزة. »
+  first: { set: "field", back: fieldBack(), over: border, cam: (u) => [lerp(1.1, 1.25, ease(u, 0, 4)), 430, 950], draw: (_u, t) => (
+    <>
+      <Cedar x={CEDAR} />
+      <Stalk x={STALK} bend={0.05 * Math.sin(t * 1.4)} />
+    </>
+  ) },
+  // the liaison: « ولما ترجع… الدنيا مش هتبقى سهلة. المثل التالت عن كده. »: the desert of the dawn turns green; the field
+  green: { set: "field", over: border,
+    back: (f, _u, t, at) => <Wide f={f}><Desert t={t} dawn /><g opacity={ease(at(1), 0, 1.8)}><Field /></g></Wide>,
+    draw: (_u, t, at) => {
+      const green = ease(at(1), 0, 1.8);
+      const grown = ease(at(2), 0, 1.3);
+      return (
+        <>
+          <g opacity={1 - green}><Tracks feet from={[1010, 1040]} via={[830, 1150]} to={[600, 1260]} n={12} k={[0.35, 1]} /></g>
+          <g transform="translate(130 0)">
+            <g opacity={ease(at(2), 0.5, 1.6)}><Cedar x={CEDAR} /></g>
+            {green > 0.5 ? <Stalk x={STALK} h={lerp(40, 330, grown)} bend={0.05 * Math.sin(t * 1.4)} /> : null}
+          </g>
+        </>
+      );
+    } },
+};
+
 export const AMTHAL_PICTURES: Record<string, Drawn> = { safina: sketch(SAFINA), rahila: sketch(RAHILA), khama: sketch(KHAMA) };
 /** The same scenes in the film's frame (Film.tsx: no clip, no veil, no slow zoom under them). */
-export const AMTHAL_WIDE: Record<string, Drawn> = { safina: sketch(SAFINA, FILM), rahila: sketch(RAHILA, FILM), khama: sketch(KHAMA, FILM) };
+export const AMTHAL_WIDE: Record<string, Drawn> = {
+  safina: sketch({ ...SAFINA, ...SAFINA_FILM }, FILM), rahila: sketch({ ...RAHILA, ...RAHILA_FILM }, FILM), khama: sketch({ ...KHAMA, ...KHAMA_FILM }, FILM),
+};
 /** The texts of a parable: those of a sketch (every narration a subtitle under the floor, heavy and outlined); the
  * hadith's phrases are written at the same place, in gold. */
 export const AMTHAL_LAYOUTS: Record<string, LayoutOverride> = { safina: TAKHAYYAL_LAYOUTS.tharwa, rahila: TAKHAYYAL_LAYOUTS.tharwa, khama: TAKHAYYAL_LAYOUTS.tharwa };

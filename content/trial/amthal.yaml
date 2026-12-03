@@ -37,7 +37,7 @@ chapters:
     title: { ar: "3 أمثال", en: "3 parables" }
     segments:
       - narration: film-open
-        shots: [{ picture: safina, scene: hook }, { picture: rahila, scene: hook }, { picture: khama, scene: hook }]
+        shots: [{ picture: safina, scene: first }, { picture: rahila, scene: first }, { picture: khama, scene: first }]
         lines:
           - ar: "سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة."
             en: "A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar."
@@ -119,7 +119,7 @@ chapters:
     segments:
       - narration: film-why
         picture: safina
-        scene: page
+        scene: why
         lines:
           - ar: "طب ليه أمثال؟ ليه مش كلام مباشر؟"
             en: "But why parables? Why not say it straight?"
