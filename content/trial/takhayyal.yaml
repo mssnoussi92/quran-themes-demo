@@ -22,7 +22,7 @@ files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-
 title: { ar: "تخيّل لو…", en: "Imagine if…" }
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
-text: 139-trial-takhayyal
+text: 143-trial-takhayyal
 outro: 12
 shorts: [tharwa, daawa, sarmad]
 thumbnail: { title: "تخيّل لو…", tag: "3 أمنيات", panels: [tharwa, daawa, sarmad] }

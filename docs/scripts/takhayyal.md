@@ -148,4 +148,4 @@ Les six versets sont coupés dans les sourates de Tawfiq As-Sayegh et vérifiés
 
 Quatre requêtes : une par short, une pour les répliques propres au film. Le ton demandé change pour cette série (un
 conteur vif, le sourire dans la voix, qui joue les exclamations du héros, puis calme à partir de la phrase qui amène le
-verset) : `content/voice-test/136` à `139`.
+verset) : `content/voice-test/140` à `143` (136 à 139 d'abord : ces numéros sont pris le 2026-12-03 par une autre session).

@@ -1181,7 +1181,7 @@ tête du skill `write-hook` (les temps d'un short sont l'état validé d'un mod�
 
 Fait : la fiche des trois idées (`docs/themes.md`) ; « تخيّل لو… » écrit dans sa forme (le souhait en titre, un sketch
 dans une bulle d'imagination, le verset entier, deux phrases de sens) : `content/trial/takhayyal.yaml`, `tharwa`,
-`daawa`, `sarmad`, les quatre textes de voix (136 à 139), le story-board `docs/scripts/takhayyal.md` ; six versets et dix
+`daawa`, `sarmad`, les quatre textes de voix (136 à 139, renumérotés 140 à 143 le 2026-12-03 : une autre session avait pris ces numéros), le story-board `docs/scripts/takhayyal.md` ; six versets et dix
 passages de tafsir au registre (proposés), les six coupes de récitation vérifiées ; `rules.py --draft` : 0 erreur.
 Estimations : 1:04, 1:09, 1:02, le film 5:20. **Envoyé à valider le 2026-12-02 ; aucune requête de voix.** Le hadith de
 Muslim sur le du'a de colère n'est pas cité : hadith-api le donne sans numéro, l'outil du registre ne sait pas l'inscrire.

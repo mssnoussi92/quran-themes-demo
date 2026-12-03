@@ -14,7 +14,7 @@ id: daawa
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # questions à choix du 2026-12-03 : « إلهي… à changer et je valide le reste », puis « «يا رب…» » pour la réplique changée ; sans le hadith de Muslim (son choix)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
-text: 137-trial-daawa
+text: 141-trial-daawa
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 cover: { scene: hook, title: "لو دعوة الغضب اتحققت؟", tag: "تخيّل لو… · 2", focus: 1000 }
 publish:
