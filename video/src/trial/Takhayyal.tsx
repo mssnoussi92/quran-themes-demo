@@ -696,6 +696,9 @@ export const TakhayyalStyleWide: React.FC<Omit<TakhayyalStyleProps, "shot">> = (
   );
 };
 export { Zzz, Ringing };
+// What another series drawn in this style needs (« واضرب لهم مثلًا », Amthal.tsx): the engine, its props, its measures.
+export { sketch, toward, Pop, pop, ease, Marks, Tag, POSE, P, lerp, rnd, Phone, Bed, Window, FloorRug, RolledRug, F, FILM, WIDE_K, WIDE_TOP, InFilm, INK, YELLOW, RED, SKETCH };
+export type { Scene, Cam, Frame };
 
 // ---------------------------------------------------------------------------------------------------------- the shorts
 
@@ -879,6 +882,11 @@ const POSE = {
  * `cam`: the film's shot of the scene. */
 type Scene = { set: string; imagined?: boolean; wakes?: number; dreams?: number; grey?: boolean; still?: number;
   cam?: (u: number, at: (n: number) => number) => Cam;
+  /** Drawn instead of the set, over the whole frame, short or film (a parable's bare sea, desert or field: Amthal.tsx);
+   * when it draws nothing (null), the set is there. `over`: drawn over the whole frame, outside the camera (the line
+   * around a picture in a book). */
+  back?: (frame: Frame, u: number, t: number, at: (n: number) => number) => React.ReactNode;
+  over?: (frame: Frame, u: number, t: number) => React.ReactNode;
   draw: (u: number, t: number, at: (n: number) => number, cover: boolean, film: boolean) => React.ReactNode };
 
 /** A shot of the film: `[z, x, y]`, z times closer than the whole stage, the point (x, y) of the short's scene at the middle
@@ -923,11 +931,13 @@ const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({
       <defs><filter id="tk-grey"><feColorMatrix type="saturate" values="0.05" /></filter></defs>
       <g transform={`translate(${cx} ${cy}) scale(${push}) translate(${-cx} ${-cy}) ${cam}`}>
         <g filter={scene.grey ? "url(#tk-grey)" : undefined}>
-          <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />
+          {scene.back?.(frame, u, t, at)
+            ?? <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />}
         </g>
         <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide)}</InFilm.Provider></g>
       </g>
       {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} k={frame.wide ? WIDE_PUFF : 1} /></g> : null}
+      {scene.over && !cover ? scene.over(frame, u, t) : null}
       {/* a verse is recited: a dark veil over the whole picture, its border too, under the verse's text */}
       {recited && !cover ? <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={0.84 * recited} /> : null}
     </>

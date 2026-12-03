@@ -36,6 +36,7 @@ import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
+import { AMTHAL_LAYOUTS, AMTHAL_NAMED, AMTHAL_PICTURES } from "./Amthal";
 
 loadFonts();
 
@@ -521,7 +522,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -616,6 +617,8 @@ export const NAMED: Record<string, [string, string]> = {
   // verse go on « بس ربنا قال » (2 to 5), the two with a hadith alone get their own (« mais Allah a dit » would not be true there)
   ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
+  // « واضرب لهم مثلًا », the parables played (2026-12-03)
+  ...AMTHAL_NAMED,
 };
 
 export const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
@@ -691,7 +694,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -1170,7 +1173,8 @@ const ReadingPhrases: React.FC<{ seg: Reading; phrases: ReadingPhrase[]; t: numb
   return (
     <div style={{ opacity: show }}>
       <div style={{ ...small, position: "absolute", top: caption ? top - 64 : layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontSize: 30 }}>{seg.reference}</div>
-      <div dir="rtl" lang="ar" style={{ ...arabic, position: "absolute", top, left: layout.left, right: layout.right, textAlign: "center", fontSize: size, opacity: turn }}>{phrase.text}</div>
+      {/* under a sketch, two rows of the phrase end where its English begins (1.6 a row ran 10 px into it) */}
+      <div dir="rtl" lang="ar" style={{ ...arabic, lineHeight: caption ? 1.45 : 1.6, position: "absolute", top, left: layout.left, right: layout.right, textAlign: "center", fontSize: size, opacity: turn }}>{phrase.text}</div>
       <div lang="en" style={{ ...english, position: "absolute", top: caption ? caption.sub : layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontSize: Math.min(38, layout.sub.size), opacity: turn }}>
         <English text={cue} />
       </div>
