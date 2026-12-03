@@ -27,6 +27,9 @@ def test_sets_are_pinned_and_hold_no_person():
         # the figures are drawn by us: a set never asks for a person, and always says so
         assert "no people" in cfg["always"] and "no characters" in cfg["always"]
         for s in cfg["sets"]:
+            if "grade" in s:        # the same place under another light: the picture of another set, graded
+                assert "prompt" not in s and s["grade"]["of"] in ids and s["grade"]["as"] in cfg["grades"], s["id"]
+                continue
             assert not re.search(r"\b(man|woman|person|people|boy|girl|child|prophet|angel)\b", s["prompt"]), s["id"]
 
 
@@ -34,5 +37,26 @@ def test_matrix_lists_the_sets():
     for path in FILES:
         out = subprocess.run([sys.executable, str(ROOT / "tools" / "trial" / "sets.py"), path.stem, "--matrix"],
                              check=True, capture_output=True, text=True).stdout
-        ids = [s["id"] for s in yaml.safe_load(path.read_text(encoding="utf-8"))["sets"]]
+        ids = [s["id"] for s in yaml.safe_load(path.read_text(encoding="utf-8"))["sets"] if "grade" not in s]
         assert json.loads(out) == ids
+
+
+def test_a_graded_set_is_made_from_the_picture_of_the_set_it_names(tmp_path):
+    """One room, three hours: the room at night is the picture of the room in the morning, never painted apart."""
+    import shutil
+    if not shutil.which("ffmpeg"):
+        import pytest
+        pytest.skip("ffmpeg")
+    run = [sys.executable, str(ROOT / "tools" / "trial" / "sets.py"), "takhayyal"]
+    refused = subprocess.run([*run, "--matrix", "room-night"], capture_output=True, text=True)
+    assert refused.returncode and "graded from another set" in refused.stderr
+    subprocess.run(["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=0xffe9b8:s=576x1024", "-frames:v", "1",
+                    str(tmp_path / "room-morning-cartoon.jpg")], check=True)
+    out = subprocess.run([*run, "--grade", str(tmp_path)], check=True, capture_output=True, text=True).stdout
+    assert "graded  room-night-cartoon.jpg (night of room-morning-cartoon.jpg)" in out
+    assert "missing room-morning-paint.jpg: room-night-paint.jpg waits for it" in out
+    assert sorted(f.name for f in tmp_path.iterdir()) == ["room-dawn-cartoon.jpg", "room-morning-cartoon.jpg", "room-night-cartoon.jpg"]
+    sizes = subprocess.run(["ffmpeg", "-v", "error", "-i", str(tmp_path / "room-night-cartoon.jpg"), "-vf", "scale=1:1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"],
+                           check=True, capture_output=True).stdout
+    r, g, b = sizes[:3]
+    assert b > r and b > g and max(r, g, b) < 130       # dark, and blue
