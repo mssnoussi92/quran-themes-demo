@@ -1,0 +1,28 @@
+# The same sets in 16:9 for the film « تخيّل لو… » (content/sets/takhayyal.yaml says the rest). First, one set for the
+# style image of the film; the others come after the owner's choice. Pre-release takhayyal-wide-sets-candidate.
+
+engine:
+  # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+
+models:                       # Hugging Face files; sha256 = the file's LFS id (x-linked-etag), checked after download
+  diffusion: { url: "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf", sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973 }
+  t5xxl: { url: "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf", sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4 }
+  clip_l: { url: "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors", sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd }
+  vae: { url: "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors", sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38 }
+
+size: [1024, 576]             # width, height: scaled to 1920x1080 under the figures
+steps: 4
+
+# Two looks for the owner to compare (as on 2026-11-30: two versions a set, he chooses): `cartoon` is the look of the
+# sketch thumbnails he sent (flat, bright, outlined); `paint` is the one he chose for « بس ربنا قال ».
+styles:
+  cartoon: "flat colorful 2D cartoon background of a comedy animated series, bold clean dark outlines, bright saturated flat colors, simple shapes, cel shading, vector illustration"
+  paint: "hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated film"
+
+# Said after every set: the figures are ours, and the lower third stays free for them.
+always: "wide horizontal composition, empty floor in the lower third of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos"
+
+sets:
+  - { id: bedroom-morning, short: [tharwa, sarmad], seed: 121, prompt: "a small modest bedroom in the morning, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with bright morning sunlight and curtains, a wardrobe, a patterned rug on the floor" }
