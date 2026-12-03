@@ -1795,3 +1795,17 @@ douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé
   - la voix, 4 requêtes le 3 décembre après 9 h ;
   - le rendu (workflow `film`), les couvertures, les textes à valider ;
   - la date, à la revue du 13.
+
+### Où on en est (2026-12-03)
+
+- **Tout est validé par lui le 2026-12-03** :
+  - les textes et le nom anglais « Got It Wrong » (`publication-ghalat.md`) ;
+  - les 12 sources citées ;
+  - puis les quatre vidéos refaites (« Je valide les 4 et la PR #112 ») : 0:57, 0:47, 0:55, 1:04 (run 47072354237, release
+    brouillon `ghalat-candidate`, fichiers publics `page-ghalat`).
+- **Sa correction** : la carte du hadith montrée muette (4 à 13 s) perdait le spectateur. « on affiche le hadith et le narrateur
+  dit ce qu'il dit » : la narration porte `on_card: true`, la carte reste à l'écran le temps de la voix (`docs/model.md`) ;
+  même correction ensuite pour les accroches qui avaient une carte (sa réponse : « Oui, les 8, avant le 7 »).
+- **Les décors** : la rue de la mosquée refaite (un vieux bâtiment à porte en arc et moucharabieh, pas une mosquée reconnaissable ;
+  un mât d'antenne qui faisait une croix effacé du ciel), la boîte fixée au mur peint.
+- **Reste** : la date, à la revue du 13 décembre (son choix).

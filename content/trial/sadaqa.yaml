@@ -3,7 +3,7 @@
 # puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
 id: sadaqa
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
-validated: { by: mssnoussi92, on: 2026-12-03, what: [publish] }      # question à choix du 2026-12-03 : « Textes et « Got It Wrong » (Recommandé) » : titres, légendes courtes, descriptions YouTube, hashtags ; les vidéos, refaites à sa demande (la carte du hadith dite par le narrateur), restent à valider
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-03 : « Textes et « Got It Wrong » (Recommandé) » (titres, légendes courtes, descriptions YouTube, hashtags), puis « Je valide les 4 et la PR #112 » (les vidéos refaites à sa demande, la carte du hadith dite par le narrateur : run 47072354237, voix, dessins, décors, ambiances, couvertures)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 138-trial-sadaqa
