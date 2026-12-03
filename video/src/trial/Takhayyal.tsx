@@ -699,6 +699,8 @@ export { Zzz, Ringing };
 // What another series drawn in this style needs (« واضرب لهم مثلًا », Amthal.tsx): the engine, its props, its measures.
 export { sketch, toward, Pop, pop, ease, Marks, Tag, POSE, P, lerp, rnd, Phone, Bed, Window, FloorRug, RolledRug, F, FILM, WIDE_K, WIDE_TOP, InFilm, INK, YELLOW, RED, SKETCH };
 export type { Scene, Cam, Frame };
+/** A set as a scene shows it, for a picture inside a picture (Amthal.tsx: a frozen frame gone small in a corner). */
+export const TheSet: React.FC<{ id: string }> = ({ id }) => <SetImage id={id} look={SET_LOOK} w={W} h={H} painted={PAINTED.has(id)} />;
 
 // ---------------------------------------------------------------------------------------------------------- the shorts
 
