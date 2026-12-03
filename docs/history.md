@@ -1200,5 +1200,7 @@ Fait : `script_validated` inscrit dans `tharwa`, `daawa`, `sarmad` et `takhayyal
 faites** (run `voice-test` 47068644784 : `tharwa` 43,9 s, `daawa` 46,5 s, `sarmad` 41,5 s ; chaque phrase retrouvée par
 `align.py`, rien dit hors du texte, la voix s'arrête bien après la phrase qui amène le verset). La quatrième, les
 répliques propres au film, a été refusée (429 : dix requêtes par jour ; l'autre session en avait fait six à 00:06, heure
-du Pacifique) : à redemander, ce texte seul. Reste : les images de style du nouveau bonhomme, à lui montrer avant
-d'animer.
+du Pacifique). **Redemandée seule 25 minutes plus tard, elle est passée** (run 47072321144 : 76,0 s, chaque phrase
+retrouvée, rien dit hors du texte) : le compteur du palier gratuit n'est pas strict, comme le dit le skill
+`narration-takes`. Dix requêtes dans la journée, dont quatre ici. Reste : les images de style du nouveau bonhomme, à lui
+montrer avant d'animer.

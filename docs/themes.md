@@ -1400,8 +1400,8 @@ et aucun n'est sorti (le premier le dimanche 6 décembre) : la session recommand
 **L'idée** : des « لو » que le Coran pose lui-même, chacun joué comme un sketch dans une bulle d'imagination (ce qu'on
 souhaite tous, exaucé d'un coup, et ce qui arriverait), puis le verset récité et son sens en deux phrases. Story-board,
 sources et avis : `docs/scripts/takhayyal.md`. **Script validé par lui le 2026-12-03** (questions à choix : « إلهي… à changer et je valide le reste », puis « «يا رب…» »
-pour la réplique changée de `daawa`) ; voix des trois shorts faite le même jour (43,9 s, 46,5 s, 41,5 s), celle des
-répliques propres au film à redemander (quota du jour atteint).
+pour la réplique changée de `daawa`) ; les quatre voix faites le même jour (shorts : 43,9 s, 46,5 s, 41,5 s ;
+répliques propres au film : 76,0 s).
 
 | Short | Le « لو » | Verset (Tawfiq As-Sayegh) | Le sens repose sur |
 | --- | --- | --- | --- |
