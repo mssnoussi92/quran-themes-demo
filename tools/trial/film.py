@@ -174,6 +174,13 @@ def prepare(args) -> None:
             if not chapters or chapters[-1]["id"] != chapter["id"]:
                 chapters.append({"id": chapter["id"], "title": chapter["title"], "number": chapter.get("number"), "start": round(max(0.0, t - 0.2), 2)})
             made = {**made, "chapter": chapter["id"], "start": round(t, 2)}
+            if "reuse" in seg and made["kind"] == "narration":
+                made["reused"] = seg["reuse"]      # a short's own lines: a sketch counts its phrases on them (Film.tsx)
+            # What the lines rest on (the tafsir of a line of meaning), as the short writes it under them: the film's
+            # own `sources`, or those of the short's narration it takes. Written by the sketches' film only so far.
+            cited = seg.get("sources") or (own.get("sources") if "reuse" in seg and own is not None else None)
+            if cited and made["kind"] == "narration" and recited is None:
+                made["refs"] = sources.references(cited, film.get("digits"))
             # A picture per phrase (the opening), or one for the segment.
             if "shots" in seg:
                 phrases = [ph for line in made["lines"] for ph in line["phrases"]]

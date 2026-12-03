@@ -9,7 +9,7 @@ import { AbsoluteFill, Html5Audio, Sequence, interpolate, spring, staticFile, us
 import { FONT, loadFonts } from "../fonts";
 import { Boat, Fleet } from "./Boat";
 import { House, Land } from "./Home";
-import { Clip, GOLD, H as TALL_H, NarrationText, PICTURES, PLAYED, PlayedLayer, ReadingText, SHADOW, TRIAL_FPS, VerseText, W as TALL_W, layoutOf, sceneOpacity } from "./Trial";
+import { Clip, GOLD, H as TALL_H, NarrationText, PICTURES, PLAYED, PlayedLayer, ReadingText, SHADOW, SKETCH_FACE, TRIAL_FPS, VerseText, W as TALL_W, layoutOf, reciting, ring, sceneOpacity } from "./Trial";
 import { SAHW_OVERLAYS } from "./Sahw";
 import type { Layout, Narration, Pause, Picture, Reading, Verse } from "./Trial";
 import { Village, Wall } from "./Wall";
@@ -33,7 +33,11 @@ type Column = Side | "center";
 /** `portrait`: how the same clip sits in the 9:16 frame of the vertical film (the settings of its short). */
 type FilmPicture = { clip: string; clip_seconds: number; side: Side; horizon: number; shift?: number; brightness?: number; ground?: string; rate?: number; bare?: boolean; portrait?: Picture };
 /** A `pause` (since « تخيّل لو… », 2026-12-03): a moment with no text, the drawing alone and its sounds. */
-type FilmSegment = (Omit<Narration, "scene"> | Omit<Verse, "scene"> | Omit<Reading, "scene"> | Omit<Pause, "scene">) & { chapter: string; center?: boolean };
+type FilmSegment = (Omit<Narration, "scene"> | Omit<Verse, "scene"> | Omit<Reading, "scene"> | Omit<Pause, "scene">) & {
+  chapter: string; center?: boolean;
+  /** `<short>.<narration>`: lines the film takes from a short (film.py); the film's own lines have none. */
+  reused?: string;
+};
 type Shot = { start: number; picture: string; scene: string };
 type Chapter = { id: string; title: { ar: string; en: string }; number: number | null; start: number };
 export type FilmData = {
@@ -75,13 +79,13 @@ const layoutFor = (side: Column): Layout => ({
 /** A sketch's texts in the wide frame: every narration a subtitle under the scene (its feet stand at 830), heavy and
  * outlined; the film's last line keeps the top. */
 const SKETCH_LAYOUT: Layout = {
-  width: W, left: 240, right: 240, top: 130, size: 86, height: 320, verseTop: 150, verseSize: 60, verseComfortable: 110,
-  sub: { top: 936, left: 250, right: 250, size: 40, rows: 2 }, credit: { top: 846, size: 26 },
-  caption: { top: 846, size: 56, sub: 946, credit: 1022, always: true, face: "sketch" },
+  width: W, left: 120, right: 120, top: 120, size: 86, height: 320, verseTop: 150, verseSize: 60, verseComfortable: 110,
+  sub: { top: 936, left: 250, right: 250, size: 34, rows: 2 }, credit: { top: 846, size: 24 },
+  caption: { top: 0, size: 50, sub: 0, flow: 70, always: true, face: "sketch" },
 };
 
 type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number;
-  said?: (id: string, n: number) => number }>;
+  said?: (id: string, n: number) => number; recited?: number }>;
 
 /** The boat, on the left of the wide frame: `holed`, `fleet` (the king's ships on the horizon), `sail`,
  * `bird` (the sparrow of the hadith on its edge, before anything was torn), `sea` (the sea alone). */
@@ -313,15 +317,15 @@ const phraseIn = (shots: Shot[], segments: FilmSegment[], t: number, from: numbe
   return seg && said[n] ? seg.start + said[n].start : shot.start + n;
 };
 
-/** When the voice begins the n-th phrase said on a scene in this stretch, over every narration the scene is shown on
- * (a short's `said`, Trial.tsx): a sketch's gag keeps its word when the film takes the short's lines one by one. */
-const saidIn = (shots: Shot[], segments: FilmSegment[], from: number) => (id: string, n: number) => {
-  const mine = shots.filter((s) => s.scene === id);
-  const starts = mine.flatMap((shot) => {
-    const seg = segments.find((s) => s.kind === "narration" && Math.abs(s.start - shot.start) < 0.05);
-    return seg && seg.kind === "narration" ? seg.lines.flatMap((l) => l.phrases.map((ph) => seg.start + ph.start)) : [];
-  });
-  return starts[n] ?? (mine[0]?.start ?? from) + n;
+/** When the voice begins the n-th phrase said on a scene in this stretch (a short's `said`, Trial.tsx): a sketch's gag
+ * keeps its word. The phrases are those of the short's own lines shown on the scene (`reused`), so a line the film adds
+ * before them (« الأولى… ») does not shift the count; a scene the film alone narrates counts the film's lines. */
+const saidIn = (shots: Shot[], segments: FilmSegment[], from: number, until: number) => (id: string, n: number) => {
+  const shown = (at: number) => [...shots].reverse().find((s) => s.start <= at + 0.05)?.scene;
+  const on = segments.flatMap((s) => (s.kind === "narration" && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
+  const short = on.filter((s) => s.reused);
+  const starts = (short.length ? short : on).flatMap((s) => s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)));
+  return starts[n] ?? (shots.find((s) => s.scene === id)?.start ?? from) + n;
 };
 
 /** One stretch of the film on the same clip: the clip, what is drawn over it scene after scene, a slow zoom. */
@@ -333,10 +337,10 @@ const Stage: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; from:
   if (!Drawing) throw new Error(`no wide picture is drawn for « ${name} »`);
   if (SKETCHES.has(name)) {
     return (
-      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [0, 0.2 * fps], [0, 1], { extrapolateRight: "clamp" }) : 1 }}>
+      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [(fade / 2 - 0.1) * fps, (fade / 2) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1 }}>
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
           <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon}
-            phrase={phraseIn(shots, segments, t, from)} said={saidIn(shots, segments, from)} />
+            phrase={phraseIn(shots, segments, t, from)} said={saidIn(shots, segments, from, from + durationInFrames / fps)} recited={reciting(segments, t)} />
         </svg>
       </AbsoluteFill>
     );
@@ -365,7 +369,7 @@ const BELL = "M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6v-5c0-3.07-1.63-5.64-4.
 /** The name of the page, top right; when the subscribe reminder passes it becomes the button for four
  * seconds: « اشترك · Subscribe » and a bell, which fills with gold and reads « مشترك ✓ » as the bell swings,
  * then the name comes back. No pointer, no sound. (Bell: Material Icons, Apache 2.0, as in the other videos.) */
-const Signature: React.FC<{ handle: string; reminders: number[]; t: number }> = ({ handle, reminders, t }) => {
+const Signature: React.FC<{ handle: string; reminders: number[]; t: number; sketch?: boolean }> = ({ handle, reminders, t, sketch }) => {
   const { fps } = useVideoConfig();
   const at = reminders.find((r) => t >= r - 0.1 && t < r + 4.3);
   const local = at === undefined ? -1 : t - at;
@@ -375,8 +379,9 @@ const Signature: React.FC<{ handle: string; reminders: number[]; t: number }> = 
   const swing = local > 1.75 && local < 3.2 ? 16 * Math.sin((local - 1.75) * 14) * Math.exp(-(local - 1.75) * 2.2) : 0;
   const mix = (a: number, b: number) => Math.round(a + (b - a) * pressed);
   return (
-    <div style={{ position: "absolute", top: 40, right: 70, height: 84, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-      <div style={{ position: "absolute", right: 0, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: GOLD, opacity: 0.9 * (1 - open), textShadow: SHADOW, whiteSpace: "nowrap" }}>
+    <div style={{ position: "absolute", top: sketch ? 48 : 40, right: sketch ? 96 : 70, height: 84, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
+      {/* over a sketch (a bright set, a white border): white with a dark outline, as in its short */}
+      <div style={{ position: "absolute", right: 0, fontFamily: FONT.latin, fontWeight: sketch ? 700 : 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: (sketch ? 1 : 0.9) * (1 - open), textShadow: sketch ? ring(5) : SHADOW, whiteSpace: "nowrap" }}>
         {handle}
       </div>
       <div style={{
@@ -409,7 +414,8 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
   const FADE = 0.7;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
-  const layout = SKETCHES.has(shot.picture) ? SKETCH_LAYOUT : layoutFor(current.center ? "center" : data.pictures[shot.picture].side);
+  const sketchy = SKETCHES.has(shot.picture);
+  const layout = sketchy ? SKETCH_LAYOUT : layoutFor(current.center ? "center" : data.pictures[shot.picture].side);
   const chapter = [...data.chapters].reverse().find((c) => t >= c.start) ?? data.chapters[0];
   const chapterIn = interpolate(t - chapter.start, [0.2, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ended = t > data.seconds - data.outro + 4.6;      // the last line stays while the reminder passes, then the picture alone
@@ -435,7 +441,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
         ) : null,
       )}
       {clean || ended || current.kind === "pause" ? null : current.kind === "narration" ? (
-        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === data.segments[data.segments.length - 1]} handle="" layout={layout} low={!!layout.caption?.always} />
+        <NarrationText seg={{ ...current, scene: shot.scene, refs: sketchy ? current.refs : undefined }} t={t} last={current === data.segments[data.segments.length - 1]} handle="" layout={layout} low={!!layout.caption?.always} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={layout} />
       ) : (
@@ -443,11 +449,13 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
       )}
       {/* where we are in the story: the chapter, top left */}
       {clean ? null : (
-        <div dir="rtl" lang="ar" style={{ position: "absolute", top: 50, left: 70, opacity: 0.86 * chapterIn * (ended ? 0 : 1), fontFamily: FONT.arabic, fontWeight: 700, fontSize: 36, color: GOLD, textShadow: SHADOW }}>
+        <div dir="rtl" lang="ar" style={sketchy
+          ? { position: "absolute", top: 62, left: 96, opacity: chapterIn * (ended ? 0 : 1), fontFamily: SKETCH_FACE, fontWeight: 900, fontSize: 32, color: "#fff", textShadow: ring(6) }
+          : { position: "absolute", top: 50, left: 70, opacity: 0.86 * chapterIn * (ended ? 0 : 1), fontFamily: FONT.arabic, fontWeight: 700, fontSize: 36, color: GOLD, textShadow: SHADOW }}>
           {chapter.number ? `${chapter.number} · ` : ""}{chapter.title.ar}
         </div>
       )}
-      {clean ? null : <Signature handle={data.handle} reminders={data.subscribe} t={t} />}
+      {clean ? null : <Signature handle={data.handle} reminders={data.subscribe} t={t} sketch={sketchy} />}
     </AbsoluteFill>
   );
 };
@@ -476,9 +484,9 @@ const StageTall: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; f
   if (SKETCHES.has(name)) {
     // a sketch as its short shows it: its own set, hard cuts, nothing over it
     return (
-      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [0, 0.2 * fps], [0, 1], { extrapolateRight: "clamp" }) : 1 }}>
+      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [(fade / 2 - 0.1) * fps, (fade / 2) * fps], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }) : 1 }}>
         <svg width={TALL_W} height={TALL_H} viewBox={`0 0 ${TALL_W} ${TALL_H}`} style={{ position: "absolute", inset: 0 }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} said={saidIn(shots, segments, from)} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} said={saidIn(shots, segments, from, from + durationInFrames / fps)} recited={reciting(segments, t)} />
         </svg>
       </AbsoluteFill>
     );
@@ -572,7 +580,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
         ) : null,
       )}
       {ended || current.kind === "pause" ? null : current.kind === "narration" ? (
-        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === final} handle={handle} layout={tallLayout} low={!!tallLayout?.caption?.always} />
+        <NarrationText seg={{ ...current, scene: shot.scene, refs: SKETCHES.has(shot.picture) ? current.refs : undefined }} t={t} last={current === final} handle={handle} layout={tallLayout} low={!!tallLayout?.caption?.always} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={tallLayout} />
       ) : (

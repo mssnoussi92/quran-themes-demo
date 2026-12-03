@@ -197,6 +197,12 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   Un gag et son bruit tombent sur le mot : `at(n)` pour l'image, `sfx: [[impact, "phrase 2"]]` pour le son, jamais une
   seconde comptée à la main (elle bouge avec la prise). Le titre de la première image commence sous la ligne du badge
   (y ≥ 470), et rien ne monte au-dessus de 780 dans la scène de la dernière réplique : l'appel à suivre s'écrit là.
+  Un décor ne contient rien de ce qu'une scène dessine elle-même (lit, fenêtre, réveil, bureau, voiture) : il serait
+  en double (`content/sets/takhayyal.yaml`). **Dans le film** (16:9) : les mêmes scènes, à 0,83 au milieu d'un décor
+  peint en large (`sketch(scenes, FILM)`, `TAKHAYYAL_WIDE` ; la zone 380 à 1380 du short), la bordure et les voiles à
+  la taille du film ; `Film.tsx` les joue sans clip, sans voile et sans zoom (`SKETCHES`), la narration en sous-titre
+  (`SKETCH_LAYOUT`), les gags sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène, dans
+  l'ordre) ; le film vertical fait de même avec le layout du short.
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri

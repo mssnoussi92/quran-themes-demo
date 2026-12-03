@@ -338,14 +338,20 @@ const TitleLine: React.FC<{ x: number; y: number; size: number; text: string; ba
     </g>
   );
 };
-export const SketchTitle: React.FC<{ x: number; y: number; lines: { text: string; band?: boolean; size?: number }[]; size?: number }> = ({ x, y, lines, size = 118 }) => {
+/** In the film's frame (16:9) a scene has room beside its figure and little above it: what a short writes over the head
+ * can name another place there (`wide` of a title). */
+const InFilm = React.createContext(false);
+
+export const SketchTitle: React.FC<{ x: number; y: number; lines: { text: string; band?: boolean; size?: number }[]; size?: number; wide?: [number, number] }> = ({ x, y, lines, size = 118, wide }) => {
+  const film = React.useContext(InFilm);
+  const [px, py] = film && wide ? wide : [x, y];
   let top = 0;
   return (
     <g>
       {lines.map((l, i) => {
         const sz = l.size ?? size;
         top += sz * (i ? 1.22 : 0);
-        return <TitleLine key={i} x={x + (i % 2 ? 14 : -10)} y={y + top} size={sz} text={l.text} band={l.band} tilt={i % 2 ? -2 : -4} />;
+        return <TitleLine key={i} x={px + (i % 2 ? 14 : -10)} y={py + top} size={sz} text={l.text} band={l.band} tilt={i % 2 ? -2 : -4} />;
       })}
     </g>
   );
@@ -368,14 +374,15 @@ export const Say: React.FC<{ x: number; y: number; text: string; to: [number, nu
 };
 
 /** The border of everything imagined: puffs of cloud all around the frame (the same on every frame). */
-export const Imagined: React.FC<{ w: number; h: number; o?: number }> = ({ w, h, o = 1 }) => {
+export const Imagined: React.FC<{ w: number; h: number; o?: number; k?: number }> = ({ w, h, o = 1, k = 1 }) => {
+  // `k`: the size of its puffs (the film's frame is half as high as a short's: a thinner border there)
   const puffs: [number, number, number][] = [];
-  const step = 118;
-  for (let i = 0, x = -20; x < w + 60; x += step, i++) {
-    puffs.push([x, -40 + rnd(i) * 26, 78 + rnd(i + 50) * 30], [x + 40, h + 40 - rnd(i + 9) * 26, 78 + rnd(i + 70) * 30]);
+  const step = 118 * k;
+  for (let i = 0, x = -20 * k; x < w + 60; x += step, i++) {
+    puffs.push([x, (-40 + rnd(i) * 26) * k, (78 + rnd(i + 50) * 30) * k], [x + 40 * k, h + (40 - rnd(i + 9) * 26) * k, (78 + rnd(i + 70) * 30) * k]);
   }
-  for (let i = 0, y = 60; y < h; y += step, i++) {
-    puffs.push([-44 + rnd(i + 20) * 24, y, 70 + rnd(i + 90) * 28], [w + 44 - rnd(i + 30) * 24, y + 50, 70 + rnd(i + 110) * 28]);
+  for (let i = 0, y = 60 * k; y < h; y += step, i++) {
+    puffs.push([(-44 + rnd(i + 20) * 24) * k, y, (70 + rnd(i + 90) * 28) * k], [w + (44 - rnd(i + 30) * 24) * k, y + 50 * k, (70 + rnd(i + 110) * 28) * k]);
   }
   return o <= 0.001 ? null : (
     <g opacity={o}>
@@ -536,7 +543,7 @@ const SetImage: React.FC<{ id: string; look: string; w: number; h: number; paint
     <>
       <defs><linearGradient id={`flat-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={a} /><stop offset="1" stopColor={b} /></linearGradient></defs>
       <rect width={w} height={h} fill={`url(#flat-${id})`} />
-      <rect y={h * 0.76} width={w} height={h * 0.24} fill="rgba(60,40,30,.25)" />
+      <rect y={h * (wide ? 0.8 : 0.76)} width={w} height={h * 0.24} fill="rgba(60,40,30,.25)" />
     </>
   );
 };
@@ -828,17 +835,17 @@ const POSE = {
  * begins); `wakes`: the second it bursts (the dream ends); `grey`: the set without its colours (the picture frozen);
  * `still`: the second of the scene a cover shows. */
 type Scene = { set: string; imagined?: boolean; wakes?: number; dreams?: number; grey?: boolean; still?: number;
-  /** A dark veil over the whole picture, its border too (a verse is written on it): 0 to 1. */
-  veil?: (u: number, at: (n: number) => number) => number; draw: (u: number, t: number, at: (n: number) => number, cover: boolean) => React.ReactNode };
+  draw: (u: number, t: number, at: (n: number) => number, cover: boolean) => React.ReactNode };
 
 /** The frame a sketch is drawn in: the short's, or the film's (16:9). There the scene drawn for the short keeps the middle
  * of a wide set: what it draws stands between 380 and 1380 of the short, scaled so the subtitle keeps a band under it. */
 type Frame = { w: number; h: number; wide: boolean };
 const TALL: Frame = { w: W, h: H, wide: false };
 const FILM: Frame = { w: 1920, h: 1080, wide: true };
-const [WIDE_K, WIDE_TOP] = [0.83, 380];
+// The film's frame: a short's scene from its title line (380) to its feet (1380) between the top border and the subtitle.
+const [WIDE_K, WIDE_TOP, WIDE_PUFF] = [0.78, 272, 0.72];
 
-const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase }) => {
+const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited }) => {
   const ids = Object.keys(scenes);
   const cover = !said && !phrase;                                         // a cover's still: no voice to time anything
   // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
@@ -858,10 +865,11 @@ const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({
         <g filter={scene.grey ? "url(#tk-grey)" : undefined}>
           <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />
         </g>
-        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}>{scene.draw(u, t, at, cover)}</g>
+        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}>{scene.draw(u, t, at, cover)}</InFilm.Provider></g>
       </g>
-      {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} /></g> : null}
-      {scene.veil && !cover ? <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={scene.veil(u, at)} /> : null}
+      {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} k={frame.wide ? WIDE_PUFF : 1} /></g> : null}
+      {/* a verse is recited: a dark veil over the whole picture, its border too, under the verse's text */}
+      {recited && !cover ? <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={0.84 * recited} /> : null}
     </>
   );
 };
@@ -880,7 +888,7 @@ const THARWA: Record<string, Scene> = {
       <Bed x={520} y={F + 30} part="over" />
       <Marks x={450} y={F - 438} r={200} n={4} from={-178} span={62} />
       <Pop x={765} y={830} k={1 + 0.035 * Math.sin(t * 7)}><Deposit x={765} y={830} s={0.72} /></Pop>
-      {cover ? null : <SketchTitle x={540} y={376} lines={[{ text: "لو صحيت", size: 106 }, { text: "لقيت نفسك", size: 106 }, { text: "غني؟!", band: true, size: 138 }]} />}
+      {cover ? null : <SketchTitle x={540} y={376} wide={[-170, 650]} lines={[{ text: "لو صحيت", size: 106 }, { text: "لقيت نفسك", size: 106 }, { text: "غني؟!", band: true, size: 138 }]} />}
     </>
   ) },
   wake: { set: "room-morning", imagined: true, draw: (u, t) => {
@@ -995,7 +1003,7 @@ const THARWA: Record<string, Scene> = {
     );
   } },
   // the verse (a veil under its text), then its meaning: the rain that comes by measure, and what grows from it
-  measure: { set: "room-dawn", veil: (_u, at) => 0.84 * (1 - ease(at(0), -0.5, 0.2)), draw: (_u, t, at) => {
+  measure: { set: "room-dawn", draw: (_u, t, at) => {
     return (
       <>
         <Window x={730} y={760} w={440} h={520} view="rain" t={t} grown={ease(at(1), 0, 5.5)} />
@@ -1041,6 +1049,15 @@ const Puffs: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => (
   </g>
 );
 /** A wall clock; `glow`: one of its hours shines, and nobody knows which: the light goes round. */
+/** A pile of paper that grows: `n` sheets. */
+const Stack: React.FC<{ x: number; y: number; n: number }> = ({ x, y, n }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {Array.from({ length: Math.max(0, Math.round(n)) }, (_, i) => (
+      <rect key={i} x={-66 + ((i * 37) % 13) - 6} y={-(i + 1) * 15} width={132} height={15} rx={3} fill={i % 5 === 2 ? "#ffe9a0" : "#fff"} stroke={INK} strokeWidth={5} />
+    ))}
+  </g>
+);
+
 const HourClock: React.FC<{ x: number; y: number; r?: number; t: number; glow: number }> = ({ x, y, r = 190, t, glow }) => (
   <g transform={`translate(${x} ${y})`}>
     <circle r={r + 22} fill="#8a5a3c" stroke={INK} strokeWidth={10} /><circle r={r} fill="#fffdf2" stroke={INK} strokeWidth={8} />
@@ -1159,7 +1176,7 @@ const DAAWA: Record<string, Scene> = {
     </>
   ) },
   // the verse (a veil under its text): the word is taken back; then its meaning
-  rewind: { set: "living-night", wakes: 0.1, veil: (_u, at) => 0.84 * (1 - ease(at(0), -0.5, 0.2)), draw: (u, t) => {
+  rewind: { set: "living-night", wakes: 0.1, draw: (u, t) => {
     const back = ease(u, 0.3, 2.6);
     return (
       <>
@@ -1301,12 +1318,46 @@ const SARMAD: Record<string, Scene> = {
     </>
   ) },
   // the verse over the black window; when its meaning is said, a line of light at the horizon
-  window: { set: "room-night", imagined: true, veil: (_u, at) => 0.84 * (1 - ease(at(0), -0.5, 0.2)), draw: (_u, t, at) => (
+  window: { set: "room-night", imagined: true, draw: (_u, t, at) => (
     <>
       <Window x={600} y={800} w={600} h={700} view="night" t={t} dawn={ease(at(2), -0.3, 2.4) * 0.8} />
       <Hany x={200} y={F + 150} s={0.8} pose={P([-26, 50], [26, -50], [-8, 2], [8, -2], 0, 6)} face={{ ...(at(2) > 0 ? FACES.calm : FACES.tired), look: [0.85, -0.4] }} look={LOOKS.pyjama} t={t} sit shadow={false} />
     </>
   ) },
+  // the film alone (takhayyal.yaml): the opposite wish, a day that never ends, 28:72 recited over it, then its meaning
+  noon: { set: "room-morning", imagined: true, draw: (_u, t, at) => {
+    const work = ease(at(2), 0, 1.1) + 0.25 * ease(at(2), 1.1, 9);       // « شغل من غير آخر… »: the piles grow
+    const awake = at(3) > 0;                                             // « ونوم ما بيجيش… »
+    const turn = Math.max(0, at(4));                                     // « وشمس ما بتغيبش. »: the hours go round, the sun stays
+    const worn = at(7) > 0;                                              // after the verse: « الجسم كان تعب… »
+    const [sx, sy] = [800 - 380 * 0.22, 720 - 500 * 0.2];                // the sun in the window (Window, « sky », sun 1)
+    const glare = pop(at(1), 0) + 0.5 * pop(at(4), 0);
+    const pose = worn ? P([-4, 6], [10, -4], [-10, 4], [10, -4], 16, 16)
+      : awake && at(4) < 0 ? POSES.dread
+      : at(2) > 0 && !awake ? P([-30, -40], [30, 40], [-8, 2], [8, -2], 6, 8)
+      : P([-14, 8], [118, 104], [-8, 2], [8, -2], 0, -4);                // a hand over the eyes, against the light
+    const face: FaceSpec = worn ? { ...FACES.tired, sweat: 2 }
+      : awake ? { eyes: "bulge", brows: "worried", mouth: "flat", veins: true, look: at(4) > 0 ? [0.8, -0.5] : [0, 0] }
+      : at(2) > 0 ? { ...FACES.tired, look: [0.6, 0.6] }
+      : { eyes: "squint", brows: "worried", mouth: "grit", look: [0.8, -0.4] };
+    return (
+      <>
+        <Window x={800} y={720} w={380} h={500} t={t} sun={1} />
+        <g transform={`translate(${sx} ${sy}) rotate(${t * 16})`}>
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} transform={`rotate(${i * 30})`} d={`M 0 ${-(58 + 5 * Math.sin(t * 5 + i))} l 0 ${-(18 + 46 * glare)}`} stroke={INK} strokeWidth={20} strokeLinecap="round" />
+          ))}
+          {Array.from({ length: 12 }, (_, i) => (
+            <path key={i} transform={`rotate(${i * 30})`} d={`M 0 ${-(58 + 5 * Math.sin(t * 5 + i))} l 0 ${-(18 + 46 * glare)}`} stroke={YELLOW} strokeWidth={10} strokeLinecap="round" />
+          ))}
+        </g>
+        <HourClock x={446} y={520} r={96} t={1.2 + turn * 7} glow={0} />
+        <Stack x={640} y={F + 30} n={15 * work} /><Stack x={800} y={F + 30} n={24 * work} /><Stack x={955} y={F + 30} n={18 * work} />
+        <Hany x={270} y={F + 30} s={0.92} look={LOOKS.pyjama} t={t} pose={pose} face={face} />
+        {awake && at(4) < 0 ? <ellipse cx={270} cy={F - 628} rx={170} ry={58} transform={`rotate(-5 270 ${F - 628})`} fill="#fff" stroke={INK} strokeWidth={10} /> : null}
+      </>
+    );
+  } },
   sunrise: { set: "room-morning", wakes: 0.2, draw: (u, t) => (
     <>
       <Window x={880} y={856} h={250} t={t} sun={ease(u, 0.2, 2)} />
