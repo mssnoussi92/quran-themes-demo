@@ -60,7 +60,9 @@ type Line = { ar: string; en: string; phrases: Phrase[]; end: number };
 /** `file` is null in a draft: the script and the scenes are looked at before any voice says them. */
 /** `refs`: what the lines rest on (the report the narration tells in its own words, the tafsir its meaning comes
  * from): a reference written small while they are said, never read (tools/trial/sources.py, `references`). */
-export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean };
+/** `on_card`: said while the hadith's card just before it stays on screen (« فاهمينها غلط », 2026-12-03): the card is
+ * drawn, not the lines. */
+export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean };
 /** `verses`: a passage (verses recited without a break, tools/trial/sources.py `passage`): where each verse starts
  * and ends among the words, and its translation. The pages turn between two verses. */
 export type Verse = {
@@ -1146,7 +1148,9 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];
   const opened = first.kind === "opening" ? interpolate(t, [first.seconds - 0.35, first.seconds + 0.1], [1, 0], CLAMP) : 0;
-  const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  const latest = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  // A narration said over a hadith's card (`on_card`): the card goes on being drawn while the voice tells it.
+  const current = latest.kind === "narration" && latest.on_card ? data.segments[data.segments.indexOf(latest) - 1] : latest;
   const show = (id: string) => sceneOpacity(data.segments, id, t);
   const since = (id: string) => data.segments.find((s) => s.scene === id)?.start ?? 0;
   const phrase = (id: string, n: number) => {

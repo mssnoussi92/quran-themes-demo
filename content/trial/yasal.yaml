@@ -38,6 +38,7 @@ segments:
     scene: again
   - narration: hadith
     scene: again
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03)
     sources: [hadith.bukhari.5991]
     lines:
       - ar: "النبي ﷺ قال إن صلة الرحم بجد… إنك توصل اللي قطعك."

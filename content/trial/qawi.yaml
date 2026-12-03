@@ -38,6 +38,7 @@ segments:
     scene: again
   - narration: hadith
     scene: again
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03)
     sources: [hadith.bukhari.6114]
     lines:
       - ar: "النبي ﷺ قال إن القوي بجد… هو اللي بيمسك نفسه وهو متعصّب."
