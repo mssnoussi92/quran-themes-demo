@@ -229,6 +229,9 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
   l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
   haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`).
+  Le sous-titre d'un sketch tient sur deux rangées dans le short et dans le film vertical : `captionSize` pose ses mots
+  rangée après rangée (0,54 em par lettre de Cairo Black, mesuré sur 82 répliques, 2026-12-03) ; une réplique du film
+  de plus de 60 lettres s'y écrit plus petit (48 à 52 px), jamais sur trois rangées avec l'anglais dessus.
   **La caméra du film** (2026-12-03) : sans elle le héros ne fait que 44 % de la hauteur du 16:9 et tout se joue dans
   le tiers du milieu. Une scène donne `cam: (u, at) => [z, x, y]` : z fois plus près, le point (x, y) de la scène posé
   au point (960, 464) du cadre, borné pour que le décor couvre toujours l'image ; `toward(a, b, k)` passe d'un plan à

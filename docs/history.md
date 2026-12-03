@@ -1413,5 +1413,17 @@ sur le mur. Recadrer, étirer ou redresser l'image : écartés (un décor de 576
 - **Un plan du film corrigé au passage** : après le verset de « le jour sans fin » (`noon`), la caméra montait
   l'horloge du mur sous le nom du chapitre ; plan `[1.4, 520, 992]` au lieu de `[1.5, 520, 1020]`.
 
-À faire : rendre les trois shorts, le film en 16:9 et en vertical, les lui envoyer avec les textes à valider et la
-question du calendrier.
+- **Rendus** (workflow `film`, runs 47140327439 et 47140333927, neuf minutes chacun) : les trois shorts (1:03, 1:07,
+  1:04), le film en 16:9 (5:08) et en vertical, les couvertures, la vignette `rich` ; chaque vidéo regardée sur ses
+  planches (format, durée, −16,1 LUFS).
+- **Un défaut vu sur la planche du film vertical, corrigé** : sa deuxième réplique (« فلوس من غير حساب… », 62 lettres)
+  prenait trois rangées, l'anglais écrit sur la troisième. La règle de taille comptait la surface (1,85 rangée : deux
+  rangées), pas les mots : aucune coupe entre deux mots ne donnait deux rangées qui tiennent. `captionSize` pose
+  désormais les mots rangée après rangée pour le sous-titre des sketches (0,54 em par lettre). **Mesuré, pas estimé** :
+  les 82 répliques des trois shorts et du film posées dans Chromium avec Cairo Black et Amiri (une lettre fait de 0,44 à
+  0,57 em selon la réplique) ; l'ancienne règle en laissait deux sur trois rangées, toutes deux dans le film vertical
+  (l'ouverture, et « يعني الإنسان ساعات بيدعي بالشر… ») ; la nouvelle aucune, pour 2 à 4 px de moins sur une douzaine de
+  répliques. Les trois shorts tenaient déjà ; ils sont rendus de nouveau pour que chaque fichier soit celui du code.
+  Le film en 16:9 n'emploie pas cette règle (`caption.flow`).
+
+À faire : les lui envoyer avec les textes à valider et la question du calendrier.

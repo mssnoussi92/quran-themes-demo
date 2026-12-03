@@ -721,16 +721,25 @@ const subSize = (text: string, layout: Layout) => {
 const FORMULAS = ["صلى الله عليه وسلم", "عليه السلام", "عليهم السلام", "رضي الله عنه", "رضي الله عنها", "رضي الله عنهم"];
 const whole = (text: string) => FORMULAS.reduce((out, formula) => out.split(formula).join(formula.replace(/ /g, " ")), text);
 
-/** The size of a subtitle: its largest, or smaller so that the line stays on two rows. */
 /** The sketch face of a subtitle (« تخيّل لو… »): the heavy letters of the sketch titles, and a dark outline made of
  * shadows all around (a text stroke would eat the letters). */
 export const SKETCH_FACE = `${FONT.sketch}, ${FONT.arabic}`;
 export const ring = (w: number, colour = "#15161c") =>
   Array.from({ length: 16 }, (_, i) => `${(Math.cos((i * Math.PI) / 8) * w).toFixed(1)}px ${(Math.sin((i * Math.PI) / 8) * w).toFixed(1)}px 0 ${colour}`).join(", ") + `, 0 ${w + 3}px 0 ${colour}`;
 
-const captionSize = (text: string, layout: Layout, largest: number, em = 0.41) => {
-  const width = layout.width - layout.left - layout.right;
-  for (let size = largest; size > 40; size -= 2) if (Math.ceil((text.length * em * size) / (width * 0.94)) <= 2) return size;
+/** The size of a subtitle: its largest, or smaller so that the line stays on two rows. */
+const captionSize = (text: string, layout: Layout, largest: number, em = 0.41, words?: number) => {
+  const width = (layout.width - layout.left - layout.right) * 0.94;
+  // `words` (the sketches, 2026-12-03): two rows by the area are not two rows by the words. A line of 62 letters held
+  // in 1.85 row, and no cut between two of its words gave two rows that fit: it took three, the English written over
+  // the third (the film in 9:16, its opening). So the words are laid row after row, as the browser does, each letter
+  // `words` em wide: 0.54 for Cairo Black, whose lines measure 0.44 to 0.57 em a letter (82 lines measured in Chromium:
+  // none takes three rows at the size this gives, 0.50 left one).
+  const rows = (size: number) => text.split(" ").reduce(([r, x], w) => {
+    const [word, gap] = [w.length * (words ?? em) * size, (words ?? em) * size];
+    return x === 0 ? [r, word] : x + gap + word <= width ? [r, x + gap + word] : [r + 1, word];
+  }, [1, 0])[0];
+  for (let size = largest; size > 40; size -= 2) if (Math.ceil((text.length * em * size) / width) <= 2 && (words === undefined || rows(size) <= 2)) return size;
   return 40;
 };
 
@@ -783,7 +792,7 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
   if (caption) {
     // A subtitle: the phrases on one row after the other, each as the voice reaches it, the last one in gold.
     const sketch = caption.face === "sketch";
-    const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size, sketch && !latin ? 0.5 : 0.41) * said.scale);
+    const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size, sketch && !latin ? 0.5 : 0.41, sketch && !latin ? 0.54 : undefined) * said.scale);
     return (
       <>
         <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", opacity: show, fontFamily: sketch && !latin ? SKETCH_FACE : said.fontFamily, fontWeight: sketch ? 900 : said.fontWeight, fontSize: small, lineHeight: 1.45, color: "#fff", textShadow: sketch ? ring(7) : SHADOW, textWrap: "balance" }}>
