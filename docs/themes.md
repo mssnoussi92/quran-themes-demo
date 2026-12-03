@@ -1416,8 +1416,11 @@ l'exemple de vie) ; un héros anonyme qui revient, au visage très expressif ; e
 d'abord, 5:20 ; une voix plus vive. À lire sur la page « Statistiques » : l'accroche à 3 s, la durée regardée, les
 partages, contre « بس ربنا قال » (bonhomme sobre, 30 s) et les shorts d'histoire (1:30 à 2:05).
 
-**Avant le rendu** : des images de style à faire valider (le nouveau bonhomme, son cadre 16:9, les décors peints) ;
-`tools/trial/film.py` à compléter (`pause`, `sfx`). Le héros s'appelle « هاني » (son choix, 2026-12-03).
+**Où en est l'image** (2026-12-03) : les trois shorts et le film (5:08) sont animés et joués d'un bout à l'autre sur
+planches ; le film a sa caméra en 16:9 et sa version verticale ; la couverture d'un short est sa première image ; deux
+vignettes dessinées pour le film. **À lui, sur images** : le style du héros, le rendu des décors peints (A dessin
+animé, B peint), la vignette et ses mots ; puis les vidéos, les accroches, les textes. Sur Facebook, Instagram et
+YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix, 2026-12-03).
 
 **Le hadith du du'a de colère** (« لا تدعوا على أنفسكم ولا تدعوا على أولادكم ولا تدعوا على أموالكم… ») : dans Sahih Muslim,
 le long hadith de Jabir ; hadith-api le donne sans numéro (l'enregistrement 7512, entre 3005 et 3015, `arabicnumber`
