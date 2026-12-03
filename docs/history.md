@@ -1293,4 +1293,12 @@ Rien n'est validé par lui. Les décors peints sans meubles (run 47081251676) at
   Avis de la session : A, le rendu de ses vignettes de référence, un seul monde à l'encre avec le héros ; B cache
   mieux le flou d'un plan serré et c'est celui qu'il a choisi pour « بس ربنا قال ». Son choix, sur images.
 
-Rien n'est validé par lui : le style du héros, le rendu des décors et les vidéos attendent sa parole.
+- **Couvertures et vignette redessinées** (vues en les rendant : l'ancien gabarit, un titre fin sur un voile sombre,
+  n'avait rien du style demandé, et la vignette à trois panneaux était illisible à 170 px) : la couverture d'un short
+  est sa première image, avec le titre que la scène dessine (`titled`) ; deux vignettes dessinées pour le film
+  (`takhayyal-rich`, `takhayyal-three`), l'accroche dans les lettres des sketches (`face: sketch` d'une option). Les
+  mots proposés (« 3 أمنيات · تخيّل لو · اتحققت كلها؟! ») et le dessin sont à choisir par lui.
+- **Ni jumeaux TikTok** : `platforms: [facebook, instagram, youtube]` (la Page a quitté TikTok le 2026-11-29) ; le film
+  vertical d'un film sans TikTok se rend seul (`videos.py`, `only: tall`).
+
+Rien n'est validé par lui : le style du héros, le rendu des décors, la vignette et les vidéos attendent sa parole.
