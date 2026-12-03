@@ -2353,6 +2353,14 @@
     heard: مثل القائم على حدود الله والواقع فيها كمثل قوم استهموا على سفينة فأصاب بعضهم أعلاها وبعضهم أسفلها فكان الذين في أسفلها إذا استقوا من الماء مروا على من فوقهم فقالوا لو أنا خرقنا في نصيبنا خرقا ولم نؤذي من فوقنا فإن يتركوهم وما أرادوا هلكوا جميعا وإن أخذوا على أيديهم نجوا ونجوا جميعا
     license: none stated on the archive.org item
     status: proposed
+    phrases:
+    - {words: 7, at: 12.95, en: [8, 25]}
+    - {words: 5, at: 17.53, en: [26, 41]}
+    - {words: 5, at: 20.7, en: [42, 56]}
+    - {words: 12, at: 25.1, en: [57, 74]}
+    - {words: 11, at: 30.91, en: [75, 100]}
+    - {words: 6, at: 37.19, en: [101, 125]}
+    - {words: 7, at: 41.12, en: [126, 135]}
 - id: hadith.bukhari.6308
   type: hadith
   ref: {collection: bukhari, number: 6308}
@@ -2382,6 +2390,16 @@
     heard: لله أفرح بتوبة عبده من رجل نزل منزلا وبه مهلكة ومعه راحلته عليها طعامه وشرابه فوضع رأسه فنام نومة فاستيقظ وقد ذهبت راحلته حتى اشتد عليه الحر والعطش أو ما شاء الله قال أرجع إلى مكاني فرجع فنام نومة ثم رفع رأسه فإذا راحلته عنده
     license: none stated on the archive.org item
     status: proposed
+    phrases:
+    - {words: 4, at: 37.24, en: [1, 10]}
+    - {words: 6, at: 40.12, en: [11, 23]}
+    - {words: 5, at: 43.77, en: [24, 34]}
+    - {words: 4, at: 47.6, en: [35, 45]}
+    - {words: 4, at: 50.37, en: [46, 53]}
+    - {words: 9, at: 53.05, en: [54, 73]}
+    - {words: 4, at: 57.19, en: [74, 83]}
+    - {words: 3, at: 59.75, en: [84, 88]}
+    - {words: 6, at: 61.49, en: [89, 104]}
 - id: hadith.bukhari.5644
   type: hadith
   ref: {collection: bukhari, number: 5644}
@@ -2409,6 +2427,12 @@
     heard: مثل المؤمن كمثل الخامة من الزرع من حيث آتتها الريح كفأتها فإذا اعتدلت تكفأ بالبلاء والفاجر كالأرزة صماء معتدلة حتى يقسمها الله إذا شاء
     license: none stated on the archive.org item
     status: proposed
+    phrases:
+    - {words: 6, at: 17.75, en: [7, 18]}
+    - {words: 5, at: 21.81, en: [19, 27]}
+    - {words: 4, at: 24.14, en: [28, 53]}
+    - {words: 4, at: 27.92, en: [54, 68]}
+    - {words: 5, at: 31.72, en: [69, 77]}
 - id: hadith.bukhari.3390
   type: hadith
   ref: {collection: bukhari, number: 3390}

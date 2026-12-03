@@ -335,6 +335,20 @@ partie, le film le tout). `picture` (un
 short) et `scene` disent l'image, gardés d'un segment au suivant ; `shots` donne une image par phrase
 (l'ouverture) ; `subscribe: true` fait passer le rappel d'abonnement pendant ce segment.
 
+**Un hadith joué phrase par phrase** (les paraboles, « واضرب لهم مثلًا », 2026-12-03). Une lecture entière s'écrit d'un
+bloc, entre « », pendant toute sa durée ; une parabole se joue au contraire à mesure qu'elle est lue. Le registre le
+dit dans la lecture elle-même, `recording.phrases` : une ligne par phrase du lecteur, `words` (combien de mots
+affichés elle compte, dans l'ordre), `at` (la seconde du fichier où il la commence, mesurée sur l'enveloppe : il
+respire entre deux phrases) et `en` (du premier au dernier mot, à partir de 1, de la traduction publiée qui la dit).
+Rien n'y est tapé : les mots sont découpés dans les textes du registre. `scripts/validate.py` refuse des phrases qui
+ne font pas tous les mots affichés, qui ne se suivent pas dans la lecture, ou dont l'anglais saute un mot de la
+traduction entre deux phrases (son début, « Narrated… said, », et un renvoi final peuvent rester dehors).
+`tools/trial/sources.py` (`phrases_of`) donne alors à la vidéo `phrases` (`start`, `text`, `en`) ; `Trial.tsx`
+(`ReadingPhrases`) n'écrit que la phrase en cours, en or, là où le gabarit écrit ses sous-titres, sa traduction
+dessous, la référence et le lecteur pendant toute la lecture ; et `said(scène, n)` d'un dessin compte ces phrases :
+le dessin d'une parabole avance avec les mots du hadith (dans le film aussi, `saidIn`). Sans `phrases`, rien ne change.
+Une partie de hadith (`part`) n'en a pas encore.
+
 ### Les vignettes dédiées d'un film (`thumbnail.options`, choix du propriétaire, 2026-11-21)
 
 La vignette à trois panneaux (`TrialThumb169`) a fait 2,54 % de clics sur 6 963 impressions, surtout en vidéo suggérée,

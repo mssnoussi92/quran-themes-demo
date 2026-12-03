@@ -322,9 +322,10 @@ const phraseIn = (shots: Shot[], segments: FilmSegment[], t: number, from: numbe
  * before them (« الأولى… ») does not shift the count; a scene the film alone narrates counts the film's lines. */
 const saidIn = (shots: Shot[], segments: FilmSegment[], from: number, until: number) => (id: string, n: number) => {
   const shown = (at: number) => [...shots].reverse().find((s) => s.start <= at + 0.05)?.scene;
-  const on = segments.flatMap((s) => (s.kind === "narration" && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
-  const short = on.filter((s) => s.reused);
-  const starts = (short.length ? short : on).flatMap((s) => s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)));
+  const on = segments.flatMap((s) => ((s.kind === "narration" || (s.kind === "reading" && s.phrases)) && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
+  const short = on.filter((s) => s.kind === "reading" || s.reused);
+  // a reading played phrase by phrase counts its own phrases, as in its short (a parable's drawing follows the hadith)
+  const starts = (short.length ? short : on).flatMap((s) => (s.kind === "reading" ? (s.phrases ?? []).map((ph) => s.start + ph.start) : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)) : []));
   return starts[n] ?? (shots.find((s) => s.scene === id)?.start ?? from) + n;
 };
 
