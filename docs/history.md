@@ -1640,3 +1640,35 @@ script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 
 مثلًا » · *A Parable* ; « I validate the Yusuf script » (avec « 8 أيام » sur la première image du short 3 et les exemples de
 vie par des objets) ; « I validate both names » (la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان · The story of
 Yusuf in 3 shirts »). Restent à lui : l'image de Yusuf avant toute voix, les vidéos, les lectures, les textes, les dates.
+
+### 2026-12-03 (soir) · Les paraboles dessinées, les images de style de Yusuf
+
+**Demandé** : « Yes continue writing », après ses quatre validations du jour (les deux scripts, les deux noms) : la
+production qui suit un script validé, les paraboles d'abord, puis Yusuf, dont l'image lui est due avant toute voix.
+
+**Fait, sans voix (les dix requêtes du jour étaient dépensées)** :
+
+- **Les trois shorts des paraboles sont dessinés d'un bout à l'autre** (`video/src/trial/Amthal.tsx`, sur le moteur des
+  sketches) et vus sur planches, en brouillon (98 s, 87 s, 87 s) : le hadith joué phrase après phrase dans une image de
+  livre (ciel de papier, filet doré, bonshommes sobres ou personne), la morale par هاني sur ses décors, le verset sur
+  l'image du récit. Corrigé sur planches : le titre sur le nom de la série, les pailles du tirage au sort trop petites,
+  une phrase de hadith sur deux rangs qui touchait sa traduction, une pluie sur les gens de la parabole que le script
+  n'a pas (retirée), le cèdre tombé qui sortait du cadre puis descendait sur les textes (il repose sur ses branches).
+- **Écart avec la page du script, à lui dire avec les vidéos** : les phrases 5 et 6 du bateau (« si on les laisse… »,
+  « si on les retient… ») se jouent l'une après l'autre, pas en image partagée : deux demi-bateaux ne se lisent pas sur
+  un téléphone. Le naufrage n'est pas montré : l'image s'éteint.
+- **Les images propres au film** (ouverture, deux liaisons, « ليه أمثال؟ », le mushaf ouvert de 39:27) et le film en
+  brouillon (5:25), vu sur 67 images. **Un défaut du lecteur des films trouvé là** : une liaison que le film seul
+  raconte, dernière scène de son tronçon, prenait les temps de la première réplique du tronçon suivant (`saidIn`) ;
+  corrigé pour ce cas seulement, vérifié sur les données de « تخيّل لو… » : rien ne change dans ce film validé.
+- **Les voix des paraboles** : planifiées le 4 décembre (quatre requêtes, textes 144 à 147).
+- **Yusuf** : la chemise dessinée dans ses trois états (`video/src/trial/Yusuf.tsx` : entière et tachée sur le seuil,
+  déchirée dans le dos et pendue dans la salle, pliée et claire sur un chameau au loin), quatre décors peints en deux
+  styles (workflow `sets`, run 47191240256, pré-release `yusuf-sets-candidate` : aucun personnage, aucun animal, aucun
+  texte dans les huit images, regardées une à une), et **les trois premières images en A (peint) et en B (sobre)**,
+  envoyées avec une question à choix. Avis de la session : B, parce que la chemise y est la seule chose claire ; aucune
+  mesure ne dit lequel retient le mieux.
+
+**Reste à lui** : le style de Yusuf (avant toute voix de cette série) ; puis, pour les deux séries, les vidéos, les
+lectures des hadiths, les textes, les dates.
+

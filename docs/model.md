@@ -257,7 +257,9 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   que la chambre est dessinée ; `tests/test_sets.py` le tient). Les gags
   tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
   répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
-  film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
+  film dite avant ne décale pas le gag ; un tronçon reste 0,7 s sous le suivant, dont la première réplique commence
+  alors : elle ne compte plus pour une scène qui a ses propres répliques, corrigé le 2026-12-03 sur la liaison des
+  paraboles, sans rien changer aux films déjà validés). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
   table des scènes de son short, sinon `sketch()` montre la première scène à sa place. **La référence du tafsir sous
   une réplique de sens** (`sources:` d'une narration du film, ou celles de la réplique reprise) est écrite par
   `film.py` (`refs`) et montrée par le film des sketches seulement : les films d'avant ne l'écrivent pas (constaté le
@@ -348,6 +350,20 @@ traduction entre deux phrases (son début, « Narrated… said, », et un renvoi
 dessous, la référence et le lecteur pendant toute la lecture ; et `said(scène, n)` d'un dessin compte ces phrases :
 le dessin d'une parabole avance avec les mots du hadith (dans le film aussi, `saidIn`). Sans `phrases`, rien ne change.
 Une partie de hadith (`part`) n'en a pas encore.
+
+**Les deux mondes d'une parabole** (`video/src/trial/Amthal.tsx`, sur le moteur des sketches, `sketch()` de
+`Takhayyal.tsx`). Le récit du hadith est une image de livre : ciel de papier, encre, un filet doré double autour du
+cadre (`border`, donné à `over` de la scène), des bonshommes sobres (`Man` : le `Stick` gris de « الصاحب ساحب », qui ne
+font que ce que dit la phrase lue) ou personne (la tige et le cèdre). La morale est le monde de هاني, sur ses décors,
+sans filet. Les deux ne se mêlent jamais dans une image. Une scène peut dessiner son propre fond sur tout le cadre
+(`back(frame, u, t, at)` ; `null` : le décor peint ou dessiné de `set`) et un dessus hors caméra (`over`) ; `Wide`
+porte un dessin fait pour le short dans le cadre du film. **Ce qui n'est jamais montré** : le naufrage (« هلكوا جميعا »
+est lu, l'image s'éteint avant), et là où le texte parle d'Allah seuls les mots restent sur le désert vide.
+**Les images propres au film** (`SAFINA_FILM`, `RAHILA_FILM`, `KHAMA_FILM` : `first`, `trio`, `page`, `why`, `leave`,
+`green`, `book`) n'existent que dans la table large (`AMTHAL_WIDE`) : l'ouverture (une image par phrase, les trois
+côte à côte, puis gardées sur une page de cahier), les deux liaisons, un mushaf ouvert sans main ni mot dessiné
+(des traits) pour 39:27. Dans le cadre du film, un dessin a le x du short de -690 à 1770 et, au-dessus de ses
+sous-titres, le y du short de 272 à 1360.
 
 ### Les vignettes dédiées d'un film (`thumbnail.options`, choix du propriétaire, 2026-11-21)
 
