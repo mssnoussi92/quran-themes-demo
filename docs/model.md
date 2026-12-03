@@ -122,9 +122,25 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   sur la grille ; `impact`, le nombre qui tombe ; `whoosh` ; `pops` ; `click` ; `lock`), faits par le code (rien à
   créditer), **aucun son musical**, **jamais sous un verset ni un hadith** (l'outil s'arrête plutôt) ; une piste
   jouée sous la vidéo comme l'ambiance. La liste entière est en tête de `sfx.py` (`crack`, l'écran qui se casse, ajouté
-  le 2026-12-03) ; un son qu'aucun code ne fait est refusé par `tests/test_sfx.py`. **Dans un film** (2026-12-03) : les
+  le 2026-12-03) ; un son que rien ne fait est refusé par `tests/test_sfx.py`. **Dans un film** (2026-12-03) : les
   `sfx` d'un segment du film, et, pour un `reuse` de toutes les répliques d'un segment de short, ceux que ce segment a
   dans son short (`sfx: []` sur le segment du film : aucun) ; `scan` n'y est pas encore joué.
+  **Les sons enregistrés** (2026-12-03, `content/sfx/`) : le bruit d'une chose vraie que l'image montre (un téléphone
+  qui vibre sur une table, une voiture qui ne démarre pas, un verre qui casse, un coq) ne se fait pas avec du bruit
+  filtré. `content/sfx/bank.yaml` nomme chaque son, `tools/trial/foley.py` le rend avec earshot
+  (github.com/Leonxlnx/earshot, MIT, que le propriétaire a indiqué ; épinglé par son commit dans la banque), le coupe
+  et l'écrit en `content/sfx/<nom>.wav` (16 bits, mono, 48 kHz ; 21 sons, 2,3 Mo) ; `sfx.py` joue le fichier tel quel,
+  sous le même nom qu'un son fait (`sfx: [[glass, 1.6]]`) : préparer une vidéo ne demande ni earshot ni réseau.
+  `bank.lock.json` dit d'où vient chaque son (le modèle d'earshot, les enregistrements du domaine public dont il est
+  appris, tous CC0 : rien à créditer), l'empreinte du fichier, et **ce qu'un modèle d'écoute a entendu** (`--hear`) :
+  une session n'entend pas, un son n'entre que si le modèle l'entend comme ce que la banque dit (`says` ; sept
+  candidats choisis à l'aveugle ont été refusés ainsi). Ce modèle dit si le son est bien cette chose, pas s'il est
+  bon : l'oreille du propriétaire juge, sur les vidéos. **Rien de musical** : `foley.py` refuse une note, un
+  instrument, une percussion, un synthétiseur (la sonnerie du réveil, une chose qui sonne, le dit par `rings`).
+  Niveaux (`lufs`, les 400 ms les plus forts ; la voix est à -16) : -18 pour un coup sur lequel tombe un gag, -22 à
+  -26 pour un son qui dure sous la voix. Un son de plus : une ligne dans `bank.yaml`, `foley.py --only <nom> --hear`
+  (la commande est en tête de l'outil), le fichier et le verrou commités ; un nom déjà pris par un son fait est
+  refusé (`tests/test_foley.py`).
 - `casts: [pov, figure]` dans le fichier d'une série (« une image, puis le verset », 2026-11-15 : « je veux qu'on essaye
   A et B ») : chaque short est dessiné deux fois, la prop `cast` choisit le dessin (`pov` : le spectateur est la
   caméra ; `figure` : une silhouette anonyme sans visage, `Figure` de `video/src/trial/Lens.tsx`, ses poses et sa
@@ -197,7 +213,9 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   par le dessin en `recited`) : un voile sombre sur toute l'image, sa bordure comprise, de 0,45 s avant le verset à
   0,6 s après, dans le short comme dans le film ; une scène n'a rien à déclarer.
   Un gag et son bruit tombent sur le mot : `at(n)` pour l'image, `sfx: [[impact, "phrase 2"]]` pour le son, jamais une
-  seconde comptée à la main (elle bouge avec la prise). Le titre de la première image commence sous la ligne du badge
+  seconde comptée à la main (elle bouge avec la prise) ; « phrase 2 +0.3 » : un peu après le mot (la foule qui voit le
+  sol s'ouvrir) ; un nombre négatif : avant le segment (le son de la toute première image, à -0.45 : il s'entend
+  avant le premier mot). Le titre de la première image commence sous la ligne du badge
   (y ≥ 470), et rien ne monte au-dessus de 780 dans la scène de la dernière réplique : l'appel à suivre s'écrit là.
   Un décor ne contient rien de ce qu'une scène dessine elle-même (lit, fenêtre, réveil, bureau, voiture) : il serait
   en double (`content/sets/takhayyal.yaml`). **Dans le film** (16:9) : les mêmes scènes, à 0,78 au milieu d'un décor
@@ -220,7 +238,10 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   plan se règle sur des images (`npx remotion still TrialFilm169 … --frame=N`), jamais de tête. **Les décors larges**
   (`content/sets/takhayyal-wide.yaml`, 1024×576 agrandis à 1920×1080, `<id>-wide-<rendu>.jpg`) : les meubles nommés
   « at the far left / far right », le milieu nu (la scène s'y dessine) ; sous un plan à 1,45 ils sont un peu flous,
-  ce qui passe derrière un dessin net. Les gags
+  ce qui passe derrière un dessin net. **Un même lieu sous une autre lumière ne se peint pas deux fois** (2026-12-03) :
+  peintes à part, la chambre de nuit et celle du matin gris avaient d'autres meubles que celle du matin. Un décor
+  `grade: { of: room-morning, as: night }` est l'image de l'autre, étalonnée par ffmpeg (`grades` du fichier,
+  `tools/trial/sets.py <nom> --grade video/public/takhayyal`), jamais envoyé à peindre. Les gags
   tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
   répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
   film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la

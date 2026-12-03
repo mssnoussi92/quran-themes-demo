@@ -1302,3 +1302,40 @@ Rien n'est validé par lui. Les décors peints sans meubles (run 47081251676) at
   vertical d'un film sans TikTok se rend seul (`videos.py`, `only: tall`).
 
 Rien n'est validé par lui : le style du héros, le rendu des décors, la vignette et les vidéos attendent sa parole.
+
+## « تخيّل لو… » : des bruitages enregistrés (earshot), une seule chambre sous trois lumières (2026-12-03)
+
+Le propriétaire indique un dépôt : « https://github.com/Leonxlnx/earshot I think this one can be helpful and u can
+continue ».
+
+- **Ce que c'est** : des effets sonores pour un agent qui n'entend pas (MIT, v1.0.0, commit `7a7f7c5`) : 922 sons
+  rendus par du code, dont 309 appris d'enregistrements du domaine public (rien n'est livré en audio), et deux modèles
+  d'écoute ouverts (CLAP, AST) qui disent ce qu'un fichier donne à entendre. Sans clé, sur un processeur, gratuit.
+  Lu avant d'être lancé (réseau : le téléchargement des modèles et une critique par Gemini, en option) ; installé à
+  part, hors du dépôt.
+- **Avis de la session** : utile là où les sketches étaient faibles. Leurs sons étaient du bruit filtré (`whoosh`,
+  `buzz`, `impact`…), deux à quatre par short, et rien dans la première demi-seconde. Un sketch vit de bruitages
+  justes sur des actions visibles.
+- **Fait** : une banque de 21 sons enregistrés (`content/sfx/`, `tools/trial/foley.py`, `docs/model.md`), posés sur
+  les scènes des trois shorts (le film les reprend) : `tharwa` 9, `daawa` 10, `sarmad` 7. Chaque short s'ouvre sur un
+  son (le téléphone qui vibre, le tonnerre, le réveil), 0,45 s avant le premier mot. Jamais sous un verset : les
+  outils s'arrêtent, vérifié en préparant les trois shorts et le film.
+- **Ce que l'écoute a refusé** : sept sons choisis à l'aveugle (un tissu entendu comme des pièces, un soupir comme une
+  explosion, un bâillement, une chute, une porte, un ballon, un tic d'horloge seul) : remplacés ou abandonnés.
+  « un réveil qui sonne » donnait un marimba : la sonnerie est une recette écrite dans la banque (un timbre de vélo
+  frappé 25 fois par seconde), le seul son qui a une hauteur, parce que c'est un réveil (`rings`).
+- **Ce qui n'est pas pris** : la critique par Gemini (sa clé, son quota, un son envoyé dehors), le serveur MCP, tout
+  son musical (refusé par `foley.py`), et earshot dans le rendu : les 21 fichiers sont commités avec leur origine.
+- **Les limites** : les modèles disent si un son est bien la chose nommée, pas s'il est bon ni drôle (son auteur le
+  dit) ; les niveaux sont réglés par la mesure ; les sons humains refaits (le sursaut, le ronflement, la foule) sont
+  ceux qu'il faut écouter d'abord. **Son oreille décide, sur les vidéos** : garder, en retirer, ou revenir aux sons
+  d'avant (les sons faits sont toujours là, les autres séries ne changent pas).
+- **Un nom pris** : le premier `coins` enregistré portait le nom d'un son fait, que `sfx.py` joue d'abord : il
+  n'aurait jamais été entendu. Renommé `coin-rain` ; `tests/test_foley.py` refuse la collision.
+- **Une seule chambre** : les quatre décors repeints (run 47111746958) passent les règles (ni fenêtre, ni lampe, ni
+  personne, ni lettre, une nuit sombre), mais la chambre de nuit et celle du matin gris sont venues avec d'autres
+  meubles que celle du matin : la chambre du héros changeait d'une scène à l'autre. La nuit et le matin gris sont
+  désormais **la peinture du matin, étalonnée** (`grade` d'un décor, `tools/trial/sets.py --grade`, `docs/model.md`),
+  dans les deux rendus ; les décors larges du film feront de même.
+
+Rien n'est validé par lui : ni l'image, ni le son.

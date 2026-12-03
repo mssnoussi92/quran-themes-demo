@@ -75,6 +75,8 @@ content/
   voice-test/*.txt       textes dits par la voix (NN-trial-<id>.txt : identiques aux répliques du fichier)
   policy.yaml            politique des sources      publish.yaml   pages, limites des plateformes, lignes fixes
   wording.yaml           mots refusés par le propriétaire          dialect.yaml   arabe standard à ne pas dire en égyptien
+  sfx/                   les bruitages enregistrés (bank.yaml, un .wav par son, bank.lock.json : d'où il vient, ce qu'un
+                         modèle d'écoute y a entendu) ; faits par tools/trial/foley.py, joués par sfx.py
   episodes/, audio/, characters.yaml, backgrounds.yaml, pronunciation.yaml      l'ancien circuit
 tools/trial/             script.py (le script en une page, à valider), rules.py (les règles sur les fichiers), clip.py (chercher,
                          regarder, préparer un clip), sources.py (une source du registre, prête à jouer), prepare.py (un short ;
@@ -243,7 +245,9 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   (ses choix du même jour) ; **les quatre voix sont faites** (`content/trial/takes/` : trois shorts et les répliques propres au film) ;
   **animés** (`video/src/trial/Takhayyal.tsx`) : les trois shorts et le film (5:08 ; en 16:9 chaque scène a son plan de caméra,
   `docs/model.md`) jouent d'un bout à l'autre, vus sur planches ; décors peints en deux rendus (workflow `sets`,
-  `content/sets/takhayyal.yaml` et `-wide.yaml`). **Rien n'est validé de l'image** : le style du héros et le rendu des décors
+  `content/sets/takhayyal.yaml` et `-wide.yaml`) ; **des bruitages enregistrés** sur les actions visibles et sur la première
+  demi-seconde de chaque short (earshot, le dépôt qu'il a indiqué le 2026-12-03 : `content/sfx/`, `docs/model.md`), que seule
+  son oreille peut juger. **Rien n'est validé de l'image** : le style du héros et le rendu des décors
   (A dessin animé, B peint) lui sont demandés sur images, puis les rendus, les couvertures, les textes (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
   trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
