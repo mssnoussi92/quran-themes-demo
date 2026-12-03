@@ -1042,7 +1042,7 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
 };
 
 /** A hadith read by a real voice: its words between « », its reference above, the reader and the translator under. */
-export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }> = ({ seg, t, layout = PORTRAIT }) => {
+export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout; told?: Narration }> = ({ seg, t, layout = PORTRAIT, told }) => {
   const local = t - seg.start;
   const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // The translation in short chunks, each for its share of the reading (there are no word times for a reader).
@@ -1052,6 +1052,9 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
   const cue = chunks.find((c) => (done += c.length) / total > local / seg.seconds) ?? chunks[chunks.length - 1];
   // A hadith of a few words (« الدعاء هو العبادة ») is read in under two seconds: written large, it is read at a glance.
   const brief = seg.text.replace(/[^\u0621-\u064A]/g, "").length <= 24;
+  // An English version tells the card in the narrator's words (`on_card`): his French subtitle, phrase by phrase as the
+  // voice says it, written small under the card's English (the owner, 2026-12-03: « Ajouter la ligne française »).
+  const french = told ? toldFrench(told, t) : null;
   return (
     <div style={{ opacity: show }}>
       <div style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: 30, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
@@ -1062,6 +1065,11 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
       </div>
       <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
         <English text={cue} />
+        {french ? (
+          <div lang="fr" style={{ marginTop: 16, fontSize: Math.round(layout.sub.size * 0.8), lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
+            <English text={french} />
+          </div>
+        ) : null}
       </div>
       <div style={{ position: "absolute", top: layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: layout.credit.size, color: "rgba(255,255,255,.62)", textShadow: SHADOW }}>
         {seg.credit}
@@ -1069,6 +1077,17 @@ export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout }>
       {seg.card && (seg.label || seg.count) ? <CardCount seg={seg} local={local} layout={layout} /> : null}
     </div>
   );
+};
+
+/** The French subtitle of the phrase the narrator says now (its line cut where the English one is, as PhraseText does). */
+const toldFrench = (seg: Narration, t: number): string | null => {
+  const local = t - seg.start;
+  if (local < -0.1) return null;
+  const index = seg.lines.findIndex((l, i) => local < l.end || i === seg.lines.length - 1);
+  const line = seg.lines[index];
+  const k = Math.max(0, line.phrases.findIndex((_, i) => i === line.phrases.length - 1 || local < line.phrases[i + 1].start - 0.05));
+  const fr = piecesOf(line.en);
+  return fr.length === line.phrases.length ? fr[k] : line.en;
 };
 
 /** A dhikr to read has the middle of the frame to itself (nothing is drawn there): from under its reference down to its
@@ -1199,7 +1218,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       ) : current.kind === "verse" ? (
         <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
-        <ReadingText seg={current} t={t} layout={layout} />
+        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && lang !== "ar" ? latest : undefined} />
       ) : null}
       <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: GOLD, opacity: 0.9, textShadow: SHADOW }}>
         {handle}

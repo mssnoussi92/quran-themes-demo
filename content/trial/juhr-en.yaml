@@ -34,7 +34,7 @@ segments:
     scene: walk
   - narration: meaning
     scene: walk
-    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »)
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »): to be validated again, the validated version (silent card) stays in page-tiktok until then
     sources: [hadith.bukhari.6133]
     lines:
       - en: "The Prophet ﷺ told us that a believer is not stung twice from the same hole."

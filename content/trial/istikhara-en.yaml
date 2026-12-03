@@ -29,7 +29,7 @@ segments:
     scene: pray
   - narration: taught
     scene: pray
-    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »)
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »); with its French line under the card (« Ajouter la ligne française »): to be validated again, the validated version (silent card) stays in page-tiktok until then
     sources: [hadith.bukhari.1166]
     lines:
       - en: "The Prophet ﷺ taught his companions istikhara in all matters… as he taught them a surah of the Quran."
