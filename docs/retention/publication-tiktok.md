@@ -1,6 +1,6 @@
 # Quran Words Daily · TikTok (en anglais, sous-titres en français) : textes de publication
 
-Titres et descriptions **validés par le propriétaire le 2026-11-29 et le 2026-11-30**. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
+Titres et descriptions **validés par le propriétaire le 2026-11-29 et le 2026-11-30** ; une vidéo qui ne l'est pas encore le dit dans sa section. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
 
 ## Short 1 · One sentence could have proved the Quran wrong · Une seule phrase aurait pu prouver que le Coran avait tort
 
@@ -234,4 +234,170 @@ al-Bukhari 5534 · Al-Tafsir al-Muyassar
 
 ```text
 #Friendship #Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 10 · Try this: think of a mistake you made… twice. · Essaie : pense à une erreur que tu as faite… deux fois.
+
+`tiktok-short-10-juhr-en-tiktok.mp4`, signée `@quran.words.daily` · 0:30 · 9:16 · TikTok · couverture : `tiktok-short-10-juhr-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+Try this: think of a mistake you made… twice.
+Essaie : pense à une erreur que tu as faite… deux fois.
+```
+
+**TikTok · Description**
+
+```text
+al-Bukhari 6133
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 11 · They say money can't buy happiness… really? · On dit que l'argent ne fait pas le bonheur… vraiment ?
+
+`tiktok-short-11-ghina-en-tiktok.mp4`, signée `@quran.words.daily` · 0:43 · 9:16 · TikTok · couverture : `tiktok-short-11-ghina-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+They say money can't buy happiness… really?
+On dit que l'argent ne fait pas le bonheur… vraiment ?
+```
+
+**TikTok · Description**
+
+```text
+Quran 102:1-2 · Tawfiq As-Sayegh · Saheeh International · Muhammad Hamidullah
+Al-Tafsir al-Muyassar · al-Bukhari 6446
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 12 · Every day I say: I'll start tomorrow… · Chaque jour je me dis : je commence demain…
+
+`tiktok-short-12-kabad-en-tiktok.mp4`, signée `@quran.words.daily` · 0:23 · 9:16 · TikTok · couverture : `tiktok-short-12-kabad-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+Every day I say: I'll start tomorrow…
+Chaque jour je me dis : je commence demain…
+```
+
+**TikTok · Description**
+
+```text
+Quran 90:4 · Tawfiq As-Sayegh · Saheeh International · Muhammad Hamidullah
+Tafsir as-Sa'di · Al-Tafsir al-Muyassar
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 13 · They say a believer never gets sad… really? · On dit qu'un croyant n'est jamais triste… vraiment ?
+
+`tiktok-short-13-huzn-en-tiktok.mp4`, signée `@quran.words.daily` · 0:54 · 9:16 · TikTok · couverture : `tiktok-short-13-huzn-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+They say a believer never gets sad… really?
+On dit qu'un croyant n'est jamais triste… vraiment ?
+```
+
+**TikTok · Description**
+
+```text
+Quran 12:86 · Tawfiq As-Sayegh · Saheeh International · Muhammad Hamidullah
+al-Bukhari 1303 · Al-Tafsir al-Muyassar
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 14 · Try this: think of the last news you forwarded… were you sure of it? · Essaie : pense à la dernière info que tu as transférée… tu en étais sûr ?
+
+`tiktok-short-14-tabayyun-en-tiktok.mp4`, signée `@quran.words.daily` · 0:56 · 9:16 · TikTok · couverture : `tiktok-short-14-tabayyun-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+Try this: think of the last news you forwarded… were you sure of it?
+Essaie : pense à la dernière info que tu as transférée… tu en étais sûr ?
+```
+
+**TikTok · Description**
+
+```text
+Quran 49:6 · Tawfiq As-Sayegh · Saheeh International · Muhammad Hamidullah
+Al-Tafsir al-Muyassar
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
+```
+
+## Short 15 · I've been comparing for two weeks… and still haven't chosen. · Ça fait deux semaines que je compare… et je n'ai toujours pas choisi.
+
+`tiktok-short-15-istikhara-en-tiktok.mp4`, signée `@quran.words.daily` · 0:32 · 9:16 · TikTok · couverture : `tiktok-short-15-istikhara-en-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**TikTok · Titre**
+
+```text
+I've been comparing for two weeks… and still haven't chosen.
+Ça fait deux semaines que je compare… et je n'ai toujours pas choisi.
+```
+
+**TikTok · Description**
+
+```text
+al-Bukhari 1166
+
+🎙️ AI-generated voice (Gemini TTS, English) · Voix du narrateur générée par IA
+```
+
+**TikTok · Hashtags (4)**
+
+```text
+#Quran #Islam #Muslim #QuranRecitation
 ```
