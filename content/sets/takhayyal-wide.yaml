@@ -1,5 +1,8 @@
-# The same sets in 16:9 for the film « تخيّل لو… » (content/sets/takhayyal.yaml says the rest). First, one set for the
-# style image of the film; the others come after the owner's choice. Pre-release takhayyal-wide-sets-candidate.
+# The same sets in 16:9 for the film « تخيّل لو… » (content/sets/takhayyal.yaml says the rest, and what its first
+# paintings taught). Pre-release takhayyal-wide-sets-candidate. The film draws the short's scene in the middle of the
+# set and frames it with a camera (video/src/trial/Takhayyal.tsx, `cam`): the middle of a set stays plain (the scene
+# draws its bed, its window, its desk there), what the prompt names stands at the far left and the far right, and the
+# figures stand at 80 % of the height. The file `<id>-wide-<look>.jpg` of video/public/takhayyal/ is the set `<id>` here.
 
 engine:
   # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
@@ -25,4 +28,15 @@ styles:
 always: "wide horizontal composition, empty floor in the lower third of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos"
 
 sets:
+  # the style image of the film (2026-12-03); not used by a scene: it holds a bed, a window and an alarm clock
   - { id: bedroom-morning, short: [tharwa, sarmad], seed: 121, prompt: "a small modest bedroom in the morning, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with bright morning sunlight and curtains, a wardrobe, a patterned rug on the floor" }
+  # the scenes of the film
+  - { id: room-morning, short: [tharwa, sarmad], seed: 242, prompt: "the interior of a modest room in an old Egyptian apartment in the morning, a long plain painted wall, a tall wooden wardrobe at the far right, a small chest of drawers with a vase at the far left, two small framed paintings of palm trees and sand dunes high on the wall, warm morning sunlight falling on the wall and on the wooden floor" }
+  - { id: room-night, short: [tharwa, sarmad], seed: 242, prompt: "the interior of a modest room in an old Egyptian apartment late at night, very dark, all the lights are off, a long plain painted wall in deep navy blue darkness, a tall wooden wardrobe at the far right, a small chest of drawers with a vase at the far left, two small framed paintings of palm trees and sand dunes high on the wall, everything in dark blue and indigo night colors, a dark wooden floor" }
+  - { id: room-dawn, short: tharwa, seed: 242, prompt: "the interior of a modest room in an old Egyptian apartment on a grey cloudy morning, a long plain painted wall, a tall wooden wardrobe at the far right, a small chest of drawers with a vase at the far left, two small framed paintings of palm trees and sand dunes high on the wall, cool pale grey daylight on the wall and on the wooden floor" }
+  - { id: street-morning, short: daawa, seed: 231, prompt: "a quiet residential street in an Egyptian city in the morning, old apartment buildings with balconies and laundry, a building entrance with a few steps at the far left, a palm tree at the far right, an empty sidewalk and an empty road in front, bright blue sky" }
+  - { id: terrace, short: tharwa, seed: 251, prompt: "the wide sunny terrace of a luxury villa by the sea, a blue swimming pool at the far right, potted palm trees at the far left, a long low white wall, the sea and a bright blue sky behind, white stone floor" }
+  - { id: villa-door, short: tharwa, seed: 261, prompt: "the grand facade of a luxury villa on a sunny day, a tall golden double door between two white marble columns at the far left, a long white wall with arched windows, wide marble steps, potted plants, a wide paved forecourt" }
+  - { id: salon-gold, short: tharwa, seed: 271, prompt: "a very luxurious wide living room with golden walls, a huge crystal chandelier, a long sofa with golden cushions at the far left, heavy red curtains at the far right, gilded frames with paintings of landscapes, a shiny marble floor" }
+  - { id: meeting-room, short: daawa, seed: 281, prompt: "a wide empty modern office room in daylight, a blank whiteboard on the wall at the far left, large bright windows with a view of city buildings, a potted plant in the corner at the far right, grey carpet floor" }
+  - { id: living-night, short: daawa, seed: 291, prompt: "a cozy wide family living room in the evening, a long sofa against the wall at the far left, a warm floor lamp switched on, a bookshelf at the far right, purple evening light, a wooden floor" }
