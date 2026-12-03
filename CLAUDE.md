@@ -256,14 +256,17 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   (`publish.hook` du film ; le texte envoyé d'abord dépassait ses 400 caractères) validée le même jour (« A · the three wishes »).
   **Au calendrier** (sa demande : « after the مخير او مسير », puis son choix « 14 Dec, the rest +1 week ») : le film le lundi
   14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Il a choisi de tout produire sans attendre les mesures des bonshommes.
-- **Deux scripts écrits, à valider** (ses deux autres choix du 2026-12-02 ; sa demande du 2026-12-03 : « Yes continue writing ») :
+- **Deux séries écrites, scripts validés par lui le 2026-12-03** (ses deux autres choix du 2026-12-02 ; « Yes continue writing » ;
+  questions à choix : « I validate the parables script », le nom « واضرب لهم مثلًا » · *A Parable* ; « I validate the Yusuf script »,
+  « I validate both names » : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان ») :
   **« واضرب لهم مثلًا », les paraboles jouées** (`docs/scripts/amthal.md` : `safina` Bukhari 2493 et 8:25, `rahila` Bukhari 6308 et
   42:25, `khama` Bukhari 5644 et 2:155 ; le film `amthal`, ≈ 5:30) : le hadith lu par une vraie voix et joué par des bonshommes
   sobres, la morale en sketch par هاني, « والقرآن قال: », le verset ; et **« تلات قمصان », Yusuf en trois chemises**
   (`docs/scripts/yusuf.md` : `damm` 12:18, `qudda` 12:26-28, `rih` 12:94-96 ; le film `yusuf`, ≈ 6:35, avec 12:4, 12:84,
   12:93, 12:100 et Bukhari 3390) : personne n'est dessiné, la chemise seule. Leurs 43 sources sont au registre, `proposed`,
-  avec quatre lectures de hadith à lui faire entendre. **Rien n'est validé : aucune voix, aucun fichier de vidéo avant son
-  « je valide le script »** ; les noms, les dates et l'image de Yusuf sont à lui demander (fiches : `docs/themes.md`).
+  avec quatre lectures de hadith à lui faire entendre dans les vidéos. **À faire** : les voix (quatre requêtes par série), les
+  dessins, les rendus ; **l'image de Yusuf est à lui montrer avant toute voix de cette série** ; les dates sont à lui demander
+  (fiches : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

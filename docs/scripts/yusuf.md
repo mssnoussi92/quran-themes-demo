@@ -3,7 +3,7 @@
 **Son choix (2026-12-02, question à choix, « Les 3 »)** : après « تخيّل لو… » et les paraboles jouées, Yusuf en trois
 chemises, « pas en bonshommes ». **Sa demande (2026-12-03)** : « Yes continue writing ».
 
-**Script à valider** : rien n'est validé ici. Aucune requête de voix avant son « je valide le script ».
+**Script validé par lui le 2026-12-03** (question à choix : « I validate the Yusuf script », l'option nommait les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3 et les exemples de vie montrés par des objets). **Les deux noms validés le même jour** (« I validate both names ») : la série « تلات قمصان » · *Three Shirts*, le film « قصة سيدنا يوسف في 3 قمصان · The story of Yusuf in 3 shirts ». L'image reste à lui montrer avant toute voix.
 
 ## L'idée
 

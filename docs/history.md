@@ -1635,4 +1635,8 @@ de 28 à 33 s n'a jamais été mesurée chez nous (21 s au plus) ; 1:30 par shor
 Bukhari 6308 plutôt que Muslim 2747a ; « 8 jours » est une parole d'Ibn Abbas, pas le Coran ; 44 s de récitation d'une
 traite dans le short 2 de Yusuf ; l'exemple de vie de Yusuf sans bonhomme s'écarte de sa règle du 20 novembre.
 
-**À lui de dire** : les deux scripts, les deux noms, les dates, l'image de Yusuf (à lui montrer avant toute voix).
+**Ses réponses, le même jour** (questions à choix, chaque option nommait ce qu'elle validait) : « I validate the parables
+script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 6308 en bonhomme sobre) ; le nom « واضرب لهم
+مثلًا » · *A Parable* ; « I validate the Yusuf script » (avec « 8 أيام » sur la première image du short 3 et les exemples de
+vie par des objets) ; « I validate both names » (la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان · The story of
+Yusuf in 3 shirts »). Restent à lui : l'image de Yusuf avant toute voix, les vidéos, les lectures, les textes, les dates.

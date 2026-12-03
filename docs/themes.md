@@ -1444,7 +1444,7 @@ garde repose sur Ibn Kathir, qui le cite) ; Muslim 920 est un autre hadith (le d
 
 **L'idée** : une parabole enseignée par le Prophète ﷺ, jouée pendant qu'une vraie voix lit le hadith, rejouée
 aujourd'hui en sketch, puis un verset récité en entier qui conclut. Story-board, sources et avis :
-`docs/scripts/amthal.md`. **Script écrit le 2026-12-03, à valider** ; aucune voix avant son « je valide le script ».
+`docs/scripts/amthal.md`. **Script validé par lui le 2026-12-03** (question à choix : « I validate the parables script », avec l'homme de Bukhari 6308 en bonhomme sobre) ; **le nom, son choix du même jour** : « واضرب لهم مثلًا » · *A Parable*.
 
 **Sa décision sur les gens d'une parabole (2026-12-03, question à choix, sa réponse)** : « We can mix and be smart so go
 with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show
@@ -1465,13 +1465,11 @@ morale en sketch) ; la voix dit peu ; « والقرآن قال: » avant chaque 
 page « Statistiques » : où l'on part pendant la lecture du hadith (rétention), contre « تخيّل لو… » (sketch seul,
 ≈ 1:05) et « الصاحب ساحب » (hadith lu après des scènes muettes).
 
-**À faire après sa validation** : les fichiers (`content/trial/amthal.yaml` et un par short), les dessins (deux
+**À faire** : les fichiers (`content/trial/amthal.yaml` et un par short), les dessins (deux
 mondes : la parabole, et هاني repris de `Takhayyal.tsx`), les bruitages, quatre requêtes de voix (trois shorts, les
 répliques propres au film), les trois lectures à lui faire entendre dans les vidéos (`recording`, `proposed`).
 
-**Ses décisions à venir** : le script ; le nom (« واضرب لهم مثلًا » · *A Parable*, recommandé ; « مَثَل » ; « المثل ده
-عليك ») ; sa lecture de « من رجل » (Bukhari 6308 : un homme supposé, dessiné en bonhomme sobre) ; le troisième short
-(la tige, lien de nous, ou le corps, Bukhari 6011, lié à 49:10 par Ibn Kathir) ; la date.
+**Ses décisions à venir** : les vidéos, les lectures des trois hadiths (à entendre dans les vidéos), les textes, la date.
 
 **En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
 couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier
@@ -1482,8 +1480,10 @@ couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le g
 **L'idée** : l'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »), racontée par un
 objet : trois fois une chemise fait basculer le récit, trois fois elle est une preuve (le mensonge, l'innocence, la bonne
 nouvelle). **Personne n'est dessiné**, pas même dans les exemples de vie (un écran, un message daté, un téléphone qui
-attend). Story-board, sources et avis : `docs/scripts/yusuf.md`. **Script écrit le 2026-12-03, à valider** ; aucune voix
-avant son « je valide le script ».
+attend). Story-board, sources et avis : `docs/scripts/yusuf.md`. **Script validé par lui le 2026-12-03** (question à choix :
+« I validate the Yusuf script », avec « 8 أيام » sur la première image du short 3 et les exemples de vie par des objets) ;
+**les deux noms validés le même jour** (« I validate both names ») : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3
+قمصان · The story of Yusuf in 3 shirts ».
 
 | Short | La chemise | Versets (Tawfiq As-Sayegh) | Le sens repose sur |
 | --- | --- | --- | --- |
@@ -1501,13 +1501,11 @@ et la durée regardée du short 2 pendant ses 44 s de versets.
 image du short 3, son nom écrit dessous ; celui qui porte la chemise (Mujahid et as-Suddi, chez Ibn Kathir sous 12:96) :
 « واتقال ». La prosternation de 12:100 a sa ligne d'avertissement, jamais coupée (al-Muyassar).
 
-**À faire après sa validation** : l'image à lui montrer avant toute voix (décors peints par le workflow `sets`, ou
+**À faire** : l'image à lui montrer avant toute voix (décors peints par le workflow `sets`, ou
 clips filmés) ; les fichiers (`content/trial/yusuf.yaml` et un par short) ; la chemise dessinée (un tissu qui bouge,
 trois états) ; quatre requêtes de voix ; la lecture de Bukhari 3390 (`recording`, `proposed`).
 
-**Ses décisions à venir** : le script ; le nom de la série (« تلات قمصان ») et le titre du film (« قصة سيدنا يوسف في 3
-قمصان ») ; « 8 أيام » sur la première image du short 3, ou l'accroche sans chiffre ; l'exemple de vie par un objet, ou
-joué par des bonshommes comme ailleurs ; la date.
+**Ses décisions à venir** : l'image (avant toute voix), les vidéos, la lecture de Bukhari 3390, les textes, la date.
 
 ## Faits (ancien circuit)
 

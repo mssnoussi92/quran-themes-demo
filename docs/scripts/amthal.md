@@ -9,7 +9,7 @@ the moral ». **Comment la session l'a lu** : l'option 1 pour le récit de la pa
 simple, seulement quand le texte dit lui-même que c'est un exemple, qui font exactement ce que le texte dit, sans gag
 inventé sur eux) ; et la morale jouée à part, aujourd'hui, par un bonhomme expressif, gags compris.
 
-**Script à valider** : rien n'est validé ici. Aucune requête de voix avant son « je valide le script ».
+**Script validé par lui le 2026-12-03** (question à choix : « I validate the parables script », l'option nommait les trois shorts, les répliques propres au film et l'homme de Bukhari 6308 dessiné en bonhomme sobre). **Le nom de la série, son choix du même jour** : « واضرب لهم مثلًا » · *A Parable*.
 
 ## L'idée
 
