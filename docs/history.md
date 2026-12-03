@@ -1225,3 +1225,23 @@ choix :
 
 Rien n'est validé par lui : le style, les décors et l'animation lui sont montrés ensemble.
 
+
+## « تخيّل لو… » : les shorts 2 et 3 animés, les décors peints dans deux rendus (2026-12-03)
+
+- **Les shorts 2 et 3 animés en brouillon** (`DAAWA`, `SARMAD` de `Takhayyal.tsx`) : la colère qui gonfle la tête, la
+  voiture qui prend feu au mot « فولّعت », le sol qui s'ouvre, l'image arrêtée en gris où seul l'enfant garde ses
+  couleurs (« استنى. »), le verset sur un voile, puis le câlin ; la nuit qui dure (le réveil endormi qu'il supplie, la
+  plante fanée, la fenêtre où le jour revient avec le sens du verset). Ce que le moule a gagné : `dreams`, `grey`, `veil`,
+  et `said` (une phrase comptée sur toutes les narrations d'une scène). Les gags et leurs bruits sont posés sur la phrase
+  de la voix (`at(n)`, `"phrase N"`), plus sur une seconde comptée avant la prise.
+- **Corrigé sur les planches** : le titre de la première image passait sous le badge de la série (descendu à 470) ; la
+  dernière réplique s'écrivait sur la tête ou la fenêtre (rien au-dessus de 780 dans cette scène) ; les mains du trou
+  cachées derrière la tête ; l'horloge derrière la tête ; la plante sous la bordure.
+- **Les trois premiers décors peints** (run 47069717621, deux rendus chacun : `cartoon`, `paint`) sous les images de
+  style. Vu là : chaque décor peint avait son lit, sa fenêtre et son réveil, et la scène dessine les siens : **en double**.
+  Les décors des scènes animées sont donc repeints sans eux (`room-morning`, `room-night`, `room-dawn`), avec les cinq qui
+  manquaient (`terrace`, `villa-door`, `salon-gold`, `meeting-room`, `living-night`) : run 47081251676, les deux rendus.
+  La rue peinte en `paint` a une voiture au fond malgré la consigne : à repeindre s'il choisit ce rendu.
+- **Brouillons de textes** : une accroche par short (`publish.hook`, non validée) et la description du film.
+
+Rien n'est validé par lui : le style du héros, le rendu des décors et l'animation lui sont montrés ensemble.

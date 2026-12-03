@@ -21,6 +21,9 @@ publish:
   title: { ar: "لو صحيت لقيت نفسك غني؟", en: "What if you woke up rich?" }
   part: 1
   hashtags: ["#الرزق", "#سورة_الشورى"]
+  hook:      # légende courte de Facebook et Instagram ; brouillon de la session, pas encore validée par le propriétaire
+    ar: "لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟"
+    en: "If you woke up rich… would you still be the same?"
   description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
     ar: "لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟ هاني جرّب في خياله، والقرآن جاوب في سورة الشورى (42:27): الرزق بينزل بقدر، من خبير بعباده."
     en: "If you woke up rich… would you stay the same? Hany tried it in his imagination, and the Quran answers in Surah Ash-Shuraa (42:27): provision comes down in measure, from the One who knows His servants."

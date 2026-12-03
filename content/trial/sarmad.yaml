@@ -16,6 +16,9 @@ publish:
   title: { ar: "لو الليل ما خلصش؟", en: "What if the night never ended?" }
   part: 3
   hashtags: ["#نعمة_الصبح", "#سورة_القصص"]
+  hook:      # légende courte de Facebook et Instagram ; brouillon de la session, pas encore validée par le propriétaire
+    ar: "كل يوم بنتمنى الليل يطول… طب لو طال وما خلصش؟"
+    en: "Every day we wish the night were longer… what if it never ended?"
   description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
     ar: "كل يوم بنتمنى الليل يطول… طب لو طال وما خلصش؟ ربنا سأل السؤال ده في سورة القصص (28:71)."
     en: "Every morning we wish the night were longer… what if it never ended? Allah asks that very question in Surah Al-Qasas (28:71)."

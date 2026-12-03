@@ -22,6 +22,9 @@ publish:
   title: { ar: "لو دعوة الغضب اتحققت؟", en: "What if your angry prayer came true?" }
   part: 2
   hashtags: ["#الدعاء", "#سورة_يونس"]
+  hook:      # légende courte de Facebook et Instagram ; brouillon de la session, pas encore validée par le propriétaire
+    ar: "لو كل دعوة بتقولها وإنت متعصّب اتحققت… كان زمانك فين؟"
+    en: "If every prayer you said in anger came true… where would you be now?"
   description:      # YouTube ; brouillon de la session, à valider avec les textes ; sans texte de verset tapé à la main
     ar: "تخيّل لو كل دعوة بتقولها وإنت متعصّب اتحققت… القرآن جاوب في سورة يونس (10:11): ربنا حليم بينا، عارف إننا مش قاصدين."
     en: "Imagine if every prayer you said in anger came true… The Quran answers in Surah Yunus (10:11): Allah is forbearing with us, He knows we don't mean it."

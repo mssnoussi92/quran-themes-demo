@@ -31,6 +31,9 @@ publish:
   title: { ar: "تخيّل لو كل أمنياتك اتحققت… القرآن جاوب", en: "Imagine all your wishes came true… the Quran answered" }
   series: { ar: "تخيّل لو…", en: "Imagine if…" }
   hashtags: ["#تخيل_لو", "#تدبر_القرآن"]
+  description:      # YouTube ; brouillon de la session, pas encore validé par le propriétaire ; sans texte de verset tapé à la main
+    ar: "تخيّل لو كل حاجة بتتمناها اتحققت فورًا: فلوس من غير حساب، كل دعوة بتقولها وإنت متعصّب، وليل ما بيخلصش. هاني جرّب التلاتة… والقرآن كان قايل هيحصل إيه (42:27 · 10:11 · 17:11 · 28:71-73)."
+    en: "Imagine everything you wish for came true at once: money without count, every prayer said in anger, a night that never ends. Hany tried all three… and the Quran had already said what would happen (42:27 · 10:11 · 17:11 · 28:71-73)."
   narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) and AI-painted backgrounds (FLUX.1-schnell) · صوت الراوي والخلفيات مولَّدة بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
 chapters:
   - id: open
