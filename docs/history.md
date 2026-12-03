@@ -1350,7 +1350,7 @@ continue ».
   dans les deux rendus ; les décors larges du film feront de même.
 - **Une chambre nue** : vue sous les scènes, l'armoire de la chambre peinte est là où chaque scène dessine sa fenêtre
   (une fenêtre devant une armoire). Une scène apporte tous ses meubles : la chambre est redemandée nue, en deux
-  prises (run 47123426344) ; d'ici là les shorts jouent sur la chambre à l'armoire.
+  prises (run 47123426344, annulé, puis 47128306443) ; d'ici là les shorts jouent sur la chambre à l'armoire.
 
 **Ses quatre réponses, le même jour**, les trois shorts rendus et envoyés (run 47124524713 ; images de comparaison des
 deux rendus et des deux vignettes), par questions à choix :
@@ -1362,3 +1362,29 @@ deux rendus et des deux vignettes), par questions à choix :
 - la vignette du film : « 1 · the rich man, these words » : `thumbnail.use: rich`, « 3 أمنيات · تخيّل لو · اتحققت كلها؟! ».
 
 Les vidéos elles-mêmes ne sont pas validées : la chambre nue et le film sur ses décors larges restent à rendre.
+
+## « تخيّل لو… » : les décors larges sous le film, sa fin dans la rue (2026-12-03)
+
+Après ses quatre réponses, ce qui restait avant de rendre le film : ses décors en 16:9 (run 47111773385, neuf décors,
+lancé avant son choix du rendu A : seules les images `cartoon` servent).
+
+- **Six décors larges posés** (`video/public/takhayyal/<id>-wide-cartoon.jpg`, `PAINTED`) : la villa, la terrasse, le
+  salon doré, le bureau, le salon du soir, la rue. Chacun regardé seul (ni personne, ni lettre), puis sous les plans du
+  film sur des images tirées du film préparé (17 puis 11 puis 8 images) : rien de dessiné ne tombe sur un meuble peint.
+- **La chambre large, elle, est refusée** : « at the far right » n'a pas tenu l'armoire hors des plans (une caméra de
+  1,3 montre les trois quarts du décor), et quatre scènes dessinaient leur fenêtre dessus, comme dans les shorts. Elle
+  est redemandée nue, en deux prises (run 47132886607, après celui de la chambre des shorts) ; les chambres de nuit et
+  du matin gris en seront étalonnées.
+- **La fin du film** : sa dernière réplique, écrite en grand, tombait sur la fenêtre de la chambre, et le nom de la
+  page sur les cheveux du héros (film vertical). Ses deux dernières répliques se jouent désormais dans la rue du matin,
+  comme la fin de chaque short (`film-send`, scène `walk`) : mêmes mots, même prise, seule l'image change. Et le héros
+  **entre et s'arrête** au lieu de marcher sur place : tenue quinze secondes sous l'appel puis sous l'écran de fin,
+  une marche sur place est un tapis roulant. Les trois shorts finissent de même. En 16:9 ce plan est plus large que
+  les autres, pour que la réplique écrite en grand reste au-dessus de ses cheveux.
+- **Une page écrasée, rendue** : `tools/trial/script.py --film takhayyal`, relancé pour voir les durées, a remplacé la
+  page du script qu'il a validée, écrite à la main (`docs/scripts/takhayyal.md` ; restaurée de git, rien n'est parti
+  au dépôt). L'outil refuse désormais d'écrire sur une page qui ne le nomme pas (douze pages à la main sur
+  vingt-sept) : `--out <autre fichier>` pour lire la sienne (`tests/test_script_page.py`).
+
+À faire : choisir la chambre nue des shorts et celle du film quand elles sont peintes, rendre les trois shorts, le
+film en 16:9 et en vertical, les lui envoyer avec les textes à valider et la question du calendrier.
