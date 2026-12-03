@@ -101,3 +101,19 @@ def test_a_published_video_leaves_the_page(tmp_path):
     path.write_text(done, encoding="utf-8")
     films = [{**f, "series": f["out"] == "publication-s.md", "cards": [dict(c) for c in f["cards"]]} for f in FILMS]
     assert [f["out"] for f in gallery.published_off(gallery.calendar(path, films), films, media)] == ["publication-k.md"]
+
+
+def test_a_series_card_takes_its_published_number_and_no_twin(tmp_path, monkeypatch):
+    """« بس ربنا قال » publishes its Sunday shorts as 1, 6, 7 and 8 (2026-12-02), and has no TikTok twin: the cards are
+    named by that number, which the calendar's « Short 6 » links to, and name no twin."""
+    import videos
+    monkeypatch.setattr(gallery, "preview", lambda src, dest, *a, **k: dest.write_bytes(b""))
+    monkeypatch.setattr(gallery, "still", lambda *a, **k: None)
+    monkeypatch.setattr(gallery, "seconds", lambda path: 36.0)
+    listed, stills = videos.listing("bonhomme", "D", "all")
+    for item in [*listed, *stills]:
+        name = item["name"] if item["name"].endswith(".jpg") else f"{item['name']}.mp4"
+        (tmp_path / name).write_bytes(b"")
+    film = gallery.film_data("bonhomme", tmp_path, tmp_path / "out", None)
+    assert [c["slug"] for c in film["cards"]] == ["bonhomme-short-1", "bonhomme-short-6", "bonhomme-short-7", "bonhomme-short-8"]
+    assert all(c["twin"] is None for c in film["cards"])
