@@ -13,7 +13,7 @@ ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: J
 cover: { scene: hook, title: "Try this: think of a mistake you made… twice.", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "Try this: think of a mistake you made… twice.", fr: "Essaie : pense à une erreur que tu as faite… deux fois." }
-  part: 5
+  part: 10
 segments:
   - narration: hook
     scene: hook

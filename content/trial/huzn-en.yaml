@@ -13,7 +13,7 @@ ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucin
 cover: { scene: hook, title: "They say a believer never gets sad… really?", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "They say a believer never gets sad… really?", fr: "On dit qu'un croyant n'est jamais triste… vraiment ?" }
-  part: 8
+  part: 13
 segments:
   - narration: hook
     scene: hook

@@ -13,7 +13,7 @@ ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", aut
 cover: { scene: hook, title: "Try this: think of the last news you forwarded… were you sure of it?", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "Try this: think of the last news you forwarded… were you sure of it?", fr: "Essaie : pense à la dernière info que tu as transférée… tu en étais sûr ?" }
-  part: 10
+  part: 14
 segments:
   - narration: hook
     scene: hook

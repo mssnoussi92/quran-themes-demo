@@ -13,7 +13,7 @@ ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: J
 cover: { scene: hook, title: "Every day I say: I'll start tomorrow…", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "Every day I say: I'll start tomorrow…", fr: "Chaque jour je me dis : je commence demain…" }
-  part: 7
+  part: 12
 segments:
   - narration: hook
     scene: hook

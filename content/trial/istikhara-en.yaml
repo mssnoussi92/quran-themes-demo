@@ -13,7 +13,7 @@ ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucin
 cover: { scene: hook, title: "I've been comparing for two weeks… and still haven't chosen.", tag: "Quran Words Daily", focus: 1000 }
 publish:
   title: { en: "I've been comparing for two weeks… and still haven't chosen.", fr: "Ça fait deux semaines que je compare… et je n'ai toujours pas choisi." }
-  part: 9
+  part: 15
 segments:
   - narration: hook
     scene: hook
