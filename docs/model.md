@@ -190,8 +190,13 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   titres (Cairo Black, blanc cerné de noir, la dernière phrase en jaune) ; plus de voile ni de zoom lent sur l'image (des
   décors clairs, des coupes franches avec une petite poussée à chaque scène) ; le nom de la page et celui de la série
   cernés de même ; l'appel à suivre garde le haut du cadre, dans la même police. Les scènes : `sketch()` de
-  `video/src/trial/Takhayyal.tsx` (un décor peint et un dessin par scène, `at(n)` : depuis la n-ième phrase de la voix ;
-  `imagined` : la bordure de nuages ; `wakes` : la seconde où elle éclate ; le sol à 1350, le sous-titre dessous).
+  `video/src/trial/Takhayyal.tsx` (un décor peint et un dessin par scène, `at(n)` : depuis la n-ième phrase de la voix,
+  comptée sur toutes les narrations de la scène, `said` de `Trial.tsx` ; `imagined` : la bordure de nuages ; `dreams` : la
+  seconde où elle se referme, `wakes` : celle où elle éclate ; `grey` : le décor sans ses couleurs, l'image arrêtée ;
+  `veil` : un voile sombre sur toute l'image, sa bordure comprise, sous un verset ; le sol à 1350, le sous-titre dessous).
+  Un gag et son bruit tombent sur le mot : `at(n)` pour l'image, `sfx: [[impact, "phrase 2"]]` pour le son, jamais une
+  seconde comptée à la main (elle bouge avec la prise). Le titre de la première image commence sous la ligne du badge
+  (y ≥ 470), et rien ne monte au-dessus de 780 dans la scène de la dernière réplique : l'appel à suivre s'écrit là.
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri

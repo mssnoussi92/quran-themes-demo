@@ -38,13 +38,13 @@ segments:
         en: "Hany tried it… for one day."
   - narration: car
     scene: car
-    sfx: [[engine, 0.2], [sizzle, 4.6]]
+    sfx: [[engine, 0.2], [sizzle, "phrase 2"]]
     lines:
       - ar: "الصبح العربية ما دارتش… «يا رب تولّعي!»… فولّعت."
         en: "Morning: the car wouldn't start… “May you burn!”… and it did."
   - narration: floor
     scene: floor
-    sfx: [[impact, 4.8]]
+    sfx: [[impact, "phrase 2"]]
     lines:
       - ar: "في الشغل اتحرج… «يا رب الأرض تنشق وتبلعني!»… فانشقت."
         en: "At work he was embarrassed… “May the earth swallow me!”… and it opened."

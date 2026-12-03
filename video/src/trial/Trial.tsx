@@ -182,7 +182,10 @@ export const sceneOpacity = (segments: { scene: string; start: number }[], id: s
  * seconds; a drawing that does not get it (a cover, the film) falls back on its own times. */
 /** `lang`: the language of the short (`ar`; `en`, an English version of the TikTok channel): a drawing that writes words
  * of its own (the badge of a series, the labels of a timeline) leaves them out of a version in another language. */
-export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string; lang?: string }>;
+export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number; cast?: string; lang?: string;
+  /** When the voice begins the n-th phrase said on a scene, over every narration of that scene (`phrase` knows the first
+   * narration only): the sketches time a gag on it. */
+  said?: (id: string, n: number) => number }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -1179,13 +1182,15 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
     const said = seg ? seg.lines.flatMap((l) => l.phrases) : [];
     return seg && said[n] ? seg.start + said[n].start : since(id) + n;
   };
+  const saidOn = (id: string, n: number) =>
+    data.segments.flatMap((s) => (s.scene === id && s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start)) : []))[n] ?? since(id) + n;
   return (
     <AbsoluteFill style={{ background: picture.ground ?? "#04070f" }}>
       {/* the picture: it grows slowly around the horizon, the texts never move */}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>

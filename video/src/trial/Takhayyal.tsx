@@ -527,7 +527,8 @@ const Zzz: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 /** A painted set, full frame (video/public/takhayyal/<id>-<look>.jpg); a flat light while it is not painted yet. */
 const SetImage: React.FC<{ id: string; look: string; w: number; h: number; painted: boolean; wide?: boolean }> = ({ id, look, w, h, painted, wide }) => {
   const [a, b] = ({ "bedroom-morning": ["#ffe9b8", "#f3b27a"], "bedroom-night": ["#141a3c", "#3a3f78"], "street-morning": ["#9fd4ff", "#f4dfb0"],
-    terrace: ["#7fd0ff", "#ffe6a8"], "villa-door": ["#ffd9a0", "#e8a268"], "salon-gold": ["#f6d27a", "#b9822e"], "bedroom-dawn": ["#b7c9ee", "#f7c9a0"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
+    terrace: ["#7fd0ff", "#ffe6a8"], "villa-door": ["#ffd9a0", "#e8a268"], "salon-gold": ["#f6d27a", "#b9822e"], "bedroom-dawn": ["#b7c9ee", "#f7c9a0"],
+    "meeting-room": ["#e6edf5", "#b7c3d4"], "living-night": ["#2d2c52", "#7a5560"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
   return painted ? (
     <image href={staticFile(`takhayyal/${id}${wide ? "-wide" : ""}-${look}.jpg`)} x={0} y={0} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
   ) : (
@@ -676,15 +677,25 @@ const Tag: React.FC<{ text: string; k: number; x?: number; y?: number }> = ({ te
 );
 
 /** A window on the wall: a morning sky, or a field under a fine steady rain (42:27, « بقدر »; `grown`: its shoots, 0 to 1). */
-const Window: React.FC<{ x: number; y: number; w?: number; h?: number; view?: "sky" | "rain"; t?: number; grown?: number }> = ({ x, y, w = 280, h = 330, view = "sky", t = 0, grown = 0 }) => (
+const Window: React.FC<{ x: number; y: number; w?: number; h?: number; view?: "sky" | "rain" | "night"; t?: number; grown?: number; dawn?: number; sun?: number }> = ({ x, y, w = 280, h = 330, view = "sky", t = 0, grown = 0, dawn = 0, sun = 1 }) => (
   <g transform={`translate(${x} ${y})`}>
     <rect x={-w / 2 - 22} y={-h / 2 - 22} width={w + 44} height={h + 44} rx={14} fill="#8a5a3c" stroke={INK} strokeWidth={9} />
     <clipPath id={`win-${view}`}><rect x={-w / 2} y={-h / 2} width={w} height={h} /></clipPath>
     <g clipPath={`url(#win-${view})`}>
-      <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={view === "sky" ? "#8fd3ff" : "#a9bdd3"} />
-      {view === "sky" ? (
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} fill={view === "sky" ? blend("#ffb37a", "#8fd3ff", sun) : view === "night" ? "#10163a" : "#a9bdd3"} />
+      {view === "night" ? (
         <>
-          <circle cx={-w * 0.22} cy={-h * 0.2} r={40} fill="#ffe36b" stroke={INK} strokeWidth={6} />
+          {Array.from({ length: 14 }, (_, i) => <circle key={i} cx={-w / 2 + rnd(i + 60) * w} cy={-h / 2 + rnd(i + 80) * h * 0.6} r={3 + rnd(i) * 3} fill="#fff" opacity={(0.5 + 0.5 * Math.sin(t * 2 + i)) * (1 - dawn * 0.7)} />)}
+          <circle cx={-w * 0.24} cy={-h * 0.26} r={w * 0.09} fill="#f4f1d0" opacity={1 - dawn * 0.5} />
+          <rect x={-w / 2} y={h * 0.5 - h * 0.34 * dawn} width={w} height={h * 0.34 * dawn + 2} fill="#ff9d4a" opacity={0.85 * dawn} />
+          <rect x={-w / 2} y={h * 0.3 - 5} width={w} height={10} fill="#ffe08a" opacity={Math.min(1, dawn * 2.5)} />
+          <path d={`M ${-w / 2 - 10} ${h * 0.3} q ${w * 0.3} -26 ${w * 0.55} -4 q ${w * 0.25} -22 ${w * 0.55} 6 L ${w / 2 + 10} ${h / 2 + 10} L ${-w / 2 - 10} ${h / 2 + 10} Z`} fill="#070a1c" />
+          <path d={`M ${w * 0.26} ${h * 0.34} l 0 ${-h * 0.36} q 0 -18 ${-w * 0.09} -18`} stroke="#070a1c" strokeWidth={9} fill="none" strokeLinecap="round" />
+          <circle cx={w * 0.17} cy={-h * 0.02} r={11} fill="#ffe9a0" opacity={1 - dawn} />
+        </>
+      ) : view === "sky" ? (
+        <>
+          <circle cx={-w * 0.22} cy={lerp(h * 0.22, -h * 0.2, sun)} r={40} fill="#ffe36b" stroke={INK} strokeWidth={6} />
           <path d={`M ${-w / 2 - 10} ${h * 0.32} q ${w * 0.3} -70 ${w * 0.55} -14 q ${w * 0.25} -44 ${w * 0.55} 16 L ${w / 2 + 10} ${h / 2 + 10} L ${-w / 2 - 10} ${h / 2 + 10} Z`} fill="#7ccf7a" stroke={INK} strokeWidth={6} />
         </>
       ) : (
@@ -812,29 +823,34 @@ const POSE = {
 
 /** A scene of a sketch: its painted set and what is drawn on it. `u`: seconds since the scene began; `at(n)`: seconds
  * since the voice began the n-th phrase of the scene's narration (negative before); `cover`: the still of a cover, which
- * writes its own title. `imagined`: inside the cloud border; `wakes`: the second the border bursts (the dream ends);
+ * writes its own title. `imagined`: inside the cloud border; `dreams`: the second the border closes in (the dream
+ * begins); `wakes`: the second it bursts (the dream ends); `grey`: the set without its colours (the picture frozen);
  * `still`: the second of the scene a cover shows. */
-type Scene = { set: string; imagined?: boolean; wakes?: number; still?: number; draw: (u: number, t: number, at: (n: number) => number, cover: boolean) => React.ReactNode };
+type Scene = { set: string; imagined?: boolean; wakes?: number; dreams?: number; grey?: boolean; still?: number;
+  /** A dark veil over the whole picture, its border too (a verse is written on it): 0 to 1. */
+  veil?: (u: number, at: (n: number) => number) => number; draw: (u: number, t: number, at: (n: number) => number, cover: boolean) => React.ReactNode };
 
-const sketch = (scenes: Record<string, Scene>): Drawn => ({ t, show, since, phrase }) => {
+const sketch = (scenes: Record<string, Scene>): Drawn => ({ t, show, since, said }) => {
   const ids = Object.keys(scenes);
   const cover = since(ids[0]) === since(ids[ids.length - 1]);
   // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
   const now = ids.reduce((best, id) => (show(id) > show(best) ? id : best), ids[0]);
   const scene = scenes[now];
   const u = cover ? scene.still ?? 2 : t - since(now);
-  const at = (n: number) => (cover ? u : t - (phrase ? phrase(now, n) : since(now) + n));
+  const at = (n: number) => (cover ? u : t - (said ? said(now, n) : since(now) + n));
   const push = cover ? 1 : 1.05 - 0.05 * ease(u, -0.2, 0.22);
-  const burst = scene.wakes === undefined || cover ? 1 : ease(u, scene.wakes, scene.wakes + 0.35);
+  // the cloud border: there around what is imagined; it closes in when the dream begins, bursts when it ends
+  const away = cover ? (scene.imagined ? 0 : 1) : scene.wakes !== undefined ? ease(u, scene.wakes, scene.wakes + 0.35)
+    : scene.dreams !== undefined ? 1 - ease(u, scene.dreams, scene.dreams + 0.45) : scene.imagined ? 0 : 1;
   return (
     <>
+      <defs><filter id="tk-grey"><feColorMatrix type="saturate" values="0.05" /></filter></defs>
       <g transform={`translate(540 960) scale(${push}) translate(-540 -960)`}>
-        <SetImage id={scene.set} look={SET_LOOK} w={W} h={H} painted={PAINTED.has(scene.set)} />
+        <g filter={scene.grey ? "url(#tk-grey)" : undefined}><SetImage id={scene.set} look={SET_LOOK} w={W} h={H} painted={PAINTED.has(scene.set)} /></g>
         {scene.draw(u, t, at, cover)}
       </g>
-      {scene.imagined ? <Imagined w={W} h={H} /> : burst < 1 ? (
-        <g transform={`translate(540 960) scale(${1 + burst * 0.45}) translate(-540 -960)`}><Imagined w={W} h={H} o={1 - burst} /></g>
-      ) : null}
+      {away < 1 ? <g transform={`translate(540 960) scale(${1 + away * 0.45}) translate(-540 -960)`}><Imagined w={W} h={H} o={1 - away} /></g> : null}
+      {scene.veil && !cover ? <rect width={W} height={H} fill="#070b1e" opacity={scene.veil(u, at)} /> : null}
     </>
   );
 };
@@ -1001,7 +1017,301 @@ const THARWA: Record<string, Scene> = {
   ) },
 };
 
-export const TAKHAYYAL_PICTURES: Record<string, Drawn> = { tharwa: sketch(THARWA) };
+// ------------------------------------------------------------------------------- « لو دعوة الغضب اتحققت؟ » (10:11)
+
+const Bolt: React.FC<{ x: number; y: number; s?: number; o?: number; flip?: boolean }> = ({ x, y, s = 1, o = 1, flip }) => (
+  <path transform={`translate(${x} ${y}) scale(${flip ? -s : s} ${s})`} d="M 30 -150 L -60 10 L -6 10 L -40 150 L 70 -30 L 14 -30 L 60 -150 Z" fill={YELLOW} stroke={INK} strokeWidth={10} strokeLinejoin="round" opacity={o} />
+);
+/** A puff of grey smoke that rises and fades (an engine that will not start). */
+const Puffs: React.FC<{ x: number; y: number; u: number }> = ({ x, y, u }) => (
+  <g>
+    {[0, 0.35, 0.7].map((d, i) => {
+      const k = ((u - d) % 1.05) / 1.05;
+      return u > d ? <circle key={i} cx={x + k * 60 + i * 14} cy={y - k * 150} r={24 + k * 40} fill="#8b8f9a" stroke={INK} strokeWidth={7} opacity={0.9 * (1 - k)} /> : null;
+    })}
+  </g>
+);
+/** A wall clock; `glow`: one of its hours shines, and nobody knows which: the light goes round. */
+const HourClock: React.FC<{ x: number; y: number; r?: number; t: number; glow: number }> = ({ x, y, r = 190, t, glow }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <circle r={r + 22} fill="#8a5a3c" stroke={INK} strokeWidth={10} /><circle r={r} fill="#fffdf2" stroke={INK} strokeWidth={8} />
+    {Array.from({ length: 12 }, (_, i) => {
+      const a = rad(i * 30);
+      const near = Math.max(0, Math.cos(a - t * 1.1)) ** 6 * glow;
+      return (
+        <g key={i} transform={`translate(${Math.sin(a) * (r - 34)} ${-Math.cos(a) * (r - 34)})`}>
+          {near > 0.02 ? <circle r={20 + near * 26} fill={YELLOW} opacity={0.55 * near} /> : null}
+          <circle r={11 + near * 7} fill={near > 0.3 ? "#f2b400" : INK} />
+        </g>
+      );
+    })}
+    <path d={`M 0 0 L ${Math.sin(t * 0.5) * (r - 90)} ${-Math.cos(t * 0.5) * (r - 90)}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+    <path d={`M 0 0 L ${Math.sin(t * 2.2) * (r - 54)} ${-Math.cos(t * 2.2) * (r - 54)}`} stroke={RED} strokeWidth={8} strokeLinecap="round" />
+    <circle r={14} fill={INK} />
+  </g>
+);
+
+const fists: Pose = { ...POSES.cheer, lift: 0, legL: [-12, 4], legR: [12, -4] };
+/** Arms out on both sides of the head, the hands on an edge. */
+const hang = P([-150, 60], [150, -60], [-6, 2], [6, -2], 0, -6);
+/** A child's hands together in front of him, around a phone. */
+const small = P([-30, 60], [56, -70], [-8, 2], [8, -2], 0, 6);
+
+/** The evening of the sketch: هاني and his son, the phone broken between them. `swell`: his anger (0 to 1); `word`: his
+ * bubble (0 to 1); `grey`: the picture frozen without its colours, all but the child. */
+const Evening: React.FC<{ t: number; swell: number; word: number; grey?: boolean; father: FaceSpec; child: FaceSpec; broken: boolean; pose?: Pose; x?: number; s?: number; kid?: number }> = ({ t, swell, word, grey, father, child, broken, pose, x = 320, s = 1, kid = 820 }) => (
+  <>
+    <g filter={grey ? "url(#tk-grey)" : undefined}>
+      <Hany x={x} y={F + 30} s={s} pose={pose ?? (swell > 0.15 ? POSES.scold : POSES.stand)} face={father} t={grey ? 0 : t} big={1 + 0.28 * swell} />
+      <Pop x={600} y={500} k={word} r={-3}><Say x={600} y={500} text="يا رب…" to={[470, 720]} size={112} shout /></Pop>
+    </g>
+    <Hany x={kid} y={F + 30} s={0.6} pose={small} face={child} look={LOOKS.kid} t={t} right={<Phone glow="#cfd6e6" cracked={broken} />} />
+  </>
+);
+
+const DAAWA: Record<string, Scene> = {
+  hook: { set: "street-morning", still: 1, draw: (_u, t, _at, cover) => (
+    <>
+      <Bolt x={170} y={760} s={1.15} o={Math.sin(t * 19) > -0.3 ? 1 : 0.35} />
+      <Bolt x={915} y={800} s={0.95} o={Math.sin(t * 23 + 1) > -0.3 ? 1 : 0.35} flip />
+      <Hany x={540} y={F + 30} s={0.92} pose={fists} face={{ ...FACES.rage, mouth: "scream" }} t={t} big={1.08} />
+      <Marks x={540} y={F - 465} r={214} n={7} from={-172} span={164} />
+      {cover ? null : <SketchTitle x={540} y={476} lines={[{ text: "لو دعوة الغضب", size: 92 }, { text: "اتحققت؟!", band: true, size: 128 }]} />}
+    </>
+  ) },
+  wake: { set: "street-morning", dreams: 0.05, draw: (_u, t, at) => (
+    <>
+      <Car x={730} y={F + 20} s={0.92} t={t} flip />
+      <Hany x={250} y={F + 30} s={0.95} pose={POSES.stand} face={{ ...FACES.calm, look: [0.4, 0] }} t={t} />
+      <Tag text="يوم واحد" x={540} y={480} k={pop(at(1), 0)} />
+    </>
+  ) },
+  car: { set: "street-morning", imagined: true, draw: (u, t, at) => {
+    const [curse, burn] = [u - at(1), u - at(2)];                          // « يا رب تولّعي! », then « فولّعت »
+    const fire = ease(u, burn - 0.05, burn + 0.5);
+    const cough = u > 0.2 && u < 1.5 ? Math.sin(u * 44) * 5 : 0;           // the engine turns over and dies
+    const pose = u < curse - 0.1 ? keyed(u, [[0.9, POSES.stand], [1.12, POSES.kick], [1.45, POSES.kick], [1.7, POSES.stand]]) : u < burn ? fists : POSES.dread;
+    const face: FaceSpec = u < 0.9 ? { ...FACES.sad, look: [0.7, 0.2] } : u < burn ? { ...FACES.rage, look: [0.7, 0.2] } : { ...FACES.panic, look: [0.8, 0.1] };
+    return (
+      <>
+        <g transform={`translate(${cough} 0)`}><Car x={730} y={F + 20} s={0.92} fire={fire} t={t} flip /></g>
+        {u > 0.2 && u < curse ? <Puffs x={1010} y={F - 40} u={u - 0.2} /> : null}
+        <Hany x={250} y={F + 30} s={0.95} pose={pose} face={face} t={t} />
+        {fire > 0.3 ? <Marks x={250} y={F - 480} r={206} n={5} from={-175} span={100} /> : null}
+        <Pop x={480} y={560} k={pop(u, curse + 0.05) * (1 - ease(u, burn + 1.3, burn + 1.6))} r={-3}><Say x={480} y={560} text="يا رب تولّعي!" to={[330, 790]} size={86} shout /></Pop>
+      </>
+    );
+  } },
+  floor: { set: "meeting-room", imagined: true, draw: (u, t, at) => {
+    const [curse, open] = [u - at(1), u - at(2)];                          // « يا رب الأرض تنشق… », then « فانشقت »
+    const k = ease(u, open, open + 0.4);
+    const shake = u > open && u < open + 0.5 ? Math.sin(u * 70) * 10 * (1 - (u - open) / 0.5) : 0;
+    const face: FaceSpec = k > 0.3 ? FACES.panic : u > curse ? { ...FACES.scared, look: [0.6, 0] } : { ...FACES.guilty, sweat: 2, look: [0.7, 0.2] };
+    return (
+      <g transform={`translate(${shake} 0)`}>
+        {[640, 815, 990].map((x, i) => (
+          <Hany key={x} x={x} y={F - 20} s={0.6} pose={POSES.stand} face={{ eyes: k > 0.3 ? "bulge" : "open", brows: i === 1 ? "one" : "none", mouth: k > 0.3 ? "gasp" : "flat", look: [-0.85, k > 0.3 ? 0.5 : 0.1] }} look={LOOKS.other} t={t} half shadow={false} />
+        ))}
+        <rect x={510} y={F - 250} width={680} height={56} rx={14} fill="#c08a5c" stroke={INK} strokeWidth={9} />
+        <rect x={540} y={F - 194} width={640} height={224} fill="#9a6a45" stroke={INK} strokeWidth={9} />
+        {k > 0 ? (
+          <path d={`M ${270 - 240 * k} ${F + 24} l ${52 * k} ${-50 * k} l ${62 * k} ${20 * k} l ${72 * k} ${-36 * k} l ${84 * k} ${28 * k} l ${94 * k} ${-24 * k} l ${116 * k} ${62 * k} l ${-96 * k} ${52 * k} l ${-84 * k} ${-18 * k} l ${-94 * k} ${30 * k} l ${-84 * k} ${-24 * k} l ${-74 * k} ${12 * k} Z`}
+            fill="#0b0c12" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+        ) : null}
+        <clipPath id="tk-hole"><rect x={-40} y={0} width={W + 80} height={F + 34} /></clipPath>
+        <g clipPath="url(#tk-hole)">
+          <Hany x={270} y={F + 30 + k * 430} s={0.95} pose={k > 0.15 ? hang : u > curse ? POSES.dread : POSES.hold} face={face} t={t} shadow={k < 0.05}
+            right={k < 0.15 && u < curse ? <Phone /> : null} />
+        </g>
+        {u > 0.3 && u < curse ? <Ringing x={390} y={F - 520} r={120} t={t} /> : null}
+        <Pop x={540} y={500} k={pop(u, curse + 0.05) * (1 - ease(u, open + 0.1, open + 0.3))} r={-2}><Say x={540} y={500} text="يا رب الأرض تنشق وتبلعني!" to={[360, 760]} size={58} shout /></Pop>
+        <Pop x={310} y={960} k={pop(u, open + 0.35)} r={-4}><Say x={310} y={960} text="مش قصدي!" to={[280, 1180]} size={72} /></Pop>
+      </g>
+    );
+  } },
+  kid: { set: "living-night", imagined: true, draw: (u, t, at) => {
+    const [yell, word] = [u - at(1), u - at(2)];                           // « فتح بقه وقال: », then « يا رب… »
+    const k = ease(u, yell, word);
+    const broken = u > 1.6;                                                // the crack of its sound
+    return (
+      <>
+        <Evening t={t} swell={k} word={pop(u, word)} broken={broken}
+          father={k > 0.1 ? { ...FACES.rage, rage: 0.2 + 0.65 * k, look: [0.7, 0.3], mouth: k > 0.8 ? "scream" : "grit" } : broken ? { ...FACES.shock, look: [0.8, 0.3] } : { ...FACES.calm, look: [0.7, 0.3] }}
+          child={broken ? { ...FACES.guilty, look: [-0.6, -0.5] } : { ...FACES.joy }} />
+        {u > 1.6 && u < 2.2 ? <Marks x={850} y={F - 190} r={70} n={8} from={0} span={315} /> : null}
+      </>
+    );
+  } },
+  // the picture stops, without its colours: only the child keeps his
+  freeze: { set: "living-night", imagined: true, grey: true, draw: (u, t, at) => (
+    <>
+      <Evening t={t} swell={1} word={1} grey broken father={{ ...FACES.rage, look: [0.7, 0.3], mouth: "scream" }} child={{ ...FACES.scared, look: [-0.6, -0.5] }} />
+      <Tag text="استنى." x={790} y={800} k={pop(at(0), 0) * (1 - ease(u, u - at(2) - 0.3, u - at(2)))} />
+    </>
+  ) },
+  // the verse (a veil under its text): the word is taken back; then its meaning
+  rewind: { set: "living-night", wakes: 0.1, draw: (u, t, at) => {
+    const back = ease(u, 0.3, 2.6);
+    return (
+      <>
+        <Evening t={t} swell={1 - back} word={1 - ease(u, 0.2, 0.9)} broken
+          father={back < 0.7 ? { ...FACES.rage, rage: 0.85 * (1 - back), look: [0.7, 0.3], mouth: back > 0.35 ? "grit" : "scream", vein: back < 0.5 } : { ...FACES.sad, look: [0.7, 0.4] }}
+          child={{ ...FACES.guilty, look: [-0.6, -0.5] }} />
+        <rect width={W} height={H} fill="#070b1e" opacity={0.84 * (1 - ease(at(0), -0.5, 0.2))} />
+      </>
+    );
+  } },
+  hour: { set: "living-night", draw: (u, t, at) => (
+    <>
+      <HourClock x={700} y={570} r={180} t={t} glow={ease(u, u - at(1) - 0.2, u - at(1) + 0.5)} />
+      <Evening t={t} swell={0} word={0} broken father={{ ...FACES.guilty, sweat: 0, look: [0.4, -0.8] }} child={{ ...FACES.calm, look: [-0.5, -0.8] }} />
+    </>
+  ) },
+  hug: { set: "living-night", draw: (u, t, at) => {
+    const kind = u - at(1);                                                // « ادعي له، مش عليه »
+    return (
+      <>
+        <Evening t={t} swell={0} word={0} broken x={510} s={0.9} kid={840} pose={keyed(u, [[0, POSES.stand], [0.6, POSE.bend]])}
+          father={{ ...FACES.calm, look: [0.6, 0.6] }} child={u > kind ? FACES.joy : { ...FACES.calm, look: [-0.5, -0.6] }} />
+        <Pop x={430} y={630} k={pop(u, kind + 0.1) * (1 - ease(at(3), -0.35, -0.1))} r={-3}><Say x={430} y={630} text="ربنا يهديك" to={[590, 800]} size={92} /></Pop>
+      </>
+    );
+  } },
+};
+
+// --------------------------------------------------------------------------------- « لو الليل ما خلصش؟ » (28:71)
+
+/** Asleep in the bed at (x, y): the head on the pillow, the body under the blanket (drawn between the bed's two parts). */
+const Sleeper: React.FC<{ x: number; y: number; w?: number; face: FaceSpec; t: number }> = ({ x, y, w = 760, face, t }) => (
+  <g transform={`translate(${x - w / 2 + 150} ${y - 268 + Math.sin(t * 1.6) * 4}) rotate(-72) scale(0.8)`}><BigHead face={face} t={t} /></g>
+);
+/** A bedside table, its feet on y, and what stands on it. */
+const Bedside: React.FC<{ x: number; y: number; children?: React.ReactNode }> = ({ x, y, children }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <rect x={-90} y={-200} width={180} height={200} rx={12} fill="#8a5a3c" stroke={INK} strokeWidth={9} />
+    <rect x={-66} y={-160} width={132} height={56} rx={8} fill="#a8734f" stroke={INK} strokeWidth={7} /><circle cx={0} cy={-132} r={9} fill={INK} />
+    <g transform="translate(0 -306)">{children}</g>
+  </g>
+);
+/** A plant in its pot; `wilt`: 0 green and up, 1 brown and hanging. */
+const Plant: React.FC<{ x: number; y: number; wilt: number }> = ({ x, y, wilt }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {[-1, 0, 1].map((i) => {
+      const [tx, ty] = [i * lerp(60, 128, wilt), lerp(-300 + Math.abs(i) * 40, -70, wilt)];
+      const c = blend("#3fae52", "#8a6b45", wilt);
+      return (
+        <g key={i}>
+          <path d={`M 0 -110 Q ${i * 30} ${-240 + 60 * wilt} ${tx} ${ty}`} stroke={INK} strokeWidth={20} fill="none" strokeLinecap="round" />
+          <path d={`M 0 -110 Q ${i * 30} ${-240 + 60 * wilt} ${tx} ${ty}`} stroke={c} strokeWidth={9} fill="none" strokeLinecap="round" />
+          <ellipse cx={tx} cy={ty} rx={44} ry={22} transform={`rotate(${i * 30 + 90 * wilt * (i || 1)} ${tx} ${ty})`} fill={c} stroke={INK} strokeWidth={7} />
+        </g>
+      );
+    })}
+    <path d="M -84 -120 L 84 -120 L 62 0 L -62 0 Z" fill="#d9774a" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <rect x={-96} y={-140} width={192} height={34} rx={10} fill="#e58a5c" stroke={INK} strokeWidth={9} />
+  </g>
+);
+
+const stretch: Pose = { ...POSES.cheer, lift: 0, legL: [-10, 4], legR: [10, -4], head: -6 };
+
+const SARMAD: Record<string, Scene> = {
+  hook: { set: "bedroom-morning", still: 1, draw: (_u, t, _at, cover) => (
+    <>
+      <Bed x={520} y={F + 30} part="under" blanket="#5a74c9" />
+      <Bed x={520} y={F + 30} part="over" blanket="#5a74c9" />
+      <Hany x={500} y={F + 9} s={0.9} pose={POSES.clutch} face={{ ...FACES.fury, look: [0, 0.7] }} look={LOOKS.pyjama} t={t} sit shadow={false}
+        front={<g transform="translate(0 -240)"><Alarm s={1.3} ring={1} t={t} scared /></g>} />
+      <Ringing x={500} y={F - 207} r={178} t={t} />
+      {cover ? null : <SketchTitle x={540} y={470} lines={[{ text: "لو الليل", size: 112 }, { text: "ما خلصش؟!", band: true, size: 118 }]} />}
+    </>
+  ) },
+  // he turns it off and sleeps again; his wish comes true: the night stays, the cloud closes in
+  wish: { set: "bedroom-morning", dreams: 1.4, draw: (u, t, at) => {
+    const night = ease(at(1), -0.1, 0.7);
+    return (
+      <>
+        <Window x={880} y={790} h={250} view={night > 0.5 ? "night" : "sky"} t={t} sun={0.4} />
+        <rect width={W} height={H} fill="#0b1030" opacity={0.6 * night} />
+        <Bed x={440} y={F + 30} w={640} part="under" blanket="#5a74c9" />
+        <Sleeper x={440} y={F + 30} w={640} face={{ ...FACES.asleep, mouth: "smile" }} t={t} />
+        <Bed x={440} y={F + 30} w={640} part="over" blanket="#5a74c9" />
+        <Bedside x={910} y={F + 30}><Alarm s={0.8} asleep /></Bedside>
+        <Pop x={470} y={540} k={pop(u, 0.25) * (1 - ease(at(1), 0.9, 1.2))} r={-2}><Say x={470} y={540} text="لو الليل يطول شوية…" to={[330, 960]} size={62} /></Pop>
+      </>
+    );
+  } },
+  sleep: { set: "bedroom-night", imagined: true, draw: (u, t, at) => (
+    <>
+      <Window x={880} y={790} h={250} view="night" t={t} />
+      <Bed x={440} y={F + 30} w={640} part="under" blanket="#5a74c9" />
+      <Sleeper x={440} y={F + 30} w={640} face={{ eyes: "happy", brows: "none", mouth: "grin" }} t={t} />
+      <Bed x={440} y={F + 30} w={640} part="over" blanket="#5a74c9" />
+      <Bedside x={910} y={F + 30}><Alarm s={0.8} hour={["6:00", "12:00", "18:00", "0:00"][Math.min(3, Math.floor(Math.max(0, u + 0.2) / 0.8))]} /></Bedside>
+      <Zzz x={430} y={F - 470} />
+      <Tag text="أول يوم" x={420} y={480} k={pop(at(0), 0)} />
+    </>
+  ) },
+  dark: { set: "bedroom-night", imagined: true, draw: (u, t, at) => {
+    const open = u - at(2);                                                // « وفتح الشباك: لسه ليل »
+    const k = ease(u, open - 0.1, open + 0.35);
+    return (
+      <>
+        <Window x={720} y={760} w={440} h={520} view="night" t={t} />
+        <rect x={478} y={478} width={484 * (1 - k * 0.82)} height={580} rx={10} fill="#c2495a" stroke={INK} strokeWidth={9} />
+        {[0.25, 0.5, 0.75].map((f) => <path key={f} d={`M ${478 + 484 * (1 - k * 0.82) * f} 492 l 0 552`} stroke="#9a2c3a" strokeWidth={8} />)}
+        <rect x={452} y={452} width={536} height={34} rx={12} fill="#8a5a3c" stroke={INK} strokeWidth={8} />
+        <Hany x={270} y={F + 30} s={0.92} look={LOOKS.pyjama} t={t}
+          pose={u < open - 0.3 ? keyed(u, [[0.15, POSES.stand], [0.55, stretch], [1.3, stretch], [1.55, POSES.stand]]) : keyed(u, [[open - 0.3, POSES.stand], [open, POSE.thrown], [open + 0.5, POSE.thrown], [open + 0.9, POSES.stand]])}
+          face={u < open - 0.3 ? { eyes: "closed", brows: "up", mouth: "gasp" } : k < 0.9 ? { ...FACES.calm, look: [0.8, -0.2] } : { eyes: "open", brows: "one", mouth: "flat", look: [0.8, -0.3] }} />
+        <Pop x={300} y={640} k={pop(at(3), 0.1)} r={-8}><SketchTitle x={300} y={640} lines={[{ text: "؟!", size: 150 }]} /></Pop>
+        <Tag text="تالت يوم" x={540} y={400} k={pop(at(0), 0) * (1 - ease(u, open - 0.2, open))} />
+      </>
+    );
+  } },
+  plant: { set: "bedroom-night", imagined: true, draw: (u, t, at) => (
+    <>
+      <Window x={730} y={800} w={400} h={440} view="night" t={t} />
+      <Plant x={880} y={F + 30} wilt={ease(u, u - at(1) - 0.2, u - at(1) + 1.1)} />
+      <Hany x={300} y={F + 150} s={0.95} pose={P([-26, 50], [26, -50], [-8, 2], [8, -2], 0, 6)} face={{ ...FACES.tired, look: [0.8, -0.3] }} look={LOOKS.pyjama} t={t} sit shadow={false}
+        front={<path d="M -120 -404 Q 0 -452 120 -404 L 168 -196 Q 0 -150 -168 -196 Z" fill="#c9824a" stroke={INK} strokeWidth={11} strokeLinejoin="round" />} />
+      <g transform={`translate(590 ${F + 10}) rotate(-12)`}>
+        <rect x={-70} y={-36} width={140} height={72} rx={12} fill="#22242c" stroke={INK} strokeWidth={8} />
+        <rect x={-50} y={-18} width={64} height={36} rx={6} fill="none" stroke={RED} strokeWidth={6} /><rect x={-44} y={-12} width={10} height={24} fill={RED} /><rect x={16} y={-8} width={7} height={16} fill={RED} />
+        <text x={46} y={10} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={26} fill="#fff">1%</text>
+      </g>
+      <Tag text="بعد أسبوعين" x={450} y={450} k={pop(at(0), 0)} />
+    </>
+  ) },
+  beg: { set: "bedroom-night", imagined: true, draw: (_u, t, at) => (
+    <>
+      <Bed x={520} y={F + 30} part="under" blanket="#5a74c9" />
+      <Bed x={520} y={F + 30} part="over" blanket="#5a74c9" />
+      <Hany x={500} y={F + 30} s={1.02} pose={POSES.clutch} face={{ ...FACES.plead, look: [0, 0.7] }} look={LOOKS.pyjama} t={t} sit shadow={false}
+        front={<g transform={`translate(0 -240) rotate(${at(1) > 0 && at(3) < 0 ? Math.sin(t * 16) * 7 : 0})`}><Alarm s={1.3} hour="3:00" asleep /></g>} />
+      <Zzz x={770} y={F - 250} />
+      <Pop x={540} y={500} k={pop(at(1), 0.05) * (1 - ease(at(3), -0.3, -0.05))} r={-2}><Say x={540} y={500} text="رنّ… أبوس إيدك رنّ!" to={[590, 690]} size={74} /></Pop>
+    </>
+  ) },
+  // the verse over the black window; when its meaning is said, a line of light at the horizon
+  window: { set: "bedroom-night", imagined: true, veil: (_u, at) => 0.84 * (1 - ease(at(0), -0.5, 0.2)), draw: (_u, t, at) => (
+    <>
+      <Window x={600} y={800} w={600} h={700} view="night" t={t} dawn={ease(at(2), -0.3, 2.4) * 0.8} />
+      <Hany x={200} y={F + 150} s={0.8} pose={P([-26, 50], [26, -50], [-8, 2], [8, -2], 0, 6)} face={{ ...(at(2) > 0 ? FACES.calm : FACES.tired), look: [0.85, -0.4] }} look={LOOKS.pyjama} t={t} sit shadow={false} />
+    </>
+  ) },
+  sunrise: { set: "bedroom-morning", wakes: 0.2, draw: (u, t) => (
+    <>
+      <Window x={880} y={790} h={250} t={t} sun={ease(u, 0.2, 2)} />
+      <Bed x={440} y={F + 30} w={640} part="under" blanket="#5a74c9" />
+      <Bed x={440} y={F + 30} w={640} part="over" blanket="#5a74c9" />
+      <Hany x={440} y={F + 6} s={0.85} pose={POSES.clutch} face={FACES.joy} look={LOOKS.pyjama} t={t} sit shadow={false}
+        front={<g transform="translate(0 -240)"><Alarm s={1.25} ring={1} t={t} /></g>} />
+      <Ringing x={440} y={F - 198} r={190} t={t} />
+    </>
+  ) },
+};
+
+export const TAKHAYYAL_PICTURES: Record<string, Drawn> = { tharwa: sketch(THARWA), daawa: sketch(DAAWA), sarmad: sketch(SARMAD) };
 
 /** The texts of a sketch: every narration is a subtitle under the floor, heavy and outlined (no veil over these sets);
  * the call to follow, the last line, keeps the top of the frame. */

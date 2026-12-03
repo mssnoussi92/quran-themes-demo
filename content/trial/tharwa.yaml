@@ -49,7 +49,7 @@ segments:
         en: "A week later: his old friends call… he doesn't pick up."
   - narration: shout
     scene: shout
-    sfx: [[impact, 2.2]]
+    sfx: [[impact, "phrase 2"]]
     lines:
       - ar: "بعد شهر: بقى يزعّق في الناس… «إنت عارف أنا مين؟!»"
         en: "A month later: he shouts at people… “Do you know who I am?!”"
