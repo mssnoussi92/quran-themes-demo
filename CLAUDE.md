@@ -272,6 +272,8 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   les sources ; **tout validé par lui le 2026-11-22** (script, voix, vidéos, texte YouTube ; `content/trial/trailer.yaml`,
   `docs/history.md`). **Publiée par quran-reels le dimanche 22 à 14 h** (sa demande : une ligne du calendrier,
   `publication-trailer.md` et `-9x16.md`, ses fichiers rendus par le workflow `trailer` dans `page-trailer` et `page-trailer-9x16`) ;
-  il l'épingle et la met en bande-annonce lui-même. Une série nouvelle au calendrier : refaire le temps des séries (`series`
-  du fichier), puis le workflow `trailer`.
+  il l'épingle et la met en bande-annonce lui-même. **Elle reste telle quelle, avec ses dix séries** (son choix, 2026-12-03 : « Leave the trailer as it is », quand
+  « تخيّل لو… », « بس ربنا قال » et « والنبي ﷺ علّمنا » n'y sont pas) : elle présente la chaîne, une série nouvelle au
+  calendrier ne la fait pas refaire. Sur sa demande seulement : le temps des séries (`series` du fichier), puis le
+  workflow `trailer`, et sa validation.
 - **Rendu dans GitHub Actions** : en service depuis le 2026-11-11 (workflow `film`, skill `release-render` §0) : sept vidéos en 70 minutes, release brouillon `<files>-candidate`, `from_run` pour republier sans re-rendre. Le premier film (qui lit un ancien épisode) se rend encore dans la session.

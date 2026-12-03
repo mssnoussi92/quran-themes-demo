@@ -1588,3 +1588,15 @@ Suite de l'entrée précédente (son choix « Open and merge the PR »).
 - **À voir avec lui** : la bande-annonce de la chaîne compte « dix séries » (une série nouvelle au calendrier : refaire
   le temps des séries, puis le workflow `trailer`) ; une entrée `trials` dans quran-reels à la sortie du 14 décembre.
 
+## La bande-annonce reste telle quelle (2026-12-03)
+
+Question à choix, après la mise en ligne de « تخيّل لو… » : la bande-annonce de la chaîne (49 s, validée et épinglée le
+22 novembre) montre dix séries ; « تخيّل لو… », « بس ربنا قال » et « والنبي ﷺ علّمنا » n'y sont pas. Les ajouter demandait un
+rendu (aucune requête de voix : la narration ne compte pas les séries), sa validation, et qu'il la remplace à la main sur
+YouTube et dans les publications épinglées. La session recommandait de le faire une seule fois, à la revue du
+20 décembre. **Sa réponse : « Leave the trailer as it is ».** La règle de `CLAUDE.md` (« une série nouvelle au calendrier :
+refaire le temps des séries, puis le workflow `trailer` ») est remplacée : la bande-annonce ne se refait que sur sa demande.
+
+Le même jour, dans quran-reels (PR #149) : la série entre dans `trials` (`config/insights.yaml`), jugée à la revue du
+20 décembre par l'audit par série.
+
