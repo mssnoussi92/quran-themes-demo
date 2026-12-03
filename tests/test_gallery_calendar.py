@@ -8,6 +8,7 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT / "tools" / "trial"))
 
 import gallery  # noqa: E402
+import witness  # noqa: E402
 
 SAMPLE = """# Calendrier
 
@@ -70,6 +71,26 @@ def test_the_real_calendar_parses():
     assert 'id="calendrier"' in html and html.count('<li class="day') == len(dates)
 
 
+def test_a_row_takes_its_text_from_its_release_never_from_the_row_before(tmp_path):
+    """« Short 1 » alone under another series' row: the release of « Fichiers » says which text, as quran-reels reads it
+    (2026-12-03: the 25 December row of « لاحظت الفرق؟ » linked to the short 2 of the series above it). A row with no
+    release (the first film, sent in the conversation) still follows the row before."""
+    path = tmp_path / "calendar.md"
+    path.write_text(SAMPLE.replace(
+        "| ven. 1 janv. | Série, short 1 | les quatre | release | `publication-s.md` : « Short 1 » |",
+        "| jeu. 24 déc. | Khidr, short 3 | les quatre | release `k-candidate` | `publication-k.md` : « Short 3 » |\n"
+        "| ven. 25 déc. | Série, short 1 | les quatre | release `s-candidate` | « Short 1 » |\n"
+        "| sam. 26 déc. | Khidr, short 2 | les quatre | release `k-candidate` | « Short 2 » |\n"
+        "| lun. 28 déc. | Khidr : le film | YouTube (16:9) ; Facebook (vertical) | releases `k-candidate`, `k-9x16-candidate` | « Le film » ; `publication-k-9x16.md` |"),
+        encoding="utf-8")
+    rows = {row["iso"]: row["links"] for row in gallery.calendar(path, FILMS)["rows"]}
+    assert rows["2026-11-15"] == [("Voir et copier", "khidr-short-3")]
+    assert rows["2026-12-24"] == [("Voir et copier", "khidr-short-3")]
+    assert rows["2026-12-25"] == [("Voir et copier", "s-short-1")]
+    assert rows["2026-12-26"] == [("Voir et copier", "khidr-short-2")]
+    assert rows["2026-12-28"] == [("Film 16:9", "khidr-film"), ("Film vertical", "khidr-film-9x16")]
+
+
 def test_a_series_drawn_twice_links_the_published_drawing(tmp_path):
     path = tmp_path / "calendar.md"
     path.write_text(SAMPLE.replace("`publication-s.md`", "`publication-l.md`"), encoding="utf-8")
@@ -117,3 +138,13 @@ def test_a_series_card_takes_its_published_number_and_no_twin(tmp_path, monkeypa
     film = gallery.film_data("bonhomme", tmp_path, tmp_path / "out", None)
     assert [c["slug"] for c in film["cards"]] == ["bonhomme-short-1", "bonhomme-short-6", "bonhomme-short-7", "bonhomme-short-8"]
     assert all(c["twin"] is None for c in film["cards"])
+
+
+def test_a_witness_takes_each_video_s_length_from_its_file_line(tmp_path):
+    """tools/trial/witness.py: the black videos that stand for a film already on the page have the length its texts state."""
+    path = tmp_path / "publication-x.md"
+    path.write_text("# X\n\n## Le film · X\n\n`x-film-16x9.mp4` · 6:58 · 16:9 · YouTube · miniature : `x-film-thumbnail.jpg`\n\n"
+                    "**YouTube · Titre (1/100)**\n```\nx\n```\n\n## Short 1 · Y\n\n"
+                    "`x-short-1-a.mp4` (TikTok : `x-short-1-a-tiktok.mp4`, signée `@quran.words.daily`) · 1:07 · 9:16\n\n"
+                    "**Facebook · Titre**\n```\ny\n```\n", encoding="utf-8")
+    assert witness.lengths(path) == {"x-film-16x9": 418, "x-short-1-a": 67, "x-short-1-a-tiktok": 67}
