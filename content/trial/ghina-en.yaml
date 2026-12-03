@@ -44,6 +44,7 @@ segments:
     scene: table
   - narration: hadith
     scene: table
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »)
     sources: [hadith.bukhari.6446]
     lines:
       - en: "And the Prophet ﷺ told us that true wealth is not in having many things… but in a content soul."
