@@ -206,7 +206,21 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   sans clip et sans zoom (`SKETCHES`), chaque histoire coupée net juste avant son premier plan, la narration en
   sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
   l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
-  haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`). Les gags
+  haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`).
+  **La caméra du film** (2026-12-03) : sans elle le héros ne fait que 44 % de la hauteur du 16:9 et tout se joue dans
+  le tiers du milieu. Une scène donne `cam: (u, at) => [z, x, y]` : z fois plus près, le point (x, y) de la scène posé
+  au point (960, 464) du cadre, borné pour que le décor couvre toujours l'image ; `toward(a, b, k)` passe d'un plan à
+  un autre sur un mot (`ease(at(n), …)`). **La règle pour cadrer** : à z, l'image montre de y − 490/z (sous la bordure
+  de nuages, qui mange environ 70 px ; y − 595/z sans bordure) à y + 585/z (où commence le sous-titre), et 1135/z de
+  chaque côté ; un personnage debout sans rien au-dessus de la tête : `[1.45, x, 1015]` (il fait alors 60 à 65 % de la
+  hauteur). Ce que le short pose au-dessus de la tête (étiquette, bulle, fenêtre, horloge) se pose **à côté** du
+  personnage dans le film : `draw` reçoit `film` en cinquième paramètre, `Tag` prend `wide: [x, y]`, les éléments
+  partagés lisent `InFilm`. Le short et le film vertical n'en voient rien (`cam` ne sert qu'au cadre large, jamais à
+  une couverture). Une scène dont la dernière réplique s'écrit en grand en haut reste large (`rise` : z 1,1). Chaque
+  plan se règle sur des images (`npx remotion still TrialFilm169 … --frame=N`), jamais de tête. **Les décors larges**
+  (`content/sets/takhayyal-wide.yaml`, 1024×576 agrandis à 1920×1080, `<id>-wide-<rendu>.jpg`) : les meubles nommés
+  « at the far left / far right », le milieu nu (la scène s'y dessine) ; sous un plan à 1,45 ils sont un peu flous,
+  ce qui passe derrière un dessin net. Les gags
   tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
   répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
   film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la

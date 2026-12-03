@@ -1268,3 +1268,29 @@ Rien n'est validé par lui : le style du héros, le rendu des décors et l'anima
 
 Rien n'est validé par lui. Les décors peints sans meubles (run 47081251676) attendent derrière le décor large d'essai
 (run 47069735693).
+
+
+## « تخيّل لو… » : la caméra du film, et ce qu'ont appris les premiers décors peints (2026-12-03)
+
+- **La limite dite au-dessus est levée** (sans le lui demander : dans le sens de son choix d'avant, « dessins refaits
+  en 16:9 » ; à lui montrer sur images) : chaque scène du film a son plan (`cam: [z, x, y]`, `toward` pour passer d'un
+  plan à un autre sur un mot), et ce que le short pose au-dessus de la tête (étiquette, bulle, fenêtre, horloge) se
+  pose à côté du héros dans le film (`film` de `draw`, `Tag wide`, `InFilm`). Le héros fait 60 à 65 % de la hauteur au
+  lieu de 44 %. Le short et le film vertical sont inchangés (revus sur planches).
+- **Ce que la première passe a raté**, vu sur les planches : titres, bulles et cheveux coupés par la bordure de nuages
+  (comptée 40 px, elle en couvre 70 : la règle est y − 490/z) ; « تالت يوم » coupé en haut ; la dernière réplique du
+  film écrite sur la fenêtre de `rise` (fenêtre poussée à droite, plan gardé large) ; la bulle « مش جاي! » sur la tête.
+  La règle pour cadrer est dans `docs/model.md`.
+- **Le film vertical** : le chapitre et le nom de la page, en or pâle, se perdaient sur les décors clairs ; blancs
+  cernés, comme dans les shorts.
+- **Les seize premiers décors peints** (run 47081251676, huit décors en deux rendus) : douze bons, quatre à refaire.
+  « moonlight » a peint une fenêtre et une lampe allumée dans la chambre de nuit, aux murs clairs ; « rainy » de la
+  pluie dans la chambre ; « framed pictures » deux portraits de personnes ; un salon doré est venu avec des lettres.
+  Consignes refaites (`content/sets/takhayyal.yaml` : la nuit dite sombre sans nommer de lumière, un cadre dit ce
+  qu'il montre, des lettres → une autre graine) et relancées (run 47111746958), avec **les neuf décors larges du
+  film** (`content/sets/takhayyal-wide.yaml`, run 47111773385 : les meubles aux bords, le milieu nu).
+- **Les deux rendus comparés sous de vraies scènes** (cinq scènes des shorts, A dessin animé, B peint) et envoyés.
+  Avis de la session : A, le rendu de ses vignettes de référence, un seul monde à l'encre avec le héros ; B cache
+  mieux le flou d'un plan serré et c'est celui qu'il a choisi pour « بس ربنا قال ». Son choix, sur images.
+
+Rien n'est validé par lui : le style du héros, le rendu des décors et les vidéos attendent sa parole.
