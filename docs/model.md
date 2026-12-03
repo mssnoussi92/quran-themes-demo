@@ -193,16 +193,27 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   `video/src/trial/Takhayyal.tsx` (un décor peint et un dessin par scène, `at(n)` : depuis la n-ième phrase de la voix,
   comptée sur toutes les narrations de la scène, `said` de `Trial.tsx` ; `imagined` : la bordure de nuages ; `dreams` : la
   seconde où elle se referme, `wakes` : celle où elle éclate ; `grey` : le décor sans ses couleurs, l'image arrêtée ;
-  `veil` : un voile sombre sur toute l'image, sa bordure comprise, sous un verset ; le sol à 1350, le sous-titre dessous).
+  le sol à 1350, le sous-titre dessous). **Sous un verset, le voile est automatique** (`reciting` de `Trial.tsx`, reçu
+  par le dessin en `recited`) : un voile sombre sur toute l'image, sa bordure comprise, de 0,45 s avant le verset à
+  0,6 s après, dans le short comme dans le film ; une scène n'a rien à déclarer.
   Un gag et son bruit tombent sur le mot : `at(n)` pour l'image, `sfx: [[impact, "phrase 2"]]` pour le son, jamais une
   seconde comptée à la main (elle bouge avec la prise). Le titre de la première image commence sous la ligne du badge
   (y ≥ 470), et rien ne monte au-dessus de 780 dans la scène de la dernière réplique : l'appel à suivre s'écrit là.
   Un décor ne contient rien de ce qu'une scène dessine elle-même (lit, fenêtre, réveil, bureau, voiture) : il serait
-  en double (`content/sets/takhayyal.yaml`). **Dans le film** (16:9) : les mêmes scènes, à 0,83 au milieu d'un décor
-  peint en large (`sketch(scenes, FILM)`, `TAKHAYYAL_WIDE` ; la zone 380 à 1380 du short), la bordure et les voiles à
-  la taille du film ; `Film.tsx` les joue sans clip, sans voile et sans zoom (`SKETCHES`), la narration en sous-titre
-  (`SKETCH_LAYOUT`), les gags sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène, dans
-  l'ordre) ; le film vertical fait de même avec le layout du short.
+  en double (`content/sets/takhayyal.yaml`). **Dans le film** (16:9) : les mêmes scènes, à 0,78 au milieu d'un décor
+  peint en large (`sketch(scenes, FILM)`, `TAKHAYYAL_WIDE` ; `WIDE_K`, `WIDE_TOP` : la zone 272 à 1657 du short, de
+  −691 à 1771 en largeur), la bordure plus fine (`WIDE_PUFF`) et le voile à la taille du film ; `Film.tsx` les joue
+  sans clip et sans zoom (`SKETCHES`), chaque histoire coupée net juste avant son premier plan, la narration en
+  sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
+  l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
+  haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`). Les gags
+  tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
+  répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
+  film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
+  table des scènes de son short, sinon `sketch()` montre la première scène à sa place. **La référence du tafsir sous
+  une réplique de sens** (`sources:` d'une narration du film, ou celles de la réplique reprise) est écrite par
+  `film.py` (`refs`) et montrée par le film des sketches seulement : les films d'avant ne l'écrivent pas (constaté le
+  2026-12-03, laissés tels quels). Le film vertical joue les mêmes scènes dans le cadre et avec le layout du short.
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri

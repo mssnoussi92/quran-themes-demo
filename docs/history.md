@@ -1245,3 +1245,26 @@ Rien n'est validé par lui : le style, les décors et l'animation lui sont montr
 - **Brouillons de textes** : une accroche par short (`publish.hook`, non validée) et la description du film.
 
 Rien n'est validé par lui : le style du héros, le rendu des décors et l'animation lui sont montrés ensemble.
+
+
+## « تخيّل لو… » : le film prêt à jouer en 16:9 et en vertical, sur fonds unis (2026-12-03)
+
+- **Le film préparé avec sa voix** (5:08, quatre prises : les trois shorts et ses répliques propres) et regardé d'un
+  bout à l'autre sur des planches (une image toutes les 1,5 s en 16:9, toutes les 3 s en vertical).
+- **Le cadre 16:9** : la scène du short à 0,78 au milieu d'un décor large (à 0,83 les titres et les badges sortaient
+  en haut), la bordure de nuages plus fine, le sous-titre ancré en bas sur une ligne (`caption.flow`), le chapitre et
+  le nom de la page cernés ; le titre de la première image, trop haut, se pose à côté du héros (`wide`).
+- **Corrigé sur les planches** : aucun voile sous les versets du film (le voile est maintenant automatique sous tout
+  verset, `reciting`, dans les shorts aussi) ; un gag décalé d'une phrase quand le film dit sa propre réplique avant
+  celle du short (`reused`) ; l'histoire suivante visible 0,35 s avant sa phrase (coupe nette) ; **la scène du jour
+  sans fin, propre au film, n'était pas dessinée** (40 s sur la première image du short) : `noon` (le soleil qui ne
+  bouge pas, l'horloge qui tourne, les piles de travail, l'oreiller sur la tête).
+- **La référence du tafsir sous une réplique de sens** s'écrit maintenant dans ce film (`refs`). **Constaté** : les
+  films d'avant ne l'écrivent pas (seuls leurs shorts) ; laissés tels quels, à lui dire.
+- **Limite dite franchement** : ce 16:9 est la scène du short au milieu d'un décor large (le héros fait environ 44 %
+  de la hauteur). Des scènes recomposées pour le 16:9, le héros plus grand, feraient un meilleur film YouTube, pour
+  environ une journée de travail : sa décision, sur images.
+- Le film vertical (Facebook) joue les mêmes scènes dans le cadre du short ; son chapitre et le nom de la page cernés.
+
+Rien n'est validé par lui. Les décors peints sans meubles (run 47081251676) attendent derrière le décor large d'essai
+(run 47069735693).
