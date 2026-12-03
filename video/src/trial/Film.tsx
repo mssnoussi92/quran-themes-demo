@@ -516,14 +516,14 @@ const StageTall: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; f
 
 /** The name of the page, top right as in a short; when the reminder passes it becomes « تابعنا » and the name, large,
  * for four seconds. No bell and no « Subscribe »: those are another platform's. */
-const Follow: React.FC<{ handle: string; reminders: number[]; t: number }> = ({ handle, reminders, t }) => {
+const Follow: React.FC<{ handle: string; reminders: number[]; t: number; sketch?: boolean }> = ({ handle, reminders, t, sketch }) => {
   const { fps } = useVideoConfig();
   const at = reminders.find((r) => t >= r - 0.1 && t < r + 4.3);
   const local = at === undefined ? -1 : t - at;
   const open = at === undefined ? 0 : Math.min(spring({ frame: Math.round(local * fps), fps, config: { damping: 200 }, durationInFrames: 10 }), interpolate(local, [3.7, 4.1], [1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }));
   return (
     <div style={{ position: "absolute", top: 226, right: 90, height: 84, display: "flex", alignItems: "center", justifyContent: "flex-end" }}>
-      <div style={{ position: "absolute", right: 0, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: GOLD, opacity: 0.9 * (1 - open), textShadow: SHADOW, whiteSpace: "nowrap" }}>
+      <div style={{ position: "absolute", right: 0, fontFamily: FONT.latin, fontWeight: sketch ? 700 : 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: (sketch ? 1 : 0.9) * (1 - open), textShadow: sketch ? ring(5) : SHADOW, whiteSpace: "nowrap" }}>
         {handle}
       </div>
       <div style={{ opacity: open, transform: `scale(${0.9 + 0.1 * open})`, transformOrigin: "100% 50%", display: "flex", alignItems: "center", gap: 18, padding: "8px 34px 10px", borderRadius: 999, border: `3px solid ${GOLD}`, background: "rgba(4,7,20,.6)", color: GOLD, whiteSpace: "nowrap" }}>
@@ -587,11 +587,13 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
         <ReadingText seg={{ ...current, scene: shot.scene }} t={t} layout={tallLayout} />
       )}
       {/* where we are in the story: the chapter, top left, facing the name of the page */}
-      <div dir="rtl" lang="ar" style={{ position: "absolute", top: 240, left: 90, opacity: 0.86 * chapterIn * (ended ? 0 : 1), fontFamily: FONT.arabic, fontWeight: 700, fontSize: 36, color: GOLD, textShadow: SHADOW }}>
+      <div dir="rtl" lang="ar" style={SKETCHES.has(shot.picture)
+        ? { position: "absolute", top: 244, left: 90, opacity: chapterIn * (ended ? 0 : 1), fontFamily: SKETCH_FACE, fontWeight: 900, fontSize: 34, color: "#fff", textShadow: ring(6) }
+        : { position: "absolute", top: 240, left: 90, opacity: 0.86 * chapterIn * (ended ? 0 : 1), fontFamily: FONT.arabic, fontWeight: 700, fontSize: 36, color: GOLD, textShadow: SHADOW }}>
         {chapter.number ? `${chapter.number} · ` : ""}{chapter.title.ar}
       </div>
       {/* the reminder of the last line is the page's name under that line, as in a short */}
-      <Follow handle={handle} reminders={data.subscribe.filter((r) => r < final.start)} t={t} />
+      <Follow handle={handle} reminders={data.subscribe.filter((r) => r < final.start)} t={t} sketch={SKETCHES.has(shot.picture)} />
     </AbsoluteFill>
   );
 };
