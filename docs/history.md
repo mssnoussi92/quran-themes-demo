@@ -1232,8 +1232,9 @@ La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
 - **Sa demande** : « Can u update the artifact » (la page « Films et shorts à publier »).
 - **Vérifié dans `themes.json`** (branche `state` de quran-reels) : tout est publié du 27 novembre au 2 décembre. Ces dates
   sont barrées : le 27 (« آية وحكايتها » 2), le 28 (« سنريهم آياتنا » 2), le 30 (le film de la caverne et le quiz 2), le
-  1er et le 2 décembre (les shorts 1 et 2 de la caverne). Leurs vidéos sortent de la page (14 médias retirés). Le short 3 de
-  la caverne sort à 16 h le jour même : sa ligne reste à barrer.
+  1er et le 2 décembre (les shorts 1 et 2 de la caverne). Leurs vidéos sortent de la page (14 médias retirés). Le 3, le
+  short 3 de la caverne, publié à 15:41 (le run de 15:40, `early_minutes`), barré dans la foulée : la caverne est sortie de
+  la page.
 - **Ajoutées**, depuis leurs fichiers publics `page-<doc>` :
   - « بس ربنا قال », le bonhomme du dimanche (shorts 1, 6, 7, 8) ;
   - ses shorts du matin, 2 à 5, et « والنبي ﷺ علّمنا » 1 et 2, avec la carte du hadith dite ;
