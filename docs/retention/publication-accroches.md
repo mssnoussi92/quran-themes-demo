@@ -1,10 +1,10 @@
 # But Allah Said · بس ربنا قال : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-02** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-02**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-02 et le 2026-12-03** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-02**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 2 · They say money can't buy happiness… really? · بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟
 
-`accroches-short-2-ghina.mp4`, signée `@quran_words_daily` · 0:39 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `accroches-short-2-ghina-cover.jpg`
+`accroches-short-2-ghina.mp4`, signée `@quran_words_daily` · 0:35 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `accroches-short-2-ghina-cover.jpg`
 
 **Facebook · Titre**
 
@@ -174,7 +174,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 4 · They say a believer never gets sad… really? · بيقولوا: المؤمن ما يزعلش… بجد؟
 
-`accroches-short-4-huzn.mp4`, signée `@quran_words_daily` · 0:49 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `accroches-short-4-huzn-cover.jpg`
+`accroches-short-4-huzn.mp4`, signée `@quran_words_daily` · 0:42 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `accroches-short-4-huzn-cover.jpg`
 
 **Facebook · Titre**
 

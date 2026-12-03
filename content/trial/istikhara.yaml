@@ -2,7 +2,7 @@
 # scènes jouées sans un mot, dessinées par video/src/trial/Hooks.tsx sur les décors peints de content/sets/accroches.yaml.
 id: istikhara
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
-validated: { by: mssnoussi92, on: 2026-12-02, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 »
+validated: { by: mssnoussi92, on: 2026-12-03, what: [voice, montage, sets, ambience, cover, publish] }      # questions à choix du 2026-12-02 : « Je valide les 6 vidéos et couvertures », « Je valide les textes des 6 » ; refaite avec la carte du hadith dite (on_card), validée le 2026-12-03 : « Je valide les 4 et la PR #113 »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 128-trial-istikhara
