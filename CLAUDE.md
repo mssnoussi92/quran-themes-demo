@@ -217,7 +217,7 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   type `fiqh` du registre). **Tout validé par lui les 17 et 18 novembre** (script, montage, vidéos après ses corrections :
   le sujud refait, deux coquilles anglaises corrigées au registre ; sources ; accroches et textes :
   `docs/retention/publication-sahw.md`) ; release brouillon `sahw-candidate`, fichiers publics `page-sahw` (PR #52, fusionnée le
-  2026-11-18). **Au calendrier du lundi 4 au jeudi 7 janvier** (son choix). Fiche : `docs/themes.md`.
+  2026-11-18). **Au calendrier** : le film le lundi 4 janvier, ses quatre shorts du 5 au 8 (`docs/retention/calendar.md`). Fiche : `docs/themes.md`.
 - **Une dixième série, « وتحسبونه هيّنًا »** (son idée, 2026-11-17 : الغيبة، النميمة، الرياء… ; « حسناتك ممكن تمشي لحد انت
   اغتبته ») : trois shorts sans film, chacun ouvert par une scène type jouée (la chaise vide, la capture transférée, la
   charité filmée), titre de 24:15 ; ses quatre choix le même jour (titre, forme, ouvertures, scripts tout de suite). Son idée

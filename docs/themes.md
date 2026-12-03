@@ -1424,8 +1424,9 @@ mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! » (`thumb
 (`content/sfx/`). **Tout validé par lui le 2026-12-03** (questions à choix) : les cinq vidéos telles qu'envoyées (les
 trois shorts, le film en 16:9, le film vertical ; la chambre dessinée, les bruitages, l'ambiance, les couvertures), les
 textes (titres, accroches des shorts, descriptions YouTube : `docs/retention/publication-takhayyal.md`) et ses quinze
-sources. **Reste à lui** : la légende courte du film vertical sur Facebook (`publish.hook` du film, proposée : le texte
-envoyé dépassait ses 400 caractères) et la grille exacte du calendrier (sa demande : « after the مخير او مسير »).
+sources ; puis la légende courte du film vertical sur Facebook (`publish.hook` du film : le texte envoyé d'abord dépassait
+ses 400 caractères ; son choix « A · the three wishes »). **Au calendrier** (sa demande, « after the مخير او مسير », et son
+choix de la grille) : le film le lundi 14 décembre, les shorts du 15 au 17 ; les films d'après une semaine plus tard.
 Sur Facebook, Instagram et YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix,
 2026-12-03).
 

@@ -1543,3 +1543,22 @@ description, 313 caractères avec le titre et les hashtags), `tall.validated` ne
 et le texte dit « pas encore validé » (quran-reels n'en publie rien). Un test de plus : seule la première histoire
 (publiée avant la règle) garde une légende Facebook à crédits.
 
+## « تخيّل لو… » : au calendrier le 14 décembre, sa légende Facebook, vers `main` (2026-12-03)
+
+Trois questions à choix, après l'entrée précédente ; ses réponses :
+
+- **« 14 Dec, the rest +1 week »** : le film le lundi 14 décembre, ses shorts du 15 au 17 (Facebook, Instagram, YouTube).
+  Les trois films d'après gardent leur ordre, une semaine plus tard chacun : « وتحسبونه هيّنًا » du 21 au 24 décembre,
+  « سؤال صعب » du 28 au 31, « إزاي أعملها؟ » du 4 au 8 janvier. « لاحظت الفرق؟ » 3 retrouve le vendredi 1er janvier ;
+  les huit shorts de janvier suivent dans le même ordre, le stock finit le samedi 16 janvier (le mardi 12 avant).
+  L'autre grille proposée (seul « وتحسبونه هيّنًا » reculait, au 4 janvier) et le maintien du 4 janvier : non retenus.
+  La session a dit le prix (trois films finis attendent une semaine de plus) et n'avait pas d'objection.
+- **« A · the three wishes »** : la légende courte du film vertical, « فلوس من غير حساب، دعوة الغضب، وليل ما بيخلصش… هاني
+  جرّب التلاتة. » / « Money without count, an angry prayer, a night that never ends… Hany tried all three. » (313
+  caractères avec le titre, la ligne de la voix IA et les hashtags) : `publish.hook.validated`, `tall.validated` avec
+  `publish`.
+- **« Open and merge the PR »** : `main` fusionné dans la branche (30 commits, dont « فاهمينها غلط » : les deux séries
+  gardées dans `Trial.tsx` et dans la table des bruitages, `rewind` et `clock` ajoutés à `SOUNDS` ; les sources et cette
+  histoire, ajoutées des deux côtés, mises bout à bout), puis la PR, ses checks, la fusion, `page-files` pour
+  `takhayyal` et `takhayyal-9x16`, sa page.
+
