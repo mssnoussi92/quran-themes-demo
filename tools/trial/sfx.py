@@ -273,59 +273,8 @@ SOUNDS = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock
           "coins": coins, "crack": crack}
 
 
-CEILING = 0.94      # -0.5 dBFS: what the effects, added to what plays beside them, never pass
-
-
-def beside_them(beside: list[tuple[float, Path]], n: int) -> np.ndarray:
-    """What the video plays beside the effects (each segment's voice at its second, the ambience from 0), as `n` samples
-    in one column per channel: a mono file plays the same in both."""
-    others = np.zeros((n, 2))
-    for at, path in beside:
-        with wave.open(str(path)) as w:
-            if (w.getsampwidth(), w.getframerate()) != (2, RATE) or w.getnchannels() not in (1, 2):
-                raise SystemExit(f"error: {path.name} is not 16-bit at {RATE} Hz, mono or stereo")
-            audio = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float).reshape(-1, w.getnchannels()) / 32768.0
-        i = max(0, int(round(at * RATE)))
-        audio = audio[: n - i]
-        others[i:i + len(audio)] += audio          # one column added to both, or two to two
-    return others
-
-
-def fitted(audio: np.ndarray, others: np.ndarray) -> tuple[np.ndarray, int, float]:
-    """The effects turned down just where, added to what plays beside them, they would pass CEILING; the voice is never
-    touched, and an effect that clips nothing is not touched either. Until 2026-12-03 the track was held under -1 dBFS
-    on its own, and a hit that fell on a word passed full scale with it (measured: +1 dB over, twice in one short).
-
-    Returns the track, the number of moments turned down and the deepest cut (dB). Every 5 ms takes the largest gain
-    that keeps each sample of the sum under the ceiling; the gain of a moment also holds for the 5 ms before and after
-    it and is joined to the next by a ramp, so that nothing steps."""
-    win = int(0.005 * RATE)
-    k = len(audio) // win
-    if not k:
-        return audio, 0, 0.0
-    f = audio[: k * win]
-    need = np.ones(k)
-    for channel in range(others.shape[1]):
-        o = others[: k * win, channel]
-        with np.errstate(divide="ignore", invalid="ignore"):
-            room = np.where(np.abs(f) > 1e-6, (CEILING - o * np.sign(f)) / np.abs(f), np.inf)     # the gain each sample allows
-        need = np.minimum(need, room.reshape(k, win).min(axis=1))
-    need = np.clip(need, 0.1, 1.0)
-    if float(need.min()) >= 1.0:
-        return audio, 0, 0.0
-    held = np.minimum(need, np.minimum(np.r_[need[1:], 1.0], np.r_[1.0, need[:-1]]))                 # 5 ms before and after
-    held = np.minimum(held, np.minimum(np.r_[held[1:], 1.0], np.r_[1.0, held[:-1]]))                 # the ramp stays under it
-    centres = (np.arange(k) + 0.5) * win
-    gain = np.interp(np.arange(len(audio)), centres, held)
-    moments = int(np.sum((need < 1.0) & (np.r_[1.0, need[:-1]] >= 1.0)))
-    return audio * gain, moments, math.floor(200 * math.log10(float(need.min()))) / 10
-
-
-def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str,
-          beside: list[tuple[float, Path]] | None = None) -> dict:
-    """The track of `events` ((seconds, sound)), `total` seconds long, written to `out`. `quiet`: the verses. `beside`:
-    the sound files the video plays at the same time ((seconds, file): the voice of each segment, the ambience), so
-    that an effect never clips with them (`fitted`)."""
+def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:
+    """The track of `events` ((seconds, sound)), `total` seconds long, written to `out`. `quiet`: the verses."""
     made = SOUNDS
     audio = np.zeros(int((total + 1) * RATE))
     counts: dict[str, int] = {}
@@ -352,16 +301,12 @@ def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], tot
     peak = float(np.max(np.abs(audio))) if len(audio) else 0.0
     if peak > 0.89:                                         # under -1 dBFS: never clipped
         audio *= 0.89 / peak
-    moments, deepest = 0, 0.0
-    if beside:
-        audio, moments, deepest = fitted(audio, beside_them(beside, len(audio)))
     with wave.open(str(out), "wb") as w:
         w.setnchannels(1)
         w.setsampwidth(2)
         w.setframerate(RATE)
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
-    return {"file": out, "summary": ", ".join(f"{k} {v}" for k, v in counts.items()) + f"; peak {20 * math.log10(max(peak, 1e-9)):.1f} dBFS"
-            + (f"; turned down at {moments} moment(s) to leave the voice its room (at most {deepest} dB)" if moments else "")}
+    return {"file": out, "summary": ", ".join(f"{k} {v}" for k, v in counts.items()) + f"; peak {20 * math.log10(max(peak, 1e-9)):.1f} dBFS"}
 
 
 def main() -> None:

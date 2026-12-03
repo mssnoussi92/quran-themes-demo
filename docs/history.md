@@ -1339,11 +1339,10 @@ continue ».
   son joue, transcrite par Whisper seule puis avec ses bruitages (17 répliques). Les mêmes mots dans les deux cas ;
   quatre écarts d'orthographe sur des mots que Whisper écrit déjà mal sans bruitage (« يزعّق », « رمى »). Ce n'est pas
   une écoute : un indice qu'aucun mot n'est couvert, rien de plus.
-- **Un effet saturait avec la voix** : en mesurant la bande entière d'un short (voix, ambiance, effets), deux
-  moments de `tharwa` dépassaient la pleine échelle (le réveil qui tombe, +1,0 dB ; le coup du cri, +0,5 dB). La piste
-  d'effets n'était limitée que seule ; c'était déjà vrai des sons faits des autres séries. `sfx.py` baisse désormais
-  l'effet là où la somme passerait -0,5 dBFS (au plus -5,9 dB sur ces vidéos, quelques millisecondes), sans toucher la
-  voix ; mesuré après : 0,94 au plus dans les trois shorts et le film.
+- **Une fausse alerte, corrigée** : en additionnant les pistes d'un short (voix, ambiance, effets), deux moments de
+  `tharwa` passaient la pleine échelle (+1,0 dB). La session a écrit un garde-fou dans `sfx.py`, puis mesuré la
+  vidéo rendue : -2,0 dBFS. Le rendu joue les pistes mono 3 dB plus bas en stéréo ; rien ne saturait. Garde-fou
+  retiré (un commit et son retour), run de trop annulé ; ce qui reste : la mesure se fait sur la vidéo (`docs/model.md`).
 - **Une seule chambre** : les quatre décors repeints (run 47111746958) passent les règles (ni fenêtre, ni lampe, ni
   personne, ni lettre, une nuit sombre), mais la chambre de nuit et celle du matin gris sont venues avec d'autres
   meubles que celle du matin : la chambre du héros changeait d'une scène à l'autre. La nuit et le matin gris sont

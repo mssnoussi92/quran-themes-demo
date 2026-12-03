@@ -125,10 +125,10 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   le 2026-12-03) ; un son que rien ne fait est refusé par `tests/test_sfx.py`. **Dans un film** (2026-12-03) : les
   `sfx` d'un segment du film, et, pour un `reuse` de toutes les répliques d'un segment de short, ceux que ce segment a
   dans son short (`sfx: []` sur le segment du film : aucun) ; `scan` n'y est pas encore joué.
-  **Un effet ne sature jamais avec la voix** (2026-12-03) : la piste était tenue sous -1 dBFS seule, et un coup tombé
-  sur un mot dépassait la pleine échelle avec lui (+1 dB, mesuré). `sfx.track` reçoit ce qui joue à côté (`beside` : la
-  voix de chaque narration, l'ambiance) et baisse l'effet là seulement où la somme passerait -0,5 dBFS (`fitted`) ;
-  la voix n'est jamais touchée, la ligne « sound effects » de la préparation dit combien de fois et de combien.
+  **Le niveau se lit sur la vidéo rendue, pas sur la somme des pistes** (2026-12-03) : la voix et les effets sont
+  mono, et le rendu les joue 3 dB plus bas dans chaque canal stéréo (la sonie ne change pas). Un coup tombé sur un
+  mot fait +1 dB au-dessus de la pleine échelle dans la somme brute et -2,0 dBFS dans la vidéo : la ligne « peak »
+  de `check.py` dit ce qui est vrai.
   **Les sons enregistrés** (2026-12-03, `content/sfx/`) : le bruit d'une chose vraie que l'image montre (un téléphone
   qui vibre sur une table, une voiture qui ne démarre pas, un verre qui casse, un coq) ne se fait pas avec du bruit
   filtré. `content/sfx/bank.yaml` nomme chaque son, `tools/trial/foley.py` le rend avec earshot

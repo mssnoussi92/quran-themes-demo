@@ -260,7 +260,7 @@ def prepare(args) -> None:
         if any(sound == "scan" for _, sound in events):
             sys.exit("error: « scan » counts the word of one short: a film cannot play it yet")
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause")]
-        effects = sfx.track(events, quiet, total, out_dir / f"{fid}-{args.voice}-sfx.wav", word=fid, beside=P.beside(segments, bed, out_dir))
+        effects = sfx.track(events, quiet, total, out_dir / f"{fid}-{args.voice}-sfx.wav", word=fid)
         data["sfx"] = f"trial/{effects['file'].name}"
     out = out_dir / f"{fid}-{args.voice}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
