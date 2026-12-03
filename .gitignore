@@ -16,6 +16,8 @@ video/public/audio/
 
 # Media takes produced locally
 *.wav
+# the recorded sound effects are kept (tools/trial/foley.py): a video is prepared without earshot
+!content/sfx/*.wav
 *.mp3
 
 # OS / editors

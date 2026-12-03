@@ -62,3 +62,17 @@ def test_a_sound_is_placed_on_a_phrase_or_a_little_after_it():
     for wrong in ("phrase 3", "after 1", "phrase 1 +0.2 now"):
         with pytest.raises(SystemExit):
             prepare.sound_at(made, wrong)
+
+
+def test_the_sound_files_are_kept_by_git():
+    """`*.wav` is ignored in this repository: without its exception the bank was committed with no sound in it, and the
+    render workflow found « no sound » (2026-12-03)."""
+    import shutil
+    import subprocess
+    if not shutil.which("git") or subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--git-dir"], capture_output=True).returncode:
+        pytest.skip("not a git checkout")
+    for name in foley.bank()["sounds"]:
+        ignored = subprocess.run(["git", "-C", str(ROOT), "check-ignore", "-q", f"content/sfx/{name}.wav"]).returncode == 0
+        assert not ignored, f"content/sfx/{name}.wav is ignored by git"
+        tracked = subprocess.run(["git", "-C", str(ROOT), "ls-files", "--error-unmatch", f"content/sfx/{name}.wav"], capture_output=True).returncode == 0
+        assert tracked, f"content/sfx/{name}.wav is not committed"
