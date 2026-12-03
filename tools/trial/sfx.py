@@ -23,6 +23,7 @@ The events come from the short's file, `sfx` of a segment: `[sound, seconds afte
   buzz     a phone that vibrates: two short rattles
   engine   a bus that comes and goes: a low rumble that swells and fades
   coins    coins on a counter: a few bright dry ticks
+  crack    a screen that breaks (« تخيّل لو… »): a short dull hit, then dry splinters that thin out
   count    the countdown of « معاك 5 ثواني »: five ticks, one a second, the last ones a little louder (its time 0 is the
            first tick, when the five seconds start; video/src/trial/Quiz.tsx empties its ring over the same five seconds)
 
@@ -203,6 +204,20 @@ def coins() -> np.ndarray:
     return out
 
 
+def crack() -> np.ndarray:
+    n = int(0.55 * RATE)
+    out = np.zeros(n)
+    hit = knock()[: int(0.12 * RATE)] * 0.5
+    hit *= np.linspace(1.0, 0.0, len(hit)) ** 0.5            # cut short without a click
+    out[: len(hit)] += hit
+    r = rng(131)
+    for k, at in enumerate(np.sort(r.uniform(0.01, 0.4, 12))):
+        c = tick(140 + k, r.uniform(0.5, 1.2) * (1 - at))    # the splinters thin out
+        i = int(at * RATE)
+        out[i:i + len(c)] += c[: n - i]
+    return out
+
+
 def count() -> np.ndarray:
     """Five dry ticks one second apart, a clock that counts down; the last two a little louder."""
     out = np.zeros(int(4.1 * RATE))
@@ -230,10 +245,15 @@ def scan(word: str) -> tuple[np.ndarray, int]:
     return out, len(times)
 
 
+# Every sound a file may name in `sfx` (and « scan », which needs the word of its short).
+SOUNDS = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock": lock, "count": count,
+          "sizzle": sizzle, "shimmer": shimmer, "puff": puff, "pop": lambda: 1.4 * pop(5), "buzz": buzz, "engine": engine,
+          "coins": coins, "crack": crack}
+
+
 def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:
     """The track of `events` ((seconds, sound)), `total` seconds long, written to `out`. `quiet`: the verses."""
-    made = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock": lock, "count": count,
-            "sizzle": sizzle, "shimmer": shimmer, "puff": puff, "pop": lambda: 1.4 * pop(5), "buzz": buzz, "engine": engine, "coins": coins}
+    made = SOUNDS
     audio = np.zeros(int((total + 1) * RATE))
     counts: dict[str, int] = {}
     for at, sound in sorted(events):

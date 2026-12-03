@@ -12,8 +12,8 @@
 # - Ne pas confondre avec `law` (film « مخيّر ولا مسيّر؟ ») : là, le « لو » du regret (Muslim 2664) ; ici, le « لو » du souhait.
 # - Répliques de la session sans tafsir : l'ouverture, les liaisons, « تلات مرات… », la fin ; les sketches sont des scènes
 #   types (rien n'y est présenté comme arrivé).
-# - Outils à compléter avant le rendu : tools/trial/film.py ne joue ni `pause` ni `sfx` ; le bonhomme n'a pas encore son
-#   cadre 16:9 ni le visage du style demandé.
+# - Outils : tools/trial/film.py joue `pause` et `sfx` depuis le 2026-12-03 (les bruitages d'un segment repris en entier
+#   viennent de son short) ; le bonhomme a ses images de style (video/src/trial/Takhayyal.tsx), pas encore ses scènes.
 # Script validé par lui le 2026-12-03 (question à choix : « إلهي… à changer et je valide le reste » ; la réplique changée,
 # dans daawa, validée par son choix « «يا رب…» ») ; le nom « هاني » choisi par lui le même jour ; sans le hadith de Muslim.
 id: takhayyal
@@ -63,16 +63,17 @@ chapters:
         lines:
           - ar: "الأولى… أمنيتنا كلنا:"
             en: "The first… the wish we all share:"
-      - { reuse: tharwa.hook }
-      - { reuse: tharwa.quit }
-      - { reuse: tharwa.friends }
-      - { reuse: tharwa.shout }
-      - { reuse: tharwa.rug }
-      - { reuse: tharwa.mirror }
-      - { reuse: tharwa.turn }
+      - { reuse: tharwa.hook, picture: tharwa, scene: hook }
+      - { reuse: tharwa.quit, picture: tharwa, scene: quit }
+      - { reuse: tharwa.friends, picture: tharwa, scene: decline }
+      - { reuse: tharwa.shout, picture: tharwa, scene: shout }
+      - { reuse: tharwa.rug, picture: tharwa, scene: rug }
+      - { reuse: tharwa.mirror, picture: tharwa, scene: mirror }
+      - { pause: 1.4, picture: tharwa, scene: pop, sfx: [[pop, 0.3]] }      # la bulle éclate, comme dans le short
+      - { reuse: tharwa.turn, picture: tharwa, scene: pop }
       - { verse: quran.42.27, scene: measure }
-      - { reuse: tharwa.meaning }
-      - { reuse: tharwa.close, subscribe: true }
+      - { reuse: tharwa.meaning, picture: tharwa, scene: measure }
+      - { reuse: tharwa.close, picture: tharwa, scene: rise, subscribe: true }
   - id: daawa
     number: 2
     title: { ar: "لو دعوة الغضب اتحققت", en: "If your angry prayer came true" }
@@ -83,16 +84,16 @@ chapters:
         lines:
           - ar: "دي أمنية وهو رايق… طب واللي بيقوله وهو متعصّب؟"
             en: "That was a wish made calm… what about what he says when angry?"
-      - { reuse: daawa.hook }
-      - { reuse: daawa.car }
-      - { reuse: daawa.floor }
-      - { reuse: daawa.kid }
-      - { reuse: daawa.stop }
-      - { reuse: daawa.turn }
+      - { reuse: daawa.hook, picture: daawa, scene: hook }
+      - { reuse: daawa.car, picture: daawa, scene: car }
+      - { reuse: daawa.floor, picture: daawa, scene: floor }
+      - { reuse: daawa.kid, picture: daawa, scene: kid }
+      - { reuse: daawa.stop, picture: daawa, scene: freeze }
+      - { reuse: daawa.turn, picture: daawa, scene: freeze }
       - { verse: quran.10.11, scene: rewind }
-      - { reuse: daawa.meaning }
-      - { reuse: daawa.caution }
-      - { reuse: daawa.close }
+      - { reuse: daawa.meaning, picture: daawa, scene: rewind }
+      - { reuse: daawa.caution, picture: daawa, scene: hour }
+      - { reuse: daawa.close, picture: daawa, scene: hug }
   - id: sarmad
     number: 3
     title: { ar: "لو الليل ما خلصش", en: "If the night never ended" }
@@ -103,14 +104,14 @@ chapters:
         lines:
           - ar: "وفي أمنية بنقولها كل يوم الصبح… وإحنا بنطفي المنبّه."
             en: "And there's a wish we make every morning… as we silence the alarm."
-      - { reuse: sarmad.hook }
-      - { reuse: sarmad.sleep }
-      - { reuse: sarmad.dark }
-      - { reuse: sarmad.plant }
-      - { reuse: sarmad.beg }
-      - { reuse: sarmad.turn }
+      - { reuse: sarmad.hook, picture: sarmad, scene: hook }
+      - { reuse: sarmad.sleep, picture: sarmad, scene: sleep }
+      - { reuse: sarmad.dark, picture: sarmad, scene: dark }
+      - { reuse: sarmad.plant, picture: sarmad, scene: plant }
+      - { reuse: sarmad.beg, picture: sarmad, scene: beg }
+      - { reuse: sarmad.turn, picture: sarmad, scene: beg }
       - { verse: quran.28.71, scene: window }
-      - { reuse: sarmad.meaning }
+      - { reuse: sarmad.meaning, picture: sarmad, scene: window }
       - narration: film-day
         picture: sarmad
         scene: noon
@@ -139,7 +140,7 @@ chapters:
         lines:
           - ar: "ليل ترتاح فيه… ونهار تسعى فيه على رزقك… والاتنين رحمة تستاهل الشكر."
             en: "A night to rest in… a day to seek your living in… and both a mercy worth giving thanks for."
-      - { reuse: sarmad.close }
+      - { reuse: sarmad.close, picture: sarmad, scene: sunrise }
   - id: close
     title: { ar: "ليه بنتمنى كده؟", en: "Why do we wish like this?" }
     segments:

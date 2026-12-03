@@ -12,6 +12,10 @@ The film says three kinds of narration lines, and asks the voice for the third k
 and recites the verses (the prepared episode `verses`), and plays a hadith read by a real voice (the
 reader's extract cut by tools/audio/build.py for that episode: build/audio/<episode>/readings/).
 
+Since « تخيّل لو… » (2026-12-03) a film also plays what its sketches need: a `pause` (a moment with no text, the drawing
+alone) and the sound effects (`sfx`, tools/trial/sfx.py): a segment's own, or, for a `reuse` of every line of a short's
+segment, the ones that segment has in its short (`sfx: []` on the film's segment: none). Never under a verse or a hadith.
+
 Writes video/public/trial/<id>-<voice>.json and <id>.json (the thumbnail, for TrialThumb169).
 """
 from __future__ import annotations
@@ -109,6 +113,7 @@ def prepare(args) -> None:
 
     t, n = OPENING, 0
     segments, shots, chapters, subscribe = [], [], [], []
+    sounds: list[tuple[list, dict]] = []     # (the `sfx` of a segment, what it made), for the sound effects
     picture = scene = None
     for chapter in film["chapters"]:
         for seg in chapter["segments"]:
@@ -117,9 +122,12 @@ def prepare(args) -> None:
             if picture is None or scene is None:
                 sys.exit(f"error: chapter {chapter['id']}: a first segment with no picture or scene")
             wav = out_dir / f"{fid}-{args.voice}-{n:03d}.wav"
+            effects = seg.get("sfx")
             if "reuse" in seg:
                 name, narration = seg["reuse"].split(".")
                 own = next((s for s in trial(name)["segments"] if s.get("narration") == narration), None)
+                if effects is None and own is not None and seg.get("lines") is None:
+                    effects = own.get("sfx")       # the whole segment of the short: its sounds come with it
                 if own is not None and own.get("silent"):
                     # A line written on screen and never said (the opening card of « وتحسبونه هيّنًا »): no take to cut,
                     # timed from its length and its `hold`, as the short does (prepare.py).
@@ -138,6 +146,9 @@ def prepare(args) -> None:
                 made = sources.passage(seg["verses"], out_dir, seg.get("upto"), film.get("digits"))
             elif "verse" in seg:
                 made = P.verse_segment(recited, seg["verse"], out_dir, episode_name) if recited is not None else sources.verse(seg["verse"], out_dir, film.get("digits"))
+            elif "pause" in seg:
+                # A moment with no text at all (a gag played without a word): the ambience goes on under it.
+                made = {"kind": "pause", "seconds": float(seg["pause"]), "file": None}
             elif read is None:
                 made = sources.reading(seg["reading"], out_dir, draft=args.draft, part=seg.get("part"))
             else:
@@ -179,6 +190,8 @@ def prepare(args) -> None:
                     sys.exit(f"error: the subscribe reminder at {t:.0f} s: never over a verse or a hadith, never in the first 30 s")
                 subscribe.append(round(t + 0.4, 2))
             segments.append(made)
+            if effects:
+                sounds.append((effects, made))
             n += 1
             t += made["seconds"]
     end = segments[-1]["start"] + segments[-1]["seconds"]
@@ -229,9 +242,19 @@ def prepare(args) -> None:
     specs = {name: ambience_of(name) for name in pictures}
     if all(specs.values()) and not args.no_ambience:
         import ambience
-        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] != "narration"]
+        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause")]
         bed = ambience.bed(specs, [(s["start"], s["picture"]) for s in shots], quiet, total, out_dir / f"{fid}-{args.voice}-ambience", end=3.0)
         data["ambience"] = f"trial/{bed['file'].name}"
+    # The sound effects, at the times of the film's own timeline; a sound that would play under a verse stops the run.
+    effects = None
+    if sounds:
+        import sfx
+        events = [(P.sound_at(made, at), sound) for wanted, made in sounds for sound, at in wanted]
+        if any(sound == "scan" for _, sound in events):
+            sys.exit("error: « scan » counts the word of one short: a film cannot play it yet")
+        quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause")]
+        effects = sfx.track(events, quiet, total, out_dir / f"{fid}-{args.voice}-sfx.wav", word=fid)
+        data["sfx"] = f"trial/{effects['file'].name}"
     out = out_dir / f"{fid}-{args.voice}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, indent=1), encoding="utf-8")
 
@@ -244,5 +267,7 @@ def prepare(args) -> None:
     print(f"  subscribe reminder at {', '.join(stamp(x) for x in subscribe)}")
     if bed:
         print("  ambience: " + ", ".join(f"{stamp(a)} {specs[name]['title']}" for a, _, name in bed["runs"]) + f"; silent under {len(bed['silent'])} stretches")
+    if effects:
+        print(f"  sound effects: {effects['summary']}")
     print(f"{out.relative_to(P.ROOT)}: {stamp(total)} ({total} s), {len(segments)} segments, {len(shots)} shots, "
           f"{stamp(recitation)} of recitation, {film['outro']} s of calm picture at the end")

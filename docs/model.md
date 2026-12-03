@@ -113,7 +113,7 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `upto: N` sur un segment `verses` d'un seul verset : il n'en récite que les N premiers mots, jusqu'à un signe de
   pause (la signature : 41:53 jusqu'à « أنه الحق ۗ ») ; dans un short comme dans un film (`film.py`, 2026-11-15 : le film de la caverne
   s'arrête dans 18:21 avant la mosquée bâtie sur eux).
-- `pause: N` avec `scene` (et des `sfx` si besoin) : un moment sans aucun texte, le dessin seul et ses bruitages (« الصاحب ساحب », 2026-11-19 : les moments joués sans un mot) ; l'ambiance continue dessous, comme sous une narration.
+- `pause: N` avec `scene` (et des `sfx` si besoin) : un moment sans aucun texte, le dessin seul et ses bruitages (« الصاحب ساحب », 2026-11-19 : les moments joués sans un mot) ; l'ambiance continue dessous, comme sous une narration. Dans un film aussi depuis « تخيّل لو… » (`film.py`, 2026-12-03 : `{ pause: N, picture, scene }`).
 - `silent: true` sur un segment de narration (le début rapide de « خريطة كلمة », demande du propriétaire, 2026-11-14) :
   la réplique est écrite à l'écran, aucune voix ne la dit, elle n'est pas dans le texte de la voix ; minutée d'après sa
   longueur, comme un brouillon, et `hold: N` la tient au moins N secondes, le temps de la lire. `at_once: true` l'écrit
@@ -121,7 +121,10 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
 - `sfx: [[son, secondes]]` sur un segment : des effets sonores (`tools/trial/sfx.py` : `scan`, les tics du compteur
   sur la grille ; `impact`, le nombre qui tombe ; `whoosh` ; `pops` ; `click` ; `lock`), faits par le code (rien à
   créditer), **aucun son musical**, **jamais sous un verset ni un hadith** (l'outil s'arrête plutôt) ; une piste
-  jouée sous la vidéo comme l'ambiance.
+  jouée sous la vidéo comme l'ambiance. La liste entière est en tête de `sfx.py` (`crack`, l'écran qui se casse, ajouté
+  le 2026-12-03) ; un son qu'aucun code ne fait est refusé par `tests/test_sfx.py`. **Dans un film** (2026-12-03) : les
+  `sfx` d'un segment du film, et, pour un `reuse` de toutes les répliques d'un segment de short, ceux que ce segment a
+  dans son short (`sfx: []` sur le segment du film : aucun) ; `scan` n'y est pas encore joué.
 - `casts: [pov, figure]` dans le fichier d'une série (« une image, puis le verset », 2026-11-15 : « je veux qu'on essaye
   A et B ») : chaque short est dessiné deux fois, la prop `cast` choisit le dessin (`pov` : le spectateur est la
   caméra ; `figure` : une silhouette anonyme sans visage, `Figure` de `video/src/trial/Lens.tsx`, ses poses et sa

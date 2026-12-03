@@ -15,7 +15,7 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }      # questions à choix 
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 141-trial-daawa
-clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 cover: { scene: hook, title: "لو دعوة الغضب اتحققت؟", tag: "تخيّل لو… · 2", focus: 1000 }
 publish:
   title: { ar: "لو دعوة الغضب اتحققت؟", en: "What if your angry prayer came true?" }
@@ -49,7 +49,7 @@ segments:
         en: "At work he was embarrassed… “May the earth swallow me!”… and it opened."
   - narration: kid
     scene: kid
-    sfx: [[knock, 1.6]]
+    sfx: [[crack, 1.6]]
     lines:
       - ar: "وبالليل ابنه كسر الموبايل… فتح بقه وقال: «يا رب…»"
         en: "At night his son broke his phone… he opened his mouth: “O Lord…”"

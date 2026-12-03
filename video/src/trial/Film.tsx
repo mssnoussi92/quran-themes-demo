@@ -11,7 +11,7 @@ import { Boat, Fleet } from "./Boat";
 import { House, Land } from "./Home";
 import { Clip, GOLD, H as TALL_H, NarrationText, PICTURES, PLAYED, PlayedLayer, ReadingText, SHADOW, TRIAL_FPS, VerseText, W as TALL_W, layoutOf, sceneOpacity } from "./Trial";
 import { SAHW_OVERLAYS } from "./Sahw";
-import type { Layout, Narration, Picture, Reading, Verse } from "./Trial";
+import type { Layout, Narration, Pause, Picture, Reading, Verse } from "./Trial";
 import { Village, Wall } from "./Wall";
 import { Call, Niche, Whale } from "./Dua";
 import { Barrier, Chest, Cliffs, Dwellings } from "./Qarnayn";
@@ -31,7 +31,8 @@ type Column = Side | "center";
 /** `bare`: a picture of the film alone, a clip with nothing drawn over it (the east of Dhul-Qarnayn). */
 /** `portrait`: how the same clip sits in the 9:16 frame of the vertical film (the settings of its short). */
 type FilmPicture = { clip: string; clip_seconds: number; side: Side; horizon: number; shift?: number; brightness?: number; ground?: string; rate?: number; bare?: boolean; portrait?: Picture };
-type FilmSegment = (Omit<Narration, "scene"> | Omit<Verse, "scene"> | Omit<Reading, "scene">) & { chapter: string; center?: boolean };
+/** A `pause` (since « تخيّل لو… », 2026-12-03): a moment with no text, the drawing alone and its sounds. */
+type FilmSegment = (Omit<Narration, "scene"> | Omit<Verse, "scene"> | Omit<Reading, "scene"> | Omit<Pause, "scene">) & { chapter: string; center?: boolean };
 type Shot = { start: number; picture: string; scene: string };
 type Chapter = { id: string; title: { ar: string; en: string }; number: number | null; start: number };
 export type FilmData = {
@@ -42,6 +43,8 @@ export type FilmData = {
   shots: Shot[]; subscribe: number[]; segments: FilmSegment[];
   /** The ambience under the narration: one recording per picture, silent under every verse and the hadith. */
   ambience?: string;
+  /** The sound effects of the sketches (tools/trial/sfx.py), never under a verse or a hadith. */
+  sfx?: string;
 };
 /** `film`: the id of the film (content/trial/<id>.yaml); the first one is « film ». */
 /** `platform` (the vertical film only): where the page has another name (TikTok), the film is signed with it. */
@@ -388,6 +391,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
         );
       })}
       {data.ambience && !clean ? <Html5Audio src={staticFile(data.ambience)} /> : null}
+      {data.sfx && !clean ? <Html5Audio src={staticFile(data.sfx)} /> : null}
       {data.segments.map((seg, i) =>
         seg.file && !clean ? (
           <Sequence key={i} from={Math.round(seg.start * fps)} durationInFrames={Math.ceil(seg.seconds * fps) + 2} layout="none">
@@ -395,7 +399,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
           </Sequence>
         ) : null,
       )}
-      {clean || ended ? null : current.kind === "narration" ? (
+      {clean || ended || current.kind === "pause" ? null : current.kind === "narration" ? (
         <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === data.segments[data.segments.length - 1]} handle="" layout={layout} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={layout} />
@@ -514,6 +518,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
         );
       })}
       {data.ambience ? <Html5Audio src={staticFile(data.ambience)} /> : null}
+      {data.sfx ? <Html5Audio src={staticFile(data.sfx)} /> : null}
       {data.segments.map((seg, i) =>
         seg.file ? (
           <Sequence key={i} from={Math.round(seg.start * fps)} durationInFrames={Math.ceil(seg.seconds * fps) + 2} layout="none">
@@ -521,7 +526,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
           </Sequence>
         ) : null,
       )}
-      {ended ? null : current.kind === "narration" ? (
+      {ended || current.kind === "pause" ? null : current.kind === "narration" ? (
         <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === final} handle={handle} layout={tallLayout} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={tallLayout} />

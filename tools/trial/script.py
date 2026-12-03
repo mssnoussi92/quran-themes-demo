@@ -354,6 +354,9 @@ def main() -> None:
                 in_short = any(s.get("verses") == seg["verses"] and s.get("upto") == seg.get("upto") for sp in shorts.values() for s in sp["segments"])
                 body += [f"- {stamp(t)} · {first}"] if in_short else [f"**{stamp(t)}** · {text}", ""]
                 recited += seconds
+            elif "pause" in seg:
+                seconds = float(seg["pause"])
+                body.append(f"- {stamp(t)} · moment sans texte, {seconds:g} s" + (f" (image : `{seg['scene']}`)" if seg.get("scene") else ""))
             else:
                 text, seconds = quote(seg.get("verse") or seg["reading"], sources, cuts, seg.get("part"))
                 first = text.split("  \n")[0]
