@@ -525,11 +525,12 @@ const SetImage: React.FC<{ id: string; look: string; w: number; h: number; paint
   );
 };
 
-export type TakhayyalStyleProps = { shot: "tharwa" | "daawa" | "sarmad" | "faces"; look: "cartoon" | "paint"; painted: boolean; t?: number };
+export type TakhayyalStyleProps = { shot: "tharwa" | "daawa" | "sarmad" | "beg" | "faces"; look: "cartoon" | "paint"; painted: boolean; t?: number };
 
 const FLOOR = 1600;
 
-/** Three first frames and gags of the series, as style images (9:16), and the hero's faces on one sheet. */
+/** First frames and gags of the series, as the validated storyboard describes them (docs/scripts/takhayyal.md), as style
+ * images (9:16), and the hero's faces on one sheet. */
 export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, painted, t = 0.4 }) => {
   const [W, H] = [1080, 1920];
   let body: React.ReactNode;
@@ -544,7 +545,7 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
         <Bed x={520} y={FLOOR + 40} part="over" />
         <Marks x={450} y={FLOOR - 500} r={236} n={4} from={-178} span={62} />
         <Deposit x={790} y={905} s={0.8} />
-        <SketchTitle x={540} y={372} lines={[{ text: "لو صحيت", size: 132 }, { text: "لقيت نفسك", size: 132 }, { text: "غني؟", band: true, size: 170 }]} />
+        <SketchTitle x={540} y={372} lines={[{ text: "لو صحيت", size: 132 }, { text: "لقيت نفسك", size: 132 }, { text: "غني؟!", band: true, size: 170 }]} />
         <Imagined w={W} h={H} />
       </>
     );
@@ -561,7 +562,21 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
       </>
     );
   } else if (shot === "sarmad") {
-    // The gag of short 3 (scene `beg`): the night does not end, the alarm sleeps, and هاني begs it to ring.
+    // The first frame of short 3, as the storyboard says: 6:00, the alarm screams, هاني red-eyed with both hands on it.
+    body = (
+      <>
+        <SetImage id="bedroom-night" look={look} w={W} h={H} painted={painted} />
+        <Bed x={520} y={FLOOR + 40} part="under" blanket="#5a74c9" />
+        <Bed x={520} y={FLOOR + 40} part="over" blanket="#5a74c9" />
+        <Hany x={500} y={FLOOR + 50} s={1.12} pose={POSES.clutch} face={{ ...FACES.fury, look: [0, 0.7] }} look={LOOKS.pyjama} t={t} sit shadow={false}
+          front={<g transform="translate(0 -240)"><Alarm s={1.3} ring={1} t={t} scared /></g>} />
+        <Ringing x={500} y={FLOOR - 219} r={214} t={t} />
+        <SketchTitle x={540} y={430} lines={[{ text: "لو الليل", size: 150 }, { text: "ما خلصش؟!", band: true, size: 150 }]} />
+        <Imagined w={W} h={H} />
+      </>
+    );
+  } else if (shot === "beg") {
+    // A gag of short 3 (scene `beg`): the night does not end, the alarm sleeps, and هاني begs it to ring.
     body = (
       <>
         <SetImage id="bedroom-night" look={look} w={W} h={H} painted={painted} />
@@ -571,7 +586,6 @@ export const TakhayyalStyle: React.FC<TakhayyalStyleProps> = ({ shot, look, pain
           front={<g transform="translate(0 -240)"><Alarm s={1.3} hour="3:00" asleep /></g>} />
         <Zzz x={770} y={1330} />
         <Say x={540} y={705} text="رنّ… أبوس إيدك رنّ!" to={[590, 880]} size={78} />
-        <SketchTitle x={540} y={330} lines={[{ text: "لو الليل", size: 150 }, { text: "ما خلصش؟", band: true, size: 150 }]} />
         <Imagined w={W} h={H} />
       </>
     );
