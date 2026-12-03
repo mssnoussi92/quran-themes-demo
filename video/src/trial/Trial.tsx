@@ -34,6 +34,7 @@ import { QUIZ_LAYOUTS, QUIZ_OVERLAYS, QUIZ_PICTURES } from "./Quiz";
 import { SAHW_LAYOUTS, SAHW_OVERLAYS, SAHW_PICTURES } from "./Sahw";
 import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
+import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 
 loadFonts();
 
@@ -59,7 +60,9 @@ type Line = { ar: string; en: string; phrases: Phrase[]; end: number };
 /** `file` is null in a draft: the script and the scenes are looked at before any voice says them. */
 /** `refs`: what the lines rest on (the report the narration tells in its own words, the tafsir its meaning comes
  * from): a reference written small while they are said, never read (tools/trial/sources.py, `references`). */
-export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean };
+/** `on_card`: said while the hadith's card just before it stays on screen (« فاهمينها غلط », 2026-12-03): the card is
+ * drawn, not the lines. */
+export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean };
 /** `verses`: a passage (verses recited without a break, tools/trial/sources.py `passage`): where each verse starts
  * and ends among the words, and its translation. The pages turn between two verses. */
 export type Verse = {
@@ -497,7 +500,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -650,7 +653,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -1145,7 +1148,9 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];
   const opened = first.kind === "opening" ? interpolate(t, [first.seconds - 0.35, first.seconds + 0.1], [1, 0], CLAMP) : 0;
-  const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  const latest = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
+  // A narration said over a hadith's card (`on_card`): the card goes on being drawn while the voice tells it.
+  const current = latest.kind === "narration" && latest.on_card ? data.segments[data.segments.indexOf(latest) - 1] : latest;
   const show = (id: string) => sceneOpacity(data.segments, id, t);
   const since = (id: string) => data.segments.find((s) => s.scene === id)?.start ?? 0;
   const phrase = (id: string, n: number) => {

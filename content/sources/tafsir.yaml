@@ -2386,3 +2386,72 @@
   validated_by: mssnoussi92
   notes: "pilote des accroches (2026-12-02) : la tristesse"
   text_ar: 'قال يعقوب مجيبًا لهم: لا أظهر همِّي وحزني إلا لله وحده، فهو كاشف الضرِّ والبلاء، وأعلم من رحمة الله وفرجه ما لا تعلمونه.'
+- id: tafsir.muyassar.3.134
+  type: tafsir
+  ref: {edition: muyassar, surah: 3, ayah: 134}
+  url: https://quran.com/3:134/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/3:134
+    edition: Tafsir Muyassar
+    verses: ["3:134"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le sens de 3:134 : retenir sa colère (« يمسكون ما في أنفسهم من الغيظ بالصبر »), short القوي"
+  text_ar: الذين ينفقون أموالهم في اليسر والعسر، والذين يمسكون ما في أنفسهم من الغيظ بالصبر، وإذا قَدَروا عَفَوا عمَّن ظلمهم. وهذا هو الإحسان الذي يحب الله أصحابه.
+- id: tafsir.saadi.41.34
+  type: tafsir
+  ref: {edition: saadi, surah: 41, ayah: 34}
+  url: https://quran.com/41:34/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/41:34
+    edition: السعدي Al-Sa'di
+    verses: ["41:34"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le sens de 41:34 : « فإن قطعك فصله… وإن هجرك وترك خطابك فطيّب له الكلام », short اللي يسأل عليّا"
+  text_ar: 'يقول تعالى: { وَلَا تَسْتَوِي الْحَسَنَةُ وَلَا السَّيِّئَةُ } أي: لا يستوي فعل الحسنات والطاعات لأجل رضا الله تعالى، ولا فعل السيئات والمعاصي التي تسخطه ولا ترضيه، ولا يستوي الإحسان إلى الخلق، ولا الإساءة إليهم، لا في ذاتها، ولا في وصفها، ولا في جزائها { هَلْ جَزَاءُ الْإِحْسَانِ إِلَّا الْإِحْسَانُ } ثم أمر بإحسان خاص، له موقع كبير، وهو الإحسان إلى من أساء إليك، فقال: { ادْفَعْ بِالَّتِي هِيَ أَحْسَنُ } أي: فإذا أساء إليك مسيء من الخلق، خصوصًا من له حق كبير عليك، كالأقارب، والأصحاب، ونحوهم، إساءة بالقول أو بالفعل، فقابله بالإحسان إليه، فإن قطعك فَصلْهُ، وإن ظلمك، فاعف عنه، وإن تكلم فيك، غائبًا أو حاضرًا، فلا تقابله، بل اعف عنه، وعامله بالقول اللين. وإن هجرك، وترك خطابك، فَطيِّبْ له الكلام، وابذل له السلام، فإذا قابلت الإساءة بالإحسان، حصل فائدة عظيمة.{ فَإِذَا الَّذِي بَيْنَكَ وَبَيْنَهُ عَدَاوَةٌ كَأَنَّهُ وَلِيٌّ حَمِيمٌ } أي: كأنه قريب شفيق.'
+- id: tafsir.saadi.34.39
+  type: tafsir
+  ref: {edition: saadi, surah: 34, ayah: 39}
+  url: https://quran.com/34:39/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/34:39
+    edition: السعدي Al-Sa'di
+    verses: ["34:39"]
+    retrieved: '2026-12-02'
+  status: proposed
+  notes: "le sens de 34:39 : « فلا تتوهموا أن الإنفاق مما ينقص الرزق », short الصدقة"
+  text_ar: 'ثم أعاد تعالى أنه { يَبْسُطُ الرِّزْقَ لِمَنْ يَشَاءُ مِنْ عِبَادِهِ وَيَقْدِرُ لَهُ } ليرتب عليه قوله: { وَمَا أَنْفَقْتُمْ مِنْ شَيْءٍ } نفقة واجبة, أو مستحبة, على قريب, أو جار, أو مسكين, أو يتيم, أو غير ذلك، { فَهُوَ } تعالى { يُخْلِفُهُ } فلا تتوهموا أن الإنفاق مما ينقص الرزق, بل وعد بالخلف للمنفق, الذي يبسط الرزق لمن يشاء ويقدر { وَهُوَ خَيْرُ الرَّازِقِينَ } فاطلبوا الرزق منه, واسعوا في الأسباب التي أمركم بها.'
+- id: tafsir.muyassar.34.39
+  type: tafsir
+  ref: {edition: muyassar, surah: 34, ayah: 39}
+  url: https://quran.com/34:39/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/34:39
+    edition: Tafsir Muyassar
+    verses: ["34:39"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le remplacement de 34:39 : ici-bas par un équivalent, dans l'au-delà par la récompense (jamais « donne et tu t'enrichiras »), short الصدقة"
+  text_ar: 'قل -أيها الرسول- لهؤلاء المغترين بالأموال والأولاد: إن ربي يوسِّع الرزق على مَن يشاء من عباده، ويضيِّقه على مَن يشاء؛ لحكمة يعلمها، ومهما أَعْطَيتم من شيء فيما أمركم به فهو يعوضه لكم في الدنيا بالبدل، وفي الآخرة بالثواب، وهو -سبحانه- خير الرازقين، فاطلبوا الرزق منه وحده، واسعَوا في الأسباب التي أمركم بها.'
+- id: tafsir.saadi.2.273
+  type: tafsir
+  ref: {edition: saadi, surah: 2, ayah: 273}
+  url: https://quran.com/2:273/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/2:273
+    edition: السعدي Al-Sa'di
+    verses: ["2:273"]
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le sens de 2:273 : ceux qui ne demandent pas sont les plus en droit ; donner à tout autre reste un bien, short المسكين"
+  text_ar: 'ثم ذكر مصرف النفقات الذين هم أولى الناس بها فوصفهم بست صفات أحدها الفقر، والثاني قوله: { أحصروا في سبيل الله } أي: قصروها على طاعة الله من جهاد وغيره، فهم مستعدون لذلك محبوسون له، الثالث عجزهم عن الأسفار لطلب الرزق فقال: { لا يستطيعون ضربا في الأرض } أي: سفرا للتكسب، الرابع قوله: { يحسبهم الجاهل أغنياء من التعفف } وهذا بيان لصدق صبرهم وحسن تعففهم. الخامس: أنه قال: { تعرفهم بسيماهم } أي: بالعلامة التي ذكرها الله في وصفهم، وهذا لا ينافي قوله: { يحسبهم الجاهل أغنياء } فإن الجاهل بحالهم ليس له فطنة يتفرس بها ما هم عليه، وأما الفطن المتفرس فمجرد ما يراهم يعرفهم بعلامتهم، السادس قوله: { لا يسألون الناس إلحافا } أي: لا يسألونهم سؤال إلحاف، أي: إلحاح، بل إن صدر منهم سؤال إذا احتاجوا لذلك لم يلحوا على من سألوا، فهؤلاء أولى الناس وأحقهم بالصدقات لما وصفهم به من جميل الصفات، وأما النفقة من حيث هي على أي شخص كان، فهي خير وإحسان وبر يثاب عليها صاحبها ويؤجر، فلهذا قال: { وما تنفقوا من خير فإن الله به عليم }'

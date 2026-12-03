@@ -13,7 +13,7 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-tiktok.md`, mot pour mot ; ses
   fichiers : la pré-release publique `page-tiktok` (workflow `page-files`, après sa validation de chaque vidéo).
 - **Un jour sans ligne n'envoie rien.** Une vidéo n'entre ici qu'une fois validée par lui (vidéo et texte), et rendue
-  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre. Le quiz et « Did you notice? » (« Short 6 » et « 7 ») validés par lui le 2026-11-29 (« I validate both »), les 5 et 6 décembre ; « Hard question » et les deux amis (« Short 8 » et « 9 ») validés par lui le 2026-11-30 (« I validate both »), les 7 et 8 décembre.
+  publique par `page-files`. Maryam (« Short 4 ») validée par lui le 2026-11-29, le jeudi 3 décembre. Le quiz et « Did you notice? » (« Short 6 » et « 7 ») validés par lui le 2026-11-29 (« I validate both »), les 5 et 6 décembre ; « Hard question » et les deux amis (« Short 8 » et « 9 ») validés par lui le 2026-11-30 (« I validate both »), les 7 et 8 décembre. Les six accroches en anglais (« Short 10 » à « 15 », le pilote des accroches) validées par lui le 2026-12-03, vidéos, textes et dates (« Vidéos, textes, 9 au 14 déc. »), du 9 au 14 décembre.
 
 ## Le calendrier
 
@@ -28,3 +28,9 @@ les musulmans d'Europe. Rien de ce qui est ici ne va sur la Page.
 | dim. 6 déc. | « Did you notice? » : « Two words swapped places… why? » (« لاحظت الفرق؟ » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 7 » |
 | lun. 7 déc. | « Hard question » : « Far from God… and living in comfort? » (« سؤال صعب » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 8 » |
 | mar. 8 déc. | Les deux amis : « The one you sit with: musk… or sparks? » (« الصاحب ساحب » en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 9 » |
+| mer. 9 déc. | Le pilote des accroches : « Try this: think of a mistake you made… twice. » (« والنبي ﷺ علّمنا » 1 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 10 » |
+| jeu. 10 déc. | Le pilote des accroches : « They say money can't buy happiness… really? » (« بس ربنا قال » 2 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 11 » |
+| ven. 11 déc. | Le pilote des accroches : « Every day I say: I'll start tomorrow… » (« بس ربنا قال » 3 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 12 » |
+| sam. 12 déc. | Le pilote des accroches : « They say a believer never gets sad… really? » (« بس ربنا قال » 4 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 13 » |
+| dim. 13 déc. | Le pilote des accroches : « Try this: think of the last news you forwarded… were you sure of it? » (« بس ربنا قال » 5 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 14 » |
+| lun. 14 déc. | Le pilote des accroches : « I've been comparing for two weeks… and still haven't chosen. » (« والنبي ﷺ علّمنا » 2 en anglais) | TikTok (brouillon) | release `page-tiktok` | `publication-tiktok.md` : « Short 15 » |

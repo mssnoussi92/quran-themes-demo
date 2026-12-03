@@ -13,21 +13,21 @@ import type { Drawn, LayoutOverride } from "./Trial";
 
 loadFonts();
 
-const W = 1080;
-const H = 1920;
-const INK = "#17181d";
+export const W = 1080;
+export const H = 1920;
+export const INK = "#17181d";
 const SCARF = "#c0573e";
-const GOLD = "#f2c66d";
-const RED = "#d8442f";
-const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
-const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
-const pop = (u: number) => spring({ frame: Math.round(Math.max(0, u) * 30), fps: 30, config: { damping: 11 }, durationInFrames: 20 });
-const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
+export const GOLD = "#f2c66d";
+export const RED = "#d8442f";
+export const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
+export const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
+export const pop = (u: number) => spring({ frame: Math.round(Math.max(0, u) * 30), fps: 30, config: { damping: 11 }, durationInFrames: 20 });
+export const lerp = (a: number, b: number, k: number) => a + (b - a) * k;
 
 // ------------------------------------------------------------------------------------------------------- the sets
 
 /** The painted sets (content/sets/accroches.yaml and bonhomme.yaml, painted style), full frame. */
-const SetImage: React.FC<{ id: string; o: number; clip?: [number, number] }> = ({ id, o, clip }) =>
+export const SetImage: React.FC<{ id: string; o: number; clip?: [number, number] }> = ({ id, o, clip }) =>
   o <= 0.001 ? null : (
     <g opacity={o}>
       {clip ? <clipPath id={`clip-${id}-${clip[0]}`}><rect x={clip[0]} y={0} width={clip[1] - clip[0]} height={H} /></clipPath> : null}
@@ -41,7 +41,7 @@ const SetImage: React.FC<{ id: string; o: number; clip?: [number, number] }> = (
 /** Angles in degrees: a limb's first segment from straight down (positive: towards +x), then the bend of the second.
  * `lean`: the torso's tilt (positive: its top towards +x); `head`: the head's tilt; `lift`: the whole body up (a jump). */
 export type Pose = { armL: [number, number]; armR: [number, number]; legL: [number, number]; legR: [number, number]; lean: number; head: number; lift: number };
-const P = (armL: [number, number], armR: [number, number], legL: [number, number], legR: [number, number], lean = 0, head = 0, lift = 0): Pose =>
+export const P = (armL: [number, number], armR: [number, number], legL: [number, number], legR: [number, number], lean = 0, head = 0, lift = 0): Pose =>
   ({ armL, armR, legL, legR, lean, head, lift });
 export const STAND = P([-12, 6], [12, -6], [-8, 2], [8, -2]);
 const mix = (a: Pose, b: Pose, k: number): Pose => ({
@@ -141,7 +141,7 @@ const Scorpion: React.FC<{ x: number; y: number; out: number; k: number }> = ({ 
   </g>
 );
 /** Stars turning around a head (the second sting). */
-const Stars: React.FC<{ x: number; y: number; t: number; o: number }> = ({ x, y, t, o }) => (
+export const Stars: React.FC<{ x: number; y: number; t: number; o: number }> = ({ x, y, t, o }) => (
   <g opacity={o}>
     {[0, 1, 2, 3].map((i) => {
       const a = t * 4 + (i * Math.PI) / 2;
@@ -149,7 +149,7 @@ const Stars: React.FC<{ x: number; y: number; t: number; o: number }> = ({ x, y,
     })}
   </g>
 );
-const Burst: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) => (
+export const Burst: React.FC<{ x: number; y: number; k: number }> = ({ x, y, k }) => (
   <g transform={`translate(${x} ${y}) scale(${k})`} opacity={k > 0.02 ? Math.min(1, 2 - k) : 0}>
     <path d="M 0 -60 L 14 -18 L 58 -24 L 24 4 L 46 44 L 6 22 L -26 52 L -20 10 L -60 -6 L -18 -18 Z" fill="#ffd34d" stroke={INK} strokeWidth={5} />
     <text x={0} y={16} textAnchor="middle" fontFamily={FONT.latin} fontWeight={700} fontSize={44} fill={RED}>!</text>
@@ -172,11 +172,11 @@ const Pile: React.FC<{ x: number; y: number; n: number; grey?: boolean; slide?: 
     })}
   </g>
 );
-const Bill: React.FC = () => (
+export const Bill: React.FC = () => (
   <g transform="rotate(-12)"><rect x={-10} y={-34} width={120} height={64} rx={6} fill="#6fbf73" stroke={INK} strokeWidth={5} />
     <circle cx={50} cy={-2} r={18} fill="#a9dcaa" stroke={INK} strokeWidth={3} /></g>
 );
-const Counter: React.FC<{ x: number; y: number; text: string; o?: number; size?: number; color?: string }> = ({ x, y, text, o = 1, size = 88, color = GOLD }) => (
+export const Counter: React.FC<{ x: number; y: number; text: string; o?: number; size?: number; color?: string }> = ({ x, y, text, o = 1, size = 88, color = GOLD }) => (
   <text x={x} y={y} textAnchor="middle" fontFamily={FONT.latin} fontWeight={700} fontSize={size} fill={color} stroke={INK} strokeWidth={6}
     paintOrder="stroke" opacity={o}>{text}</text>
 );
@@ -217,7 +217,7 @@ const Sofa: React.FC<{ x: number; y: number }> = ({ x, y }) => (
     {[-1, 1].map((d) => <rect key={d} x={d < 0 ? -350 : 290} y={-200} width={60} height={220} rx={28} fill="#7c4f3d" stroke={INK} strokeWidth={8} />)}
   </g>
 );
-const Phone: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
+export const Phone: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
   <g transform="rotate(-18)">
     <rect x={-29} y={-48} width={58} height={96} rx={12} fill="#2b2d36" stroke={INK} strokeWidth={6} />
     <rect x={-21} y={-38} width={42} height={72} rx={6} fill="#9fd7ff" />
@@ -227,12 +227,12 @@ const Phone: React.FC<{ glow?: number }> = ({ glow = 1 }) => (
 
 // -------------------------------------------------------------------------------------------------- the stickman
 
-type Scene = { set: string; draw: (u: number, t: number, lang: string) => React.ReactNode; clip?: boolean };
-const FEET = 1590;
+export type Scene = { set: string; draw: (u: number, t: number, lang: string) => React.ReactNode; clip?: boolean };
+export const FEET = 1590;
 /** Where a figure stands when the verse's or the card's translation (860 to about 1020) is on screen: lower and smaller,
  * its head under it. The credits are at the bottom (LAYOUT). */
-const LOW = 1680;
-const LOW_S = 0.78;
+export const LOW = 1680;
+export const LOW_S = 0.78;
 // juhr: the figure stands on the left of the alley, the hole is on the clear wall under the arched window (the painted
 // pots are on its right).
 const JX = 250;
@@ -294,7 +294,7 @@ const JUHR: Record<string, Scene> = {
 };
 
 /** A figure moving through key places [u, x, y, scale], straight from one to the next. */
-const along = (u: number, keys: [number, number, number, number][]): [number, number, number] => {
+export const along = (u: number, keys: [number, number, number, number][]): [number, number, number] => {
   if (u <= keys[0][0]) return [keys[0][1], keys[0][2], keys[0][3]];
   for (let i = 1; i < keys.length; i++) {
     if (u <= keys[i][0]) {
@@ -584,7 +584,7 @@ const morph = (from: string, to: string, k: number) => {
   const cut = Math.round(n * k);
   return (to.slice(0, cut) + from.slice(cut)).trim();
 };
-const PhoneBig: React.FC<{ x: number; y: number; k: number; tilt?: number }> = ({ x, y, k, tilt = 0 }) => (
+export const PhoneBig: React.FC<{ x: number; y: number; k: number; tilt?: number }> = ({ x, y, k, tilt = 0 }) => (
   <g transform={`translate(${x} ${y}) rotate(${tilt}) scale(${0.8 + 0.2 * k})`} opacity={0.35 + 0.65 * k}>
     <rect x={-120} y={-210} width={240} height={420} rx={34} fill="#1f2230" stroke={INK} strokeWidth={8} />
     <rect x={-104} y={-186} width={208} height={372} rx={20} fill="#2c3247" />
@@ -663,7 +663,7 @@ const TABAYYUN: Record<string, Scene> = {
 
 // --------------------------------------------------------------------------------------------------- the pictures
 
-const picture = (scenes: Record<string, Scene>): Drawn => ({ t, show, since, lang = "ar" }) => {
+export const picture = (scenes: Record<string, Scene>): Drawn => ({ t, show, since, lang = "ar" }) => {
   const ids = Object.keys(scenes);
   const cover = since(ids[0]) === since(ids[ids.length - 1]);
   const sets = Array.from(new Set(ids.map((id) => scenes[id].set)));
@@ -688,7 +688,7 @@ export const HOOKS_PICTURES: Record<string, Drawn> = {
 /** The bubble of « بس ربنا قال » for all six (the hook whole on the first frame); the verse higher, its translation above the
  * figures. The credits (reciter, translation, tafsir) at the bottom, under the figures' feet: at 1060 they went over a
  * head in every short (stills of 2026-12-02). A hadith's card stops above its translation (`cardRoom`). */
-const LAYOUT: LayoutOverride = {
+export const LAYOUT: LayoutOverride = {
   top: 330, size: 76, height: 330, left: 150, right: 150, verseTop: 320, verseSize: 62, verseComfortable: 140,
   sub: { top: 860, left: 100, right: 100, size: 38, rows: 3 }, credit: { top: 1722, size: 28 }, cardRoom: 452,
   bubble: { fill: "#f7ecd8", ink: INK, point: "#b0562f" },

@@ -60,6 +60,8 @@ PUBLIC = ROOT / "video" / "public"
 GAP = 0.35          # seconds of the scene alone between two segments
 LEAD = 0.5          # before the first word, the picture is already there
 TAIL = 1.2          # after the last word
+ON_CARD_LEAD = 0.6  # a narration said over a hadith's card (`on_card`): the card alone before the voice starts,
+ON_CARD_TAIL = 1.0  # and after it ends
 LEVEL = "loudnorm=I=-16:TP=-1.9:LRA=11"
 PHRASE_CUT = re.compile(r"(?<=[،,….!?؟:])\s+")
 MARKS = re.compile("[ً-ْٰـ]")
@@ -486,6 +488,20 @@ def main() -> None:
                     if by_source is not None and not silent:
                         sys.exit("error: `sources` on a narration needs the registry (a file with no `verses`)")
                     made["refs"] = sources.references(seg["sources"], spec.get("digits"), grades=say != "ar")
+                if seg.get("on_card"):
+                    # Said while the hadith's card before it is on screen (the owner, 2026-12-03, on « فاهمينها غلط »: a card
+                    # shown with no voice loses the viewer; « on affiche le hadith et le narrateur dit ce qu'il dit »): the
+                    # card stays the time of the voice, not the time of a silent reading; the lines are not written, the
+                    # card is (Trial.tsx draws it while this narration is said).
+                    card = segments[-1] if segments else None
+                    if not card or not card.get("card") or silent or len(runs) > 1:
+                        sys.exit(f"error: {seg['narration']}: `on_card` is for a voiced narration said whole right after a `card:`")
+                    made["on_card"] = True
+                    segments.append({**made, "scene": seg["scene"], "start": round(card["start"] + ON_CARD_LEAD, 2)})
+                    card["seconds"] = round(ON_CARD_LEAD + made["seconds"] + ON_CARD_TAIL, 2)
+                    pairs.append((seg, segments[-1]))
+                    t = card["start"] + card["seconds"] + gap
+                    continue
                 segments.append({**made, "scene": seg["scene"], "start": round(t, 2)})
                 pairs.append((seg if n == 0 else {**seg, "sfx": None}, segments[-1]))   # sfx on the first run only
                 t += segments[-1]["seconds"] + gap

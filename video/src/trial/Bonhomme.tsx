@@ -51,7 +51,7 @@ const Painted: React.FC<{ id: string; o: number }> = ({ id, o }) => {
 
 // --------------------------------------------------------------------------------------------------------- the figure
 
-export type Face = "sad" | "worried" | "tired" | "calm" | "smile" | "hope" | "asleep" | "flat" | "pain" | "shock" | "sly";
+export type Face = "sad" | "worried" | "tired" | "calm" | "smile" | "hope" | "asleep" | "flat" | "pain" | "shock" | "sly" | "angry" | "shout";
 export type Pose = "stand" | "phone" | "slump" | "sit" | "lie" | "push" | "up" | "walk" | "desk";
 
 /** The glass head: a ring of ink, a pale glass gradient, one highlight; the face looks at us. */
@@ -109,6 +109,22 @@ export const Head: React.FC<{ r: number; face: Face; tone?: "white" | "grey"; lo
           <circle cx={-34 * s} cy={-2 * s} r={5 * s} fill="#fff" /><circle cx={46 * s} cy={-2 * s} r={5 * s} fill="#fff" />
           {line(`M ${P(-70, -52)} Q ${P(-48, -70)} ${P(-24, -58)}`)}{line(`M ${P(24, -58)} Q ${P(48, -70)} ${P(70, -52)}`)}
           <ellipse cx={0} cy={64 * s} rx={13 * s} ry={17 * s} fill={INK} />
+        </>
+      );
+      break;
+    case "angry":                             // brows down towards the nose, a tight frown (« فاهمينها غلط », the anger held)
+      marks = (
+        <>
+          {line(`M ${P(-72, -44)} L ${P(-22, -22)}`, 11)}{line(`M ${P(22, -22)} L ${P(72, -44)}`, 11)}{eye(-40)}{eye(40)}
+          {line(`M ${P(-26, 66)} Q ${P(0, 52)} ${P(26, 66)}`, 8)}
+        </>
+      );
+      break;
+    case "shout":                             // the same brows, the mouth wide open: the anger let out
+      marks = (
+        <>
+          {line(`M ${P(-72, -44)} L ${P(-22, -22)}`, 11)}{line(`M ${P(22, -22)} L ${P(72, -44)}`, 11)}{eye(-40)}{eye(40)}
+          <path d={`M ${P(-34, 46)} Q ${P(0, 36)} ${P(34, 46)} Q ${P(30, 92)} ${P(0, 94)} Q ${P(-30, 92)} ${P(-34, 46)} Z`} fill={INK} />
         </>
       );
       break;

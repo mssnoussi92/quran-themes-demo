@@ -4788,3 +4788,83 @@
   text_ar: لَقَدْ خَلَقْنَا ٱلْإِنسَـٰنَ فِى كَبَدٍ
   text_en: We have certainly created man into hardship.
   text_fr: Nous avons, certes, créé l’homme pour une vie de lutte.
+- id: quran.3.134
+  type: ayah
+  ref: {surah: 3, ayah: 134}
+  url: https://quran.com/3/134
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=3:134
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=3:134
+    translator: Saheeh International
+    surah_ar: آل عمران
+    surah_en: Ali 'Imran
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=3:134
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فاهمينها غلط » (2026-12-02)"
+  text_ar: ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَـٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ ۗ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ
+  text_en: Who spend [in the cause of Allāh] during ease and hardship and who restrain anger and who pardon the people - and Allāh loves the doers of good;
+  text_fr: qui dépensent dans l’aisance et dans l’adversité, qui dominent leur rage et pardonnent à autrui - car Allah aime les bienfaisants ;
+- id: quran.41.34
+  type: ayah
+  ref: {surah: 41, ayah: 34}
+  url: https://quran.com/41/34
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=41:34
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=41:34
+    translator: Saheeh International
+    surah_ar: فصلت
+    surah_en: Fussilat
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=41:34
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فاهمينها غلط » (2026-12-02)"
+  text_ar: وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ
+  text_en: And not equal are the good deed and the bad. Repel [evil] by that [deed] which is better; and thereupon, the one whom between you and him is enmity [will become] as though he was a devoted friend.
+  text_fr: La bonne action et la mauvaise ne sont pas pareilles. Repousse (le mal) par ce qui est meilleur; et voilà que celui avec qui tu avais une animosité devient tel un ami chaleureux.
+- id: quran.34.39
+  type: ayah
+  ref: {surah: 34, ayah: 39}
+  url: https://quran.com/34/39
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=34:39
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=34:39
+    translator: Saheeh International
+    surah_ar: سبإ
+    surah_en: Saba
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=34:39
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فاهمينها غلط » (2026-12-02)"
+  text_ar: قُلْ إِنَّ رَبِّى يَبْسُطُ ٱلرِّزْقَ لِمَن يَشَآءُ مِنْ عِبَادِهِۦ وَيَقْدِرُ لَهُۥ ۚ وَمَآ أَنفَقْتُم مِّن شَىْءٍ فَهُوَ يُخْلِفُهُۥ ۖ وَهُوَ خَيْرُ ٱلرَّٰزِقِينَ
+  text_en: Say, "Indeed, my Lord extends provision for whom He wills of His servants and restricts [it] for him. But whatever thing you spend [in His cause] - He will compensate it; and He is the best of providers."
+  text_fr: 'Dis : "Mon Seigneur dispense avec largesse ou restreint Ses dons à ce qui Il veut parmi Ses serviteurs. Et toute dépense que vous faites [dans le bien], Il la remplace, et c’est Lui le Meilleur des donateurs."'
+- id: quran.2.273
+  type: ayah
+  ref: {surah: 2, ayah: 273}
+  url: https://quran.com/2/273
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=2:273
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=2:273
+    translator: Saheeh International
+    surah_ar: البقرة
+    surah_en: Al-Baqarah
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=2:273
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-02'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فاهمينها غلط » (2026-12-02)"
+  text_ar: لِلْفُقَرَآءِ ٱلَّذِينَ أُحْصِرُوا۟ فِى سَبِيلِ ٱللَّهِ لَا يَسْتَطِيعُونَ ضَرْبًا فِى ٱلْأَرْضِ يَحْسَبُهُمُ ٱلْجَاهِلُ أَغْنِيَآءَ مِنَ ٱلتَّعَفُّفِ تَعْرِفُهُم بِسِيمَـٰهُمْ لَا يَسْـَٔلُونَ ٱلنَّاسَ إِلْحَافًا ۗ وَمَا تُنفِقُوا۟ مِنْ خَيْرٍ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌ
+  text_en: '[Charity is] for the poor who have been restricted for the cause of Allāh, unable to move about in the land. An ignorant [person] would think them self-sufficient because of their restraint, but you will know them by their [characteristic] sign. They do not ask people persistently [or at all]. And whatever you spend of good - indeed, Allāh is Knowing of it.'
+  text_fr: Aux nécessiteux qui se sont confinés dans le sentier d’Allah, ne pouvant parcourir le monde, et que l’ignorant croit riches parce qu’ils ont honte de mendier - tu les reconnaîtras à leur aspects - Ils n’importunent personne en mendiant. Et tout ce que vous dépensez de vos biens, Allah le sait parfaitement.

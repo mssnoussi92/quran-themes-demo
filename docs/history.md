@@ -1165,3 +1165,45 @@ Fait : quran-reels (PR #148 : `config/schedule.yaml`, `config/themes.yaml`, `con
 `config/insights.yaml`, les tâches du planificateur à 9 h 42, 9 h 43 et 15 h 40) ; ici, `calendar.md`, `calendar-matin.md`,
 `docs/scripts/accroches.md` et ce fichier. Les fichiers des accroches (`page-accroches`, `page-nabi`) et des bonshommes
 renumérotés (`page-bonhomme` : 1, 6, 7, 8) sont publics le même soir.
+
+## « فاهمينها غلط » : produite et validée ; la carte d'un hadith dite, plus muette (2026-12-03)
+
+**Ce qu'il a validé le 2026-12-03**, par des questions à choix :
+- **Les quatre shorts** de « فاهمينها غلط » (القوي, اللي يسأل عليّا, الصدقة, المسكين), produits après les story-boards du 2 :
+  - voix (4 requêtes, run 47063552550) ;
+  - décors peints ;
+  - rendus.
+- **Leurs textes** et le nom anglais « Got It Wrong ».
+- **Leurs 12 sources.**
+- **Les six accroches en anglais** de la chaîne TikTok (Short 10 à 15, numérotés après le stock) : vidéos, légendes et dates,
+  une par jour du 9 au 14 décembre (`calendar-tiktok.md`).
+
+**Sa correction sur les vidéos** : « J'ai des doutes que la carte qui affiche le hadith silencieux peut être mauvais ; pourquoi
+pas on affiche le hadith et le narrateur dit ce qu'il dit maintenant [dans] la scène suivante ».
+- **La session était d'accord** : la carte muette durait de 4,4 à 12,8 s (Bukhari 1479).
+- **Fait** : une narration qui suit une carte peut porter `on_card: true` (`tools/trial/prepare.py`, `Trial.tsx`). Elle est dite
+  pendant que la carte reste à l'écran :
+  - la carte dure le temps de la voix, 0,6 s avant et 1 s après ;
+  - ses répliques ne s'écrivent pas ;
+  - la traduction du hadith avance sous lui.
+- **Le prix, dit au propriétaire** : sans le son, on lit le hadith et sa traduction, plus notre reformulation.
+- **Durées** :
+
+  | Short | Avant | Après |
+  | --- | --- | --- |
+  | القوي | 1:02 | 0:57 |
+  | اللي يسأل عليّا | 0:52 | 0:47 |
+  | الصدقة | 0:58 | 0:55 |
+  | المسكين | 1:16 | 1:04 |
+
+- **Vidéos refaites validées** : « Je valide les 4 et la PR #112 ».
+
+**Le même défaut dans le pilote des accroches** : quatre shorts arabes déjà validés avaient une carte muette de 4 à 8 s, ainsi que
+leurs quatre versions anglaises :
+- juhr et istikhara (« والنبي ﷺ علّمنا ») ;
+- ghina et huzn (« بس ربنا قال »).
+
+La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
+
+**La date de « فاهمينها غلط »** se choisit à la revue du 13 décembre (son choix du 2).
+
