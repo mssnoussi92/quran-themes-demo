@@ -208,7 +208,11 @@ uv run --with pyyaml python3 tools/trial/gallery.py --film film=<dir> --film dua
   a struck row's videos leave it by themselves, their cards and their media (owner, 2026-11-18: « supprimer ceux qui
   sont publiés »); send `index.html` and `remove` the media `files.json` no longer lists. The page marks the next row
   itself, from the reader's date. A film delivered by another session whose videos you do not have: a witness video of
-  the right length (read in its texts) and a witness still, never sent (only `index.html` is).
+  the right length (read in its texts) and a witness still, never sent (only `index.html` is):
+  `tools/trial/witness.py --out <dir> <film> …` writes them and prints the `--film` and `--tall` to give `gallery.py`.
+  Which films are on the page, in which order, and their release links: read them in the page itself (`read_file` of
+  the artifact with `paths: ["index.html"]` saves it to disk; its `<section class="film">` blocks, the last given
+  first). Then compare the rebuilt cards with that page: the same, but for what you add or what was published.
 
 ## 8. The owner's answer
 

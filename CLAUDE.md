@@ -255,7 +255,7 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sources (`docs/retention/publication-takhayyal.md`). La légende courte du film vertical sur Facebook
   (`publish.hook` du film ; le texte envoyé d'abord dépassait ses 400 caractères) validée le même jour (« A · the three wishes »).
   **Au calendrier** (sa demande : « after the مخير او مسير », puis son choix « 14 Dec, the rest +1 week ») : le film le lundi
-  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`). Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
+  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
   trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),

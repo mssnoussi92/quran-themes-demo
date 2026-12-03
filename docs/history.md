@@ -1562,3 +1562,29 @@ Trois questions à choix, après l'entrée précédente ; ses réponses :
   histoire, ajoutées des deux côtés, mises bout à bout), puis la PR, ses checks, la fusion, `page-files` pour
   `takhayyal` et `takhayyal-9x16`, sa page.
 
+
+
+## « تخيّل لو… » : sur `main`, publique, sur sa page ; le lien d'une ligne du calendrier (2026-12-03)
+
+Suite de l'entrée précédente (son choix « Open and merge the PR »).
+
+- **PR #117** : checks verts (`video`, `content`), fusionnée (méthode `merge`).
+- **`page-files`** sur `main` pour `takhayyal` et `takhayyal-9x16` (run 47174635744) : les pré-releases publiques
+  `page-takhayyal` (le film 16:9, sa vignette « l'homme riche », les trois shorts, leurs couvertures) et
+  `page-takhayyal-9x16` (le film vertical) tiennent les fichiers que les textes nomment, les mêmes octets que ceux
+  qu'il a validés (empreintes comparées avec les vidéos envoyées).
+- **Sa page** « Films et shorts à publier » : « تخيّل لو… » en tête (film, film vertical, trois shorts, leurs textes),
+  le calendrier du jour. Refaite avec des vidéos-témoins pour les seize films et séries déjà là ; les 59 cartes
+  d'avant sont identiques, seuls `index.html` et les dix médias de la série sont envoyés (129 fichiers, environ
+  235 Mio sur 256).
+- **Un lien faux sur sa page, corrigé** (`gallery.py`) : une ligne du calendrier dont « Texte » ne nomme que la section
+  (« Short 2 ») prenait le texte de la ligne d'avant. Le vendredi 25 décembre (« لاحظت الفرق؟ » 2) menait ainsi au
+  short 2 d'une autre série, déjà avant ce changement de grille, et le samedi 9 janvier (« كلمة من القرآن » 3) depuis
+  lui. La page lit maintenant la release de « Fichiers » (`<doc>-candidate`), comme quran-reels, qui ne s'y trompait
+  pas : ce qui se publie n'a jamais été faux, seul le lien « Voir et copier » l'était. Les 66 lignes comparées avant et
+  après : ces deux-là changent, aucune autre. Un test.
+- **`tools/trial/witness.py`** : les vidéos-témoins, que chaque session refaisait à la main (plusieurs fois depuis le
+  18 novembre) ; la marche à suivre dans le skill `release-render` (§7).
+- **À voir avec lui** : la bande-annonce de la chaîne compte « dix séries » (une série nouvelle au calendrier : refaire
+  le temps des séries, puis le workflow `trailer`) ; une entrée `trials` dans quran-reels à la sortie du 14 décembre.
+

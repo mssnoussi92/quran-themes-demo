@@ -407,6 +407,11 @@ def calendar(path: Path, films: list[dict]) -> dict:
         month = MONTHS[day.group(2)]
         year += month < before                  # December, then January: the next year
         before = month
+        # « Fichiers » names the release (`<doc>-candidate`), which says the text when « Texte » names only its section
+        # (« Short 2 »): never the row before, series alternate (2026-12-03: the 25 December row of « لاحظت الفرق؟ » linked
+        # to the short 2 of the series above it; quran-reels reads the calendar the same way). A row with no release (the
+        # first film, sent in the conversation) still follows the row before.
+        released = next((f"publication-{doc}.md" for doc in re.findall(r"`([a-z0-9-]+)-candidate`", files) if not doc.endswith("-9x16")), None)
         links = []
         for piece in said.split(";"):
             named = re.search(r"`(publication-[^`]+\.md)`", piece)
@@ -415,7 +420,7 @@ def calendar(path: Path, films: list[dict]) -> dict:
                 if film and film["tall"]:
                     links.append(("Film vertical", film["tall"]["slug"]))
                 continue
-            texts_file = named.group(1) if named else texts_file
+            texts_file = named.group(1) if named else released or texts_file
             part = re.search(r"« (Le film|Short (\d+)) »", piece)
             film = by_texts.get(texts_file)
             if not part or not film:
