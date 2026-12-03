@@ -596,7 +596,9 @@ const MISKIN: Record<string, Scene> = {
     <>
       <rect x={0} y={0} width={W} height={H} fill="#1c2340" opacity={0.38} />
       <Door open={1} warm={1} />
-      <Rig x={AT_DOOR[0] - 10} y={AT_DOOR[1]} s={0.55} pose={HOLD} face="smile" tone="grey" scarf={false} hand={<g transform="scale(0.8)"><Bag /></g>} />
+      {/* he has stepped out onto the landing with the bag, the warm doorway behind him: in the doorway his head stood
+          under the narration bubble and the closing signature */}
+      <Rig x={DOOR_X + DOOR_W / 2 + 70} y={FG} s={FG_S} pose={HOLD} face="smile" tone="grey" scarf={false} hand={<g transform="scale(0.8)"><Bag /></g>} />
     </>
   ) },
 };
