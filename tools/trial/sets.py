@@ -8,14 +8,15 @@ layout under another light. Nothing here is a person: the figures are drawn by u
 
 A set that must be the very same place under another light (a room in the morning, at night) is not painted twice: the
 same layout is not the same furniture. It names the other set and a grade of the file (`grade: { of, as }`, `grades`),
-and `--grade` makes its picture from the other's with ffmpeg, in the directory the video reads.
+and `--grade` makes its picture from the other's with ffmpeg, in the directory the video reads. No file uses it today
+(2026-12-03): the room it was made for is drawn (video/src/trial/Takhayyal.tsx, ROOMS); tests/test_sets.py keeps it true.
 
 Usage (the workflow `sets` runs these; in a session they take 15 to 20 minutes an image on 4 cores):
   python3 tools/trial/sets.py bonhomme --matrix [ids...]           # the set ids, as JSON, for a job matrix
   python3 tools/trial/sets.py bonhomme --engine DIR                # download, check and build sd-cli into DIR
   python3 tools/trial/sets.py bonhomme --models DIR                # download and check the models into DIR
   python3 tools/trial/sets.py bonhomme --paint ID --sd SD_CLI --models DIR --out DIR [--styles photo paint]
-  python3 tools/trial/sets.py takhayyal --grade video/public/takhayyal    # the graded sets, from the pictures there
+  python3 tools/trial/sets.py <name> --grade video/public/<name>          # the graded sets, from the pictures there
 """
 from __future__ import annotations
 
@@ -35,9 +36,10 @@ ROOT = pathlib.Path(__file__).resolve().parents[2]
 
 
 def load(name: str) -> dict:
-    path = ROOT / "content" / "sets" / f"{name}.yaml"
+    """content/sets/<name>.yaml, or the file itself when a path to a .yaml is given (a test, a file tried apart)."""
+    path = pathlib.Path(name) if name.endswith(".yaml") else ROOT / "content" / "sets" / f"{name}.yaml"
     if not path.exists():
-        sys.exit(f"error: {path.relative_to(ROOT)} does not exist")
+        sys.exit(f"error: {path} does not exist")
     return yaml.safe_load(path.read_text(encoding="utf-8"))
 
 
@@ -92,7 +94,7 @@ def grade(cfg: dict, where: pathlib.Path) -> int:
 
 def main() -> int:
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("name", help="content/sets/<name>.yaml")
+    p.add_argument("name", help="content/sets/<name>.yaml, or the path of such a file")
     p.add_argument("--matrix", nargs="*", metavar="ID", help="print the set ids as JSON (all, or these)")
     p.add_argument("--engine", type=pathlib.Path, help="build sd-cli in this directory")
     p.add_argument("--models", type=pathlib.Path, help="the models' directory")

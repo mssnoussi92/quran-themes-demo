@@ -1421,7 +1421,7 @@ planches ; le film a sa caméra en 16:9 et sa version verticale ; la couverture 
 vignettes dessinées pour le film. **Ses quatre choix du 2026-12-03, sur les trois shorts rendus** (questions à choix) :
 le héros « هاني » validé tel que dessiné ; les décors en **A, dessin animé** ; la vignette **1, l'homme riche**, avec les
 mots « 3 أمنيات · تخيّل لو · اتحققت كلها؟! » (`thumbnail.use: rich`) ; **les bruitages enregistrés gardés tels que posés**
-(`content/sfx/`). **Restent à lui** : les vidéos finies (la chambre nue, le film sur ses décors larges), les accroches,
+(`content/sfx/`). **Restent à lui** : les vidéos finies (la chambre dessinée, le film sur ses décors larges), les accroches,
 les textes. Sur Facebook, Instagram et
 YouTube (`platforms` : la Page a quitté TikTok). Le héros s'appelle « هاني » (son choix, 2026-12-03).
 

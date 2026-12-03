@@ -47,7 +47,20 @@ def test_a_graded_set_is_made_from_the_picture_of_the_set_it_names(tmp_path):
     if not shutil.which("ffmpeg"):
         import pytest
         pytest.skip("ffmpeg")
-    run = [sys.executable, str(ROOT / "tools" / "trial" / "sets.py"), "takhayyal"]
+    # No sets file has a graded set today (the room of « تخيّل لو… » is drawn): the tool is held on a file of its own.
+    cfg = yaml.safe_load(FILES[0].read_text(encoding="utf-8"))
+    cfg["styles"] = {"cartoon": "flat"}
+    cfg["grades"] = {"night": "format=gbrp,hue=s=0.5,colorchannelmixer=rr=0.13:gg=0.19:bb=0.42", "dawn": "format=gbrp,hue=s=0.55"}
+    cfg["sets"] = [{"id": "room-morning", "seed": 1, "prompt": "an empty room in the morning"},
+                   {"id": "room-night", "grade": {"of": "room-morning", "as": "night"}},
+                   {"id": "room-dawn", "grade": {"of": "room-morning", "as": "dawn"}}]
+    cfg.pop("suffix", None)
+    (tmp_path / "sets").mkdir()
+    file = tmp_path / "sets" / "rooms.yaml"
+    file.write_text(yaml.safe_dump(cfg, allow_unicode=True), encoding="utf-8")
+    tmp_path = tmp_path / "pictures"
+    tmp_path.mkdir()
+    run = [sys.executable, str(ROOT / "tools" / "trial" / "sets.py"), str(file)]
     refused = subprocess.run([*run, "--matrix", "room-night"], capture_output=True, text=True)
     assert refused.returncode and "graded from another set" in refused.stderr
     out = subprocess.run([*run, "--grade", str(tmp_path)], check=True, capture_output=True, text=True).stdout

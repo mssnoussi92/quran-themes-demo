@@ -242,10 +242,16 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   plan se règle sur des images (`npx remotion still TrialFilm169 … --frame=N`), jamais de tête. **Les décors larges**
   (`content/sets/takhayyal-wide.yaml`, 1024×576 agrandis à 1920×1080, `<id>-wide-<rendu>.jpg`) : les meubles nommés
   « at the far left / far right », le milieu nu (la scène s'y dessine) ; sous un plan à 1,45 ils sont un peu flous,
-  ce qui passe derrière un dessin net. **Un même lieu sous une autre lumière ne se peint pas deux fois** (2026-12-03) :
-  peintes à part, la chambre de nuit et celle du matin gris avaient d'autres meubles que celle du matin. Un décor
-  `grade: { of: room-morning, as: night }` est l'image de l'autre, étalonnée par ffmpeg (`grades` du fichier,
-  `tools/trial/sets.py <nom> --grade video/public/takhayyal`), jamais envoyé à peindre. Les gags
+  ce qui passe derrière un dessin net. **Un décor que les scènes meublent se dessine, il ne se peint pas** (2026-12-03) :
+  la chambre du héros (`ROOMS`, `Room` : un mur, une plinthe, un plancher, aux couleurs du matin, de la nuit et du matin
+  gris, la même dans le short et dans le film). Peinte trois fois, elle gênait : une armoire là où chaque scène dessine sa
+  fenêtre ; puis, demandée nue, un coin en perspective, ou un sol à 85 % de la hauteur quand les personnages sont à 72 %
+  (un lit dessiné à plat tenait sur le mur). Un décor peint sert là où la scène ne pose que des personnages (la villa,
+  le salon, la rue, le bureau). **Un même lieu peint sous une autre lumière ne se peint pas deux fois** : peintes à part,
+  la chambre de nuit et celle du matin gris avaient d'autres meubles que celle du matin ; un décor
+  `grade: { of: <décor>, as: night }` est l'image de l'autre, étalonnée par ffmpeg (`grades` du fichier,
+  `tools/trial/sets.py <nom> --grade video/public/<nom>`), jamais envoyé à peindre (aucun fichier ne s'en sert depuis
+  que la chambre est dessinée ; `tests/test_sets.py` le tient). Les gags
   tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
   répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
   film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la

@@ -531,12 +531,48 @@ const Zzz: React.FC<{ x: number; y: number }> = ({ x, y }) => (
 
 // ------------------------------------------------------------------------------------------------- the style images
 
-/** A painted set, full frame (video/public/takhayyal/<id>-<look>.jpg); a flat light while it is not painted yet. */
+/** The hero's room, drawn (2026-12-03): a wall, a skirting board, a floor, in the colours of the hour. Painted, it came
+ * three times with something in the way: a wardrobe where the scenes draw their window, then, asked bare, a floor too
+ * low or in perspective (a bed drawn flat stood on the wall). A scene brings all its furniture: the room only has to
+ * put the floor under it, the same in the short and in the film, in the morning, at night and on a grey morning. */
+const ROOMS: Record<string, { wall: [string, string]; ceiling: string; board: string; floor: [string, string]; line: string }> = {
+  "room-morning": { wall: ["#fbdcae", "#f5c690"], ceiling: "#fdecd2", board: "#c98a45", floor: ["#c9814a", "#a9612f"], line: "#6e3a18" },
+  "room-night": { wall: ["#1c2757", "#151d45"], ceiling: "#222e66", board: "#0f1533", floor: ["#1d2550", "#121838"], line: "#070a1c" },
+  "room-dawn": { wall: ["#ddd6cc", "#cdc3b6"], ceiling: "#e8e3db", board: "#9b8b79", floor: ["#a48b76", "#8a735f"], line: "#4f4036" },
+};
+const Room: React.FC<{ id: string; w: number; h: number; wide?: boolean }> = ({ id, w, h, wide }) => {
+  const c = ROOMS[id];
+  const k = wide ? WIDE_K : 1;
+  const floor = wide ? (F - 40 - WIDE_TOP) * WIDE_K : F - 40;      // where the wall meets the floor: just above the feet (F + 30)
+  const [top, board] = [h * 0.085, 46 * k];                         // the edge of the ceiling, under the names; the skirting board
+  const rows = [0, 0.16, 0.36, 0.62, 1].map((r) => floor + (h - floor) * r);     // the boards of the floor, wider toward us
+  return (
+    <>
+      <defs>
+        <linearGradient id={`wall-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c.wall[0]} /><stop offset="1" stopColor={c.wall[1]} /></linearGradient>
+        <linearGradient id={`boards-${id}`} x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor={c.floor[0]} /><stop offset="1" stopColor={c.floor[1]} /></linearGradient>
+      </defs>
+      <rect width={w} height={floor} fill={`url(#wall-${id})`} />
+      <rect width={w} height={top} fill={c.ceiling} />
+      <path d={`M 0 ${top} L ${w} ${top}`} stroke={c.line} strokeWidth={5 * k} opacity={0.5} />
+      <rect y={floor} width={w} height={h - floor} fill={`url(#boards-${id})`} />
+      {rows.slice(1, -1).map((y) => <path key={y} d={`M 0 ${y} L ${w} ${y}`} stroke={c.line} strokeWidth={4 * k} opacity={0.36} />)}
+      {rows.slice(0, -1).flatMap((y, i) => [0.05, 0.3, 0.55, 0.8].map((x) => (
+        <path key={`${i}-${x}`} d={`M ${w * (x + (i % 2) * 0.12)} ${y} L ${w * (x + (i % 2) * 0.12)} ${rows[i + 1]}`} stroke={c.line} strokeWidth={4 * k} opacity={0.28} />
+      )))}
+      <rect y={floor - board} width={w} height={board} fill={c.board} />
+      <path d={`M 0 ${floor - board} L ${w} ${floor - board} M 0 ${floor} L ${w} ${floor}`} stroke={c.line} strokeWidth={5 * k} opacity={0.7} />
+    </>
+  );
+};
+
+/** A set, full frame: the room is drawn (ROOMS), the others painted (video/public/takhayyal/<id>-<look>.jpg); a flat
+ * light while one is not painted yet. */
 const SetImage: React.FC<{ id: string; look: string; w: number; h: number; painted: boolean; wide?: boolean }> = ({ id, look, w, h, painted, wide }) => {
+  if (ROOMS[id]) return <Room id={id} w={w} h={h} wide={wide} />;
   const [a, b] = ({ "bedroom-morning": ["#ffe9b8", "#f3b27a"], "bedroom-night": ["#141a3c", "#3a3f78"], "street-morning": ["#9fd4ff", "#f4dfb0"],
     terrace: ["#7fd0ff", "#ffe6a8"], "villa-door": ["#ffd9a0", "#e8a268"], "salon-gold": ["#f6d27a", "#b9822e"], "bedroom-dawn": ["#b7c9ee", "#f7c9a0"],
-    "meeting-room": ["#e6edf5", "#b7c3d4"], "living-night": ["#2d2c52", "#7a5560"],
-    "room-morning": ["#ffe9b8", "#f3b27a"], "room-night": ["#141a3c", "#3a3f78"], "room-dawn": ["#b7c9ee", "#f7c9a0"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
+    "meeting-room": ["#e6edf5", "#b7c3d4"], "living-night": ["#2d2c52", "#7a5560"] } as Record<string, [string, string]>)[id] ?? ["#333", "#777"];
   return painted ? (
     <image href={staticFile(`takhayyal/${id}${wide ? "-wide" : ""}-${look}.jpg`)} x={0} y={0} width={w} height={h} preserveAspectRatio="xMidYMid slice" />
   ) : (
@@ -669,8 +705,8 @@ const F = 1350;
 /** The look of the painted sets: `cartoon`, the owner's choice of 2026-12-03 (« A · cartoon », over `paint`), and the
  * sets painted so far. */
 export const SET_LOOK = "cartoon";
-export const PAINTED = new Set<string>(["room-morning", "room-night", "room-dawn", "street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night",
-  // the sets of the film (16:9); its room waits for a bare painting, like the room of the shorts (content/sets/takhayyal-wide.yaml)
+export const PAINTED = new Set<string>(["street-morning", "terrace", "villa-door", "salon-gold", "meeting-room", "living-night",
+  // the sets of the film (16:9); the room is drawn in both formats (ROOMS)
   "villa-door-wide", "living-night-wide", "salon-gold-wide", "terrace-wide", "street-morning-wide", "meeting-room-wide"]);
 const CLAMP = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
 const ease = (u: number, a: number, b: number) => interpolate(u, [a, b], [0, 1], { ...CLAMP, easing: Easing.inOut(Easing.cubic) });
@@ -1373,7 +1409,7 @@ const SARMAD: Record<string, Scene> = {
     </>
   ) },
   // the film alone (takhayyal.yaml): the opposite wish, a day that never ends, 28:72 recited over it, then its meaning
-  noon: { set: "room-morning", imagined: true, cam: (_u, at) => toward([1.3, 640, 967], [1.5, 520, 1020], ease(at(7), 0, 0.6)), draw: (_u, t, at, _cover, film) => {
+  noon: { set: "room-morning", imagined: true, cam: (_u, at) => toward([1.3, 640, 967], [1.4, 520, 992], ease(at(7), 0, 0.6)), draw: (_u, t, at, _cover, film) => {
     const work = ease(at(2), 0, 1.1) + 0.25 * ease(at(2), 1.1, 9);       // « شغل من غير آخر… »: the piles grow
     const awake = at(3) > 0;                                             // « ونوم ما بيجيش… »
     const turn = Math.max(0, at(4));                                     // « وشمس ما بتغيبش. »: the hours go round, the sun stays

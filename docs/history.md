@@ -1388,3 +1388,30 @@ lancé avant son choix du rendu A : seules les images `cartoon` servent).
 
 À faire : choisir la chambre nue des shorts et celle du film quand elles sont peintes, rendre les trois shorts, le
 film en 16:9 et en vertical, les lui envoyer avec les textes à valider et la question du calendrier.
+
+## « تخيّل لو… » : la chambre dessinée, plus peinte (2026-12-03)
+
+La chambre nue des shorts est revenue en deux prises (run 47128306443), **refusées toutes les deux** : la première un
+coin de pièce, la plinthe en biais, le sol entre 75 et 83 % de la hauteur selon le côté ; la seconde de face, mais le
+sol à 85 % de la hauteur (les pieds des personnages sont à 72 %), une porte à gauche et un tableau au milieu, sous la
+fenêtre des scènes et sous le titre de la première image. Sur l'une comme sur l'autre, le lit dessiné à plat tenait
+sur le mur. Recadrer, étirer ou redresser l'image : écartés (un décor de 576 px de large ne supporte ni l'un ni l'autre).
+
+- **Décision de la session** (ce qui ne touche pas un choix de lui : il a choisi le rendu « A · cartoon », et la
+  chambre dessinée est dans ce rendu, à plat et cernée) : **la chambre est dessinée** (`ROOMS`, `Room` de
+  `video/src/trial/Takhayyal.tsx`) : un mur, une plinthe, un plancher, le bord du plafond, aux couleurs du matin, de la
+  nuit et du matin gris ; la jonction du mur et du sol juste au-dessus des pieds, la même dans le short et dans le
+  film. Aucun tableau au mur : chaque place tombait sous une fenêtre, une horloge ou le titre d'une scène.
+- **Regardée sous ses scènes** : seize images des shorts `tharwa` et `sarmad`, douze du film en 16:9, six du film
+  vertical : le lit, la table de nuit, le tapis et les piles tiennent sur le sol dans les trois lumières. Ce qu'on y
+  perd, dit franchement : la chambre est plus simple que les décors peints (la villa, le salon) ; c'est aussi ce que
+  montrent les miniatures qu'il a envoyées, un fond uni derrière le personnage.
+- **Ce qui part** : les trois images peintes de la chambre (`room-*-cartoon.jpg`), ses lignes dans les deux fichiers de
+  décors, `grades`. L'étalonnage d'un décor d'après un autre reste dans l'outil pour un autre lieu ; son test a son
+  propre fichier (`tools/trial/sets.py` lit aussi un fichier par son chemin). Le run 47132886607 (la chambre large
+  nue) ne sert plus : ses images restent des candidates dans la pré-release, aucune n'entre au dépôt.
+- **Un plan du film corrigé au passage** : après le verset de « le jour sans fin » (`noon`), la caméra montait
+  l'horloge du mur sous le nom du chapitre ; plan `[1.4, 520, 992]` au lieu de `[1.5, 520, 1020]`.
+
+À faire : rendre les trois shorts, le film en 16:9 et en vertical, les lui envoyer avec les textes à valider et la
+question du calendrier.

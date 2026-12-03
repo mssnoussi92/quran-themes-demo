@@ -4,8 +4,8 @@
 # by us over the set (video/src/trial/Takhayyal.tsx): a set holds no person, no animal, no car, no text.
 # First, three sets for the style images he validates before anything is animated; then the sets of the animated
 # scenes. A scene draws its own bed, window, bedside table, desk, rug, car, clock (they move): its set must not hold
-# one, or it shows twice (seen on the style images, 2026-12-03: two beds, two alarm clocks). So the `room-*` sets are
-# the same room without them, and a prompt names only what stays still.
+# one, or it shows twice (seen on the style images, 2026-12-03: two beds, two alarm clocks). So a prompt names
+# only what stays still, and the hero's room, which every scene furnishes, is drawn (below).
 # Seen on the first sixteen (2026-12-03): « moonlight » painted a window and a lit lamp in the room at night, « rainy »
 # rain inside the room, « framed pictures » two portraits of people, and one set came with letters. So: the night says
 # dark and names no light, a frame says what it shows (palm trees, dunes), and a set with letters gets another seed.
@@ -33,26 +33,16 @@ styles:
 # Said after every set: the figures are ours, and the lower half stays free for them.
 always: "vertical composition, empty floor in the lower half of the picture, no people, no characters, no animals, no cars, no text, no letters, no signs, no logos"
 
-# One room, three hours (2026-12-03): painted apart, the room at night and the room on a grey morning came with other
-# furniture than the room in the morning (another chest, a second painting, a vase on the floor), and the hero's room
-# changed between two scenes. So a set may be another set under another light: `grade: { of: <set>, as: <grade> }` is
-# not painted, `tools/trial/sets.py <name> --grade video/public/takhayyal` makes its file from the other's (ffmpeg).
-grades:
-  night: "format=gbrp,hue=s=0.5,colorchannelmixer=rr=0.13:gg=0.19:bb=0.42:rb=0.02:gb=0.03:br=0.02:bg=0.04,curves=all='0/0.03 0.5/0.5 1/0.95'"       # the lights off: dark, blue
-  dawn: "format=gbrp,hue=s=0.55,colorchannelmixer=rr=0.86:gg=0.9:bb=0.98:rb=0.03:bg=0.03,curves=all='0/0.03 0.5/0.5 1/0.95'"         # a grey cloudy morning: cooler, half the colour
-
 sets:
   - { id: bedroom-morning, short: [tharwa, sarmad], seed: 121, prompt: "a small modest bedroom in the morning, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with bright morning sunlight and curtains, a wardrobe, a patterned rug on the floor" }
   - { id: bedroom-night, short: sarmad, seed: 121, prompt: "a small modest bedroom at night, a single bed with a colorful blanket against the left wall, a bedside table with an alarm clock, a window with a dark night sky and a street lamp outside, a wardrobe, a patterned rug on the floor, blue moonlight" }
   - { id: street-morning, short: daawa, seed: 131, prompt: "a quiet residential street in an Egyptian city in the morning, the entrance of an old apartment building with a few steps, balconies with laundry, a palm tree, an empty parking spot along the sidewalk, bright blue sky" }
   # the animated scenes (the three bedrooms above stay for the style images only)
-  # Seen under the scenes (2026-12-03): the wardrobe of the first room stood where every scene draws its window, and its
-  # chest where the bed is. The room is bare: a scene brings all its furniture. Two takes of the same prompt, painted
-  # side by side; the better one becomes `room-morning` and the other line goes.
-  - { id: room-morning, short: [tharwa, sarmad], seed: 143, prompt: "the corner of a small empty room in an old Egyptian apartment in the morning, bare plain painted walls with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high on the left wall, nothing else in the room, warm morning sunlight on the wall and on the wooden floor" }
-  - { id: room-morning-b, short: [tharwa, sarmad], seed: 151, prompt: "the corner of a small empty room in an old Egyptian apartment in the morning, bare plain painted walls with a wooden skirting board, one small framed painting of palm trees and sand dunes hanging high on the left wall, nothing else in the room, warm morning sunlight on the wall and on the wooden floor" }
-  - { id: room-night, short: [tharwa, sarmad], grade: { of: room-morning, as: night } }
-  - { id: room-dawn, short: tharwa, grade: { of: room-morning, as: dawn } }
+  # The hero's room is not painted (2026-12-03): it is drawn, in the morning, at night and on a grey morning
+  # (video/src/trial/Takhayyal.tsx, ROOMS). Painted three times, it came with something in the way: a wardrobe where
+  # every scene draws its window and a chest where the bed is; then, asked bare, a corner in perspective, or a floor at
+  # 85 % of the height when the figures stand at 72 % (a bed drawn flat stood on the wall). A scene brings all its
+  # furniture: a set a scene furnishes is a wall and a floor, and those are drawn exactly under it.
   - { id: terrace, short: tharwa, seed: 151, prompt: "the sunny terrace of a luxury villa by the sea, a blue swimming pool, potted palm trees, a low white wall, the sea and a bright blue sky behind, white stone floor" }
   - { id: villa-door, short: tharwa, seed: 161, prompt: "the grand entrance of a luxury villa on a sunny day, a tall golden double door between two white marble columns, wide marble steps, two potted plants, a paved forecourt" }
   - { id: salon-gold, short: tharwa, seed: 173, prompt: "a very luxurious living room with golden walls, a huge crystal chandelier, a long sofa with golden cushions, heavy red curtains, gilded picture frames, a shiny marble floor" }
