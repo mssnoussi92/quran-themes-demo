@@ -34,6 +34,7 @@ segments:
     scene: tears
   - narration: tears
     scene: tears
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »)
     sources: [hadith.bukhari.1303]
     lines:
       - ar: "النبي ﷺ عينه دمعت يوم ما ابنه إبراهيم مات… والحزن ما كانش عيب."

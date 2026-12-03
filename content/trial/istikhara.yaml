@@ -34,6 +34,7 @@ segments:
     scene: pray
   - narration: taught
     scene: pray
+    on_card: true          # said over the hadith's card (the owner, 2026-12-03: « Oui, les 8, avant le 7 »)
     sources: [hadith.bukhari.1166]
     lines:
       - ar: "النبي ﷺ علّمنا نستخير ربنا قبل ما نختار… وكان بيهتم بيها زي ما بيهتم بتعليم القرآن."
