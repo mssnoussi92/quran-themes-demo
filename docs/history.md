@@ -1332,10 +1332,20 @@ continue ».
   d'avant (les sons faits sont toujours là, les autres séries ne changent pas).
 - **Un nom pris** : le premier `coins` enregistré portait le nom d'un son fait, que `sfx.py` joue d'abord : il
   n'aurait jamais été entendu. Renommé `coin-rain` ; `tests/test_foley.py` refuse la collision.
+- **Des fichiers que git ignorait** : `*.wav` est ignoré dans ce dépôt ; la banque est partie avec sa liste et son
+  verrou, sans un son, et le workflow `film` s'est arrêté sur « no sound » (run 47123421217). `content/sfx/*.wav` est
+  gardé (`.gitignore`), et un test refuse un fichier de la banque que git ignore ou ne tient pas.
+- **Un bruitage couvre-t-il un mot ?** Essayé dans la session, sans outil au dépôt : chaque réplique sous laquelle un
+  son joue, transcrite par Whisper seule puis avec ses bruitages (17 répliques). Les mêmes mots dans les deux cas ;
+  quatre écarts d'orthographe sur des mots que Whisper écrit déjà mal sans bruitage (« يزعّق », « رمى »). Ce n'est pas
+  une écoute : un indice qu'aucun mot n'est couvert, rien de plus.
 - **Une seule chambre** : les quatre décors repeints (run 47111746958) passent les règles (ni fenêtre, ni lampe, ni
   personne, ni lettre, une nuit sombre), mais la chambre de nuit et celle du matin gris sont venues avec d'autres
   meubles que celle du matin : la chambre du héros changeait d'une scène à l'autre. La nuit et le matin gris sont
   désormais **la peinture du matin, étalonnée** (`grade` d'un décor, `tools/trial/sets.py --grade`, `docs/model.md`),
   dans les deux rendus ; les décors larges du film feront de même.
+- **Une chambre nue** : vue sous les scènes, l'armoire de la chambre peinte est là où chaque scène dessine sa fenêtre
+  (une fenêtre devant une armoire). Une scène apporte tous ses meubles : la chambre est redemandée nue, en deux
+  prises (run 47123426344) ; d'ici là les shorts jouent sur la chambre à l'armoire.
 
 Rien n'est validé par lui : ni l'image, ni le son.
