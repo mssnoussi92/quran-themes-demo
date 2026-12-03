@@ -18,6 +18,7 @@ import { Barrier, Chest, Cliffs, Dwellings } from "./Qarnayn";
 import { KAHF_WIDE } from "./Kahf";
 import { QADAR_WIDE } from "./Qadar";
 import { HAYYIN_WIDE } from "./Hayyin";
+import { TAKHAYYAL_WIDE } from "./Takhayyal";
 
 loadFonts();
 
@@ -71,7 +72,16 @@ const layoutFor = (side: Column): Layout => ({
   credit: { top: 846, size: 26 },
 });
 
-type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number }>;
+/** A sketch's texts in the wide frame: every narration a subtitle under the scene (its feet stand at 830), heavy and
+ * outlined; the film's last line keeps the top. */
+const SKETCH_LAYOUT: Layout = {
+  width: W, left: 240, right: 240, top: 130, size: 86, height: 320, verseTop: 150, verseSize: 60, verseComfortable: 110,
+  sub: { top: 936, left: 250, right: 250, size: 40, rows: 2 }, credit: { top: 846, size: 26 },
+  caption: { top: 846, size: 56, sub: 946, credit: 1022, always: true, face: "sketch" },
+};
+
+type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (id: string) => number; horizon: number; phrase?: (id: string, n: number) => number;
+  said?: (id: string, n: number) => number }>;
 
 /** The boat, on the left of the wide frame: `holed`, `fleet` (the king's ships on the horizon), `sail`,
  * `bird` (the sparrow of the hadith on its edge, before anything was torn), `sea` (the sea alone). */
@@ -286,7 +296,11 @@ const WIDE: Record<string, Drawn> = {
   ...HAYYIN_WIDE,
   ...SUAL_WIDE,
   ...SAHW_WIDE,
+  ...TAKHAYYAL_WIDE,
 };
+/** The sketches (« تخيّل لو… », 2026-12-03): a picture that fills the wide frame with its own painted set and cuts hard.
+ * No filmed clip under it, no veil, no slow zoom; its narration is a subtitle, as in its short (SKETCH_LAYOUT). */
+const SKETCHES = new Set(Object.keys(TAKHAYYAL_WIDE));
 
 /** When the n-th phrase is said of the narration a scene is shown on (its last time so far in this stretch), as a short's
  * `phrase` (Trial.tsx): what a short's drawing times by the words (a figure that turns, a row of a table) keeps its time. */
@@ -299,6 +313,17 @@ const phraseIn = (shots: Shot[], segments: FilmSegment[], t: number, from: numbe
   return seg && said[n] ? seg.start + said[n].start : shot.start + n;
 };
 
+/** When the voice begins the n-th phrase said on a scene in this stretch, over every narration the scene is shown on
+ * (a short's `said`, Trial.tsx): a sketch's gag keeps its word when the film takes the short's lines one by one. */
+const saidIn = (shots: Shot[], segments: FilmSegment[], from: number) => (id: string, n: number) => {
+  const mine = shots.filter((s) => s.scene === id);
+  const starts = mine.flatMap((shot) => {
+    const seg = segments.find((s) => s.kind === "narration" && Math.abs(s.start - shot.start) < 0.05);
+    return seg && seg.kind === "narration" ? seg.lines.flatMap((l) => l.phrases.map((ph) => seg.start + ph.start)) : [];
+  });
+  return starts[n] ?? (mine[0]?.start ?? from) + n;
+};
+
 /** One stretch of the film on the same clip: the clip, what is drawn over it scene after scene, a slow zoom. */
 const Stage: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; from: number; fade: number; segments: FilmSegment[] }> = ({ picture, name, shots, from, fade, segments }) => {
   const frame = useCurrentFrame();
@@ -306,6 +331,16 @@ const Stage: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; from:
   const t = from + frame / fps;
   const Drawing = picture.bare ? Bare : WIDE[name];
   if (!Drawing) throw new Error(`no wide picture is drawn for « ${name} »`);
+  if (SKETCHES.has(name)) {
+    return (
+      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [0, 0.2 * fps], [0, 1], { extrapolateRight: "clamp" }) : 1 }}>
+        <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
+          <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon}
+            phrase={phraseIn(shots, segments, t, from)} said={saidIn(shots, segments, from)} />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   const zoom = interpolate(frame, [0, durationInFrames], [1, 1.05]);
   // The text side is darkened, the side of the drawing is left clear.
   const veil = picture.side === "left"
@@ -374,7 +409,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
   const FADE = 0.7;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
-  const layout = layoutFor(current.center ? "center" : data.pictures[shot.picture].side);
+  const layout = SKETCHES.has(shot.picture) ? SKETCH_LAYOUT : layoutFor(current.center ? "center" : data.pictures[shot.picture].side);
   const chapter = [...data.chapters].reverse().find((c) => t >= c.start) ?? data.chapters[0];
   const chapterIn = interpolate(t - chapter.start, [0.2, 0.7], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const ended = t > data.seconds - data.outro + 4.6;      // the last line stays while the reminder passes, then the picture alone
@@ -400,7 +435,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
         ) : null,
       )}
       {clean || ended || current.kind === "pause" ? null : current.kind === "narration" ? (
-        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === data.segments[data.segments.length - 1]} handle="" layout={layout} />
+        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === data.segments[data.segments.length - 1]} handle="" layout={layout} low={!!layout.caption?.always} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={layout} />
       ) : (
@@ -438,6 +473,16 @@ const StageTall: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; f
   const phrase = phraseIn(shots, segments, t, from);
   const played = picture.bare ? [] : (PLAYED[name] ?? []).filter((p) => p.from === undefined);
   const Overlay = picture.bare ? undefined : (SAHW_OVERLAYS as Record<string, Drawn | undefined>)[name];
+  if (SKETCHES.has(name)) {
+    // a sketch as its short shows it: its own set, hard cuts, nothing over it
+    return (
+      <AbsoluteFill style={{ background: "#04070f", opacity: fade ? interpolate(frame, [0, 0.2 * fps], [0, 1], { extrapolateRight: "clamp" }) : 1 }}>
+        <svg width={TALL_W} height={TALL_H} viewBox={`0 0 ${TALL_W} ${TALL_H}`} style={{ position: "absolute", inset: 0 }}>
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} said={saidIn(shots, segments, from)} />
+        </svg>
+      </AbsoluteFill>
+    );
+  }
   return (
     <AbsoluteFill style={{ background: tall.ground ?? "#04070f", opacity: fade ? interpolate(frame, [0, fade * fps], [0, 1], { extrapolateRight: "clamp" }) : 1 }}>
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / TALL_H) * 100}%` }}>
@@ -527,7 +572,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
         ) : null,
       )}
       {ended || current.kind === "pause" ? null : current.kind === "narration" ? (
-        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === final} handle={handle} layout={tallLayout} />
+        <NarrationText seg={{ ...current, scene: shot.scene }} t={t} last={current === final} handle={handle} layout={tallLayout} low={!!tallLayout?.caption?.always} />
       ) : current.kind === "verse" ? (
         <VerseText seg={{ ...current, scene: shot.scene }} t={t} layout={tallLayout} />
       ) : (
