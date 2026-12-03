@@ -1204,6 +1204,25 @@ leurs quatre versions anglaises :
 - ghina et huzn (« بس ربنا قال »).
 
 La session l'a signalé. Sa réponse : « Oui, les 8, avant le 7 ».
+- **Refaits** sans requête de voix (mêmes prises, `on_card`), contrôlés sur leurs images :
+
+  | Short | Avant | Après |
+  | --- | --- | --- |
+  | juhr | 0:32 | 0:29 |
+  | istikhara | 0:30 | 0:25 |
+  | ghina | 0:39 | 0:35 |
+  | huzn | 0:49 | 0:42 |
+  | juhr, ghina, huzn, istikhara en anglais | 0:30, 0:43, 0:54, 0:32 | 0:27, 0:40, 0:48, 0:28 |
+
+- **Les quatre arabes validés** le même jour : « Je valide les 4 et la PR #113 » ; fichiers publics (`page-nabi`,
+  `page-accroches`) avant le 7.
+- **Les versions anglaises : un défaut signalé par la session**. Partout ailleurs, la phrase du narrateur a sa ligne française
+  sous l'anglaise ; pendant la carte, on ne lisait plus que l'arabe et la traduction anglaise du hadith : un spectateur qui ne
+  lit que le français perdait environ 5 s de sens, sur une chaîne faite pour les musulmans d'Europe. Sa réponse : « Ajouter
+  la ligne française ». Fait : sous la traduction anglaise de la carte, la ligne française du narrateur, plus petite, phrase
+  par phrase quand il la dit (`ReadingText`, `told`) ; les quatre rendus refaits (run 47079700495 : 0:26, 0:39, 0:47,
+  0:27), validés le même jour : « Je valide les 4 et la PR #114 » ; publics dans `page-tiktok` à la place des versions à
+  carte muette.
 
 **La date de « فاهمينها غلط »** se choisit à la revue du 13 décembre (son choix du 2).
 

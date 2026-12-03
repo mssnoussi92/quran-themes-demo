@@ -238,7 +238,7 @@ al-Bukhari 5534 · Al-Tafsir al-Muyassar
 
 ## Short 10 · Try this: think of a mistake you made… twice. · Essaie : pense à une erreur que tu as faite… deux fois.
 
-`tiktok-short-10-juhr-en-tiktok.mp4`, signée `@quran.words.daily` · 0:30 · 9:16 · TikTok · couverture : `tiktok-short-10-juhr-en-cover.jpg`
+`tiktok-short-10-juhr-en-tiktok.mp4`, signée `@quran.words.daily` · 0:26 · 9:16 · TikTok · couverture : `tiktok-short-10-juhr-en-cover.jpg`
 
 **TikTok · Titre**
 
@@ -263,7 +263,7 @@ al-Bukhari 6133
 
 ## Short 11 · They say money can't buy happiness… really? · On dit que l'argent ne fait pas le bonheur… vraiment ?
 
-`tiktok-short-11-ghina-en-tiktok.mp4`, signée `@quran.words.daily` · 0:43 · 9:16 · TikTok · couverture : `tiktok-short-11-ghina-en-cover.jpg`
+`tiktok-short-11-ghina-en-tiktok.mp4`, signée `@quran.words.daily` · 0:39 · 9:16 · TikTok · couverture : `tiktok-short-11-ghina-en-cover.jpg`
 
 **TikTok · Titre**
 
@@ -315,7 +315,7 @@ Tafsir as-Sa'di · Al-Tafsir al-Muyassar
 
 ## Short 13 · They say a believer never gets sad… really? · On dit qu'un croyant n'est jamais triste… vraiment ?
 
-`tiktok-short-13-huzn-en-tiktok.mp4`, signée `@quran.words.daily` · 0:54 · 9:16 · TikTok · couverture : `tiktok-short-13-huzn-en-cover.jpg`
+`tiktok-short-13-huzn-en-tiktok.mp4`, signée `@quran.words.daily` · 0:47 · 9:16 · TikTok · couverture : `tiktok-short-13-huzn-en-cover.jpg`
 
 **TikTok · Titre**
 
@@ -367,7 +367,7 @@ Al-Tafsir al-Muyassar
 
 ## Short 15 · I've been comparing for two weeks… and still haven't chosen. · Ça fait deux semaines que je compare… et je n'ai toujours pas choisi.
 
-`tiktok-short-15-istikhara-en-tiktok.mp4`, signée `@quran.words.daily` · 0:32 · 9:16 · TikTok · couverture : `tiktok-short-15-istikhara-en-cover.jpg`
+`tiktok-short-15-istikhara-en-tiktok.mp4`, signée `@quran.words.daily` · 0:27 · 9:16 · TikTok · couverture : `tiktok-short-15-istikhara-en-cover.jpg`
 
 **TikTok · Titre**
 
