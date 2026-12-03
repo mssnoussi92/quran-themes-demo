@@ -3,13 +3,14 @@
 # puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
 id: miskin
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-03, what: [publish] }      # question à choix du 2026-12-03 : « Textes et « Got It Wrong » (Recommandé) » : titres, légendes courtes, descriptions YouTube, hashtags ; les vidéos, refaites à sa demande (la carte du hadith dite par le narrateur), restent à valider
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 139-trial-miskin
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 70, level: -38 }
 cover: { scene: hook, title: "المحتاج بس اللي بيمدّ إيده؟", tag: "فاهمينها غلط · 4", focus: 1000 }
-publish:      # proposés par la session, pas encore validés
+publish:      # proposés par la session, validés par le propriétaire le 2026-12-03
   title: { ar: "المحتاج بس اللي بيمدّ إيده؟", en: "Is the needy only the one who asks?" }
   description:
     ar: "مين المحتاج بجد؟ النبي ﷺ قال إن المسكين هو اللي ما عندوش اللي يكفيه وما بيسألش الناس ومحدش واخد باله منه (البخاري 1479)، وربنا قال إن اللي مش واخد باله بيفتكرهم أغنيا من كتر ما هم متعففين (البقرة 273)."
@@ -19,6 +20,7 @@ publish:      # proposés par la session, pas encore validés
   hook:
     ar: "المحتاج بس اللي بيمدّ إيده؟ فيه ناس محتاجة وما بتسألش… ومحدش واخد باله منها."
     en: "Only the one holding out a hand is in need? Some never ask… and no one notices."
+    validated: 2026-12-03
 segments:
   - narration: hook
     scene: hook

@@ -1,6 +1,6 @@
 # Quran Words Daily · TikTok (en anglais, sous-titres en français) : textes de publication
 
-Titres et descriptions **validés par le propriétaire le 2026-11-29 et le 2026-11-30** ; une vidéo qui ne l'est pas encore le dit dans sa section. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
+Titres et descriptions **validés par le propriétaire le 2026-11-29 et le 2026-11-30 et le 2026-12-03**. Une légende par vidéo : le titre (anglais, puis français), les crédits (comme sur son dernier écran), la voix IA déclarée, les hashtags. Chiffres en 123.
 
 ## Short 1 · One sentence could have proved the Quran wrong · Une seule phrase aurait pu prouver que le Coran avait tort
 
@@ -240,8 +240,6 @@ al-Bukhari 5534 · Al-Tafsir al-Muyassar
 
 `tiktok-short-10-juhr-en-tiktok.mp4`, signée `@quran.words.daily` · 0:30 · 9:16 · TikTok · couverture : `tiktok-short-10-juhr-en-cover.jpg`
 
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
-
 **TikTok · Titre**
 
 ```text
@@ -266,8 +264,6 @@ al-Bukhari 6133
 ## Short 11 · They say money can't buy happiness… really? · On dit que l'argent ne fait pas le bonheur… vraiment ?
 
 `tiktok-short-11-ghina-en-tiktok.mp4`, signée `@quran.words.daily` · 0:43 · 9:16 · TikTok · couverture : `tiktok-short-11-ghina-en-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **TikTok · Titre**
 
@@ -295,8 +291,6 @@ Al-Tafsir al-Muyassar · al-Bukhari 6446
 
 `tiktok-short-12-kabad-en-tiktok.mp4`, signée `@quran.words.daily` · 0:23 · 9:16 · TikTok · couverture : `tiktok-short-12-kabad-en-cover.jpg`
 
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
-
 **TikTok · Titre**
 
 ```text
@@ -322,8 +316,6 @@ Tafsir as-Sa'di · Al-Tafsir al-Muyassar
 ## Short 13 · They say a believer never gets sad… really? · On dit qu'un croyant n'est jamais triste… vraiment ?
 
 `tiktok-short-13-huzn-en-tiktok.mp4`, signée `@quran.words.daily` · 0:54 · 9:16 · TikTok · couverture : `tiktok-short-13-huzn-en-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **TikTok · Titre**
 
@@ -351,8 +343,6 @@ al-Bukhari 1303 · Al-Tafsir al-Muyassar
 
 `tiktok-short-14-tabayyun-en-tiktok.mp4`, signée `@quran.words.daily` · 0:56 · 9:16 · TikTok · couverture : `tiktok-short-14-tabayyun-en-cover.jpg`
 
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
-
 **TikTok · Titre**
 
 ```text
@@ -378,8 +368,6 @@ Al-Tafsir al-Muyassar
 ## Short 15 · I've been comparing for two weeks… and still haven't chosen. · Ça fait deux semaines que je compare… et je n'ai toujours pas choisi.
 
 `tiktok-short-15-istikhara-en-tiktok.mp4`, signée `@quran.words.daily` · 0:32 · 9:16 · TikTok · couverture : `tiktok-short-15-istikhara-en-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **TikTok · Titre**
 

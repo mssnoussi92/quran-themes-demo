@@ -1,10 +1,10 @@
 # Got It Wrong · فاهمينها غلط : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **proposés par la session, pas encore validés par le propriétaire** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **proposées par la session, pas encore validées par le propriétaire** : rien n'est publié avec elles avant. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, pas encore validée.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-03** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-03**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, pas encore validée.
 
 ## Short 1 · Is the strong one who wins the fight? · القوي هو اللي بيكسب الخناقة؟
 
-`ghalat-short-1-qawi.mp4`, signée `@quran_words_daily` · 1:01 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-1-qawi-cover.jpg`
+`ghalat-short-1-qawi.mp4`, signée `@quran_words_daily` · 0:57 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-1-qawi-cover.jpg`
 
 **Facebook · Titre**
 
@@ -89,7 +89,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 2 · Only ask about those who ask about you? · اللي يسأل عليّا أسأل عليه؟
 
-`ghalat-short-2-yasal.mp4`, signée `@quran_words_daily` · 0:52 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-2-yasal-cover.jpg`
+`ghalat-short-2-yasal.mp4`, signée `@quran_words_daily` · 0:47 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-2-yasal-cover.jpg`
 
 **Facebook · Titre**
 
@@ -174,7 +174,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 3 · Does charity shrink your money? · الصدقة بتقلّل الفلوس؟
 
-`ghalat-short-3-sadaqa.mp4`, signée `@quran_words_daily` · 0:58 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-3-sadaqa-cover.jpg`
+`ghalat-short-3-sadaqa.mp4`, signée `@quran_words_daily` · 0:55 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-3-sadaqa-cover.jpg`
 
 **Facebook · Titre**
 
@@ -259,7 +259,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 4 · Is the needy only the one who asks? · المحتاج بس اللي بيمدّ إيده؟
 
-`ghalat-short-4-miskin.mp4`, signée `@quran_words_daily` · 1:16 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-4-miskin-cover.jpg`
+`ghalat-short-4-miskin.mp4`, signée `@quran_words_daily` · 1:04 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `ghalat-short-4-miskin-cover.jpg`
 
 **Facebook · Titre**
 

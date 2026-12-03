@@ -4,8 +4,9 @@
 # Nom, sujets et style choisis par lui le 2026-12-02 ; les quatre story-boards validés le même jour ; la date au calendrier
 # se choisit à la revue du 13 décembre (son choix).
 id: ghalat
+validated: { by: mssnoussi92, on: 2026-12-03, what: [title, publish] }      # « Textes et « Got It Wrong » (Recommandé) » (question à choix du 2026-12-03) : le nom anglais et les textes des 4
 files: ghalat                    # début du nom des vidéos : ghalat-short-<n>-<id>.mp4
-title: { ar: "فاهمينها غلط", en: "Got It Wrong" }      # le nom anglais : proposé par la session, à valider avec les textes
+title: { ar: "فاهمينها غلط", en: "Got It Wrong" }      # le nom anglais : proposé par la session, validé avec les textes le 2026-12-03
 shorts: [qawi, yasal, sadaqa, miskin]
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]

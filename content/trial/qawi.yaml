@@ -3,13 +3,14 @@
 # puis la bonne pendant le verset ; dessinée par video/src/trial/Ghalat.tsx sur les décors de content/sets/ghalat.yaml.
 id: qawi
 script_validated: { by: mssnoussi92, on: 2026-12-02 }
+validated: { by: mssnoussi92, on: 2026-12-03, what: [publish] }      # question à choix du 2026-12-03 : « Textes et « Got It Wrong » (Recommandé) » : titres, légendes courtes, descriptions YouTube, hashtags ; les vidéos, refaites à sa demande (la carte du hadith dite par le narrateur), restent à valider
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 136-trial-qawi
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6 }
 ambience: { source: bigsoundbank, id: "2561", title: "Coffee Shop at the Capucins", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/coffee-shop-at-the-capucins-s2561.html", from: 20, seconds: 70, level: -38 }
 cover: { scene: wrong1, top: 330, title: "القوي هو اللي بيكسب الخناقة؟", tag: "فاهمينها غلط · 1", focus: 1000 }
-publish:      # proposés par la session, pas encore validés
+publish:      # proposés par la session, validés par le propriétaire le 2026-12-03
   title: { ar: "القوي هو اللي بيكسب الخناقة؟", en: "Is the strong one who wins the fight?" }
   description:
     ar: "مين القوي بجد؟ مش اللي بيغلب الناس في الخناقة… النبي ﷺ قال إن القوي هو اللي بيمسك نفسه وهو متعصّب (البخاري 6114)، وربنا مدح اللي بيكتم غيظه ويسامح الناس (آل عمران 134)."
@@ -19,6 +20,7 @@ publish:      # proposés par la session, pas encore validés
   hook:
     ar: "فاكر إن القوي هو اللي بيكسب الخناقة؟ القوي بجد هو اللي بيمسك نفسه وهو متعصّب."
     en: "Think the strong one wins the fight? The truly strong holds himself back when angry."
+    validated: 2026-12-03
 segments:
   - narration: hook
     scene: hook

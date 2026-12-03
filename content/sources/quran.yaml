@@ -4802,7 +4802,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=3:134
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« فاهمينها غلط » (2026-12-02)"
   text_ar: ٱلَّذِينَ يُنفِقُونَ فِى ٱلسَّرَّآءِ وَٱلضَّرَّآءِ وَٱلْكَـٰظِمِينَ ٱلْغَيْظَ وَٱلْعَافِينَ عَنِ ٱلنَّاسِ ۗ وَٱللَّهُ يُحِبُّ ٱلْمُحْسِنِينَ
   text_en: Who spend [in the cause of Allāh] during ease and hardship and who restrain anger and who pardon the people - and Allāh loves the doers of good;
@@ -4821,7 +4822,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=41:34
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« فاهمينها غلط » (2026-12-02)"
   text_ar: وَلَا تَسْتَوِى ٱلْحَسَنَةُ وَلَا ٱلسَّيِّئَةُ ۚ ٱدْفَعْ بِٱلَّتِى هِىَ أَحْسَنُ فَإِذَا ٱلَّذِى بَيْنَكَ وَبَيْنَهُۥ عَدَٰوَةٌ كَأَنَّهُۥ وَلِىٌّ حَمِيمٌ
   text_en: And not equal are the good deed and the bad. Repel [evil] by that [deed] which is better; and thereupon, the one whom between you and him is enmity [will become] as though he was a devoted friend.
@@ -4840,7 +4842,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=34:39
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« فاهمينها غلط » (2026-12-02)"
   text_ar: قُلْ إِنَّ رَبِّى يَبْسُطُ ٱلرِّزْقَ لِمَن يَشَآءُ مِنْ عِبَادِهِۦ وَيَقْدِرُ لَهُۥ ۚ وَمَآ أَنفَقْتُم مِّن شَىْءٍ فَهُوَ يُخْلِفُهُۥ ۖ وَهُوَ خَيْرُ ٱلرَّٰزِقِينَ
   text_en: Say, "Indeed, my Lord extends provision for whom He wills of His servants and restricts [it] for him. But whatever thing you spend [in His cause] - He will compensate it; and He is the best of providers."
@@ -4859,7 +4862,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=2:273
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-02'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« فاهمينها غلط » (2026-12-02)"
   text_ar: لِلْفُقَرَآءِ ٱلَّذِينَ أُحْصِرُوا۟ فِى سَبِيلِ ٱللَّهِ لَا يَسْتَطِيعُونَ ضَرْبًا فِى ٱلْأَرْضِ يَحْسَبُهُمُ ٱلْجَاهِلُ أَغْنِيَآءَ مِنَ ٱلتَّعَفُّفِ تَعْرِفُهُم بِسِيمَـٰهُمْ لَا يَسْـَٔلُونَ ٱلنَّاسَ إِلْحَافًا ۗ وَمَا تُنفِقُوا۟ مِنْ خَيْرٍ فَإِنَّ ٱللَّهَ بِهِۦ عَلِيمٌ
   text_en: '[Charity is] for the poor who have been restricted for the cause of Allāh, unable to move about in the land. An ignorant [person] would think them self-sufficient because of their restraint, but you will know them by their [characteristic] sign. They do not ask people persistently [or at all]. And whatever you spend of good - indeed, Allāh is Knowing of it.'
