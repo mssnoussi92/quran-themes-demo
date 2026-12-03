@@ -2880,3 +2880,16 @@
   status: proposed
   notes: "le rêve, « بشرى لما وصل إليه يوسف عليه السلام من علو المنزلة » : l'ouverture du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
   text_ar: 'اذكر -أيها الرسول- لقومك قول يوسف لأبيه: إني رأيت في المنام أحد عشر كوكبًا، والشمس والقمر رأيتهم لي ساجدين. فكانت هذه الرؤيا بشرى لِمَا وصل إليه يوسف عليه السلام من علوِّ المنزلة في الدنيا والآخرة.'
+- id: tafsir.muyassar.12.100
+  type: tafsir
+  ref: {edition: muyassar, surah: 12, ayah: 100}
+  url: https://quran.com/12:100/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/12:100
+    edition: Tafsir Muyassar
+    verses: ["12:100"]
+    retrieved: '2026-12-03'
+  status: proposed
+  notes: "la prosternation, « تحية وتكريمًا، لا عبادة وخضوعًا… وقد حرم في شريعتنا » : la ligne d'avertissement après 12:100, à la fin du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: 'وأجْلَسَ أباه وأمه على سرير ملكه بجانبه; إكرامًا لهما، وحيَّاه أبواه وإخوته الأحد عشر بالسجود له تحية وتكريمًا، لا عبادة وخضوعًا، وكان ذلك جائزًا في شريعتهم، وقد حَرُم في شريعتنا; سدًا لذريعة الشرك بالله. وقال يوسف لأبيه: هذا السجود هو تفسير رؤياي التي قصصتها عليك من قبل في صغري، قد جعلها ربي صدقًا، وقد تفضَّل عليَّ حين أخرجني من السجن، وجاء بكم إليَّ من البادية، من بعد أن أفسد الشيطان رابطة الأخوة بيني وبين إخوتي. إن ربي لطيف التدبير لما يشاء، إنه هو العليم بمصالح عباده، الحكيم في أقواله وأفعاله.'

@@ -1440,25 +1440,74 @@ garde repose sur Ibn Kathir, qui le cite) ; Muslim 920 est un autre hadith (le d
 (24,1 s), 8:63 (23,3 s), 11:118 (10,2 s), 15:14-15 (19,6 s) ; 3:159 (30,5 s) s'adresse au Prophète ﷺ : pas pour un sketch.
 2:216 écarté pour la conclusion (son contexte est le combat, et il conclut déjà le premier film).
 
-### Fiche : les paraboles jouées (à écrire après « تخيّل لو… »)
+### Fiche : « واضرب لهم مثلًا », les paraboles jouées (`amthal` ; shorts `safina`, `rahila`, `khama`)
 
-Une parabole du Coran ou de la Sunna jouée telle qu'elle est dite, puis son sens. Candidates trouvées : Bukhari 2493 (le
-bateau : ceux du haut et ceux du bas), Muslim 2747 (la monture perdue dans le désert et retrouvée : la joie d'Allah du
-repentir de Son serviteur ; plusieurs narrations, `2747a`…) ; et, déjà en réserve plus haut, Bukhari 79 (une pluie, trois
-terres), 2:261 (un grain, sept épis). **Une question pour lui avant tout script** : les gens d'une parabole (« كمثل
-قوم… », des personnes supposées, pas réelles) peuvent-ils être des bonshommes ? Sa règle dit que les gens d'un récit du
-Coran ou d'un hadith ne sont pas dessinés ; la session ne tranche pas. Sans personne : 2:261 et Bukhari 79 se jouent
-entièrement en choses.
+**L'idée** : une parabole enseignée par le Prophète ﷺ, jouée pendant qu'une vraie voix lit le hadith, rejouée
+aujourd'hui en sketch, puis un verset récité en entier qui conclut. Story-board, sources et avis :
+`docs/scripts/amthal.md`. **Script écrit le 2026-12-03, à valider** ; aucune voix avant son « je valide le script ».
 
-### Fiche : Yusuf en trois chemises (à écrire ensuite ; pas en bonshommes)
+**Sa décision sur les gens d'une parabole (2026-12-03, question à choix, sa réponse)** : « We can mix and be smart so go
+with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show
+the moral ». Lue ainsi par la session : pour le récit de la parabole, l'option 1 (des bonshommes sobres au visage simple,
+seulement quand le texte dit lui-même que c'est un exemple, qui font exactement ce que le texte dit, sans gag inventé
+sur eux) ; la morale jouée à part, aujourd'hui, par un bonhomme expressif (هاني), gags compris.
 
-L'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »). Racontée par un objet, personne
-n'est dessiné : la chemise au faux sang (12:18, 22,6 s ; Ibn Kathir : « نسوا أن يخرقوه », al-Muyassar : « لأن القميص لم
-يُمَزَّقْ »), la chemise déchirée par derrière (12:26-28, 43,9 s : le raisonnement du témoin), la chemise qui rend la vue
-(12:93-96, 53,2 s ; as-Sa'di : « كل داء يداوى بضده » ; Ibn Kathir sur 12:94 : « مسيرة ثمانية أيام »). Pour le film : 12:4
-(15,4 s), 12:84 (11,4 s, déjà au registre), 12:100 (46,4 s) ; environ 3:36 de versets, un film d'environ 7 minutes.
-Hadiths trouvés : Bukhari 3390, Bukhari 3372. Trois chemises, trois fois une preuve : le mensonge, l'innocence, la
-bonne nouvelle.
+| Short | La parabole (lue : `bukhari_audiobook`) | Verset (Tawfiq As-Sayegh) | Le lien hadith-verset | Le sens repose sur |
+| --- | --- | --- | --- | --- |
+| `safina` (≈ 1:37) | le bateau, ceux du haut et ceux du bas : Bukhari 2493 (32,9 s) | 8:25 (15,7 s) | Ibn Kathir cite le hadith sous 8:25 | al-Muyassar, Ibn Kathir |
+| `rahila` (≈ 1:26) | la monture perdue au désert : Bukhari 6308, extrait (27,7 s) | 42:25 (13,7 s) | Ibn Kathir cite le hadith sous 42:25 | as-Sa'di, al-Muyassar |
+| `khama` (≈ 1:26) | la tige tendre et le cèdre : Bukhari 5644 (16,7 s) | 2:155 (18,9 s) | **le nôtre** | as-Sa'di, al-Muyassar |
+| le film (≈ 5:30) | les trois, une ouverture, deux liaisons, « ليه أمثال؟ » | 39:27 (11,6 s) | | as-Sa'di |
+
+**Ce que la série change, pour que les mesures comparent** : le texte sacré joué est un hadith, lu par une vraie voix
+pendant 17 à 33 s (la plus longue lecture jusqu'ici : 21 s) ; deux mondes dessinés, jamais mêlés (la parabole sobre, la
+morale en sketch) ; la voix dit peu ; « والقرآن قال: » avant chaque verset ; environ 1:30 par short. À lire sur la
+page « Statistiques » : où l'on part pendant la lecture du hadith (rétention), contre « تخيّل لو… » (sketch seul,
+≈ 1:05) et « الصاحب ساحب » (hadith lu après des scènes muettes).
+
+**À faire après sa validation** : les fichiers (`content/trial/amthal.yaml` et un par short), les dessins (deux
+mondes : la parabole, et هاني repris de `Takhayyal.tsx`), les bruitages, quatre requêtes de voix (trois shorts, les
+répliques propres au film), les trois lectures à lui faire entendre dans les vidéos (`recording`, `proposed`).
+
+**Ses décisions à venir** : le script ; le nom (« واضرب لهم مثلًا » · *A Parable*, recommandé ; « مَثَل » ; « المثل ده
+عليك ») ; sa lecture de « من رجل » (Bukhari 6308 : un homme supposé, dessiné en bonhomme sobre) ; le troisième short
+(la tige, lien de nous, ou le corps, Bukhari 6011, lié à 49:10 par Ibn Kathir) ; la date.
+
+**En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
+couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier
+(Bukhari 61 avec 14:24-25).
+
+### Fiche : « تلات قمصان », Yusuf en trois chemises (`yusuf` ; shorts `damm`, `qudda`, `rih`)
+
+**L'idée** : l'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »), racontée par un
+objet : trois fois une chemise fait basculer le récit, trois fois elle est une preuve (le mensonge, l'innocence, la bonne
+nouvelle). **Personne n'est dessiné**, pas même dans les exemples de vie (un écran, un message daté, un téléphone qui
+attend). Story-board, sources et avis : `docs/scripts/yusuf.md`. **Script écrit le 2026-12-03, à valider** ; aucune voix
+avant son « je valide le script ».
+
+| Short | La chemise | Versets (Tawfiq As-Sayegh) | Le sens repose sur |
+| --- | --- | --- | --- |
+| `damm` (≈ 1:10) | tachée d'un faux sang, sans un accroc | 12:18 (22,6 s) | Ibn Kathir (« نسوا أن يخرقوه »), al-Muyassar |
+| `qudda` (≈ 1:31) | déchirée par derrière : le raisonnement du témoin | 12:26-28 (43,9 s, d'une traite) | as-Sa'di sur 12:26 et 12:27 ; al-Muyassar sur 12:35 |
+| `rih` (≈ 1:31) | celle qui rend la vue | 12:94-96 (41,5 s) | as-Sa'di sur 12:93 ; Ibn Kathir sur 12:94 et 12:96 |
+| le film (≈ 6:35) | le rêve au début, le rêve accompli à la fin | + 12:4 (15,4 s), 12:84 (11,4 s), 12:93 (11,7 s), 12:100 (46,4 s) ; Bukhari 3390 lu (9,5 s) | al-Muyassar et as-Sa'di sur 12:100 |
+
+**Ce que la série change, pour que les mesures comparent** : un objet seul à l'image du début à la fin (ni silhouette ni
+bonhomme, l'exemple de vie compris) ; jusqu'à 44 s de récitation d'une traite ; un titre de film fait des mots que
+YouTube propose. À lire : la part de la recherche YouTube sur le film (10 % sur la chaîne, tous des noms de sourates),
+et la durée regardée du short 2 pendant ses 44 s de versets.
+
+**Deux paroles rapportées, dites comme telles** : « 8 jours » (Ibn Abbas, chez Ibn Kathir sous 12:94) sur la première
+image du short 3, son nom écrit dessous ; celui qui porte la chemise (Mujahid et as-Suddi, chez Ibn Kathir sous 12:96) :
+« واتقال ». La prosternation de 12:100 a sa ligne d'avertissement, jamais coupée (al-Muyassar).
+
+**À faire après sa validation** : l'image à lui montrer avant toute voix (décors peints par le workflow `sets`, ou
+clips filmés) ; les fichiers (`content/trial/yusuf.yaml` et un par short) ; la chemise dessinée (un tissu qui bouge,
+trois états) ; quatre requêtes de voix ; la lecture de Bukhari 3390 (`recording`, `proposed`).
+
+**Ses décisions à venir** : le script ; le nom de la série (« تلات قمصان ») et le titre du film (« قصة سيدنا يوسف في 3
+قمصان ») ; « 8 أيام » sur la première image du short 3, ou l'accroche sans chiffre ; l'exemple de vie par un objet, ou
+joué par des bonshommes comme ailleurs ; la date.
 
 ## Faits (ancien circuit)
 

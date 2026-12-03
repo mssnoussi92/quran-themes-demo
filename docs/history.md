@@ -1600,3 +1600,39 @@ refaire le temps des séries, puis le workflow `trailer` ») est remplacée : la
 Le même jour, dans quran-reels (PR #149) : la série entre dans `trials` (`config/insights.yaml`), jugée à la revue du
 20 décembre par l'audit par série.
 
+
+## Deux scripts écrits : les paraboles jouées et Yusuf en trois chemises (2026-12-03)
+
+**Sa demande** : « Yes continue writing », après « تخيّل لو… » : les deux autres séries qu'il avait choisies le
+2 décembre (« Les 3 »).
+
+**Sa décision sur les gens d'une parabole** (question à choix : sa règle dit que les gens d'un récit du Coran ou d'un
+hadith ne sont pas dessinés ; ceux d'une parabole, des personnes supposées, peuvent-ils l'être ?). Sa réponse : « We can
+mix and be smart so go with one for the story but when we say a lesson or moral we can do animation with expressive
+figure and some gag to show the moral ». **Lue ainsi par la session**, et écrite dans la règle de `CLAUDE.md` : pour le
+récit de la parabole, l'option 1 (des bonshommes sobres au visage simple, seulement quand le texte dit lui-même que c'est
+un exemple, qui font ce que le texte dit, sans gag inventé sur eux) ; la morale jouée à part, aujourd'hui, par un
+bonhomme expressif, gags compris.
+
+**Ce qui est écrit, rien n'étant validé** :
+
+- **« واضرب لهم مثلًا »** (`docs/scripts/amthal.md`) : trois paraboles enseignées par le Prophète ﷺ, choisies avec les
+  critères du skill `choose-format` : le bateau (Bukhari 2493, avec 8:25 : Ibn Kathir cite le hadith sous ce verset), la
+  monture perdue (Bukhari 6308, extrait, avec 42:25 : de même), la tige et le cèdre (Bukhari 5644, avec 2:155 : ce lien
+  est le nôtre). Le hadith est lu par une vraie voix et joué phrase par phrase, la morale rejouée en sketch par هاني,
+  puis « والقرآن قال: » et le verset entier. Le film `amthal` (≈ 5:30) ajoute 39:27.
+- **« تلات قمصان »** (`docs/scripts/yusuf.md`) : 12:18, 12:26-28, 12:94-96 ; le film `yusuf` (≈ 6:35) ajoute le rêve
+  (12:4), 12:84, 12:93, le rêve accompli (12:100, avec sa ligne d'avertissement sur la prosternation) et Bukhari 3390.
+  Personne n'est dessiné, l'exemple de vie est montré par un objet lui aussi.
+- **43 sources au registre, `proposed`** : 16 versets, 23 passages de tafsir, 4 hadiths de Bukhari avec leur lecture
+  (`bukhari_audiobook`, coupée aux pauses : 2493 en 32,9 s, 6308 en 27,7 s, 5644 en 16,7 s, 3390 en 9,5 s). L'extrait de
+  6308 est pris par script entre les guillemets du texte : ses premiers mots cités sont ceux d'Ibn Mas'ud, pas le hadith.
+- Les mots des hadiths des deux pages sont copiés du registre par script (chaque mot une fois, dans l'ordre), jamais tapés.
+
+**Ce que la session lui a dit** (dans les deux pages, « Ce que la session lui dit franchement ») : une lecture de hadith
+de 28 à 33 s n'a jamais été mesurée chez nous (21 s au plus) ; 1:30 par short quand Facebook et Instagram regardent 4 à
+13 s ; le lien du troisième short des paraboles est le nôtre ; « من رجل » (Bukhari 6308) lu comme un homme supposé ;
+Bukhari 6308 plutôt que Muslim 2747a ; « 8 jours » est une parole d'Ibn Abbas, pas le Coran ; 44 s de récitation d'une
+traite dans le short 2 de Yusuf ; l'exemple de vie de Yusuf sans bonhomme s'écarte de sa règle du 20 novembre.
+
+**À lui de dire** : les deux scripts, les deux noms, les dates, l'image de Yusuf (à lui montrer avant toute voix).
