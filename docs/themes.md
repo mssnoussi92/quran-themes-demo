@@ -1548,6 +1548,96 @@ porte déjà la ligne. **À mesurer** : la part de la recherche (`search_pct`) d
 série sans nom d'histoire dans le titre. **Au calendrier** (son choix du même jour : « Yusuf 11 janv., paraboles
 18 janv. ») : le film le lundi 11 janvier, premier lundi sans film, les shorts les 12, 13 et 14. Tout est validé.
 
+## Série proposée : des sketches dialogués, un défaut par épisode ; l'envie d'abord (idée du propriétaire, 2026-12-04)
+
+**Sa demande (2026-12-04)** : l'enregistrement d'écran d'un short YouTube (un sketch filmé de `@bibito77`, « الحسد »,
+121 000 j'aime) et « Je veux créer une série animée funny comme cela, par exemple sur الحسد ». Analyse :
+`reference/hasad-sketch-analysis.md`. **Rien n'est choisi** : fiche de la session (skill `choose-format`), ses décisions
+sont demandées par questions à choix.
+
+**Ce que la session lui oppose** (dit avant de recommander) :
+- **La référence joue « العين », pas « الحسد ».** Son personnage abîme d'un regard ce qu'il admire (une chevelure, un
+  tableau, une équipe, la recette d'un café). Nos sources distinguent les deux : l'envie est un mal du cœur, interdit
+  (« وَلاَ تَحَاسَدُوا », Bukhari 6065) ; le mauvais œil est affirmé (« الْعَيْنُ حَقٌّ », Bukhari 5740 ; Muslim 2188) et peut venir d'un
+  regard admiratif. Faire rire du pouvoir d'un regard enseigne la version populaire : se méfier des gens, mettre ses
+  malheurs sur le compte d'un voisin ; c'est le soupçon, que le même hadith interdit avec l'envie (« إِيَّاكُمْ وَالظَّنَّ », Bukhari
+  6064). Une série « sur l'envie » ne devrait pas être une série sur le mauvais œil.
+- **Le hadith qu'on cite d'habitude n'est pas citable** : « الْحَسَدَ يَأْكُلُ الْحَسَنَاتِ كَمَا تَأْكُلُ النَّارُ الْحَطَبَ » (Abu Dawud 4903, Ibn Majah 4210) est hors de la
+  politique, et al-Albani le juge faible dans les deux recueils. **« Dis بارك الله »** (« فَلْيَدْعُ لَهُ بِالْبَرَكَةِ », Ibn Majah 3509) est
+  authentique d'après al-Albani mais hors des trois recueils : à lui demander avant d'élargir, si un épisode en a besoin.
+- **Le hadith qui tient fait lui-même l'image du coiffeur** : « دَبَّ إِلَيْكُمْ دَاءُ الأُمَمِ قَبْلَكُمُ الْحَسَدُ وَالْبَغْضَاءُ هِيَ الْحَالِقَةُ لاَ أَقُولُ تَحْلِقُ الشَّعْرَ وَلَكِنْ تَحْلِقُ الدِّينَ » (Tirmidhi 2510, « Al-Albani: Hasan » dans
+  hadith-api ; Zubair Ali Zai le juge faible et at-Tirmidhi signale une divergence dans sa chaîne : la politique suit
+  al-Albani, dont le jugement s'écrit sous la référence). D'où le retournement proposé : **l'envie rase l'envieux**.
+- **Aucun sketch n'est encore mesuré** : le premier, « تخيّل لو… », sort le 15 décembre. Le stock tient jusqu'au
+  26 janvier, et trois séries faites attendent une date (« فاهمينها غلط », « الصاحب ساحب », les shorts de « وتحسبونه
+  هيّنًا »). Il a choisi le 2 décembre de produire sans attendre les mesures ; la session recommande au moins un seul
+  épisode pilote ici.
+- **Le dialogue est le vrai changement, et son risque** : la drôlerie de la référence est dans les répliques et le jeu.
+  Une voix de synthèse qui joue la comédie à deux n'a jamais été jugée sur cette Page : elle se juge à son oreille, sur
+  un épisode fini.
+
+**Le genre** : `collection` (pas encore essayé ici) : des épisodes qui tiennent seuls, tenus par un fil, un défaut et
+son personnage-type. Sans film d'abord ; un film de trois personnages se monte ensuite, comme les films de séries.
+
+**Recommandé : une galerie, « un défaut, un personnage »**, l'envie d'abord. La règle de la série : **le défaut
+retombe sur celui qui l'a, tout de suite, et sans rien de surnaturel**, parce que c'est ce que dit la source de chaque
+épisode.
+
+| Épisode | Le type | Le sketch | Ce qui porte la chute | Récité (Tawfiq As-Sayegh) |
+| --- | --- | --- | --- | --- |
+| 1, le pilote | « الحسود » | chez le coiffeur : chaque regard d'envie lui fait tourner la tête sous la tondeuse, une mèche en moins à chaque fois ; il finit chauve | Tirmidhi 2510 (« Al-Albani: Hasan »), lecture à trouver (le recueil audio où est déjà 2513) | 4:32 (29,9 s) ou la sourate 113 entière (20,7 s, au registre) : à choisir au script, d'après les tafsirs |
+| piste | « البخيل » | chaque économie lui coûte le double | 47:38 (39,3 s) ou 92:8-11 (16,6 s) ; Bukhari 1442 | à choisir |
+| piste | « أبو وشّين » | un visage pour chaque groupe, qu'il finit par mélanger | Bukhari 6058 (« ذَا الْوَجْهَيْنِ »…) | à chercher |
+| piste | « الفضولي » | il se mêle de tout, et tout lui retombe dessus | Tirmidhi 2317 (« مِنْ حُسْنِ إِسْلاَمِ الْمَرْءِ تَرْكُهُ مَا لاَ يَعْنِيهِ », « Al-Albani: Sahih ») | à chercher |
+
+Les trois pistes : numéros trouvés dans hadith-api le 2026-12-04, **rien n'est encore lu dans les tafsirs** ; à
+relire avant tout script. Écartés parce que déjà faits : la ghiba, la namima, le riya' (« وتحسبونه هيّنًا »), la force
+et la colère (`qawi` de « فاهمينها غلط »), la comparaison (`muqarana`, à réécrire).
+
+**L'autre choix : trois épisodes sur l'envie.**
+
+| Épisode | Le sketch | Ce qui porte la chute | Récité |
+| --- | --- | --- | --- |
+| 1 | le coiffeur (ci-dessus) | Tirmidhi 2510 | 4:32 ou la sourate 113 |
+| 2 | son assiette est pleine, il ne regarde que celle des autres | Tirmidhi 2513 (au registre, lecture validée) | 43:32 (26,7 s) |
+| 3 | il envie tout, sauf les deux choses qui le valent | Bukhari 73 (au registre, lecture validée) | 83:26 (7,6 s) |
+
+Plus cohérent, mais l'épisode 2 recoupe `muqarana`, et le sujet s'épuise en trois.
+
+**La forme d'un épisode (55 à 65 s), ce que la série change** pour que les mesures comparent :
+1. La première image : le titre dans les lettres des sketches (du genre « لما الحسود يروح للحلاق!! »), et on entre
+   au milieu de la scène.
+2. Le sketch, 25 à 30 s, **en dialogue** : des voix de personnages, pas de narrateur. Quatre gags de 5 à 7 s, chacun en
+   trois temps (il regarde et le dit ; la coupe ; ce que ça lui coûte), un silence, puis la suite comme si de rien
+   n'était ; l'escalade ; l'excuse qui aggrave.
+3. Le narrateur, une ligne (« والنبي صلى الله عليه وسلم قال: »), puis le hadith **lu par une vraie voix**, sa carte, le
+   jugement d'al-Albani sous la référence.
+4. Le verset récité en entier, une phrase de sens, le tafsir écrit dessous.
+5. L'appel à suivre.
+
+À lire sur la page « Statistiques » : l'accroche à 3 s, la durée regardée, les partages, contre « تخيّل لو… » (le
+sketch raconté), « فاهمينها غلط » (la scène muette) et « بس ربنا قال » (30 s).
+
+**La trame du pilote** (une trame, pas un script : aucune réplique n'est écrite) : il s'assoit et demande la plus belle
+coupe du quartier ; dans le miroir, la coupe du voisin : il tourne la tête, la tondeuse emporte une mèche ; le
+téléphone neuf du voisin : une deuxième ; une voiture qui se gare dehors : il fait pivoter tout le fauteuil ; chauve à
+une mèche près, il trouve encore à envier le crâne d'un client chauve, et la dernière tombe. Un silence. Puis le
+hadith : ce n'est pas des cheveux qu'il parle.
+
+**À faire de neuf** :
+- **l'outil** : plusieurs voix dans un short (une réplique nomme sa voix, une prise par voix ; `prepare.py` n'en lit
+  qu'une aujourd'hui) et une bouche qui parle, menée par le niveau de la prise (`Takhayyal.tsx` n'en a pas) ;
+- **les voix** : deux voix de personnages à choisir à son oreille (un essai : une requête par voix candidate) ; le
+  narrateur reste `Algieba` ;
+- **les dessins** : le salon, « الحسود » (un personnage nouveau : « هاني » reste le héros de « تخيّل لو… », on ne lui
+  colle pas un défaut), le coiffeur, les clients ; des bruitages (la tondeuse, la mèche qui tombe, le fauteuil) ;
+- **les sources** au registre (`proposed`) : Tirmidhi 2510 et un extrait, sa lecture à trouver et à lui faire
+  entendre, le verset et ses tafsirs.
+
+**Le budget de voix** : par épisode, trois requêtes (les répliques de « الحسود », celles des autres, les lignes du
+narrateur), plus l'essai des voix (deux à quatre requêtes, une fois). Dix par jour, partagées avec book-vs-science
+tant que sa clé est la même.
+
 ## Faits (ancien circuit)
 
 Format `misconceptions` (avant l'exemple de vie ajouté au format le 2026-11-08) :
