@@ -1166,6 +1166,218 @@
     "first": "birds singing in the morning",
     "real": 0.95
    }
+  },
+  "saw": {
+   "says": "a saw cutting wood",
+   "design": "saw/wood",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "saw",
+    "tool",
+    "wood",
+    "real"
+   ],
+   "seconds": 0.52,
+   "peak_dbfs": -7.0,
+   "lufs": -20,
+   "sha256": "7262cfb62285389c826670df75dda9446874b8cb09e7e5ff3fdd426286b5ffd8",
+   "recordings": [
+    {
+     "design": "saw/wood",
+     "played": "recording 2 of 2",
+     "from": [
+      {
+       "title": "Saw Wood",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/saw-wood-s0559.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Saw Wood",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/saw-wood-s0559.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a saw cutting wood",
+    "verdict": "strong",
+    "z": 3.1,
+    "first": "a saw cutting wood",
+    "real": 0.99
+   }
+  },
+  "plop": {
+   "says": "a small thing dropped into water",
+   "design": "water/plop",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "water",
+    "wet",
+    "real"
+   ],
+   "seconds": 0.45,
+   "peak_dbfs": -9.4,
+   "lufs": -22,
+   "sha256": "6ac6a13f45987abf80bc8eb847d551cfbcc9bb312168ff92d02ccd17cdf337a0",
+   "recordings": [
+    {
+     "design": "water/plop",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Water Blop #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-1-s3427.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Water Blop #2",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-2-s3428.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Water Blop #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-3-s3429.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a small thing dropped into water",
+    "verdict": "plausible",
+    "z": 2.9,
+    "first": "bubbles underwater",
+    "real": 0.92
+   }
+  },
+  "cheer": {
+   "says": "a crowd cheering",
+   "design": "crowd/cheer",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "crowd",
+    "people",
+    "cheer",
+    "real"
+   ],
+   "seconds": 0.95,
+   "peak_dbfs": -11.5,
+   "lufs": -22,
+   "sha256": "bd3c7a02d042430b2a6e73186532356261b5dfdc697c2802e46e28d24b370fad",
+   "recordings": [
+    {
+     "design": "crowd/cheer",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Crowd Cheering",
+       "author": "SoundsExciting",
+       "page": "https://freesound.org/people/SoundsExciting/sounds/365132/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Medium crowd cheering 02",
+       "author": "misjoc",
+       "page": "https://freesound.org/people/misjoc/sounds/400586/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Short Crowd Cheer 2.flac",
+       "author": "qubodup",
+       "page": "https://freesound.org/people/qubodup/sounds/182572/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a crowd cheering",
+    "verdict": "strong",
+    "z": 4.0,
+    "first": "a crowd cheering",
+    "real": 0.86
+   }
+  },
+  "clink": {
+   "says": "two glasses clinking in a toast",
+   "design": "glass/cheers",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "glass",
+    "real"
+   ],
+   "seconds": 0.4,
+   "peak_dbfs": -5.9,
+   "lufs": -20,
+   "sha256": "cc937fe9d596ea340e72a3167530b8a18f086ed86f6710e47a2dec0a2e4811c1",
+   "recordings": [
+    {
+     "design": "glass/cheers",
+     "played": "recording 3 of 5",
+     "from": [
+      {
+       "title": "Cheers, Champagne Flute #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-champagne-flute-1-s1335.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cheers, red wine glass #2",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-red-wine-glass-2-s1329.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cheers, red wine glass #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-red-wine-glass-3-s1330.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Clink of glass, Toast #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/clink-of-glass-toast-1-s2886.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Clink of glass, Toast #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/clink-of-glass-toast-3-s2888.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "two glasses clinking in a toast",
+    "verdict": "strong",
+    "z": 3.5,
+    "first": "ice cubes in a glass",
+    "real": 0.96
+   }
   }
  }
 }

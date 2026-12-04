@@ -352,10 +352,17 @@ vidéo.
   - sous le verset : un vrai thé, rouge, une feuille de menthe ; le cadenas ouvert, le portefeuille sur la table, et
     c'est lui qui pose le billet ;
   - la fin : ils trinquent, un biscuit entier chacun.
+- **Les bruitages** (jamais sous le hadith ni sous le verset ; à son oreille sur la vidéo) : le téléphone qui vibre sur
+  la table dès la première image, les têtes aux fenêtres, le sachet dans chaque verre (trois « plop »), le couvercle de
+  la boîte et le grain dans le verre, la scie (deux fois), les parts qui s'écartent, la miette rattrapée, la soucoupe
+  de l'addition qui glisse et s'arrête, le bond sur la chaise, la rue qui accourt (moins d'une seconde, fini avant la
+  carte du hadith), les verres qui trinquent. Quatre sons nouveaux dans la banque `content/sfx/` (`saw`, `plop`,
+  `cheer`, `clink`), chacun reconnu par le modèle d'écoute ; un craquement de biscuit, que le modèle ne reconnaissait
+  pas, n'y est pas entré.
 - **Ce qui attend les voix** : les gestes tombent sur les phrases (`at(n)`) ; les gags muets sont réglés sur les silences
   du brouillon ; les planches sont à relire une fois les quatre prises alignées.
-- **Couverture** (proposée) : lui, le sachet de thé au bout des doigts au-dessus des trois verres d'eau, le titre
-  au-dessus.
+- **Couverture** (proposée) : lui en gros plan sous le titre, le sachet de thé au bout des doigts au-dessus des trois
+  verres d'eau.
 
 ## Ses décisions attendues
 

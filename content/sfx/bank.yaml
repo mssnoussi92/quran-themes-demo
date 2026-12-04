@@ -48,3 +48,15 @@ sounds:
   curtain: { design: curtain/draw, says: "a curtain drawn along its rail", lufs: -24, take: [1.5, 2.7], fade: 0.15, for: "a curtain opened" }
   rooster: { design: rooster/crow, says: "a rooster crowing", lufs: -22, for: "the morning comes back" }
   birds: { design: chirp/robin, says: "a bird chirping", lufs: -26, for: "the morning, after the rooster" }
+  saw: { design: saw/wood, seed: 1, says: "a saw cutting wood", lufs: -20, take: [0.0, 0.52], fade: 0.06, for: "a small saw through a dry biscuit: one stroke and its way back (« البخيل »)" }
+  plop: { design: water/plop, seed: 1, says: "a small thing dropped into water", lufs: -22, take: [0.05, 0.5], fade: 0.08, for: "a tea bag dipped in a glass" }
+  cheer: { design: crowd/cheer, seed: 1, says: "a crowd cheering", lufs: -22, take: [2.85, 3.8], fade: 0.4, for: "a street that comes running: it is invited (under a second, it ends before the hadith's card)" }
+  clink:
+    design: glass/cheers
+    seed: 1
+    says: "two glasses clinking in a toast"
+    lufs: -20
+    take: [0.0, 0.4]
+    fade: 0.1
+    rings: "two glasses that touch: the ring of glass, the thing the picture shows, not a note of music"
+    for: "they drink to it, at the end"

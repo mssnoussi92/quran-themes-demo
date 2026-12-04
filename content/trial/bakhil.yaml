@@ -32,6 +32,7 @@ publish:      # proposés par la session, à valider par lui avec la vidéo
 segments:
   - pause: 0.8
     scene: ring      # Première image : le titre en gros, « البخيل عازمنا!! ». Le café : « الجار » et « البخيل » assis côte à côte. Le téléphone de « الجار » vibre une fois sur la table, puis s'arrête : c'est « البخيل », à côté de lui, qui raccroche.
+    sfx: [[phone-vibrate, -0.4]]      # le téléphone sur la table, dès la première image
   - narration: j1
     voice: J
     scene: ring
@@ -47,6 +48,7 @@ segments:
   - narration: b2
     voice: B
     scene: treat      # Il se lève, les bras ouverts.
+    sfx: [[pops, "phrase 1 +0.55"]]      # les têtes sortent aux fenêtres
     lines:
       - ar: "المهم… الشاي عليّا النهارده!"
         en: "Anyway… tea's on me today!"
@@ -58,6 +60,7 @@ segments:
         en: "You?!… Are you ill?"
   - pause: 2.4
     scene: bag      # Il déplie un mouchoir : UN sachet de thé. Il le trempe une seconde dans chacun des trois verres, le remballe, le range dans sa poche.
+    sfx: [[plop, 1.15], [plop, 1.6], [plop, 2.05]]      # le sachet, dans chacun des trois verres
   - narration: j3
     voice: J
     scene: bag      # « الجار » lève son verre à la lumière : de l'eau à peine teintée.
@@ -78,6 +81,7 @@ segments:
         en: "And the sugar?"
   - pause: 2.0
     scene: grain      # Une petite boîte, une pince à épiler : un grain de sucre, un seul, tombe dans le verre.
+    sfx: [[click, 0.3], [pop, 2.0]]      # le couvercle de la boîte ; le grain dans le verre
   - narration: b4
     voice: B
     scene: grain
@@ -92,6 +96,7 @@ segments:
         en: "And a biscuit with it!"
   - pause: 2.0
     scene: saw      # Une petite scie : le biscuit en trois parts. Une miette tombe : il la rattrape au vol.
+    sfx: [[saw, 0.2], [saw, 0.84], [click, 1.28], [pop, 1.74]]      # la scie, deux fois ; les parts s'écartent ; la miette rattrapée
   - narration: b6
     voice: B
     scene: saw
@@ -100,6 +105,7 @@ segments:
         en: "Don't get used to it!"
   - pause: 1.2
     scene: bill      # L'addition se pose sur la table. Il tâte ses poches, l'air navré.
+    sfx: [[whoosh, -0.05], [click, 0.4]]      # la soucoupe glisse sur la table et s'arrête devant lui
   - narration: b7
     voice: B
     scene: bill
@@ -127,11 +133,13 @@ segments:
   - narration: b9
     voice: B
     scene: street      # Il bondit sur sa chaise, les mains en porte-voix.
+    sfx: [[swish, "phrase 1 -0.3"]]      # le bond sur la chaise
     lines:
       - ar: "بجد؟!… يبقى الشارع كله معزوم!"
         en: "Really?!… Then the whole street's invited!"
   - pause: 1.0
     scene: street      # Toute la rue accourt : les têtes des fenêtres, le vendeur de jus, le chat.
+    sfx: [[cheer, 0.0]]      # la rue accourt ; le son finit avant la carte du hadith
   - card: hadith.bukhari.1442
     scene: street
   - narration: angels
@@ -151,6 +159,7 @@ segments:
         en: "Meaning: don't hold your hand back from good… and don't spend beyond your means."
   - narration: close
     scene: end      # Les trois trinquent, un biscuit entier chacun. Le nom de la page.
+    sfx: [[clink, 0.35]]      # ils trinquent
     lines:
       - ar: "ابعتها لصاحبك… اللي عمره ما دفع."
         en: "Send it to your friend… the one who has never paid."

@@ -1660,6 +1660,9 @@ fichiers `hishari`, `gayy`, `bakhil`, `manfukh` (lignes 2 à 5 de la galerie), l
 sources au registre (`proposed`) et les coupes de 61:2, 17:29, 17:36 et 17:37. **Les quatre scripts validés par lui le
 2026-12-04** (une question à choix par épisode ; pour « جاي حالًا!! », son choix garde la carte de Bukhari 33 et
 « من علامات المنافق »). Restent, par épisode : quatre voix (16 requêtes en tout), les dessins, le rendu, ses validations.
+**Dessinés sans voix le 2026-12-04** (notes de production à la fin de `docs/scripts/nas-2-5.md`) : l'épisode 2
+(brouillon muet de 1:18) et l'épisode 4 (1:19 ; les trois assis derrière une table face à nous, un gros plan sur lui
+pour chaque gag muet, un plan à deux pour les échanges).
 
 Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
 1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus
