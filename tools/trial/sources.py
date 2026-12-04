@@ -14,6 +14,7 @@ owner has not validated yet is played and listed (`proposed`): they hear it in t
 """
 from __future__ import annotations
 
+import re
 import shutil
 import subprocess
 import sys
@@ -272,6 +273,7 @@ def references(ids: list[str], digits: str | None = None, grades: bool = False) 
     policy = yaml.safe_load((ROOT / "content" / "policy.yaml").read_text(encoding="utf-8")) or {}
     editions = (policy.get("tafsir") or {}).get("editions") or {}
     reports, tafsirs, fiqhs, sciences = [], [], {}, []
+    told: dict[tuple[str, str, int], list[int]] = {}          # the verses told in the narration's own words, by surah
     fiqh_editions = (policy.get("fiqh") or {}).get("editions") or {}
     for sid in ids:
         e = registry().get(sid)
@@ -282,7 +284,12 @@ def references(ids: list[str], digits: str | None = None, grades: bool = False) 
         if e.get("status") != "validated" and f"source {sid}" not in proposed:
             proposed.append(f"source {sid}")
         ref = e["ref"]
-        if e["type"] == "hadith":
+        if e["type"] == "ayah":
+            origin = e.get("origin") or {}
+            if not origin.get("surah_ar") or not origin.get("surah_en"):
+                sys.exit(f"error: {sid}: no surah name in the registry (tools/sources/fetch.py)")
+            told.setdefault((origin["surah_ar"], origin["surah_en"], ref["surah"]), []).append(ref["ayah"])
+        elif e["type"] == "hadith":
             ar, en = REPORTED_BY[ref["collection"]]
             letter = chr(96 + ref["narration"]) if ref.get("narration") else ""
             note = grade_note(e) if grades else None
@@ -303,9 +310,12 @@ def references(ids: list[str], digits: str | None = None, grades: bool = False) 
             if (e["label"]["ar"], e["label"]["en"]) not in sciences:
                 sciences.append((e["label"]["ar"], e["label"]["en"]))
         else:
-            sys.exit(f"error: {sid}: a narration rests on a hadith, a tafsir, a page of fiqh or a science source, not on a source of type « {e['type']} »")
-    ar = [("رواه " + " و".join(a for a, _ in reports))] if reports else []
-    en = [", ".join(b for _, b in reports)] if reports else []
+            sys.exit(f"error: {sid}: a narration rests on a hadith, a tafsir, a page of fiqh, a science source or a verse it tells, not on a source of type « {e['type']} »")
+    # A verse told (« يوسف 19، 21 » · « Yusuf 12:19, 12:21 ») comes first: the story, then who explains it.
+    ar = [f"{name} {'، '.join(num(a, digits) for a in ayahs)}" for (name, _, _), ayahs in told.items()]
+    en = [f"{name} {', '.join(f'{surah}:{a}' for a in ayahs)}" for (_, name, surah), ayahs in told.items()]
+    ar += [("رواه " + " و".join(a for a, _ in reports))] if reports else []
+    en += [", ".join(b for _, b in reports)] if reports else []
     ar += [a for a, _ in tafsirs]
     en += [b for _, b in tafsirs]
     for edition, volumes in fiqhs.items():       # the books of fiqh, after the tafsir names: « name volume/pages »
@@ -341,5 +351,33 @@ def reading(sid: str, out_dir: Path, draft: bool = False, part: str | None = Non
     build.level(clip, levelled, build.LEVEL["reading"])
     wav = out_dir / f"{name_of(key)}.wav"
     shutil.copyfile(levelled, wav)
-    return {**shown, "seconds": round(build.seconds(wav), 2), "file": f"trial/{wav.name}",
+    said = phrases_of(d, rec, key)
+    return {**shown, "seconds": round(build.seconds(wav), 2), "file": f"trial/{wav.name}", **({"phrases": said} if said else {}),
             "credit": " · ".join(x for x in (f"Reading: {rec['reader']}", d["translator"]) if x)}
+
+
+def phrases_of(d: dict, rec: dict, key: str) -> list[dict] | None:
+    """A reading phrase by phrase (the registry's `recording.phrases`: a parable played as it is read): the shown words
+    of each phrase, the second of the clip where the reader starts it, and the words of the published translation that
+    say it. The words are cut out of the texts shown; nothing is typed."""
+    marks = rec.get("phrases")
+    if not marks:
+        return None
+    words, english, said, first = d["display_ar"].split(), d["display_en"].split(), [], 0
+    for mark in marks:
+        en = " ".join(english[mark["en"][0] - 1:mark["en"][1]]) if mark.get("en") else ""
+        said.append({"start": round(mark["at"] - rec["start"], 2), "text": " ".join(words[first:first + mark["words"]]), "en": unquoted(en)})
+        first += mark["words"]
+    if first != len(words) or any(not x["text"] for x in said):
+        sys.exit(f"error: {key}: recording.phrases count {first} words, {len(words)} are shown (scripts/validate.py)")
+    return said
+
+
+def unquoted(piece: str) -> str:
+    """A piece of a translation shown alone: without the quotation marks it only opens or only closes (the hadith's own
+    marks, and a speech inside it that begins in one phrase and ends in another)."""
+    piece = piece.replace('"', "")
+    opening, closing = r"(^|\s)'", r"'(?=[.,;:!?)]*(?:\s|$))"
+    if len(re.findall(opening, piece)) != len(re.findall(closing, piece)):
+        piece = re.sub(closing, "", re.sub(opening, r"\1", piece))
+    return piece

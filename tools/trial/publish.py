@@ -65,7 +65,12 @@ def quoted(ids: list[tuple[str, str]], sources: dict) -> tuple[list[str], bool, 
     for kind, sid in ids:
         if kind == "report" and sid in shown:
             continue
-        if kind in ("report", "tafsir", "fiqh", "science"):      # what a narration rests on (`sources:`): told, explained or measured, never read
+        if kind == "told":                               # a verse the narration tells in its own words: named, not recited
+            flush()
+            src = sources[sid]
+            surah, ayah = sid.split(".")[1:]
+            lines.append(f"• {re.sub(r'\s*\(.*\)$', '', src['reference_en'])} ({surah}:{ayah}) (told in the narration's own words) · https://quran.com/{surah}/{ayah}")
+        elif kind in ("report", "tafsir", "fiqh", "science"):      # what a narration rests on (`sources:`): told, explained or measured, never read
             flush()
             line = rests_on(kind, sid, [i for k, i in ids if k == "fiqh"])
             if kind == "fiqh" and any(l.split(" · ")[:2] == line.split(" · ")[:2] for l in lines):
@@ -142,7 +147,7 @@ def quotes_of(segments: list[dict]) -> list[tuple[str, str]]:
             if ("card", s["card"]) not in ids:
                 ids.append(("card", s["card"]))
         for sid in s.get("sources") or []:
-            ids.append(("report" if sid.startswith("hadith.") else "science" if sid.startswith("science.") else "fiqh" if sid.startswith("fiqh.") else "tafsir", sid))
+            ids.append(("told" if sid.startswith("quran.") else "report" if sid.startswith("hadith.") else "science" if sid.startswith("science.") else "fiqh" if sid.startswith("fiqh.") else "tafsir", sid))
     return ids
 
 

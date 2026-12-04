@@ -81,7 +81,7 @@ video/out/                     (ignoré) rendus
 | `text` | son texte de voix : `content/voice-test/<text>.txt` |
 | `cover` | la couverture 9:16 : `scene` montrée, `title` en grand, `tag` au-dessus, `focus` (hauteur du sujet), `at` (la seconde du clip, tel que le short le joue, que montrent la couverture et le panneau de la vignette : sans lui, le début du clip), `file` (nom du fichier livré) |
 | `publish` | `title` et `description` (ar, en), `hook` (`ar`, `en` : l'accroche de la légende courte de Facebook, Instagram et TikTok, reprise de la description ; `validated` : la date du « je valide » du propriétaire), `part` (son numéro dans la série) |
-| `segments` | dans l'ordre : `narration: <nom>` avec `scene` et `lines` (`ar`, `en` ; `kept: <épisode>.<scène>` pour une réplique validée reprise d'un ancien épisode), `verse: quran.S.A` ou `reading: hadith.<recueil>.<n>` (lu par une vraie voix) avec `scene` ; `card: hadith.<recueil>.<n>` avec `part` (un dhikr à lire, adhkar à enregistrer, 2026-11-17 : l'extrait d'une partie du registre, sans enregistrement, à l'écran le temps de le lire, sans aucun son que l'ambiance ; `count` et `label`, nos mots, « 3 مرات », « بعد المغرب » ; `hold` pour forcer sa durée) ; la narration qui suit une carte peut porter `on_card: true` : elle est dite pendant que la carte reste à l'écran, ses répliques ne s'écrivent pas, la carte dure le temps de la voix (0,6 s avant, 1 s après), au lieu d'une carte muette puis de la voix (demande du propriétaire, 2026-12-03, sur « فاهمينها غلط ») ; `verses: [quran.S.A, quran.S.B, …]` : des versets qui se suivent, récités d'une traite (un récitateur qui enchaîne des versets courts ne laisse aucun silence où couper : leurs coupes se touchent, posées par `recitation.py --set`) ; sur une narration, `sources: [<id>, …]` : ce sur quoi elle repose, écrit à l'écran en référence et dans la description, jamais lu (le hadith dont elle raconte le récit avec ses mots, le passage de tafsir d'où vient le sens qu'elle dit) |
+| `segments` | dans l'ordre : `narration: <nom>` avec `scene` et `lines` (`ar`, `en` ; `kept: <épisode>.<scène>` pour une réplique validée reprise d'un ancien épisode), `verse: quran.S.A` ou `reading: hadith.<recueil>.<n>` (lu par une vraie voix) avec `scene` ; `card: hadith.<recueil>.<n>` avec `part` (un dhikr à lire, adhkar à enregistrer, 2026-11-17 : l'extrait d'une partie du registre, sans enregistrement, à l'écran le temps de le lire, sans aucun son que l'ambiance ; `count` et `label`, nos mots, « 3 مرات », « بعد المغرب » ; `hold` pour forcer sa durée) ; la narration qui suit une carte peut porter `on_card: true` : elle est dite pendant que la carte reste à l'écran, ses répliques ne s'écrivent pas, la carte dure le temps de la voix (0,6 s avant, 1 s après), au lieu d'une carte muette puis de la voix (demande du propriétaire, 2026-12-03, sur « فاهمينها غلط ») ; `verses: [quran.S.A, quran.S.B, …]` : des versets qui se suivent, récités d'une traite (un récitateur qui enchaîne des versets courts ne laisse aucun silence où couper : leurs coupes se touchent, posées par `recitation.py --set`) ; sur une narration, `sources: [<id>, …]` : ce sur quoi elle repose, écrit à l'écran en référence et dans la description, jamais lu (le hadith dont elle raconte le récit avec ses mots, le passage de tafsir d'où vient le sens qu'elle dit ; depuis le 2026-12-03, « تلات قمصان » : **un verset qu'elle raconte avec ses mots**, `quran.S.A`, dont le numéro s'écrit, « يوسف 15 » · *Yusuf 12:15* : notre voix n'en dit toujours aucun mot, chaque réplique est comparée à tous les versets du registre ; le tafsir d'un verset ainsi raconté est accepté comme celui d'un verset récité, et les crédits le nomment « told in the narration's own words ») |
 | `script_validated`, `validated` | la parole du propriétaire : le script, puis la vidéo (`what` : ce qu'elle couvre) ; jamais écrits par l'IA de son propre chef |
 
 Une réplique (`lines`) est coupée en phrases après « ، … . ! ؟ : » : chaque phrase s'écrit quand la voix la
@@ -229,6 +229,13 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
   l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
   haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`).
+  **Une ligne au-dessus du titre, dans le short seulement** (les paraboles, 2026-12-04, son choix « Film dit, shorts
+  écrit ») : `above: "<texte>"` de `SketchTitle` écrit une pastille (jaune sur encre, « ﷺ » dessiné par la police arabe)
+  au-dessus du titre, qui s'écrit alors à 78 % et finit à la même hauteur ; seulement quand le short se joue lui-même
+  (contexte `Alone`, donné par `alone` de `Trial.tsx`) : ni la couverture, ni le film, ni le film vertical ne la
+  portent, le film le dit par sa voix. Une scène s'ouvre poussée de 5 % : ce qui est en haut monte d'environ 30 px sur
+  la première image, la pastille est posée pour rester sous la ligne du nom de la série (`py0 − 80`). Sans `above`,
+  rien ne change (« تخيّل لو… », validé).
   Le sous-titre d'un sketch tient sur deux rangées dans le short et dans le film vertical : `captionSize` pose ses mots
   rangée après rangée (0,54 em par lettre de Cairo Black, mesuré sur 82 répliques, 2026-12-03) ; une réplique du film
   de plus de 60 lettres s'y écrit plus petit (48 à 52 px), jamais sur trois rangées avec l'anglais dessus.
@@ -257,7 +264,9 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   que la chambre est dessinée ; `tests/test_sets.py` le tient). Les gags
   tombent sur le mot (`saidIn` : les phrases des narrations du film qui montrent cette scène ; quand la scène a des
   répliques reprises d'un short, `reused` dans les données du film, seules celles-là comptent : une réplique propre au
-  film dite avant ne décale pas le gag). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
+  film dite avant ne décale pas le gag ; un tronçon reste 0,7 s sous le suivant, dont la première réplique commence
+  alors : elle ne compte plus pour une scène qui a ses propres répliques, corrigé le 2026-12-03 sur la liaison des
+  paraboles, sans rien changer aux films déjà validés). **Une scène propre au film** (`noon` : le jour sans fin) se dessine dans la
   table des scènes de son short, sinon `sketch()` montre la première scène à sa place. **La référence du tafsir sous
   une réplique de sens** (`sources:` d'une narration du film, ou celles de la réplique reprise) est écrite par
   `film.py` (`refs`) et montrée par le film des sketches seulement : les films d'avant ne l'écrivent pas (constaté le
@@ -334,6 +343,73 @@ le dhikr dit par un récitateur dans « ذكر وحكايته », ses temps sont
 partie, le film le tout). `picture` (un
 short) et `scene` disent l'image, gardés d'un segment au suivant ; `shots` donne une image par phrase
 (l'ouverture) ; `subscribe: true` fait passer le rappel d'abonnement pendant ce segment.
+
+**Les répliques propres d'un film dans un autre ordre que sa prise** (les paraboles, 2026-12-04) : une prise ne se
+retouche pas, mais ses répliques peuvent se jouer dans un autre ordre, sans requête de voix. Le texte de voix reste
+tel qu'il a été dit ; le fichier du film écrit ses segments dans l'ordre joué. `film.py` retrouve chaque réplique dans
+la prise par ses mots (`in_take_order` : les mêmes répliques, mot pour mot, une réplique dite deux fois comptée deux
+fois) ; `rules.py` l'accepte pour un film seulement et le dit en information (« the film plays its own lines in
+another order… »), et refuse toujours un mot changé, comme un short dont deux narrations seraient échangées
+(`tests/test_trial_rules.py`). À écouter après coup : une réplique dite pour suivre une autre peut sonner autrement
+en premier (Whisper entend les deux coupes entières sur `amthal` ; l'oreille du propriétaire juge).
+
+**Un hadith joué phrase par phrase** (les paraboles, « واضرب لهم مثلًا », 2026-12-03). Une lecture entière s'écrit d'un
+bloc, entre « », pendant toute sa durée ; une parabole se joue au contraire à mesure qu'elle est lue. Le registre le
+dit dans la lecture elle-même, `recording.phrases` : une ligne par phrase du lecteur, `words` (combien de mots
+affichés elle compte, dans l'ordre), `at` (la seconde du fichier où il la commence, mesurée sur l'enveloppe : il
+respire entre deux phrases) et `en` (du premier au dernier mot, à partir de 1, de la traduction publiée qui la dit).
+Rien n'y est tapé : les mots sont découpés dans les textes du registre. `scripts/validate.py` refuse des phrases qui
+ne font pas tous les mots affichés, qui ne se suivent pas dans la lecture, ou dont l'anglais saute un mot de la
+traduction entre deux phrases (son début, « Narrated… said, », et un renvoi final peuvent rester dehors).
+`tools/trial/sources.py` (`phrases_of`) donne alors à la vidéo `phrases` (`start`, `text`, `en`) ; `Trial.tsx`
+(`ReadingPhrases`) n'écrit que la phrase en cours, en or, là où le gabarit écrit ses sous-titres, sa traduction
+dessous, la référence et le lecteur pendant toute la lecture ; et `said(scène, n)` d'un dessin compte ces phrases :
+le dessin d'une parabole avance avec les mots du hadith (dans le film aussi, `saidIn`). Sans `phrases`, rien ne change.
+Une partie de hadith (`part`) n'en a pas encore.
+
+**Les deux mondes d'une parabole** (`video/src/trial/Amthal.tsx`, sur le moteur des sketches, `sketch()` de
+`Takhayyal.tsx`). Le récit du hadith est une image de livre : ciel de papier, encre, un filet doré double autour du
+cadre (`border`, donné à `over` de la scène), des bonshommes sobres (`Man` : le `Stick` gris de « الصاحب ساحب », qui ne
+font que ce que dit la phrase lue) ou personne (la tige et le cèdre). La morale est le monde de هاني, sur ses décors,
+sans filet. Les deux ne se mêlent jamais dans une image. Une scène peut dessiner son propre fond sur tout le cadre
+(`back(frame, u, t, at)` ; `null` : le décor peint ou dessiné de `set`) et un dessus hors caméra (`over`) ; `Wide`
+porte un dessin fait pour le short dans le cadre du film. **Ce qui n'est jamais montré** : le naufrage (« هلكوا جميعا »
+est lu, l'image s'éteint avant), et là où le texte parle d'Allah seuls les mots restent sur le désert vide.
+**Les images propres au film** (`SAFINA_FILM`, `RAHILA_FILM`, `KHAMA_FILM` : `first`, `trio`, `page`, `why`, `leave`,
+`green`, `book`) : l'ouverture (une image par phrase, les trois côte à côte, puis gardées sur une page de cahier), les
+deux liaisons, un mushaf ouvert sans main ni mot dessiné (des traits) pour 39:27. Dans le cadre du film, un dessin a le
+x du short de -690 à 1770 et, au-dessus de ses sous-titres, le y du short de 272 à 1360. **Elles sont dans les deux
+tables** (`AMTHAL_WIDE` et, depuis le 2026-12-04, `AMTHAL_PICTURES`) : le film vertical (`only: tall`) joue dans le
+cadre du short, et une scène absente de la table du short y montrait la première du short, son titre compris. `draw`
+reçoit `film` : en 9:16 les trois images sont l'une sous l'autre (`STACKED`) puis gardées sur une page debout
+(`ON_A_TALL_PAGE`, `Page film={false}`). Un short ne nomme aucune de ces scènes : rien n'y change.
+
+**Le moteur sobre de « تلات قمصان »** (`video/src/trial/Yusuf.tsx`, `quiet()`, 2026-12-04 ; son choix « B · sober »).
+Ni clip filmé ni bonhomme : un décor peint, la chemise dessinée par-dessus, personne. Le layout dit `still: true`
+(l'image ne grossit pas d'elle-même : chaque scène a sa caméra). Une scène (`QuietScene`) a ses décors (`sets`, des
+`SetLayer` posés l'un sur l'autre : `id`, `o`, `cam`, `dim`, ce qui lui est attaché, `tied`), ce qu'elle dessine
+dessus dans le cadre du short (`draw`) et, dans le short seul, le titre de la première image (`over`). `c.at(n)` : depuis
+la n-ième phrase de la voix ; `c.recited` : pendant un verset.
+- **Un lieu a deux peintures** : `video/public/yusuf/<id>-sober.jpg` (9:16, `content/sets/yusuf.yaml`) et
+  `<id>-wide-sober.jpg` (16:9, `content/sets/yusuf-wide.yaml`, le sujet dans la moitié gauche), et rien n'y est au même
+  endroit. `MARKS[id]` donne le même repère dans chacune (`tall`, `wide` : x, y, taille ; le pied d'une porte et sa
+  hauteur) et, s'il le faut, où le film le montre (`show` ; par défaut là où l'image du short, posée à gauche du film
+  par `LEFT`, l'aurait) : la peinture large est déplacée et agrandie pour que son repère y soit, ce qui est attaché au
+  décor le suit, et là où elle finit avant le bord droit elle se fond dans la nuit (ce côté est celui des textes).
+  `own` : dessiné dans la peinture même, dans ses coordonnées (la lumière d'une fenêtre : les deux peintures n'ont pas
+  la même) ; `wcam` : une caméra propre au film sur la peinture large ; `lower(c, by, …)` : ce que le cadrage de
+  gauche couperait par le haut (un téléphone, deux bulles) descend dans le film.
+- **Les scènes propres au film** (`sky`, `stars`, `road`, `granary`, `window`, `arrive`, `fulfilled`, `path`, `sight`,
+  `all`, `open`) sont dans la table de leur short, donc dans les deux cadres : le film vertical les joue. `open` est
+  l'image du `hook` sans le titre que le short y dessine (l'ouverture du film en 9:16).
+- **Chaque décor peint est regardé agrandi avant d'être employé** (aucune personne, aucun animal, aucun texte) ; ce que
+  la session a effacé est noté dans le fichier des décors (une silhouette sur une crête, des oiseaux, deux cadres au
+  mur). Le lecteur des films donne à ces images `said` et `recited` (`QUIET` de `Film.tsx`).
+- **Le titre de la première image** (`Title`, dans `over` de la scène `hook`) : deux lignes, hors de la caméra. Depuis
+  son choix du 2026-12-04, une ligne au-dessus (`above`, « من قصة يوسف عليه السلام », entre deux filets), le titre à
+  80 % finissant à la même hauteur ; seulement quand le short se joue lui-même (`alone` du contexte, donné par
+  `Trial.tsx`) : ni le film ni le film vertical ne la portent. La rangée du nom de la série finit vers y = 300 : la
+  ligne s'écrit à 352, le titre commence à 458.
 
 ### Les vignettes dédiées d'un film (`thumbnail.options`, choix du propriétaire, 2026-11-21)
 

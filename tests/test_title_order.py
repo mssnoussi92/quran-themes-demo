@@ -10,6 +10,13 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 ARABIC = re.compile(r"[\u0600-\u06ff]")
+LETTER = re.compile(r"[A-Za-z\u0600-\u06ff]")
+
+
+def first_word(line: str) -> str:
+    """The first word of a line that has a letter: a number is no language (« 3 أمثال ضربها النبي ﷺ… » starts in
+    Arabic; numbers are written 123, the owner's rule of 2026-11-17)."""
+    return next((word for word in line.split(" ") if LETTER.search(word)), "")
 HEADING = re.compile(r"\*\*(Facebook|Instagram|TikTok|YouTube) · (Titre|Description)[^*]*\*\*")
 
 
@@ -51,13 +58,13 @@ def test_there_are_titles_and_descriptions_to_read():
 
 def test_facebook_instagram_tiktok_titles_start_in_arabic():
     wrong = [(name, platform, body[0]) for name, platform, body in blocks("Titre")
-             if platform != "YouTube" and not ARABIC.search(body[0].split(" ")[0])]
+             if platform != "YouTube" and not ARABIC.search(first_word(body[0]))]
     assert not wrong, f"titles starting in English on Facebook, Instagram or TikTok: {wrong[:5]}"
 
 
 def test_every_description_starts_in_arabic():
     wrong = [(name, platform, body[0][:60]) for name, platform, body in blocks("Description")
-             if body and not ARABIC.search(body[0].split(" ")[0])]
+             if body and not ARABIC.search(first_word(body[0]))]
     assert not wrong, f"descriptions starting in English: {wrong[:5]}"
 
 

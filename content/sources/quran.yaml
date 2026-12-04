@@ -3456,7 +3456,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:19
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« وجاءت سيارة… » : « معاك ٥ ثواني », short 1 (sayyara) : le mot de la question, récité jusqu'à « هذا غلام »"
 
   text_ar: وَجَآءَتْ سَيَّارَةٌ فَأَرْسَلُوا۟ وَارِدَهُمْ فَأَدْلَىٰ دَلْوَهُۥ ۖ قَالَ يَـٰبُشْرَىٰ هَـٰذَا غُلَـٰمٌ ۚ وَأَسَرُّوهُ بِضَـٰعَةً ۚ وَٱللَّهُ عَلِيمٌۢ بِمَا يَعْمَلُونَ
@@ -3596,7 +3597,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:18
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« …فصبر جميل والله المستعان على ما تصفون », la première fois : « معاك 5 ثواني », short 5 (sabr) ; un choix écrit"
 
   text_ar: وَجَآءُو عَلَىٰ قَمِيصِهِۦ بِدَمٍ كَذِبٍ ۚ قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا ۖ فَصَبْرٌ جَمِيلٌ ۖ وَٱللَّهُ ٱلْمُسْتَعَانُ عَلَىٰ مَا تَصِفُونَ
@@ -3616,7 +3618,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:84
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« يا أسفى على يوسف », dit juste après : « معاك 5 ثواني », short 5 (sabr) ; un choix écrit"
 
   text_ar: وَتَوَلَّىٰ عَنْهُمْ وَقَالَ يَـٰٓأَسَفَىٰ عَلَىٰ يُوسُفَ وَٱبْيَضَّتْ عَيْنَاهُ مِنَ ٱلْحُزْنِ فَهُوَ كَظِيمٌ
@@ -4988,3 +4991,323 @@
   text_ar: وَيَدْعُ ٱلْإِنسَـٰنُ بِٱلشَّرِّ دُعَآءَهُۥ بِٱلْخَيْرِ ۖ وَكَانَ ٱلْإِنسَـٰنُ عَجُولًا
   text_en: And man supplicates for evil [when angry] as he supplicates for good, and man is ever hasty.
   text_fr: L’homme appelle le mal comme il appelle le bien, car l’homme est très hâtif.
+- id: quran.8.25
+  type: ayah
+  ref: {surah: 8, ayah: 25}
+  url: https://quran.com/8/25
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=8:25
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=8:25
+    translator: Saheeh International
+    surah_ar: الأنفال
+    surah_en: Al-Anfal
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=8:25
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "la fitna qui n'atteint pas seulement ceux qui ont mal agi : le verset du bateau, récité en entier (short `safina`) ; série des paraboles (amthal, 2026-12-03)"
+  text_ar: وَٱتَّقُوا۟ فِتْنَةً لَّا تُصِيبَنَّ ٱلَّذِينَ ظَلَمُوا۟ مِنكُمْ خَآصَّةً ۖ وَٱعْلَمُوٓا۟ أَنَّ ٱللَّهَ شَدِيدُ ٱلْعِقَابِ
+  text_en: And fear a trial which will not strike those who have wronged among you exclusively, and know that Allāh is severe in penalty.
+  text_fr: Et craignez une calamité qui n’affligera pas exclusivement les injustes d’entre vous. Et sachez qu’Allah est dur en punition.
+- id: quran.39.27
+  type: ayah
+  ref: {surah: 39, ayah: 27}
+  url: https://quran.com/39/27
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=39:27
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=39:27
+    translator: Saheeh International
+    surah_ar: الزمر
+    surah_en: Az-Zumar
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=39:27
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« ولقد ضربنا للناس في هذا القرآن من كل مثل لعلهم يتذكرون » : pourquoi des paraboles, la conclusion du film ; série des paraboles (amthal, 2026-12-03)"
+  text_ar: وَلَقَدْ ضَرَبْنَا لِلنَّاسِ فِى هَـٰذَا ٱلْقُرْءَانِ مِن كُلِّ مَثَلٍ لَّعَلَّهُمْ يَتَذَكَّرُونَ
+  text_en: And We have certainly presented for the people in this Qur’ān from every [kind of] example - that they might remember.
+  text_fr: Nous avons, dans ce Coran, cité pour les gens des exemples de toutes sortes afin qu’ils se souviennent.
+- id: quran.12.4
+  type: ayah
+  ref: {surah: 12, ayah: 4}
+  url: https://quran.com/12/4
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:4
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:4
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:4
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le rêve des onze astres, du soleil et de la lune : l'ouverture du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: إِذْ قَالَ يُوسُفُ لِأَبِيهِ يَـٰٓأَبَتِ إِنِّى رَأَيْتُ أَحَدَ عَشَرَ كَوْكَبًا وَٱلشَّمْسَ وَٱلْقَمَرَ رَأَيْتُهُمْ لِى سَـٰجِدِينَ
+  text_en: '[Of these stories mention] when Joseph said to his father, "O my father, indeed I have seen [in a dream] eleven stars and the sun and the moon; I saw them prostrating to me."'
+  text_fr: "Quand Joseph dit à son père : \"Ô mon père ! J'ai vu [en songe], onze étoiles, et aussi le soleil et la lune ; je les ai vus prosternés devant moi.\""
+- id: quran.12.15
+  type: ayah
+  ref: {surah: 12, ayah: 15}
+  url: https://quran.com/12/15
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:15
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:15
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:15
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "jeté au fond du puits : une liaison du film, référence écrite sous la réplique (non récité) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: فَلَمَّا ذَهَبُوا۟ بِهِۦ وَأَجْمَعُوٓا۟ أَن يَجْعَلُوهُ فِى غَيَـٰبَتِ ٱلْجُبِّ ۚ وَأَوْحَيْنَآ إِلَيْهِ لَتُنَبِّئَنَّهُم بِأَمْرِهِمْ هَـٰذَا وَهُمْ لَا يَشْعُرُونَ
+  text_en: So when they took him [out] and agreed to put him into the bottom of the well... But We inspired to him, "You will surely inform them [someday] about this affair of theirs while they do not perceive [your identity]."
+  text_fr: 'Et lorsqu’ils l’eurent emmené, et se furent mis d’accord pour le jeter dans les profondeurs invisibles du puits, Nous lui révélâmes : “Tu les informeras sûrement de cette affaire sans qu’ils s’en rendent compte.”'
+- id: quran.12.17
+  type: ayah
+  ref: {surah: 12, ayah: 17}
+  url: https://quran.com/12/17
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:17
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:17
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:17
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فأكله الذئب » : ce que disent les frères, dit par la narration avant 12:18, référence écrite (non récité) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: قَالُوا۟ يَـٰٓأَبَانَآ إِنَّا ذَهَبْنَا نَسْتَبِقُ وَتَرَكْنَا يُوسُفَ عِندَ مَتَـٰعِنَا فَأَكَلَهُ ٱلذِّئْبُ ۖ وَمَآ أَنتَ بِمُؤْمِنٍ لَّنَا وَلَوْ كُنَّا صَـٰدِقِينَ
+  text_en: They said, "O our father, indeed we went racing each other and left Joseph with our possessions, and a wolf ate him. But you would not believe us, even if we were truthful."
+  text_fr: 'Ils dirent : “Ô notre père ! Nous sommes allés faire une course, et nous avons laissé Joseph auprès de nos effets ; et le loup l’a dévoré. Tu ne nous croiras pas, même si nous étions véridiques.”'
+- id: quran.12.21
+  type: ayah
+  ref: {surah: 12, ayah: 21}
+  url: https://quran.com/12/21
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:21
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:21
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:21
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "acheté en Égypte : une liaison du film, référence écrite (non récité) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: وَقَالَ ٱلَّذِى ٱشْتَرَىٰهُ مِن مِّصْرَ لِٱمْرَأَتِهِۦٓ أَكْرِمِى مَثْوَىٰهُ عَسَىٰٓ أَن يَنفَعَنَآ أَوْ نَتَّخِذَهُۥ وَلَدًا ۚ وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِى ٱلْأَرْضِ وَلِنُعَلِّمَهُۥ مِن تَأْوِيلِ ٱلْأَحَادِيثِ ۚ وَٱللَّهُ غَالِبٌ عَلَىٰٓ أَمْرِهِۦ وَلَـٰكِنَّ أَكْثَرَ ٱلنَّاسِ لَا يَعْلَمُونَ
+  text_en: And the one from Egypt who bought him said to his wife, "Make his residence comfortable. Perhaps he will benefit us, or we will adopt him as a son." And thus, We established Joseph in the land that We might teach him the interpretation of events [i.e., dreams]. And Allāh is predominant over His affair, but most of the people do not know.
+  text_fr: 'Et celui qui l’acheta était de l’Égypte. Il dit à sa femme : “Accorde lui une généreuse hospitalité. Il se peut qu’il nous soit utile ou que nous l’adoptions comme notre enfant.” Ainsi avons-Nous raffermi Joseph dans le pays et Nous lui avons appris l’interprétation des rêves. Et Allah est souverain en Son Commandement, mais la plupart des gens ne savent pas.'
+- id: quran.12.26
+  type: ayah
+  ref: {surah: 12, ayah: 26}
+  url: https://quran.com/12/26
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:26
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:26
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:26
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le témoin de sa famille à elle : « إن كان قميصه قد من قبل… », récité en entier (short `qudda`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: قَالَ هِىَ رَٰوَدَتْنِى عَن نَّفْسِى ۚ وَشَهِدَ شَاهِدٌ مِّنْ أَهْلِهَآ إِن كَانَ قَمِيصُهُۥ قُدَّ مِن قُبُلٍ فَصَدَقَتْ وَهُوَ مِنَ ٱلْكَـٰذِبِينَ
+  text_en: '[Joseph] said, "It was she who sought to seduce me." And a witness from her family testified, "If his shirt is torn from the front, then she has told the truth, and he is of the liars.'
+  text_fr: '[Joseph] dit : "C’est elle qui a voulu me séduire !" Et un témoin, de la famille de celle-ci témoigna : "Si sa tunique [à lui] est déchirée par devant, alors c’est elle qui dit la vérité, tandis qu’il est du nombre des menteurs.'
+- id: quran.12.27
+  type: ayah
+  ref: {surah: 12, ayah: 27}
+  url: https://quran.com/12/27
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:27
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:27
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:27
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وإن كان قميصه قد من دبر… », récité en entier (short `qudda`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: وَإِن كَانَ قَمِيصُهُۥ قُدَّ مِن دُبُرٍ فَكَذَبَتْ وَهُوَ مِنَ ٱلصَّـٰدِقِينَ
+  text_en: But if his shirt is torn from the back, then she has lied, and he is of the truthful."
+  text_fr: Mais si sa tunique est déchirée par derrière, alors c’est elle qui ment, tandis qu’il est du nombre des véridiques."
+- id: quran.12.28
+  type: ayah
+  ref: {surah: 12, ayah: 28}
+  url: https://quran.com/12/28
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:28
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:28
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:28
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فلما رأى قميصه قد من دبر… », récité en entier (short `qudda`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: فَلَمَّا رَءَا قَمِيصَهُۥ قُدَّ مِن دُبُرٍ قَالَ إِنَّهُۥ مِن كَيْدِكُنَّ ۖ إِنَّ كَيْدَكُنَّ عَظِيمٌ
+  text_en: So when he [i.e., her husband] saw his shirt torn from the back, he said, "Indeed, it is of your [i.e., women's] plan. Indeed, your plan is great [i.e., vehement].
+  text_fr: 'Puis, quand il (le mari) vit la tunique déchirée par derrière, il dit : "C’est bien de votre ruse de femmes! Vos ruses sont vraiment énormes !"'
+- id: quran.12.35
+  type: ayah
+  ref: {surah: 12, ayah: 35}
+  url: https://quran.com/12/35
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:35
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:35
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:35
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "emprisonné après les preuves de son innocence : ce qui distingue le short 2, référence écrite (non récité dans le short ; à voir pour le film) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: ثُمَّ بَدَا لَهُم مِّنۢ بَعْدِ مَا رَأَوُا۟ ٱلْـَٔايَـٰتِ لَيَسْجُنُنَّهُۥ حَتَّىٰ حِينٍ
+  text_en: Then it appeared to them after they had seen the signs that he [i.e., al-ʿAzeez] should surely imprison him for a time.
+  text_fr: Puis, après qu’ils eurent vu les preuves (de son innocence), il leur sembla qu’ils devaient l’emprisonner pour un temps.
+- id: quran.12.56
+  type: ayah
+  ref: {surah: 12, ayah: 56}
+  url: https://quran.com/12/56
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:56
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:56
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:56
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "établi en Égypte : une liaison du film, référence écrite (non récité) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: وَكَذَٰلِكَ مَكَّنَّا لِيُوسُفَ فِى ٱلْأَرْضِ يَتَبَوَّأُ مِنْهَا حَيْثُ يَشَآءُ ۚ نُصِيبُ بِرَحْمَتِنَا مَن نَّشَآءُ ۖ وَلَا نُضِيعُ أَجْرَ ٱلْمُحْسِنِينَ
+  text_en: And thus We established Joseph in the land to settle therein wherever he willed. We touch with Our mercy whom We will, and We do not allow to be lost the reward of those who do good.
+  text_fr: Ainsi avons-nous affermi (l’autorité de) Joseph dans ce territoire et il s’y installait là où il le voulait. Nous touchons de Notre miséricorde qui Nous voulons et ne faisons pas perdre aux hommes de bien le mérite [de leurs œuvres].
+- id: quran.12.93
+  type: ayah
+  ref: {surah: 12, ayah: 93}
+  url: https://quran.com/12/93
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:93
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:93
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:93
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« اذهبوا بقميصي هذا… » : dit par la narration dans le short `rih`, récité dans le film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: ٱذْهَبُوا۟ بِقَمِيصِى هَـٰذَا فَأَلْقُوهُ عَلَىٰ وَجْهِ أَبِى يَأْتِ بَصِيرًا وَأْتُونِى بِأَهْلِكُمْ أَجْمَعِينَ
+  text_en: Take this, my shirt, and cast it over the face of my father; he will become seeing. And bring me your family, all together."
+  text_fr: Emportez ma tunique que voici, et appliquez-la sur le visage de mon père. Il recouvrera [aussitôt] la vue. Et amenez-moi toute votre famille !”
+- id: quran.12.94
+  type: ayah
+  ref: {surah: 12, ayah: 94}
+  url: https://quran.com/12/94
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:94
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:94
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:94
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« إني لأجد ريح يوسف », récité en entier (short `rih`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: وَلَمَّا فَصَلَتِ ٱلْعِيرُ قَالَ أَبُوهُمْ إِنِّى لَأَجِدُ رِيحَ يُوسُفَ ۖ لَوْلَآ أَن تُفَنِّدُونِ
+  text_en: And when the caravan departed [from Egypt], their father said, "Indeed, I find the smell of Joseph [and would say that he was alive] if you did not think me weakened in mind."
+  text_fr: 'Et dès que la caravane eut franchi la frontière [de Canaan], leur père dit : “Je décèle, certes, l’odeur de Joseph, même si vous dites que je radote.”'
+- id: quran.12.95
+  type: ayah
+  ref: {surah: 12, ayah: 95}
+  url: https://quran.com/12/95
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:95
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:95
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:95
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« إنك لفي ضلالك القديم », récité en entier (short `rih`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: قَالُوا۟ تَٱللَّهِ إِنَّكَ لَفِى ضَلَـٰلِكَ ٱلْقَدِيمِ
+  text_en: They said, "By Allāh, indeed you are in your [same] old error."
+  text_fr: 'Ils lui dirent : “Par Allah ! Te voilà bien dans ton ancien égarement.”'
+- id: quran.12.96
+  type: ayah
+  ref: {surah: 12, ayah: 96}
+  url: https://quran.com/12/96
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:96
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:96
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:96
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "la chemise jetée sur son visage, la vue revenue, récité en entier (short `rih`) ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: فَلَمَّآ أَن جَآءَ ٱلْبَشِيرُ أَلْقَىٰهُ عَلَىٰ وَجْهِهِۦ فَٱرْتَدَّ بَصِيرًا ۖ قَالَ أَلَمْ أَقُل لَّكُمْ إِنِّىٓ أَعْلَمُ مِنَ ٱللَّهِ مَا لَا تَعْلَمُونَ
+  text_en: And when the bearer of good tidings arrived, he cast it over his face, and he returned [once again] seeing. He said, "Did I not tell you that I know from Allāh that which you do not know?"
+  text_fr: 'Puis, quand arriva le porteur de bonne annonce, il l’appliqua [la tunique] sur le visage de Jacob. Celui-ci recouvra [aussitôt] la vue, et dit : “Ne vous ai-je pas dit que je sais, de la part d’Allah, ce que vous ne savez pas ? ”'
+- id: quran.12.100
+  type: ayah
+  ref: {surah: 12, ayah: 100}
+  url: https://quran.com/12/100
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:100
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:100
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:100
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-03'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "le rêve accompli, « إن ربي لطيف لما يشاء » : la conclusion du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
+  text_ar: وَرَفَعَ أَبَوَيْهِ عَلَى ٱلْعَرْشِ وَخَرُّوا۟ لَهُۥ سُجَّدًا ۖ وَقَالَ يَـٰٓأَبَتِ هَـٰذَا تَأْوِيلُ رُءْيَـٰىَ مِن قَبْلُ قَدْ جَعَلَهَا رَبِّى حَقًّا ۖ وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ مِنۢ بَعْدِ أَن نَّزَغَ ٱلشَّيْطَـٰنُ بَيْنِى وَبَيْنَ إِخْوَتِىٓ ۚ إِنَّ رَبِّى لَطِيفٌ لِّمَا يَشَآءُ ۚ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ
+  text_en: And he raised his parents upon the throne, and they bowed to him in prostration. And he said, "O my father, this is the explanation of my vision of before. My Lord has made it reality. And He was certainly good to me when He took me out of prison and brought you [here] from bedouin life after Satan had induced [estrangement] between me and my brothers. Indeed, my Lord is Subtle in what He wills. Indeed, it is He who is the Knowing, the Wise.
+  text_fr: 'Et il éleva ses parents sur le trône, et tous tombèrent devant lui, prosternés Et il dit : "Ô mon père ! Voilà l’interprétation de mon rêve de jadis. Allah l’a bel et bien réalisé... Et Il m’a certainement fait du bien quand Il m’a fait sortir de prison et qu’Il vous a fait venir de la campagne, [du désert], après que le Diable (Satan) ait suscité la discorde entre mes frères et moi. Mon Seigneur est plein de douceur pour ce qu’Il veut. Et c’est Lui L’Omniscient, le Sage.'

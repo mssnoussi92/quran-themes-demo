@@ -18,7 +18,9 @@ import { Barrier, Chest, Cliffs, Dwellings } from "./Qarnayn";
 import { KAHF_WIDE } from "./Kahf";
 import { QADAR_WIDE } from "./Qadar";
 import { HAYYIN_WIDE } from "./Hayyin";
+import { AMTHAL_WIDE } from "./Amthal";
 import { TAKHAYYAL_WIDE } from "./Takhayyal";
+import { YUSUF_WIDE } from "./Yusuf";
 
 loadFonts();
 
@@ -301,10 +303,15 @@ const WIDE: Record<string, Drawn> = {
   ...SUAL_WIDE,
   ...SAHW_WIDE,
   ...TAKHAYYAL_WIDE,
+  ...AMTHAL_WIDE,
+  ...YUSUF_WIDE,
 };
 /** The sketches (« تخيّل لو… », 2026-12-03): a picture that fills the wide frame with its own painted set and cuts hard.
  * No filmed clip under it, no veil, no slow zoom; its narration is a subtitle, as in its short (SKETCH_LAYOUT). */
-const SKETCHES = new Set(Object.keys(TAKHAYYAL_WIDE));
+const SKETCHES = new Set([...Object.keys(TAKHAYYAL_WIDE), ...Object.keys(AMTHAL_WIDE)]);
+/** « تلات قمصان » (2026-12-04): painted sets under their own cameras, in the film's usual frame (the picture on the left,
+ * the text on the right, the veils); what they draw is timed on the words said and on the recitation, as in the shorts. */
+const QUIET = new Set(Object.keys(YUSUF_WIDE));
 
 /** When the n-th phrase is said of the narration a scene is shown on (its last time so far in this stretch), as a short's
  * `phrase` (Trial.tsx): what a short's drawing times by the words (a figure that turns, a row of a table) keeps its time. */
@@ -317,14 +324,22 @@ const phraseIn = (shots: Shot[], segments: FilmSegment[], t: number, from: numbe
   return seg && said[n] ? seg.start + said[n].start : shot.start + n;
 };
 
+/** How long two stretches of a film cross: each one stays that long under the next. */
+const CROSS = 0.7;
+
 /** When the voice begins the n-th phrase said on a scene in this stretch (a short's `said`, Trial.tsx): a sketch's gag
  * keeps its word. The phrases are those of the short's own lines shown on the scene (`reused`), so a line the film adds
  * before them (« الأولى… ») does not shift the count; a scene the film alone narrates counts the film's lines. */
 const saidIn = (shots: Shot[], segments: FilmSegment[], from: number, until: number) => (id: string, n: number) => {
   const shown = (at: number) => [...shots].reverse().find((s) => s.start <= at + 0.05)?.scene;
-  const on = segments.flatMap((s) => (s.kind === "narration" && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
-  const short = on.filter((s) => s.reused);
-  const starts = (short.length ? short : on).flatMap((s) => s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)));
+  const all = segments.flatMap((s) => ((s.kind === "narration" || (s.kind === "reading" && s.phrases)) && s.start > from - 0.05 && s.start < until - 0.05 && shown(s.start) === id ? [s] : []));
+  // a stretch stays CROSS seconds under the next one, whose first line begins then: it is not this scene's when the scene
+  // has lines of its own (a liaison the film alone narrates took the next short's first phrases, 2026-12-03)
+  const own = all.filter((s) => s.start < until - CROSS - 0.05);
+  const on = own.length ? own : all;
+  const short = on.filter((s) => s.kind === "reading" || s.reused);
+  // a reading played phrase by phrase counts its own phrases, as in its short (a parable's drawing follows the hadith)
+  const starts = (short.length ? short : on).flatMap((s) => (s.kind === "reading" ? (s.phrases ?? []).map((ph) => s.start + ph.start) : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((ph) => s.start + ph.start)) : []));
   return starts[n] ?? (shots.find((s) => s.scene === id)?.start ?? from) + n;
 };
 
@@ -355,7 +370,8 @@ const Stage: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; from:
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `${picture.side === "left" ? 28 : 72}% ${(picture.horizon / H) * 100}%` }}>
         <Clip src={picture.clip} clipSeconds={picture.clip_seconds} picture={{ shift: picture.shift, brightness: picture.brightness, rate: picture.rate }} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-          <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon} phrase={phraseIn(shots, segments, t, from)} />
+          <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon} phrase={phraseIn(shots, segments, t, from)}
+            {...(QUIET.has(name) ? { said: saidIn(shots, segments, from, from + durationInFrames / fps), recited: reciting(segments, t) } : {})} />
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: veil }} />
@@ -411,7 +427,7 @@ export const Film: React.FC<FilmProps> = ({ data, clean = false }) => {
     if (last && last.name === shot.picture) last.shots.push(shot);
     else runs.push({ name: shot.picture, from: shot.start, shots: [shot] });
   }
-  const FADE = 0.7;
+  const FADE = CROSS;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
   const sketchy = SKETCHES.has(shot.picture);
@@ -496,7 +512,7 @@ const StageTall: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; f
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / TALL_H) * 100}%` }}>
         <Clip src={picture.clip} clipSeconds={picture.clip_seconds} picture={tall} />
         <svg width={TALL_W} height={TALL_H} viewBox={`0 0 ${TALL_W} ${TALL_H}`} style={{ position: "absolute", inset: 0 }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} {...(QUIET.has(name) ? { said: saidIn(shots, segments, from, from + durationInFrames / fps), recited: reciting(segments, t) } : {})} />
           {/* the scenes its figures play, as the short plays them (its teasers in a card are the short's opening only) */}
           {played.map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={[]} show={show} since={since} phrase={phrase} />)}
         </svg>
@@ -549,7 +565,7 @@ export const FilmTall: React.FC<FilmProps> = ({ data, platform }) => {
     if (last && last.name === shot.picture) last.shots.push(shot);
     else runs.push({ name: shot.picture, from: shot.start, shots: [shot] });
   }
-  const FADE = 0.7;
+  const FADE = CROSS;
   const current = [...data.segments].reverse().find((s) => t >= s.start - 0.3) ?? data.segments[0];
   const shot = [...data.shots].reverse().find((s) => t >= s.start) ?? data.shots[0];
   const chapter = [...data.chapters].reverse().find((c) => t >= c.start) ?? data.chapters[0];

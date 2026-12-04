@@ -341,15 +341,42 @@ const TitleLine: React.FC<{ x: number; y: number; size: number; text: string; ba
 /** In the film's frame (16:9) a scene has room beside its figure and little above it: what a short writes over the head
  * can name another place there (`wide` of a title). */
 const InFilm = React.createContext(false);
+/** The scene plays in its own short (not in a film, not on a cover): its first frame is the first thing a viewer sees. */
+const Alone = React.createContext(false);
 
-export const SketchTitle: React.FC<{ x: number; y: number; lines: { text: string; band?: boolean; size?: number }[]; size?: number; wide?: [number, number] }> = ({ x, y, lines, size = 118, wide }) => {
+/** A small line above a title: whose words the sketch plays (« مثل ضربه النبي ﷺ »). A dark pill, yellow letters; Cairo
+ * has no sign of blessing, Amiri draws it. */
+const SIGN = /(\uFDFA)/;
+const Above: React.FC<{ x: number; y: number; text: string }> = ({ x, y, text }) => {
+  const [size, h] = [42, 68];
+  const w = text.replace(SIGN, "").length * size * 0.5 + (SIGN.test(text) ? size * 1.5 : 0) + 96;
+  return (
+    <g transform={`translate(${x} ${y}) rotate(-1.5)`}>
+      <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill={INK} />
+      <text textAnchor="middle" y={size * 0.34} fontFamily={SKETCH} fontWeight={900} fontSize={size} fill={YELLOW} style={{ direction: "rtl" }}>
+        {text.split(SIGN).map((part, i) => (i % 2 ? <tspan key={i} fontFamily={FONT.arabic} fontWeight={700} fontSize={size * 1.3}>{part}</tspan> : part))}
+      </text>
+    </g>
+  );
+};
+
+/** `above`: a line over the title, in the short itself only (`Alone`: not in a film, which says it, nor on a cover). A
+ * short's title leaves 24 px under the series' name, and a scene opens pushed in by 5 %, which lifts what is at the
+ * top by 30 px on the first frame: the line sits 80 px over the title's first baseline (clear of the name on frame 0)
+ * and the title is written at 78 %, its band where it was, which clears the line by 8 px or more. */
+export const SketchTitle: React.FC<{ x: number; y: number; lines: { text: string; band?: boolean; size?: number }[]; size?: number; wide?: [number, number]; above?: string }> = ({ x, y, lines, size = 118, wide, above }) => {
   const film = React.useContext(InFilm);
-  const [px, py] = film && wide ? wide : [x, y];
+  const k = React.useContext(Alone) && above ? 0.78 : 1;
+  const [px, py0] = film && wide ? wide : [x, y];
+  const sizes = lines.map((l) => l.size ?? size);
+  const fall = (by: number) => sizes.slice(1).reduce((s, sz) => s + sz * by * 1.22, 0) + sizes[sizes.length - 1] * by * 0.4;      // from the first baseline to the foot of the last line
+  const py = py0 + fall(1) - fall(k);
   let top = 0;
   return (
     <g>
+      {k < 1 && above ? <Above x={px - 4} y={py0 - 80} text={above} /> : null}
       {lines.map((l, i) => {
-        const sz = l.size ?? size;
+        const sz = sizes[i] * k;
         top += sz * (i ? 1.22 : 0);
         return <TitleLine key={i} x={px + (i % 2 ? 14 : -10)} y={py + top} size={sz} text={l.text} band={l.band} tilt={i % 2 ? -2 : -4} />;
       })}
@@ -696,6 +723,11 @@ export const TakhayyalStyleWide: React.FC<Omit<TakhayyalStyleProps, "shot">> = (
   );
 };
 export { Zzz, Ringing };
+// What another series drawn in this style needs (« واضرب لهم مثلًا », Amthal.tsx): the engine, its props, its measures.
+export { sketch, toward, Pop, pop, ease, Marks, Tag, POSE, P, lerp, rnd, Phone, Bed, Window, FloorRug, RolledRug, F, FILM, WIDE_K, WIDE_TOP, InFilm, Alone, INK, YELLOW, RED, SKETCH };
+export type { Scene, Cam, Frame };
+/** A set as a scene shows it, for a picture inside a picture (Amthal.tsx: a frozen frame gone small in a corner). */
+export const TheSet: React.FC<{ id: string }> = ({ id }) => <SetImage id={id} look={SET_LOOK} w={W} h={H} painted={PAINTED.has(id)} />;
 
 // ---------------------------------------------------------------------------------------------------------- the shorts
 
@@ -879,6 +911,11 @@ const POSE = {
  * `cam`: the film's shot of the scene. */
 type Scene = { set: string; imagined?: boolean; wakes?: number; dreams?: number; grey?: boolean; still?: number;
   cam?: (u: number, at: (n: number) => number) => Cam;
+  /** Drawn instead of the set, over the whole frame, short or film (a parable's bare sea, desert or field: Amthal.tsx);
+   * when it draws nothing (null), the set is there. `over`: drawn over the whole frame, outside the camera (the line
+   * around a picture in a book). */
+  back?: (frame: Frame, u: number, t: number, at: (n: number) => number) => React.ReactNode;
+  over?: (frame: Frame, u: number, t: number) => React.ReactNode;
   draw: (u: number, t: number, at: (n: number) => number, cover: boolean, film: boolean) => React.ReactNode };
 
 /** A shot of the film: `[z, x, y]`, z times closer than the whole stage, the point (x, y) of the short's scene at the middle
@@ -904,7 +941,7 @@ const shot = ([z, x, y]: Cam, frame: Frame) => {
   return `translate(${tx} ${ty}) scale(${z})`;
 };
 
-const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited, titled }) => {
+const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited, titled, alone }) => {
   const ids = Object.keys(scenes);
   const cover = !said && !phrase;                                         // a cover's still: no voice to time anything
   // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
@@ -923,11 +960,13 @@ const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({
       <defs><filter id="tk-grey"><feColorMatrix type="saturate" values="0.05" /></filter></defs>
       <g transform={`translate(${cx} ${cy}) scale(${push}) translate(${-cx} ${-cy}) ${cam}`}>
         <g filter={scene.grey ? "url(#tk-grey)" : undefined}>
-          <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />
+          {scene.back?.(frame, u, t, at)
+            ?? <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />}
         </g>
-        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide)}</InFilm.Provider></g>
+        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}><Alone.Provider value={!!alone && !cover && !frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide)}</Alone.Provider></InFilm.Provider></g>
       </g>
       {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} k={frame.wide ? WIDE_PUFF : 1} /></g> : null}
+      {scene.over && !cover ? scene.over(frame, u, t) : null}
       {/* a verse is recited: a dark veil over the whole picture, its border too, under the verse's text */}
       {recited && !cover ? <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={0.84 * recited} /> : null}
     </>
@@ -1464,7 +1503,7 @@ const SARMAD: Record<string, Scene> = {
 export const SKETCH_INK = { ink: INK, yellow: YELLOW, red: RED, face: SKETCH };
 
 /** Flat rays in two tones turning around (cx, cy), inside the band from x to x + w. */
-const Rays: React.FC<{ id: string; cx: number; cy: number; a: string; b: string; n?: number; x?: number; w?: number }> = ({ id, cx, cy, a, b, n = 16, x = 0, w = 1920 }) => (
+export const Rays: React.FC<{ id: string; cx: number; cy: number; a: string; b: string; n?: number; x?: number; w?: number }> = ({ id, cx, cy, a, b, n = 16, x = 0, w = 1920 }) => (
   <g>
     <defs><clipPath id={id}><rect x={x} y={0} width={w} height={1080} /></clipPath></defs>
     <g clipPath={`url(#${id})`}>

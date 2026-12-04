@@ -180,3 +180,30 @@ def test_a_manuscript_page_draws_silhouettes(copy):
     done = copy.validate()
     refused(done, "in the style 'illumination'")
     assert "pose 'open-hands' not in catalog for 'narrator' in the style 'illumination'" in done.stdout
+
+
+PLAYED = "hadith.bukhari.2493"      # a parable played as it is read: its recording is cut into phrases
+
+
+def test_the_phrases_of_a_reading_are_every_shown_word(copy):
+    registry = copy.load("content/sources/hadith.yaml")
+    phrases = next(e for e in registry if e["id"] == PLAYED)["recording"]["phrases"]
+    phrases[0]["words"] += 1
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "recording.phrases: 54 words in the phrases, 53 shown")
+
+
+def test_the_phrases_of_a_reading_follow_each_other_inside_the_recording(copy):
+    registry = copy.load("content/sources/hadith.yaml")
+    phrases = next(e for e in registry if e["id"] == PLAYED)["recording"]["phrases"]
+    phrases[2]["at"] = phrases[1]["at"]
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "recording.phrases: each phrase starts after the one before, between the recording's start and end")
+
+
+def test_the_english_of_the_phrases_skips_nothing_of_the_translation(copy):
+    registry = copy.load("content/sources/hadith.yaml")
+    phrases = next(e for e in registry if e["id"] == PLAYED)["recording"]["phrases"]
+    phrases[3]["en"][0] += 2                       # two words of the published translation fall between two phrases
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "recording.phrases: en must be one unbroken run of the translation's")

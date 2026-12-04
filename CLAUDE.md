@@ -42,7 +42,7 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 
 - **Une citation n'existe que par son id.** Aucun texte de verset ou de hadith n'est tapé à la main. Les textes viennent du registre `content/sources/`, lui-même rempli depuis une API (quran.com, hadith-api), jamais depuis la mémoire d'un modèle.
 - **Jamais de synthèse vocale sur le Coran.** Un verset est récité par un vrai récitateur. La voix de synthèse lit seulement la narration ; un hadith est lu par une vraie voix (`recording` du registre). **Exception, pour TikTok et toute version en anglais** (son choix, 2026-11-29) : le sens d'un hadith est dit par le narrateur, au discours indirect, sa référence et son texte anglais publié à l'écran ; seuls les versets restent récités en arabe (`docs/tiktok.md`).
-- **Jamais de personnage pour un prophète, un Compagnon ou une personne connue.** Une personne anonyme (une scène type, le spectateur) peut être une silhouette ou un bonhomme (propriétaire, 2026-11-15 : « ma règle, surtout les prophètes et les personnes connues ; une silhouette ou un stickman pour les inconnus, j'autorise »), **avec un visage simple quand il faut montrer la différence** (yeux, sourcils, bouche : la colère, le sourire ; propriétaire, 2026-11-19 : « j'autorise les visages pour les inconnus, et si nécessaire pour montrer la différence »), sans visage sinon ; les gens d'un récit du Coran ou d'un hadith, des personnes réelles, restent non dessinés.
+- **Jamais de personnage pour un prophète, un Compagnon ou une personne connue.** Une personne anonyme (une scène type, le spectateur) peut être une silhouette ou un bonhomme (propriétaire, 2026-11-15 : « ma règle, surtout les prophètes et les personnes connues ; une silhouette ou un stickman pour les inconnus, j'autorise »), **avec un visage simple quand il faut montrer la différence** (yeux, sourcils, bouche : la colère, le sourire ; propriétaire, 2026-11-19 : « j'autorise les visages pour les inconnus, et si nécessaire pour montrer la différence »), sans visage sinon ; les gens d'un récit du Coran ou d'un hadith, des personnes réelles, restent non dessinés. **Les gens d'une parabole** (propriétaire, 2026-12-03 : « go with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show the moral » ; lu ainsi par la session) : quand le texte dit lui-même que c'est un exemple (« مثل… كمثل قوم »), des bonshommes sobres au visage simple, qui font ce que le texte dit, sans gag inventé sur eux ; la morale se joue à part, aujourd'hui, par un bonhomme expressif.
 - **Politique des hadiths** (`content/policy.yaml`) : Sahih al-Bukhari, Sahih Muslim et Jami' at-Tirmidhi. Un hadith de Tirmidhi n'est cité que si **al-Albani** le juge sahih ou hasan (jugements recopiés de hadith-api) ; son jugement s'affiche sous la référence. Tout autre recueil : demande au propriétaire avant d'élargir. **Tafsir** (propriétaire, 2026-11-11) : al-Muyassar, as-Sa'di, Ibn Kathir, et **al-Qurtubi pour le fiqh** (2026-11-17 : « ne te limite pas au Coran, il faut voir le tafsir et le fiqh si besoin pour plus de contexte ») : un statut, ses conditions ou la divergence des écoles reposent sur lui ; par id du registre ; un passage de tafsir n'est ni lu ni affiché, une réplique de sens repose dessus et son nom s'écrit. Un récit de révélation ne se raconte que s'il est dans les recueils de cette politique.
 - **Jamais l'invisible figuré.** Ni le paradis, ni l'enfer, ni le Jour du Jugement, ni les anges ne sont dessinés ni générés en image : le texte et la récitation seulement.
 
@@ -255,8 +255,31 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sources (`docs/retention/publication-takhayyal.md`). La légende courte du film vertical sur Facebook
   (`publish.hook` du film ; le texte envoyé d'abord dépassait ses 400 caractères) validée le même jour (« A · the three wishes »).
   **Au calendrier** (sa demande : « after the مخير او مسير », puis son choix « 14 Dec, the rest +1 week ») : le film le lundi
-  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Ses deux autres choix du même jour, à écrire après : les paraboles jouées, Yusuf en
-  trois chemises (fiches : `docs/themes.md`). Il a choisi de tout produire sans attendre les mesures des bonshommes.
+  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Il a choisi de tout produire sans attendre les mesures des bonshommes.
+- **Deux séries écrites, scripts validés par lui le 2026-12-03** (ses deux autres choix du 2026-12-02 ; « Yes continue writing » ;
+  questions à choix : « I validate the parables script », le nom « واضرب لهم مثلًا » · *A Parable* ; « I validate the Yusuf script »,
+  « I validate both names » : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان ») :
+  **« واضرب لهم مثلًا », les paraboles jouées** (`docs/scripts/amthal.md` : `safina` Bukhari 2493 et 8:25, `rahila` Bukhari 6308 et
+  42:25, `khama` Bukhari 5644 et 2:155 ; le film `amthal`, ≈ 5:30) : le hadith lu par une vraie voix et joué par des bonshommes
+  sobres, la morale en sketch par هاني, « والقرآن قال: », le verset ; et **« تلات قمصان », Yusuf en trois chemises**
+  (`docs/scripts/yusuf.md` : `damm` 12:18, `qudda` 12:26-28, `rih` 12:94-96 ; le film `yusuf`, ≈ 6:35, avec 12:4, 12:84,
+  12:93, 12:100 et Bukhari 3390) : personne n'est dessiné, la chemise seule. Leurs 43 sources sont au registre, `proposed`,
+  avec quatre lectures de hadith à lui faire entendre dans les vidéos. **Les deux séries sont produites le
+  2026-12-04** (huit voix, textes 144 à 151 ; `docs/history.md`) : les paraboles (1:33, 1:24, 1:23, le film 5:14 ;
+  `video/src/trial/Amthal.tsx`) **lui sont envoyées** avec couvertures, deux vignettes et textes ; Yusuf (1:08, 1:26,
+  1:33, le film 6:28) sur des décors peints en sobre, son choix du 3 (« B · sober », « I validate the shirt » ;
+  `video/src/trial/Yusuf.tsx`, le moteur sobre de `docs/model.md`), rendu par le workflow `film`. Chaque film a son
+  jumeau vertical pour Facebook. **Les paraboles, validé par lui le 2026-12-04** : les trois lectures et les douze
+  sources, la vignette (le bateau), les textes, et **l'ouverture** (son idée, son choix « Film dit, shorts écrit » : le
+  film dit d'abord « تلات أمثال ضربها النبي ﷺ… », chaque short écrit « مثل ضربه النبي ﷺ » sur sa première image ;
+  `docs/history.md`), puis **les cinq vidéos refaites ainsi** (« Je valide les 5 vidéos »). **Yusuf, validé par
+  lui le 2026-12-04** : les cinq vidéos, la lecture de Bukhari 3390, les 28 sources, la vignette (les trois chemises),
+  « من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts (son choix : « Shorts : la ligne, film
+  inchangé » ; shorts rendus de nouveau), et **ses textes, avec « قصة يوسف: » en tête des titres YouTube des shorts**
+  (`youtube_title` ; Facebook et Instagram gardent le titre court). **Tout est donc validé, et au calendrier** (son choix
+  du même jour : « Yusuf 11 janv., paraboles 18 janv. ») : Yusuf, le film le lundi 11 janvier et ses shorts du 12 au 14 ;
+  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (15, 16, 22 et
+  23, 25, 26 janvier) : le stock finit le mardi 26 janvier (fiches : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

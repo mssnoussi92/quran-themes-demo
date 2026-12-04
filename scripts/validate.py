@@ -190,6 +190,30 @@ def check_recording(src: dict, where: str, report: Report) -> None:
     shown, heard = plain_words(shown_words(src)), plain_words(rec["heard"])
     if shown != heard and rec["status"] != "validated":
         report.warn(where, f"recording: heard {len(heard)} words that differ from the {len(shown)} shown; listen to it")
+    check_phrases(src, rec, where, report)
+
+
+def check_phrases(src: dict, rec: dict, where: str, report: Report) -> None:
+    """The phrases of a reading (a video plays the hadith as it is read): together they are every shown word, in
+    order; each starts inside the recording, after the one before; their English is one unbroken run of the published
+    translation (nothing of it skipped between two phrases), or none at all."""
+    phrases = rec.get("phrases")
+    if not phrases:
+        return
+    shown = tidy(shown_words(src)).split()
+    if sum(p["words"] for p in phrases) != len(shown):
+        report.error(where, f"recording.phrases: {sum(p['words'] for p in phrases)} words in the phrases, {len(shown)} shown")
+    times = [p["at"] for p in phrases]
+    if times != sorted(set(times)) or times[0] < rec["start"] or times[-1] >= rec["end"]:
+        report.error(where, "recording.phrases: each phrase starts after the one before, between the recording's start and end")
+    spoken = [p["en"] for p in phrases if "en" in p]
+    if spoken and len(spoken) != len(phrases):
+        report.error(where, "recording.phrases: the English of every phrase, or of none")
+    elif spoken:
+        english = (src.get("excerpt_en") or src.get("text_en") or "").split()
+        runs_on = all(a <= b for a, b in spoken) and all(spoken[i + 1][0] == spoken[i][1] + 1 for i in range(len(spoken) - 1))
+        if not runs_on or spoken[-1][1] > len(english):
+            report.error(where, f"recording.phrases: en must be one unbroken run of the translation's {len(english)} words, phrase after phrase")
 
 
 def check_parts(src: dict, where: str, report: Report) -> None:

@@ -1,0 +1,91 @@
+# Série « واضرب لهم مثلًا » · A Parable (docs/scripts/amthal.md ; ses choix du 2026-12-02, « Les 3 », et du 2026-12-03 :
+# le nom de la série). Short 2 : la monture perdue au désert (Bukhari 6308, l'extrait qui est la parole du Prophète ﷺ), puis 42:25.
+# Les gens d'une parabole (sa décision du 2026-12-03, lue ainsi par la session : CLAUDE.md) : la parabole est jouée par des
+# bonshommes sobres au visage simple, qui font ce que le texte dit, sans gag inventé sur eux ; la morale se joue à part,
+# aujourd'hui, par هاني (le bonhomme expressif de « تخيّل لو… »), gags compris. Les deux mondes ne se mêlent jamais dans
+# une image. Le hadith est lu par une vraie voix (`recording` du registre, à lui faire entendre : `proposed`) et joué
+# phrase par phrase (`phrases` de la lecture, docs/model.md) ; le verset est récité en entier.
+# - Le lien entre le hadith et le verset est d'Ibn Kathir, qui cite sous 42:25 la narration d'Anas et renvoie à celle
+#   d'Ibn Mas'ud : celle-ci. L'homme du hadith (« من رجل ») est lu comme un homme supposé, dessiné en bonhomme sobre : sa
+#   validation du 2026-12-03 le nomme. Là où le texte parle d'Allah (« لله أفرح بتوبة عبده »), l'image ne montre que les mots.
+# - Le sens du verset repose sur as-Sa'di (les conditions du repentir : « سبت… وندمت… ورجعت بجد ») et al-Muyassar.
+# - Bukhari 6308 plutôt que Muslim 2747a : sans la phrase dite par erreur de joie, et sa lecture est un fichier à part.
+id: rahila
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 6308 en bonhomme sobre)
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-04 : « I validate all the texts », puis « Je valide les 5 vidéos » (les trois shorts, le film 16:9 et le film vertical refaits avec la nouvelle ouverture : voix, montage, décors, bruitages, ambiances, couvertures)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 145-trial-rahila
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
+cover: { scene: hook, title: "ضاع منه كل حاجة… في الصحرا", tag: "واضرب لهم مثلًا · 2", focus: 1000 }
+# Textes (titre, accroche, description YouTube, hashtags) : validés par lui le 2026-12-04 (question à choix : « I validate all the texts »).
+# Les vidéos : validées par lui le 2026-12-04, refaites avec l'ouverture de son choix (« Film dit, shorts écrit » :
+# « مثل ضربه النبي ﷺ » au-dessus du titre de la première image), runs 47353678906 et 47353736225 : « Je valide les 5 vidéos ».
+publish:
+  title: { ar: "ضاع منه كل حاجة… في الصحرا", en: "He lost everything… in the desert" }
+  part: 2
+  hashtags: ["#التوبة", "#سورة_الشورى"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts »)
+    ar: "ضاع منه كل حاجة في الصحرا… وفرحته لما لقاها، فيه فرحة أكبر منها."
+    en: "He lost everything in the desert… and there is a joy greater than his when he found it."
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts ») ; sans texte de verset ni de hadith tapé à la main
+    ar: "راجل نام في الصحرا وصحي لقى جمله مشي بأكله وشربه… وفرحته لما لقاه، النبي ﷺ قارنها بفرحة أكبر (صحيح البخاري 6308). هاني عاشها مع موبايله… والقرآن قال في سورة الشورى (42:25)."
+    en: "A man slept in the desert and woke to find his camel gone with his food and water… and his joy on finding it, the Prophet ﷺ compared to a greater joy (Sahih al-Bukhari 6308). Hany lived it with his phone… and the Quran speaks in Surah Ash-Shuraa (42:25)."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "نام في الصحرا… وصحي لقى جمله مشي بأكله وشربه."
+        en: "He fell asleep in the desert… and woke to find his camel gone, with his food and his water."
+  - narration: intro
+    scene: tracks
+    lines:
+      - ar: "فرحته لو لقاه… النبي صلى الله عليه وسلم قارنها بفرحة أكبر، وقال:"
+        en: "His joy if he found it… the Prophet ﷺ compared it to a greater joy, and said:"
+  - reading: hadith.bukhari.6308
+    scene: parable
+  - narration: lost
+    scene: lost
+    lines:
+      - ar: "زي هاني لما موبايله ضاع… وعليه شغله وفلوسه وصوره."
+        en: "Like Hany when his phone went missing… with his work, his money and his photos on it."
+  - narration: search
+    scene: search
+    lines:
+      - ar: "قلب البيت… ويئس… ونام على الأرض."
+        en: "He turned the flat upside down… gave up… and lay down on the floor."
+  - narration: ring
+    scene: ring
+    lines:
+      - ar: "وفجأة… رنّ من تحت المخدة!"
+        en: "Then suddenly… it rang from under the cushion!"
+  - narration: joy
+    scene: joy
+    lines:
+      - ar: "الفرحة دي… ربنا بيفرح بتوبتك أكتر منها."
+        en: "That joy… Allah rejoices at your repentance more than that."
+  - narration: turn
+    scene: joy
+    lines:
+      - ar: "والقرآن قال:"
+        en: "And the Quran said:"
+  - verse: quran.42.25
+    scene: dawn
+  - narration: meaning
+    scene: dawn
+    sources: [tafsir.saadi.42.25, tafsir.muyassar.42.25]
+    lines:
+      - ar: "يعني لو سبت الذنب وندمت ورجعت بجد… بيقبلك، ويمسحه… كأنك ما عملتوش."
+        en: "Meaning: if you leave the sin, regret it and truly come back… He accepts you, and wipes it away… as if you had never done it."
+  - narration: close
+    scene: rug
+    lines:
+      - ar: "مهما بعدت… فيه اللي بيفرح برجوعك."
+        en: "However far you went… there is One who rejoices at your return."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد فاكر إن الباب اتقفل."
+        en: "Send it to someone who thinks the door has closed."

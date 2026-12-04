@@ -36,6 +36,8 @@ import { BONHOMME_LAYOUTS, BONHOMME_PICTURES } from "./Bonhomme";
 import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
+import { AMTHAL_LAYOUTS, AMTHAL_NAMED, AMTHAL_PICTURES } from "./Amthal";
+import { YUSUF_LAYOUTS, YUSUF_NAMED, YUSUF_PICTURES } from "./Yusuf";
 
 loadFonts();
 
@@ -81,7 +83,11 @@ export type Reading = {
   kind: "reading"; scene: string; start: number; seconds: number; file: string | null;
   reference: string; text: string; en: string; credit: string;
   card?: boolean; count?: string | null; label?: string | null;
+  /** The reading phrase by phrase (the registry's `recording.phrases`; tools/trial/sources.py): the words of each phrase,
+   * when the reader starts it, the words of the translation that say it. The picture plays each phrase as it is read. */
+  phrases?: ReadingPhrase[];
 };
+export type ReadingPhrase = { start: number; text: string; en: string };
 /** A moment with no text at all (« الصاحب ساحب »: a moment played without a word): only the picture and its sounds. */
 export type Pause = { kind: "pause"; scene: string; start: number; seconds: number; file: null };
 /** The word's screen before a short (`opening` of its file, owner's trial of 2026-11-29; tools/trial/prepare.py): a word
@@ -201,7 +207,10 @@ export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (
   /** `reciting` now: a verse is being recited (a sketch veils itself under it). */
   recited?: number;
   /** A cover that keeps what the scene writes itself (a sketch's drawn title): the cover of its short, not a panel. */
-  titled?: boolean }>;
+  titled?: boolean;
+  /** The short itself, not a film that plays its scenes again: what only a short's first frame needs (« مثل ضربه النبي ﷺ »
+   * of the parables, written while the voice says the fact; their film says it in its first line). */
+  alone?: boolean }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -517,7 +526,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -612,6 +621,9 @@ export const NAMED: Record<string, [string, string]> = {
   // verse go on « بس ربنا قال » (2 to 5), the two with a hadith alone get their own (« mais Allah a dit » would not be true there)
   ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
+  // « واضرب لهم مثلًا », the parables played (2026-12-03)
+  ...AMTHAL_NAMED,
+  ...YUSUF_NAMED,
 };
 
 export const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
@@ -671,6 +683,9 @@ export type Layout = {
    * it, the card has the middle of the frame (a dhikr to read, its count under it). The bubble shorts of 2026-12-02 keep
    * their translation at 860: the card's rows must stop above it. */
   cardRoom?: number;
+  /** « تلات قمصان » (2026-12-04): a picture with its own slow cameras, scene by scene: the whole frame does not grow on top
+   * of them (what is drawn stays where its scene puts it, under the verse and over the subtitle). */
+  still?: boolean;
 };
 export const PORTRAIT: Layout = {
   width: W, left: 70, right: 70, top: 340, size: 104, height: 450, verseTop: 316, verseSize: 66, verseComfortable: 150,
@@ -687,7 +702,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -738,7 +753,9 @@ const captionSize = (text: string, layout: Layout, largest: number, em = 0.41, w
   // the third (the film in 9:16, its opening). So the words are laid row after row, as the browser does, each letter
   // `words` em wide: 0.54 for Cairo Black, whose lines measure 0.44 to 0.57 em a letter (82 lines measured in Chromium:
   // none takes three rows at the size this gives, 0.50 left one).
-  const rows = (size: number) => text.split(" ").reduce(([r, x], w) => {
+  // A formula of blessing is one word here too, as `whole` writes it (2026-12-04, the parables' film in 9:16: « النبي
+  // صلى الله عليه وسلم… » counted word by word fitted two rows, and took three with its formula kept whole).
+  const rows = (size: number) => whole(text).split(" ").reduce(([r, x], w) => {
     const [word, gap] = [w.length * (words ?? em) * size, (words ?? em) * size];
     return x === 0 ? [r, word] : x + gap + word <= width ? [r, x + gap + word] : [r + 1, word];
   }, [1, 0])[0];
@@ -1121,8 +1138,68 @@ export const VerseText: React.FC<{ seg: Verse; t: number; layout?: Layout; lang?
   );
 };
 
+/** How long before the reader starts a phrase its words are written: the eye is there when the voice comes. */
+const PHRASE_LEAD = 0.12;
+
+/** A reading played phrase by phrase (a parable played as it is read, « واضرب لهم مثلًا », 2026-12-03): only the phrase
+ * the reader says now, in gold, where the layout writes its subtitles (in the verse's place when it has none), and under
+ * it the words of the published translation that say it. The reference and the reader stay for the whole reading. The
+ * picture keeps the frame: it plays what each phrase says (`said` of a drawing counts these phrases). The words are cut
+ * only where the reader breathes, and every one of them is written. */
+const ReadingPhrases: React.FC<{ seg: Reading; phrases: ReadingPhrase[]; t: number; layout: Layout }> = ({ seg, phrases, t, layout }) => {
+  const local = t - seg.start;
+  const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], CLAMP);
+  const k = Math.max(0, phrases.findIndex((_, i) => i === phrases.length - 1 || local < phrases[i + 1].start - PHRASE_LEAD));
+  const phrase = phrases[k];
+  const [from, to] = [k === 0 ? 0 : phrase.start - PHRASE_LEAD, k === phrases.length - 1 ? seg.seconds : phrases[k + 1].start - PHRASE_LEAD];
+  const turn = k === 0 ? 1 : interpolate(local, [from, from + 0.18], [0, 1], CLAMP);
+  // Its translation in short chunks, each for its share of the phrase (a phrase of 26 English words in 4 s is two screens).
+  const chunks = subtitleChunks(phrase.en);
+  const total = chunks.reduce((n, c) => n + c.length, 0) || 1;
+  let done = 0;
+  const cue = chunks.find((c) => (done += c.length) / total > (local - from) / Math.max(0.1, to - from)) ?? chunks[chunks.length - 1] ?? "";
+  // One size for the whole reading (that of its longest phrase, counted in letters: the vowel signs take no width).
+  const letters = (text: string) => text.replace(/[^\u0621-\u064A ]/g, "");
+  const longest = phrases.map((x) => letters(x.text)).reduce((a, b) => (b.length > a.length ? b : a), "");
+  const caption = layout.caption;
+  const sketch = caption?.face === "sketch";
+  const width = layout.width - layout.left - layout.right;
+  const arabic = { fontFamily: FONT.arabic, fontWeight: 700, lineHeight: 1.6, color: GOLD, textShadow: sketch ? ring(6) : SHADOW, textWrap: "balance" as const };
+  const english = { fontFamily: ENGLISH, fontStyle: "italic" as const, lineHeight: 1.35, color: sketch ? "#fff" : "rgba(255,255,255,.92)", textShadow: sketch ? ring(4) : SHADOW, textWrap: "balance" as const };
+  const small = { fontFamily: FONT.latin, fontSize: layout.credit.size, color: sketch ? "#fff" : "rgba(255,255,255,.66)", textShadow: sketch ? ring(3) : SHADOW };
+  if (caption && caption.flow !== undefined) {
+    // The film of the sketches: one block that grows upward from the bottom, as its subtitles do.
+    const size = [0, 2, 4, 6, 8, 10].map((d) => caption.size - d).find((x) => longest.length * 0.46 * x <= width * 1.9) ?? caption.size - 10;
+    return (
+      <div style={{ position: "absolute", left: layout.left, right: layout.right, bottom: caption.flow, display: "flex", flexDirection: "column", alignItems: "center", opacity: show }}>
+        <div dir="rtl" lang="ar" style={{ ...arabic, textAlign: "center", fontSize: size, opacity: turn }}>{phrase.text}</div>
+        <div lang="en" style={{ ...english, textAlign: "center", marginTop: 4, fontSize: Math.min(layout.sub.size, 32), opacity: turn }}><English text={cue} /></div>
+        <div style={{ ...small, textAlign: "center", marginTop: 6 }}>{seg.reference} · {seg.credit}</div>
+      </div>
+    );
+  }
+  const top = caption ? caption.top : layout.verseTop + 56;
+  const size = caption ? captionSize(longest, layout, caption.size, 0.44) : fit(64, longest, layout.readingComfortable ?? 90);
+  return (
+    <div style={{ opacity: show }}>
+      <div style={{ ...small, position: "absolute", top: caption ? top - 64 : layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontSize: 30 }}>{seg.reference}</div>
+      {/* under a sketch, two rows of the phrase end where its English begins (1.6 a row ran 10 px into it) */}
+      <div dir="rtl" lang="ar" style={{ ...arabic, lineHeight: caption ? 1.45 : 1.6, position: "absolute", top, left: layout.left, right: layout.right, textAlign: "center", fontSize: size, opacity: turn }}>{phrase.text}</div>
+      <div lang="en" style={{ ...english, position: "absolute", top: caption ? caption.sub : layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontSize: Math.min(38, layout.sub.size), opacity: turn }}>
+        <English text={cue} />
+      </div>
+      <div style={{ ...small, position: "absolute", top: caption?.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center" }}>{seg.credit}</div>
+    </div>
+  );
+};
+
 /** A hadith read by a real voice: its words between « », its reference above, the reader and the translator under. */
 export const ReadingText: React.FC<{ seg: Reading; t: number; layout?: Layout; told?: Narration }> = ({ seg, t, layout = PORTRAIT, told }) => {
+  if (seg.phrases?.length && !seg.card) return <ReadingPhrases seg={seg} phrases={seg.phrases} t={t} layout={layout} />;
+  return <ReadingWhole seg={seg} t={t} layout={layout} told={told} />;
+};
+
+const ReadingWhole: React.FC<{ seg: Reading; t: number; layout: Layout; told?: Narration }> = ({ seg, t, layout, told }) => {
   const local = t - seg.start;
   const show = interpolate(local, [-0.3, 0.1, seg.seconds - 0.1, seg.seconds + 0.3], [0, 1, 1, 0], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   // The translation in short chunks, each for its share of the reading (there are no word times for a reader).
@@ -1245,7 +1322,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   // A sketch (« تخيّل لو… »): bright painted sets cut one after the other, each with its own small push; no slow growth
   // of the whole picture (its cloud border would leave the frame) and no dark veil over it.
   const sketch = layout.caption?.face === "sketch";
-  const zoom = sketch ? 1 : interpolate(frame, [0, durationInFrames], [1, 1.07]);
+  const zoom = sketch || layout.still ? 1 : interpolate(frame, [0, durationInFrames], [1, 1.07]);
   // The word's screen (`opening`): what the first scene draws and writes over its clip waits until the screen is gone
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];
@@ -1260,15 +1337,18 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
     const said = seg ? seg.lines.flatMap((l) => l.phrases) : [];
     return seg && said[n] ? seg.start + said[n].start : since(id) + n;
   };
+  // `said`: when the n-th phrase begins on a scene: the voice's phrases of its narrations, the reader's phrases of a
+  // reading played phrase by phrase (a parable's drawing follows the hadith's own words).
   const saidOn = (id: string, n: number) =>
-    data.segments.flatMap((s) => (s.scene === id && s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start)) : []))[n] ?? since(id) + n;
+    data.segments.flatMap((s) => (s.scene !== id ? [] : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start))
+      : s.kind === "reading" ? (s.phrases ?? []).map((p) => s.start + p.start) : []))[n] ?? since(id) + n;
   return (
     <AbsoluteFill style={{ background: picture.ground ?? "#04070f" }}>
       {/* the picture: it grows slowly around the horizon, the texts never move */}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} alone />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>

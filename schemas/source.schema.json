@@ -145,7 +145,22 @@
             "heard": { "type": "string" },
             "license": { "type": "string", "description": "What the item says about reuse (\"none stated\" if nothing)" },
             "status": { "enum": ["proposed", "validated"] },
-            "validated_by": { "type": "string" }
+            "validated_by": { "type": "string" },
+            "phrases": {
+              "description": "The reading phrase by phrase, for a video that plays the hadith as it is read (a parable): the shown words in order, cut where the reader breathes. words = how many shown words the phrase has; at = the second of the file where the reader starts it (measured on the envelope); en = the first and last word (from 1) of the published translation that say it. Checked by validate.py; never a text typed here.",
+              "type": "array",
+              "minItems": 2,
+              "items": {
+                "type": "object",
+                "required": ["words", "at"],
+                "additionalProperties": false,
+                "properties": {
+                  "words": { "type": "integer", "minimum": 1 },
+                  "at": { "type": "number", "minimum": 0 },
+                  "en": { "type": "array", "items": { "type": "integer", "minimum": 1 }, "minItems": 2, "maxItems": 2 }
+                }
+              }
+            }
           }
         }
       },

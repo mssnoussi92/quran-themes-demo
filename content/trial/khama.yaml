@@ -1,0 +1,96 @@
+# Série « واضرب لهم مثلًا » · A Parable (docs/scripts/amthal.md ; ses choix du 2026-12-02, « Les 3 », et du 2026-12-03 :
+# le nom de la série). Short 3 : la tige tendre et le cèdre (Bukhari 5644), puis 2:155.
+# Les gens d'une parabole (sa décision du 2026-12-03, lue ainsi par la session : CLAUDE.md) : la parabole est jouée par des
+# bonshommes sobres au visage simple, qui font ce que le texte dit, sans gag inventé sur eux ; la morale se joue à part,
+# aujourd'hui, par هاني (le bonhomme expressif de « تخيّل لو… »), gags compris. Les deux mondes ne se mêlent jamais dans
+# une image. Le hadith est lu par une vraie voix (`recording` du registre, à lui faire entendre : `proposed`) et joué
+# phrase par phrase (`phrases` de la lecture, docs/model.md) ; le verset est récité en entier.
+# - Ici le lien entre le hadith et le verset est le nôtre (aucun de nos tafsirs ne cite ce hadith sous ce verset) : dit
+#   au propriétaire avant sa validation. Le hadith dit lui-même de quoi il parle (« تكفأ بالبلاء ») ; le sens du verset
+#   repose sur as-Sa'di (« والمحن تمحص لا تهلك ») et al-Muyassar.
+# - Personne n'est dessiné dans cette parabole : une tige, un cèdre, le vent. La chute du cèdre est celle d'un arbre.
+# - « ده مش ضعف… دي الزرعة » et « ما تتخدعش » sont de nous (le sens du hadith).
+id: khama
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 6308 en bonhomme sobre)
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-04 : « I validate all the texts », puis « Je valide les 5 vidéos » (les trois shorts, le film 16:9 et le film vertical refaits avec la nouvelle ouverture : voix, montage, décors, bruitages, ambiances, couvertures)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 146-trial-khama
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
+cover: { scene: hook, title: "الهوا هيوقّع مين؟", tag: "واضرب لهم مثلًا · 3", focus: 1000 }
+# Textes (titre, accroche, description YouTube, hashtags) : validés par lui le 2026-12-04 (question à choix : « I validate all the texts »).
+# Les vidéos : validées par lui le 2026-12-04, refaites avec l'ouverture de son choix (« Film dit, shorts écrit » :
+# « مثل ضربه النبي ﷺ » au-dessus du titre de la première image), runs 47353678906 et 47353736225 : « Je valide les 5 vidéos ».
+publish:
+  title: { ar: "الهوا هيوقّع مين؟", en: "Which one will the wind bring down?" }
+  part: 3
+  hashtags: ["#الابتلاء", "#سورة_البقرة"]
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts »)
+    ar: "زرعة طرية وشجرة أرز تقيلة… الهوا هيوقّع مين؟"
+    en: "A tender stalk and a heavy cedar… which one will the wind bring down?"
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts ») ; sans texte de verset ni de hadith tapé à la main
+    ar: "زرعة طرية وشجرة أرز تقيلة… الهوا هيوقّع مين؟ مثل ضربه النبي ﷺ للمؤمن (صحيح البخاري 5644). هاني بيميل كل يوم ويرجع يقف… والقرآن قال في سورة البقرة (2:155)."
+    en: "A tender stalk and a heavy cedar… which one will the wind bring down? A parable the Prophet ﷺ told of the believer (Sahih al-Bukhari 5644). Hany bends every day and stands back up… and the Quran speaks in Surah Al-Baqarah (2:155)."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "زرعة طرية… وشجرة أرز تقيلة. الهوا هيوقّع مين؟"
+        en: "A tender stalk… and a heavy cedar. Which one will the wind bring down?"
+  - narration: intro
+    scene: wind
+    lines:
+      - ar: "النبي صلى الله عليه وسلم ضرب بيهم مثل:"
+        en: "The Prophet ﷺ made a parable of them:"
+  - reading: hadith.bukhari.5644
+    scene: parable
+  - narration: both
+    scene: both
+    lines:
+      - ar: "الزرعة بتميل… وترجع تقف. والأرزة ما بتميلش… لحد ما تقع."
+        en: "The stalk bends… and stands again. The cedar never bends… until it falls."
+  - narration: bends
+    scene: bends
+    lines:
+      - ar: "زي هاني: فاتورة تميّله… دور برد يميّله… همّ الشغل يميّله."
+        en: "Like Hany: a bill bends him… a cold bends him… work worries bend him."
+  - narration: rises
+    scene: rises
+    lines:
+      - ar: "وكل مرة… بيقول الحمد لله… ويرجع يقف."
+        en: "And every time… he says alhamdulillah… and stands back up."
+  - narration: stalk
+    scene: shadow
+    lines:
+      - ar: "ده مش ضعف… دي الزرعة."
+        en: "That isn't weakness… that's the stalk."
+  - narration: cedar
+    scene: cedar
+    lines:
+      - ar: "ولو شفت واحد ماشي في الغلط… وواقف ما بيتهزش… ما تتخدعش."
+        en: "And if you see someone living in wrong… standing unshaken… don't be fooled."
+  - narration: turn
+    scene: cedar
+    lines:
+      - ar: "والقرآن قال:"
+        en: "And the Quran said:"
+  - verse: quran.2.155
+    scene: morning
+  - narration: meaning
+    scene: morning
+    sources: [tafsir.saadi.2.155, tafsir.muyassar.2.155]
+    lines:
+      - ar: "يعني حاجة بسيطة من كل ده… مش كله. عشان البلاء جاي ينقّيك… مش يهدّك."
+        en: "Meaning: a small measure of each… not all of it. Because the trial comes to purify you… not to destroy you."
+  - narration: close
+    scene: walk
+    lines:
+      - ar: "ميل مع الريح… وارجع اقف."
+        en: "Bend with the wind… and stand back up."
+  - narration: share
+    scene: end
+    lines:
+      - ar: "ابعتها لحد الدنيا مميّلاه اليومين دول."
+        en: "Send it to someone life is bending these days."

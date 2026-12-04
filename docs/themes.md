@@ -1440,25 +1440,113 @@ garde repose sur Ibn Kathir, qui le cite) ; Muslim 920 est un autre hadith (le d
 (24,1 s), 8:63 (23,3 s), 11:118 (10,2 s), 15:14-15 (19,6 s) ; 3:159 (30,5 s) s'adresse au Prophète ﷺ : pas pour un sketch.
 2:216 écarté pour la conclusion (son contexte est le combat, et il conclut déjà le premier film).
 
-### Fiche : les paraboles jouées (à écrire après « تخيّل لو… »)
+### Fiche : « واضرب لهم مثلًا », les paraboles jouées (`amthal` ; shorts `safina`, `rahila`, `khama`)
 
-Une parabole du Coran ou de la Sunna jouée telle qu'elle est dite, puis son sens. Candidates trouvées : Bukhari 2493 (le
-bateau : ceux du haut et ceux du bas), Muslim 2747 (la monture perdue dans le désert et retrouvée : la joie d'Allah du
-repentir de Son serviteur ; plusieurs narrations, `2747a`…) ; et, déjà en réserve plus haut, Bukhari 79 (une pluie, trois
-terres), 2:261 (un grain, sept épis). **Une question pour lui avant tout script** : les gens d'une parabole (« كمثل
-قوم… », des personnes supposées, pas réelles) peuvent-ils être des bonshommes ? Sa règle dit que les gens d'un récit du
-Coran ou d'un hadith ne sont pas dessinés ; la session ne tranche pas. Sans personne : 2:261 et Bukhari 79 se jouent
-entièrement en choses.
+**L'idée** : une parabole enseignée par le Prophète ﷺ, jouée pendant qu'une vraie voix lit le hadith, rejouée
+aujourd'hui en sketch, puis un verset récité en entier qui conclut. Story-board, sources et avis :
+`docs/scripts/amthal.md`. **Script validé par lui le 2026-12-03** (question à choix : « I validate the parables script », avec l'homme de Bukhari 6308 en bonhomme sobre) ; **le nom, son choix du même jour** : « واضرب لهم مثلًا » · *A Parable*.
 
-### Fiche : Yusuf en trois chemises (à écrire ensuite ; pas en bonshommes)
+**Sa décision sur les gens d'une parabole (2026-12-03, question à choix, sa réponse)** : « We can mix and be smart so go
+with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show
+the moral ». Lue ainsi par la session : pour le récit de la parabole, l'option 1 (des bonshommes sobres au visage simple,
+seulement quand le texte dit lui-même que c'est un exemple, qui font exactement ce que le texte dit, sans gag inventé
+sur eux) ; la morale jouée à part, aujourd'hui, par un bonhomme expressif (هاني), gags compris.
 
-L'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »). Racontée par un objet, personne
-n'est dessiné : la chemise au faux sang (12:18, 22,6 s ; Ibn Kathir : « نسوا أن يخرقوه », al-Muyassar : « لأن القميص لم
-يُمَزَّقْ »), la chemise déchirée par derrière (12:26-28, 43,9 s : le raisonnement du témoin), la chemise qui rend la vue
-(12:93-96, 53,2 s ; as-Sa'di : « كل داء يداوى بضده » ; Ibn Kathir sur 12:94 : « مسيرة ثمانية أيام »). Pour le film : 12:4
-(15,4 s), 12:84 (11,4 s, déjà au registre), 12:100 (46,4 s) ; environ 3:36 de versets, un film d'environ 7 minutes.
-Hadiths trouvés : Bukhari 3390, Bukhari 3372. Trois chemises, trois fois une preuve : le mensonge, l'innocence, la
-bonne nouvelle.
+| Short | La parabole (lue : `bukhari_audiobook`) | Verset (Tawfiq As-Sayegh) | Le lien hadith-verset | Le sens repose sur |
+| --- | --- | --- | --- | --- |
+| `safina` (≈ 1:37) | le bateau, ceux du haut et ceux du bas : Bukhari 2493 (32,9 s) | 8:25 (15,7 s) | Ibn Kathir cite le hadith sous 8:25 | al-Muyassar, Ibn Kathir |
+| `rahila` (≈ 1:26) | la monture perdue au désert : Bukhari 6308, extrait (27,7 s) | 42:25 (13,7 s) | Ibn Kathir cite le hadith sous 42:25 | as-Sa'di, al-Muyassar |
+| `khama` (≈ 1:26) | la tige tendre et le cèdre : Bukhari 5644 (16,7 s) | 2:155 (18,9 s) | **le nôtre** | as-Sa'di, al-Muyassar |
+| le film (≈ 5:30) | les trois, une ouverture, deux liaisons, « ليه أمثال؟ » | 39:27 (11,6 s) | | as-Sa'di |
+
+**Ce que la série change, pour que les mesures comparent** : le texte sacré joué est un hadith, lu par une vraie voix
+pendant 17 à 33 s (la plus longue lecture jusqu'ici : 21 s) ; deux mondes dessinés, jamais mêlés (la parabole sobre, la
+morale en sketch) ; la voix dit peu ; « والقرآن قال: » avant chaque verset ; environ 1:30 par short. À lire sur la
+page « Statistiques » : où l'on part pendant la lecture du hadith (rétention), contre « تخيّل لو… » (sketch seul,
+≈ 1:05) et « الصاحب ساحب » (hadith lu après des scènes muettes).
+
+**Fait (2026-12-04)** : dessins, voix (quatre requêtes), rendus par le workflow `film` : `safina` 1:33, `rahila` 1:24,
+`khama` 1:23, le film 5:14 ; couvertures, deux vignettes dessinées (`ship`, `three`), textes
+(`docs/retention/publication-amthal.md`) ; envoyés le 4 décembre. Le film vertical pour Facebook
+(`amthal-9x16-candidate`, `publication-amthal-9x16.md`) : ses images propres mises en page pour le 9:16.
+
+**Validé par lui le 2026-12-04** (questions à choix) : les trois lectures et les douze sources (« The 3 readings and
+the 12 sources »), la vignette du film (« A · the ship »), les textes (« I validate all the texts » : titres,
+accroches, descriptions YouTube, hashtags, légende Facebook du film vertical).
+
+**L'ouverture, son choix du 2026-12-04** (« Film dit, shorts écrit » ; son idée : ouvrir par « النبي ﷺ ضرب مثل » pour
+que les gens restent) : le film dit d'abord « تلات أمثال ضربها النبي صلى الله عليه وسلم… » (ses deux premières répliques
+échangées, la même prise) ; chaque short écrit « مثل ضربه النبي ﷺ » au-dessus du titre de sa première image, la voix
+dit toujours le fait d'abord. **À mesurer** : l'accroche à 3 s des trois shorts contre ceux de « تخيّل لو… » (même
+moteur, sans cette ligne). Les cinq vidéos sont rendues de nouveau (`docs/history.md`).
+
+**Les cinq vidéos refaites, validées par lui le 2026-12-04** (« Je valide les 5 vidéos » : les trois shorts, le film
+16:9 et le film vertical avec la nouvelle ouverture ; la session lui a dit que la réplique d'ouverture du film, dite en
+deuxième par la voix, a l'intonation d'une suite). **Au calendrier** (son choix du même jour : « Yusuf 11 janv.,
+paraboles 18 janv. ») : le film le lundi 18 janvier, les shorts les 19, 20 et 21, après Yusuf et après les premières
+mesures de « تخيّل لو… », joué sur le même moteur. Tout est validé : rien ne reste à décider.
+
+**En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
+couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier
+(Bukhari 61 avec 14:24-25).
+
+### Fiche : « تلات قمصان », Yusuf en trois chemises (`yusuf` ; shorts `damm`, `qudda`, `rih`)
+
+**L'idée** : l'histoire que YouTube propose en premier quand on tape « قصة » (« قصة سيدنا يوسف »), racontée par un
+objet : trois fois une chemise fait basculer le récit, trois fois elle est une preuve (le mensonge, l'innocence, la bonne
+nouvelle). **Personne n'est dessiné**, pas même dans les exemples de vie (un écran, un message daté, un téléphone qui
+attend). Story-board, sources et avis : `docs/scripts/yusuf.md`. **Script validé par lui le 2026-12-03** (question à choix :
+« I validate the Yusuf script », avec « 8 أيام » sur la première image du short 3 et les exemples de vie par des objets) ;
+**les deux noms validés le même jour** (« I validate both names ») : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3
+قمصان · The story of Yusuf in 3 shirts ».
+
+| Short | La chemise | Versets (Tawfiq As-Sayegh) | Le sens repose sur |
+| --- | --- | --- | --- |
+| `damm` (≈ 1:10) | tachée d'un faux sang, sans un accroc | 12:18 (22,6 s) | Ibn Kathir (« نسوا أن يخرقوه »), al-Muyassar |
+| `qudda` (≈ 1:31) | déchirée par derrière : le raisonnement du témoin | 12:26-28 (43,9 s, d'une traite) | as-Sa'di sur 12:26 et 12:27 ; al-Muyassar sur 12:35 |
+| `rih` (≈ 1:31) | celle qui rend la vue | 12:94-96 (41,5 s) | as-Sa'di sur 12:93 ; Ibn Kathir sur 12:94 et 12:96 |
+| le film (≈ 6:35) | le rêve au début, le rêve accompli à la fin | + 12:4 (15,4 s), 12:84 (11,4 s), 12:93 (11,7 s), 12:100 (46,4 s) ; Bukhari 3390 lu (9,5 s) | al-Muyassar et as-Sa'di sur 12:100 |
+
+**Ce que la série change, pour que les mesures comparent** : un objet seul à l'image du début à la fin (ni silhouette ni
+bonhomme, l'exemple de vie compris) ; jusqu'à 44 s de récitation d'une traite ; un titre de film fait des mots que
+YouTube propose. À lire : la part de la recherche YouTube sur le film (10 % sur la chaîne, tous des noms de sourates),
+et la durée regardée du short 2 pendant ses 44 s de versets.
+
+**Deux paroles rapportées, dites comme telles** : « 8 jours » (Ibn Abbas, chez Ibn Kathir sous 12:94) sur la première
+image du short 3, son nom écrit dessous ; celui qui porte la chemise (Mujahid et as-Suddi, chez Ibn Kathir sous 12:96) :
+« واتقال ». La prosternation de 12:100 a sa ligne d'avertissement, jamais coupée (al-Muyassar).
+
+**L'image, validée par lui le 2026-12-03** (deux questions à choix, sur la première image de chaque short peinte en deux
+rendus) : « B · sober » (des décors sombres et calmes, la chemise seule chose claire ; « I validate look B for the three
+shorts and the film… All remaining sets get painted in this look ») et « I validate the shirt » (la chemise telle que
+dessinée dans ses trois états, personne de dessiné). Décors : `content/sets/yusuf.yaml` (9:16) et `yusuf-wide.yaml` (16:9
+pour le film), pré-releases `yusuf-sets-candidate` et `yusuf-wide-sets-candidate`.
+
+**Fait** : les fichiers (`content/trial/yusuf.yaml` et un par short), la chemise dessinée, **les quatre voix le
+2026-12-04** (textes 148 à 151, quatre requêtes, prises dans `content/trial/takes/`).
+
+**Fait (2026-12-04)** : les neuf décors peints en sobre dans les deux cadres, les scènes des trois shorts (1:08, 1:26,
+1:33) et du film (6:28) sur le moteur sobre (`docs/model.md`), les couvertures, deux vignettes dessinées (`three`,
+`blood`), les textes (`docs/retention/publication-yusuf.md`, `-9x16.md`), les rendus par le workflow `film`
+(`yusuf-candidate`, `yusuf-9x16-candidate`).
+
+**Validé par lui le 2026-12-04** (questions à choix, après l'envoi des deux films) : les cinq vidéos (« Je valide les
+5 vidéos » : voix, décors peints, chemise, exemples de vie, bruitages, ambiance, 3 couvertures), la lecture de Bukhari
+3390 et les vingt-huit sources (« La lecture et les 28 sources »), la vignette du film (« A · les trois chemises »).
+
+**La première image des shorts, son choix du 2026-12-04** (« Shorts : la ligne, film inchangé ») : « من قصة يوسف عليه
+السلام » écrit au-dessus du titre, le titre à 80 % (son idée des paraboles, proposée ici par la session : le nom de
+Yusuf n'était nulle part sur la première image, la voix ne le dit qu'à 4 s) ; le film garde son ouverture sur les trois
+chemises (une énigme résolue à 0:09, et son titre dit déjà Yusuf). Les trois shorts sont rendus de nouveau avec cette
+seule ligne. **À mesurer** : leur accroche à 3 s contre les séries sans cette ligne.
+
+**Les textes, validés par lui le 2026-12-04** (question à choix : « « قصة يوسف: » sur YouTube ») : titres, accroches,
+descriptions du film et des trois shorts, légende Facebook du film vertical ; **sur YouTube seulement, les titres des
+shorts commencent par « قصة يوسف: »** (`publish.youtube_title` de chaque short, 97, 90 et 95 caractères : aucun titre
+court ne disait Yusuf, et c'est ce qu'on cherche), Facebook et Instagram gardent le titre court, la première image
+porte déjà la ligne. **À mesurer** : la part de la recherche (`search_pct`) de ces trois shorts contre les shorts de
+série sans nom d'histoire dans le titre. **Au calendrier** (son choix du même jour : « Yusuf 11 janv., paraboles
+18 janv. ») : le film le lundi 11 janvier, premier lundi sans film, les shorts les 12, 13 et 14. Tout est validé.
 
 ## Faits (ancien circuit)
 

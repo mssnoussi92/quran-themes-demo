@@ -1600,3 +1600,198 @@ refaire le temps des séries, puis le workflow `trailer` ») est remplacée : la
 Le même jour, dans quran-reels (PR #149) : la série entre dans `trials` (`config/insights.yaml`), jugée à la revue du
 20 décembre par l'audit par série.
 
+
+## Deux scripts écrits : les paraboles jouées et Yusuf en trois chemises (2026-12-03)
+
+**Sa demande** : « Yes continue writing », après « تخيّل لو… » : les deux autres séries qu'il avait choisies le
+2 décembre (« Les 3 »).
+
+**Sa décision sur les gens d'une parabole** (question à choix : sa règle dit que les gens d'un récit du Coran ou d'un
+hadith ne sont pas dessinés ; ceux d'une parabole, des personnes supposées, peuvent-ils l'être ?). Sa réponse : « We can
+mix and be smart so go with one for the story but when we say a lesson or moral we can do animation with expressive
+figure and some gag to show the moral ». **Lue ainsi par la session**, et écrite dans la règle de `CLAUDE.md` : pour le
+récit de la parabole, l'option 1 (des bonshommes sobres au visage simple, seulement quand le texte dit lui-même que c'est
+un exemple, qui font ce que le texte dit, sans gag inventé sur eux) ; la morale jouée à part, aujourd'hui, par un
+bonhomme expressif, gags compris.
+
+**Ce qui est écrit, rien n'étant validé** :
+
+- **« واضرب لهم مثلًا »** (`docs/scripts/amthal.md`) : trois paraboles enseignées par le Prophète ﷺ, choisies avec les
+  critères du skill `choose-format` : le bateau (Bukhari 2493, avec 8:25 : Ibn Kathir cite le hadith sous ce verset), la
+  monture perdue (Bukhari 6308, extrait, avec 42:25 : de même), la tige et le cèdre (Bukhari 5644, avec 2:155 : ce lien
+  est le nôtre). Le hadith est lu par une vraie voix et joué phrase par phrase, la morale rejouée en sketch par هاني,
+  puis « والقرآن قال: » et le verset entier. Le film `amthal` (≈ 5:30) ajoute 39:27.
+- **« تلات قمصان »** (`docs/scripts/yusuf.md`) : 12:18, 12:26-28, 12:94-96 ; le film `yusuf` (≈ 6:35) ajoute le rêve
+  (12:4), 12:84, 12:93, le rêve accompli (12:100, avec sa ligne d'avertissement sur la prosternation) et Bukhari 3390.
+  Personne n'est dessiné, l'exemple de vie est montré par un objet lui aussi.
+- **43 sources au registre, `proposed`** : 16 versets, 23 passages de tafsir, 4 hadiths de Bukhari avec leur lecture
+  (`bukhari_audiobook`, coupée aux pauses : 2493 en 32,9 s, 6308 en 27,7 s, 5644 en 16,7 s, 3390 en 9,5 s). L'extrait de
+  6308 est pris par script entre les guillemets du texte : ses premiers mots cités sont ceux d'Ibn Mas'ud, pas le hadith.
+- Les mots des hadiths des deux pages sont copiés du registre par script (chaque mot une fois, dans l'ordre), jamais tapés.
+
+**Ce que la session lui a dit** (dans les deux pages, « Ce que la session lui dit franchement ») : une lecture de hadith
+de 28 à 33 s n'a jamais été mesurée chez nous (21 s au plus) ; 1:30 par short quand Facebook et Instagram regardent 4 à
+13 s ; le lien du troisième short des paraboles est le nôtre ; « من رجل » (Bukhari 6308) lu comme un homme supposé ;
+Bukhari 6308 plutôt que Muslim 2747a ; « 8 jours » est une parole d'Ibn Abbas, pas le Coran ; 44 s de récitation d'une
+traite dans le short 2 de Yusuf ; l'exemple de vie de Yusuf sans bonhomme s'écarte de sa règle du 20 novembre.
+
+**Ses réponses, le même jour** (questions à choix, chaque option nommait ce qu'elle validait) : « I validate the parables
+script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 6308 en bonhomme sobre) ; le nom « واضرب لهم
+مثلًا » · *A Parable* ; « I validate the Yusuf script » (avec « 8 أيام » sur la première image du short 3 et les exemples de
+vie par des objets) ; « I validate both names » (la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان · The story of
+Yusuf in 3 shirts »). Restent à lui : l'image de Yusuf avant toute voix, les vidéos, les lectures, les textes, les dates.
+
+### 2026-12-03 (soir) · Les paraboles dessinées, les images de style de Yusuf
+
+**Demandé** : « Yes continue writing », après ses quatre validations du jour (les deux scripts, les deux noms) : la
+production qui suit un script validé, les paraboles d'abord, puis Yusuf, dont l'image lui est due avant toute voix.
+
+**Fait, sans voix (les dix requêtes du jour étaient dépensées)** :
+
+- **Les trois shorts des paraboles sont dessinés d'un bout à l'autre** (`video/src/trial/Amthal.tsx`, sur le moteur des
+  sketches) et vus sur planches, en brouillon (98 s, 87 s, 87 s) : le hadith joué phrase après phrase dans une image de
+  livre (ciel de papier, filet doré, bonshommes sobres ou personne), la morale par هاني sur ses décors, le verset sur
+  l'image du récit. Corrigé sur planches : le titre sur le nom de la série, les pailles du tirage au sort trop petites,
+  une phrase de hadith sur deux rangs qui touchait sa traduction, une pluie sur les gens de la parabole que le script
+  n'a pas (retirée), le cèdre tombé qui sortait du cadre puis descendait sur les textes (il repose sur ses branches).
+- **Écart avec la page du script, à lui dire avec les vidéos** : les phrases 5 et 6 du bateau (« si on les laisse… »,
+  « si on les retient… ») se jouent l'une après l'autre, pas en image partagée : deux demi-bateaux ne se lisent pas sur
+  un téléphone. Le naufrage n'est pas montré : l'image s'éteint.
+- **Les images propres au film** (ouverture, deux liaisons, « ليه أمثال؟ », le mushaf ouvert de 39:27) et le film en
+  brouillon (5:25), vu sur 67 images. **Un défaut du lecteur des films trouvé là** : une liaison que le film seul
+  raconte, dernière scène de son tronçon, prenait les temps de la première réplique du tronçon suivant (`saidIn`) ;
+  corrigé pour ce cas seulement, vérifié sur les données de « تخيّل لو… » : rien ne change dans ce film validé.
+- **Les voix des paraboles** : planifiées le 4 décembre (quatre requêtes, textes 144 à 147).
+- **Yusuf** : la chemise dessinée dans ses trois états (`video/src/trial/Yusuf.tsx` : entière et tachée sur le seuil,
+  déchirée dans le dos et pendue dans la salle, pliée et claire sur un chameau au loin), quatre décors peints en deux
+  styles (workflow `sets`, run 47191240256, pré-release `yusuf-sets-candidate` : aucun personnage, aucun animal, aucun
+  texte dans les huit images, regardées une à une), et **les trois premières images en A (peint) et en B (sobre)**,
+  envoyées avec une question à choix. Avis de la session : B, parce que la chemise y est la seule chose claire ; aucune
+  mesure ne dit lequel retient le mieux.
+
+**Reste à lui** : le style de Yusuf (avant toute voix de cette série) ; puis, pour les deux séries, les vidéos, les
+lectures des hadiths, les textes, les dates.
+
+### 2026-12-04 · Les paraboles avec leur voix, livrées ; Yusuf dessiné d'un bout à l'autre
+
+**Demandé** : la suite de « Yes continue writing » (2026-12-03) : la production des deux séries dont il a validé le
+script. Ses deux choix sur l'image de Yusuf, le soir du 3 (questions à choix) : **« B · sober »** (des décors sombres et
+calmes, la chemise seule chose claire) et **« I validate the shirt »** (la chemise telle que dessinée dans ses trois
+états, personne de dessiné).
+
+**Les voix** : huit requêtes le 4 décembre (workflow `voice-test`, une par texte) : les paraboles (textes 144 à 147)
+et Yusuf (148 à 151), chaque phrase retrouvée dans sa prise (`tools/audio/align.py`). À lui dire : la voix dit
+« قميص » à l'égyptienne dans `rih` et dans les répliques du film, avec le ق dans `damm` et `qudda` (d'après Whisper) ;
+« كل داء دواه في ضده » entendu à 71 % ; refaire une prise coûte une requête par texte.
+
+**Les paraboles (« واضرب لهم مثلًا »), livrées** :
+
+- Rendues par le workflow `film` (runs 47300036252, puis 47304803639 pour le film seul après une correction) : `safina`
+  1:33, `rahila` 1:24, `khama` 1:23, le film 5:14, à -16 LUFS ; chaque vidéo regardée sur ses planches. Corrigé sur
+  planches avec la voix : le cèdre qui tombait avant sa réplique, le pupitre du mushaf sous un sous-titre, le titre de
+  la deuxième parabole qui sortait du cadre du film.
+- **Deux vignettes dessinées** pour le film (`AMTHAL_ART` : `ship`, le bateau seul ; `three`, les trois images côte à
+  côte), dans les lettres des vignettes de sketches ; `use: ship` en attendant son choix.
+- Envoyées le 4 décembre : les quatre vidéos, les trois couvertures, les deux vignettes, les textes
+  (`docs/retention/publication-amthal.md`). La session a vu des planches d'images, elle n'a pas entendu les vidéos.
+- **Le film vertical pour Facebook** : en 9:16 le film montrait, pour ses images propres (ouverture, liaisons,
+  conclusion), la première image de chaque short avec son titre. Ces scènes sont maintenant aussi dans la table des
+  shorts, mises en page pour le cadre vertical (les trois images l'une sous l'autre, puis sur une page debout) ; le
+  16:9 n'a pas bougé (vérifié sur images). Un sous-titre de sketch qui porte « صلى الله عليه وسلم » prenait trois
+  rangées par-dessus sa traduction : la formule compte pour un seul mot quand on choisit sa taille (`captionSize`).
+  Une légende courte pour Facebook (`publish.hook` du film, reprise de l'ouverture validée), proposée.
+  `tests/test_title_order.py` : un titre qui commence par un nombre (« 3 أمثال… ») commence bien en arabe.
+
+**Yusuf (« تلات قمصان »)** :
+
+- **Les décors** : les neuf lieux peints en « sobre », en 9:16 (workflow `sets`, run 47295556111) et en 16:9 pour le
+  film (run 47295573423), regardés un à un, agrandis. Effacés par la session, notés dans `content/sets/yusuf.yaml`
+  et `yusuf-wide.yaml` : une petite silhouette debout sur une crête du ciel de nuit (9:16) ; des oiseaux dans le ciel
+  du puits, des bosses sur la crête du chemin, deux cadres au mur de la salle (16:9). La « fenêtre » de la maison est
+  peinte comme une ouverture jusqu'au sol : les scènes la prennent telle qu'elle est.
+- **Le moteur sobre** (`quiet()` de `video/src/trial/Yusuf.tsx`, `docs/model.md`) : un décor peint, la chemise
+  dessinée dessus, personne ; les exemples de vie par des objets (un écran, un message daté, un téléphone qui attend) ;
+  les chameaux au loin, en ombre, sans cavalier. Les trois shorts dessinés d'un bout à l'autre et vus sur planches.
+- **Le film** : chaque scène replacée dans le cadre 16:9 (un lieu a deux peintures, reliées par un repère : `MARKS`),
+  vu sur 68 images ; deux scènes propres à son ouverture (`sight` : la maison vue de dehors, sa porte éclairée ;
+  `all` : les trois chemises) ; en 9:16, son ouverture sans les titres des shorts (`open`).
+- **Deux vignettes dessinées** (`YUSUF_ART` : `three`, les trois chemises ; `blood`, la première seule, en grand) ;
+  `use: three` en attendant son choix : elle dit le film, et la chemise tachée seule ressemblerait à la couverture du
+  short 1. La couverture du short 2 a sa propre scène (`cover` : la chemise plus bas, sous le titre).
+- Textes proposés : `docs/retention/publication-yusuf.md` et `-9x16.md` (légende courte du film vertical).
+
+**Reste à lui** : pour chaque série, les vidéos (film vertical compris), les lectures des hadiths (Bukhari 2493,
+6308, 5644 ; 3390), la vignette, les textes, les sources (12 et 28, `proposed`), la date.
+
+**Ses réponses sur les paraboles (2026-12-04, questions à choix, après l'envoi du film vertical : run 47311070394,
+5:14, -16,1 LUFS, vu sur planches)** : « The 3 readings and the 12 sources » (les lectures de Bukhari 2493, 6308 et
+5644, `recording.status: validated` ; les douze sources du registre), « A · the ship » (la vignette du film), « I
+validate all the texts » (titres, accroches, descriptions YouTube, hashtags, légende Facebook du film vertical :
+`hook.validated`). **Les cinq vidéos ne sont pas validées** : à leur question il a répondu par une idée, en français,
+« commencer par النبي صلى الله عليه وسلم ضرب مثل avant de citer les amthal pour que les gens continuent à regarder,
+qu'en penses-tu ? ». `validated` des quatre fichiers s'écrira avec les vidéos (`publish` dans `what`) : écrit avant,
+il ferait dire à `rules.py` que les répliques sont figées.
+
+**L'ouverture des paraboles, son idée et son choix (2026-12-04)**. Son idée : commencer par « النبي ﷺ ضرب مثل » avant
+de citer les paraboles, « pour que les gens continuent à regarder ». L'avis de la session, donné avec la question à
+choix : oui dans le film, non dans la voix des shorts. Dans le film, la phrase existe déjà (sa deuxième réplique,
+« تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك ») : il suffit de l'échanger avec la première, sans
+requête de voix. Dans un short, dite par la voix, elle prendrait les 2,5 premières secondes, celles où le spectateur
+décide (26 % seulement passent 3 s sur khidr-01, et nos shorts sont regardés 4 à 8 s en moyenne sur Facebook) ; la
+première image ne porterait qu'elle, et le short la redirait 7 s plus tard (« النبي صلى الله عليه وسلم ضرب بيها مثل: ») ;
+trois requêtes de voix de plus. La session a donc proposé de l'écrire : son nom donne l'autorité dès la première image,
+le fait étrange reste dit en premier. **Sa réponse : « Film dit, shorts écrit »**.
+
+Fait le même jour, sans requête de voix :
+
+- **Le film** : ses deux premières répliques échangées, tirées de la même prise (`in_take_order` de
+  `tools/trial/film.py` ; `rules.py` l'accepte pour un film et le dit en information ; un test) ; il s'ouvre sur les
+  trois images côte à côte, là dès la première image (elles arrivaient une à une et laissaient une page vide), plus
+  petites en 16:9 pour ne pas toucher les bords ni le nom de la page. 5:14, Whisper entend les deux coupes entières.
+- **Les trois shorts** : « مثل ضربه النبي ﷺ » en pastille au-dessus du titre de la première image (`above` de
+  `SketchTitle`, contexte `Alone` : le short seulement, ni la couverture ni le film), le titre écrit à 78 % pour lui
+  laisser la place sous la ligne du nom de la série. Un premier essai sous le dessin recouvrait le sous-titre arabe.
+- Les cinq vidéos sont rendues de nouveau (workflow `film` : `all`, puis `tall`) et lui sont renvoyées ; leur
+  validation et la date restent à lui.
+- **À mesurer** : les trois shorts à 48 h (accroche à 3 s, durée regardée) contre ceux de « تخيّل لو… », même moteur,
+  sans la pastille ; un seul changement entre les deux n'est pas isolé (le sujet change aussi) : une direction, pas
+  une preuve.
+
+**Yusuf, ses réponses du 2026-12-04** (questions à choix, après l'envoi du film 16:9, run 47309741330, et du film
+vertical, run 47311432936 : 6:28 chacun, -16,1 LUFS, vus sur planches, pas écoutés ; la session lui a dit ce que son
+oreille seule juge : « قميص » dit de deux façons selon les prises, « كل داء دواه في ضده » entendu à 71 %, « إسحاف » pour
+« إسحاق » dans la lecture d'après Whisper) :
+
+- « Je valide les 5 vidéos » : `validated` des quatre fichiers (voix, montage, décors, sons, ambiance, couvertures ; la
+  vignette et le montage vertical dans le fichier du film), sans `publish` : les textes restent à valider.
+- « La lecture et les 28 sources » : Bukhari 3390 (`recording.status: validated`) et tout le registre de la série.
+- « A · les trois chemises » : la vignette du film (`use: three`).
+- « Shorts : la ligne, film inchangé » : son idée des paraboles, proposée ici par la session avec une image A/B. Sur
+  les shorts, « من قصة يوسف عليه السلام » au-dessus du titre de la première image, entre deux filets, le titre à 80 %
+  (`above` de `Title`, `alone` du contexte : le short seulement), parce que le nom de Yusuf n'y était nulle part et
+  que la voix ne le dit qu'à 4 s. Pour le film, l'avis de la session, qu'il a suivi : ne pas échanger ses deux
+  premières répliques, ses trois chemises sont une énigme que le spectateur peut deviner, résolue à 0:09, et son
+  titre comme sa vignette disent déjà Yusuf (dans les paraboles, les trois images ne voulaient rien dire sans le nom
+  du Prophète ﷺ). Les trois shorts sont rendus de nouveau (run 47355865027), à contrôler sur planches et à lui renvoyer.
+
+**Ses trois dernières réponses, le 2026-12-04** (questions à choix, après l'envoi du film vertical des paraboles, run
+47353736225, et des trois shorts de Yusuf rendus avec leur ligne, run 47355865027 : 1:08, 1:27, 1:33, vus sur planches) :
+
+- « Je valide les 5 vidéos » des paraboles, avec la nouvelle ouverture : `validated` de `safina`, `rahila`, `khama` et
+  d'`amthal` (avec `publish`, les textes étant validés depuis le matin), `tall.validated`, `film_validated`. La session
+  lui avait dit que rien n'était écouté et que la réplique d'ouverture du film, dite en deuxième par la voix, a
+  l'intonation d'une suite.
+- « « قصة يوسف: » sur YouTube » : tous les textes de Yusuf validés (`publish` dans `validated.what`, `hook.validated`,
+  `film_validated`, `tall.validated`), et `youtube_title` sur les trois shorts : « قصة يوسف: » en tête (97, 90, 95
+  caractères), Facebook et Instagram gardant le titre court. La raison donnée : aucun titre de short ne disait Yusuf,
+  et « قصة يوسف » est ce qu'on cherche ; à mesurer sur `search_pct`.
+- « Yusuf 11 janv., paraboles 18 janv. » : `docs/retention/calendar.md`. Yusuf, le film le lundi 11 janvier (premier
+  lundi sans film), ses shorts les 12, 13, 14 ; les paraboles, le film le lundi 18, ses shorts les 19, 20, 21. Les six
+  shorts qui tenaient cette semaine reculent : « بص تاني » 1, 2, 3 aux 15, 16 et 22 janvier, « خريطة كلمة » 1, 2, 3 aux
+  23, 25 et 26 ; le stock finit le mardi 26 janvier, le lundi 25 n'a pas de film. La session déconseillait décembre
+  (les films des 21 et 28 décembre et du 4 janvier ont déjà reculé une fois).
+- Le calendrier relu par le lecteur de quran-reels (`themepub/calendar.py` de `main`) : 74 lignes, aucun problème ;
+  les deux films liés à leurs deux textes (16:9 pour YouTube, vertical pour Facebook).
+
+Les deux séries sont entièrement validées : PR, `page-files` (`amthal`, `amthal-9x16`, `yusuf`, `yusuf-9x16`), sa page.
+

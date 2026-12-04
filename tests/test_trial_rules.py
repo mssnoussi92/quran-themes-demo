@@ -255,8 +255,6 @@ def test_a_series_is_checked_with_its_shorts(copy):
 def test_a_narration_rests_on_a_hadith_or_a_tafsir_of_the_policy(copy):
     set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.39.53"])           # the tafsir of a verse another short recites
     refused(copy.rules("--film", "ayah", "--draft"), "which this short does not recite")
-    set_sources(copy, "caravan", "meaning", ["quran.62.11"])                     # a verse is recited, not rested on
-    refused(copy.rules("--film", "ayah", "--draft"), "a narration rests on a hadith, a tafsir or a page of fiqh")
     set_sources(copy, "caravan", "meaning", ["tafsir.razi.62.11"])               # not in the registry
     refused(copy.rules("--film", "ayah", "--draft"), "source tafsir.razi.62.11 is not in the registry")
     set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.62.11"])
@@ -265,6 +263,22 @@ def test_a_narration_rests_on_a_hadith_or_a_tafsir_of_the_policy(copy):
     del policy["tafsir"]["editions"]["muyassar"]
     copy.dump("content/policy.yaml", policy)
     refused(copy.rules("--film", "ayah", "--draft"), "tafsir « muyassar » is outside content/policy.yaml")
+
+
+def test_a_narration_may_name_a_verse_it_tells_in_its_own_words(copy):
+    """« تلات قمصان » (2026-12-03): a story told between two recitations writes the number of the verse it tells
+    (`sources: [quran.S.A]`, « يوسف 15 »). A tafsir of that verse is then accepted in the short, the credits name the
+    verse as told, and the voice still says none of its words (every line is checked against every verse)."""
+    set_sources(copy, "caravan", "meaning", ["tafsir.muyassar.39.53"])           # the tafsir of a verse this short neither recites nor tells
+    refused(copy.rules("--film", "ayah", "--draft"), "which this short does not recite")
+    set_sources(copy, "caravan", "meaning", ["quran.39.53", "tafsir.muyassar.39.53"])   # told here, its number written: its tafsir explains it
+    assert copy.rules("--film", "ayah", "--draft").returncode == 0
+    refs = tool("sources").references(["quran.12.19", "quran.12.21", "tafsir.muyassar.12.19"])
+    assert refs["ar"].startswith("يوسف 19، 21 · ") and refs["en"].startswith("Yusuf 12:19, 12:21 · ")
+    publish = tool("publish")
+    assert publish.quotes_of([{"narration": "x", "sources": ["quran.12.19"]}]) == [("told", "quran.12.19")]
+    lines, hadith, verse = publish.quoted([("told", "quran.12.19")], {"quran.12.19": tool("sources").described("quran.12.19")})
+    assert lines == ["• Surah Yusuf (12:19) (told in the narration's own words) · https://quran.com/12/19"] and not hadith and not verse
 
 
 def test_a_report_outside_the_hadith_policy_is_refused(copy):
@@ -755,6 +769,43 @@ def test_the_film_reads_no_silent_line_in_a_short_s_voice_text():
     lines = film.lines_of(spec)
     assert [l["ar"] for l in lines] == ["سطر بالصوت", "وسطر تاني"]
     assert [(l["narration"], l["index"]) for l in lines] == [("open", 0), ("open", 1)]
+
+
+def test_a_film_may_play_its_own_lines_in_another_order_than_its_take(copy):
+    """2026-12-04 (the owner's idea, his choice by question): the parables' film opens on « تلات أمثال ضربها النبي… »,
+    its second line in the take. A take is never asked for twice: the voice text keeps the take's order, the file says
+    the order played, tools/trial/film.py finds each line where the take has it and the rules say so without refusing.
+    A short still says its lines in the order it plays them, and a moved line with a word changed is still refused."""
+    film = tool("film")
+    spec = copy.load("content/trial/amthal.yaml")
+    played = film.lines_of(spec)
+    voice = copy.root / "content" / "voice-test" / f"{spec['text']}.txt"
+    said = [r.strip() for r in voice.read_text(encoding="utf-8").splitlines() if r.strip() and not r.startswith("#")]
+    assert [l["narration"] for l in played[:2]] == ["film-three", "film-open"]      # his choice, in the real file
+    assert [l["ar"] for l in played] != said and sorted(l["ar"] for l in played) == sorted(said)
+    found = film.in_take_order(played, said)
+    assert [l["ar"] for l in found] == said and [l["narration"] for l in found[:2]] == ["film-open", "film-three"]
+
+    twice = [{"narration": "a", "ar": "والقرآن قال:"}, {"narration": "b", "ar": "سطر"}, {"narration": "c", "ar": "والقرآن قال:"}]
+    assert [l["narration"] for l in film.in_take_order(twice, ["سطر", "والقرآن قال:", "والقرآن قال:"])] == ["b", "a", "c"]
+    assert film.in_take_order(twice, ["سطر", "والقرآن قال:"]) is None
+    assert film.in_take_order(twice, ["سطر", "والقرآن قال:", "سطر تاني"]) is None
+
+    done = copy.rules("--film", "amthal")
+    assert done.returncode == 0, done.stdout[-2500:]
+    assert "the film plays its own lines in another order than voice text 147-trial-amthal.txt says them" in done.stdout
+
+    opening = next(s for c in spec["chapters"] for s in c["segments"] if s.get("narration") == "film-three")
+    opening["lines"][0]["ar"] += " يا"
+    copy.dump("content/trial/amthal.yaml", spec)
+    refused(copy.rules("--film", "amthal"), "voice text 147-trial-amthal.txt differs from the lines of the file")
+
+    short = copy.load("content/trial/safina.yaml")
+    said_at = [i for i, s in enumerate(short["segments"]) if "narration" in s][:2]
+    a, b = said_at
+    short["segments"][a], short["segments"][b] = short["segments"][b], short["segments"][a]
+    copy.dump("content/trial/safina.yaml", short)
+    refused(copy.rules("--film", "amthal"), f"voice text {short['text']}.txt differs from the lines of the file")
 
 
 def test_a_drawn_thumbnail_and_the_chosen_one_are_checked(copy):

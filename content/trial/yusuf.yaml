@@ -1,0 +1,187 @@
+# Le film « تلات قمصان » : l'histoire de Yusuf عليه السلام par ses trois chemises, et ses trois shorts (damm, qudda, rih).
+# Ses choix du 2026-12-02 (« Les 3 ») et du 2026-12-03 (« Yes continue writing » ; le script et les deux noms validés par
+# questions à choix : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان · The story of Yusuf in 3 shirts »).
+# Fiche : docs/themes.md ; story-board, sources et avis : docs/scripts/yusuf.md.
+# - Personne n'est dessiné : la chemise, des lieux, le ciel du rêve (onze étoiles, le soleil, la lune).
+# - La boucle : le rêve au début (12:4), le rêve accompli à la fin (12:100). La prosternation de 12:100 a sa ligne
+#   d'avertissement, jamais coupée (al-Muyassar : « تحية وتكريمًا، لا عبادة… وقد حرم في شريعتنا »).
+# - Bukhari 3390 est lu par une vraie voix (`recording` du registre, validé par lui le 2026-12-04, entendu dans le film).
+# - Répliques de la session sans tafsir : l'ouverture, les liaisons, « بير… وبيع… وسجن », la fin. « اشترك… عشان القصة
+#   الجاية » engage une histoire suivante.
+# - L'image : décors peints en rendu sobre (« B · sober », pour les trois shorts et le film) et la chemise telle que dessinée,
+#   personne de dessiné : validés par lui le 2026-12-03 (deux questions à choix). Voix faite le 2026-12-04.
+id: yusuf
+script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script »
+# Validé par lui le 2026-12-04 (questions à choix, après l'envoi des cinq vidéos, runs 47309741330 et 47311432936) :
+# « Je valide les 5 vidéos » (les trois shorts, le film 16:9 et le film vertical tels qu'envoyés : voix, décors peints,
+# chemise, exemples de vie, bruitages, ambiance, 3 couvertures) ; « La lecture et les 28 sources » (Bukhari 3390 lu par
+# Abu Malik Ibn Abd'Azeez, et tout le registre de la série) ; la vignette « A · les trois chemises ». Son choix du même
+# jour sur l'ouverture : « Shorts : la ligne, film inchangé » (le film garde son ouverture sur les trois chemises).
+# Les textes (`publish` : titres, accroches, descriptions, légende Facebook du film vertical) : validés par lui le 2026-12-04 (question à choix : « « قصة يوسف: » sur YouTube »),
+# avec « قصة يوسف: » en tête des titres YouTube des trois shorts (`youtube_title` de chaque short).
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, thumbnail, publish] }
+# Le film vertical (Facebook) : la vidéo validée avec les quatre autres, sa légende courte (`publish.hook`) avec les textes.
+tall:
+  validated: { by: mssnoussi92, on: 2026-12-04, what: [montage, publish] }
+files: yusuf                  # yusuf-film-16x9.mp4, yusuf-short-<n>-<id>.mp4
+title: { ar: "تلات قمصان", en: "Three Shirts" }
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]  # pas TikTok : une chaîne à part depuis le 2026-11-29 (sa décision)
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 151-trial-yusuf
+outro: 12
+shorts: [damm, qudda, rih]
+thumbnail:
+  title: "قصة يوسف"
+  tag: "3 قمصان"
+  panels: [damm, qudda, rih]
+  # Deux vignettes dessinées, proposées par la session (2026-12-04) : la chemise du film sur son ciel de nuit, les
+  # trois côte à côte ou la première seule, en grand. **Son choix du 2026-12-04 : « A · les trois chemises »** (`three`).
+  use: three
+  options:
+    - { name: three, art: yusuf-three, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: top }
+    - { name: blood, art: yusuf-blood, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: right }
+publish:
+  out: docs/retention/publication-yusuf.md
+  film_validated: 2026-12-04      # les textes du film en 16:9 (titre, description, chapitres) : validés avec ceux des shorts
+  title: { ar: "قصة سيدنا يوسف في 3 قمصان", en: "The story of Yusuf in 3 shirts" }      # validé par lui le 2026-12-03 (« I validate both names »)
+  series: { ar: "تلات قمصان", en: "Three Shirts" }
+  hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), validée par le propriétaire le 2026-12-04 (« « قصة يوسف: » sur YouTube » : tous les textes de Yusuf)
+    ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
+    en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 ; sans texte de verset ni de hadith tapé à la main
+    ar: "قصة سيدنا يوسف عليه السلام من أولها لآخرها… بتلات قمصان: قميص عليه دم كدب، قميص مقطوع من ورا، وقميص رجّع بصر أب. من الحلم (12:4) لحد ما اتحقق (12:100)."
+    en: "The story of Yusuf, peace be upon him, from beginning to end… told by three shirts: one with false blood, one torn from behind, and one that returned a father's sight. From the dream (12:4) to the day it came true (12:100)."
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
+chapters:
+  - id: open
+    title: { ar: "تلات قمصان", en: "Three shirts" }
+    segments:
+      - narration: film-open
+        shots: [{ picture: damm, scene: open }, { picture: qudda, scene: open }, { picture: rih, scene: sight }]
+        lines:
+          - ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
+            en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."
+      - narration: film-three
+        picture: rih
+        scene: all
+        lines:
+          - ar: "تلات قمصان… بيحكوا قصة يوسف عليه السلام من أولها لآخرها."
+            en: "Three shirts… that tell the story of Yusuf, peace be upon him, from beginning to end."
+      - narration: film-who
+        picture: damm
+        scene: sky
+        lines:
+          - ar: "مين يوسف؟ النبي صلى الله عليه وسلم قال:"
+            en: "Who is Yusuf? The Prophet ﷺ said:"
+      - { reading: hadith.bukhari.3390, picture: damm, scene: sky }
+      - narration: film-dream
+        picture: damm
+        scene: sky
+        lines:
+          - ar: "والقصة بدأت بحلم… حكاه لأبوه وهو صغير."
+            en: "And the story began with a dream… he told his father as a child."
+      - { verse: quran.12.4, picture: damm, scene: stars }
+  - id: damm
+    number: 1
+    title: { ar: "قميص الدم", en: "The shirt of false blood" }
+    segments:
+      - { reuse: damm.hook, picture: damm, scene: hook }
+      - { reuse: damm.brothers, picture: damm, scene: well }
+      - { reuse: damm.wolf, picture: damm, scene: stain }
+      - { reuse: damm.but, picture: damm, scene: lamp }
+      - { verse: quran.12.18, picture: damm, scene: verse }
+      - { reuse: damm.forgot, picture: damm, scene: seams }
+      - { reuse: damm.proof, picture: damm, scene: seams }
+      - { reuse: damm.online, picture: damm, scene: phone }
+      - { reuse: damm.lie, picture: damm, scene: phone }
+      - { reuse: damm.yaqub, picture: damm, scene: door }
+      - { reuse: damm.next, picture: damm, scene: second }
+      - narration: film-caravan
+        picture: damm
+        scene: road
+        sources: [quran.12.19, quran.12.21]
+        lines:
+          - ar: "قافلة طلّعته من البير… واتباع في مصر… واتربّى في بيت العزيز."
+            en: "A caravan drew him out of the well… he was sold in Egypt… and raised in the minister's house."
+  - id: qudda
+    number: 2
+    title: { ar: "القميص المقطوع", en: "The torn shirt" }
+    segments:
+      - { reuse: qudda.hook, picture: qudda, scene: hook }
+      - { reuse: qudda.accused, picture: qudda, scene: hall }
+      - { reuse: qudda.word, picture: qudda, scene: bubbles }
+      - { reuse: qudda.spoke, picture: qudda, scene: third }
+      - { verses: [quran.12.26, quran.12.27, quran.12.28], picture: qudda, scene: turn }
+      - { reuse: qudda.ran, picture: qudda, scene: back }
+      - { reuse: qudda.witness, picture: qudda, scene: back }
+      - { reuse: qudda.message, picture: qudda, scene: phone }
+      - { reuse: qudda.signs, picture: qudda, scene: date }
+      - { reuse: qudda.jailed, picture: qudda, scene: bars }
+      - { reuse: qudda.why, picture: qudda, scene: last }
+      - narration: film-prison
+        picture: qudda
+        scene: granary
+        subscribe: true
+        sources: [quran.12.35, quran.12.56]
+        lines:
+          - ar: "سنين في السجن… وبعدها بقى عزيز مصر."
+            en: "Years in prison… and then he became Egypt's minister."
+      - narration: film-waiting
+        picture: rih
+        scene: window
+        lines:
+          - ar: "وأبوه؟ لسه مستني."
+            en: "And his father? Still waiting."
+      - { verse: quran.12.84, picture: rih, scene: window }
+  - id: rih
+    number: 3
+    title: { ar: "قميص البشارة", en: "The shirt of good news" }
+    segments:
+      - { reuse: rih.hook, picture: rih, scene: hook }
+      - { verses: [quran.12.93, quran.12.94, quran.12.95, quran.12.96], picture: rih, scene: sent }
+      - { reuse: rih.cure, picture: rih, scene: lit }
+      - { reuse: rih.bearer, picture: rih, scene: two }
+      - { reuse: rih.waiting, picture: rih, scene: phone }
+      - { reuse: rih.call, picture: rih, scene: rings }
+      - { reuse: rih.relief, picture: rih, scene: wind }
+  - id: close
+    title: { ar: "الحلم اتحقق", en: "The dream came true" }
+    segments:
+      - narration: film-arrive
+        picture: rih
+        scene: arrive
+        lines:
+          - ar: "وبعد كل ده… أبوه وإخواته دخلوا عليه مصر."
+            en: "And after all that… his father and his brothers came to him in Egypt."
+      - { verse: quran.12.100, picture: damm, scene: fulfilled }
+      - narration: film-greeting
+        picture: damm
+        scene: fulfilled
+        sources: [tafsir.muyassar.12.100]
+        lines:
+          - ar: "والسجود ده كان تحية عندهم… مش عبادة. وفي شريعتنا مش جايز."
+            en: "That prostration was a greeting among them… not worship. And in our law it is not allowed."
+      - narration: film-true
+        picture: damm
+        scene: path
+        lines:
+          - ar: "بير… وبيع… وسجن. وفي الآخر… الحلم اتحقق."
+            en: "A well… a sale… a prison. And in the end… the dream came true."
+      - narration: film-subtle
+        picture: damm
+        scene: fulfilled
+        sources: [tafsir.saadi.12.100]
+        lines:
+          - ar: "ربنا لطيف… يعني بيوصّلك لأعلى مكان… من طريق إنت كارهه."
+            en: "Allah is Subtle… meaning He brings you to the highest place… by a road you hate."
+      - { reuse: rih.three, picture: rih, scene: three }
+      - narration: film-end
+        picture: rih
+        scene: end
+        subscribe: true
+        lines:
+          - ar: "اشترك… عشان القصة الجاية."
+            en: "Subscribe… for the next story."
