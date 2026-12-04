@@ -194,18 +194,23 @@ const Title: React.FC<{ lines: [string, string]; o: number }> = ({ lines, o }) =
 
 const THREAD = "M 300 934 C 470 850 560 1040 700 1010 S 930 1150 880 1290";
 /** The thread of wind from the folded shirt to the house: dashes that travel along it. `grow`: how far it has come. */
-const Thread: React.FC<{ t: number; grow?: number; o?: number }> = ({ t, grow = 1, o = 1 }) => {
+/** The same thread on the film's painting of the desert (the house at its left edge, the caravan on the far ridge at the
+ * right of the sun): in that painting's own coordinates. */
+const THREAD_WIDE = "M 786 566 C 700 470 620 610 510 566 S 330 500 262 584";
+const Thread: React.FC<{ t: number; grow?: number; o?: number; wide?: boolean }> = ({ t, grow = 1, o = 1, wide }) => {
   const id = useUid("thread");
+  const [d, k] = wide ? [THREAD_WIDE, 0.62] : [THREAD, 1];
+  const curls = wide ? ["M 510 566 q -18 -24 -40 -10", "M 262 584 q 16 18 34 6"] : ["M 700 1010 q 30 -34 62 -10", "M 880 1290 q -30 26 -58 6"];
   return o * grow <= 0.005 ? null : (
     <g opacity={o}>
-      <mask id={id} maskUnits="userSpaceOnUse" x={-200} y={0} width={1600} height={1920}>
-        <path d={THREAD} pathLength={1} strokeDasharray={`${grow} 1`} stroke="#fff" strokeWidth={70} fill="none" />
+      <mask id={id} maskUnits="userSpaceOnUse" x={-200} y={-200} width={2400} height={2400}>
+        <path d={d} pathLength={1} strokeDasharray={`${grow} 1`} stroke="#fff" strokeWidth={70 * k} fill="none" />
       </mask>
       <g mask={`url(#${id})`}>
-        <path d={THREAD} stroke="#fbf0d2" strokeWidth={7} fill="none" strokeLinecap="round" strokeDasharray="34 22" strokeDashoffset={-t * 44} opacity={0.9} style={{ filter: "drop-shadow(0 0 10px rgba(255,236,190,.9))" }} />
+        <path d={d} stroke="#fbf0d2" strokeWidth={7 * k} fill="none" strokeLinecap="round" strokeDasharray={`${34 * k} ${22 * k}`} strokeDashoffset={-t * 44 * k} opacity={0.9} style={{ filter: "drop-shadow(0 0 10px rgba(255,236,190,.9))" }} />
       </g>
-      {grow > 0.5 ? <path d="M 700 1010 q 30 -34 62 -10" stroke="#fbf0d2" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8 * ease(grow, 0.5, 0.6)} /> : null}
-      {grow > 0.97 ? <path d="M 880 1290 q -30 26 -58 6" stroke="#fbf0d2" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.8} /> : null}
+      {grow > 0.5 ? <path d={curls[0]} stroke="#fbf0d2" strokeWidth={6 * k} fill="none" strokeLinecap="round" opacity={0.8 * ease(grow, 0.5, 0.6)} /> : null}
+      {grow > 0.97 ? <path d={curls[1]} stroke="#fbf0d2" strokeWidth={6 * k} fill="none" strokeLinecap="round" opacity={0.8} /> : null}
     </g>
   );
 };
@@ -343,29 +348,42 @@ const FILM: Frame = { w: 1920, h: 1080, wide: true };
 /** The short's drawing in the film's frame when no set holds it: whole, on the left (the film's text has the right). */
 const LEFT: [number, number, number] = [20, -278, 0.8];
 
-/** A landmark of a painted set in each frame, and its size there (the foot of a door and its height, …): what is tied to
- * the set is drawn in the short's frame and follows the landmark into the film's (the two pictures of a set are two
- * paintings: nothing is at the same place in them). A set with no landmark in the film's frame takes LEFT. */
+/** A set has two paintings, one for each frame, and nothing is at the same place in them. `tall` and `wide`: the same
+ * landmark in each painting, and its size there (the foot of a door and its height, …), in that painting's frame. `show`:
+ * where the film shows that landmark, and how large; by default where the short's picture, laid on the left of the film
+ * (LEFT), would have it: what is tied to the set and what a scene draws over it then stay together as in the short.
+ * The film's painting is moved and enlarged so that its landmark stands there; where it then ends before the right edge
+ * of the frame, it fades into the night (that side is the film's text, under its veil). */
 type Mark = [x: number, y: number, size: number];
-const MARKS: Record<string, { tall: Mark; wide?: Mark }> = {
-  "threshold-night": { tall: [571, 1340, 590] },        // the foot of the door, its height
-  "egypt-hall": { tall: [553, 1309, 443] },             // the foot of the door at the back, its height
-  "well-dusk": { tall: [581, 994, 532] },               // the mouth of the well, the width of its wall
-  "desert-dusk": { tall: [911, 1275, 191] },            // the foot of the house's doorway, its height
-  "house-wall": { tall: [578, 1385, 773] },             // the foot of its opening, its height
-  "egypt-gate": { tall: [560, 1350, 660] },             // the foot of the gate's opening, its height
-  "path-dusk": { tall: [790, 940, 60] },                // the house at the end of the path, its width
+const MARKS: Record<string, { tall: Mark; wide: Mark; show?: Mark }> = {
+  "threshold-night": { tall: [571, 1340, 590], wide: [953, 803, 428], show: [520, 794, 472] },   // the foot of the door, its height
+  "egypt-hall": { tall: [553, 1309, 443], wide: [966, 782, 330] },                               // the foot of the door at the back, its height
+  "house-wall": { tall: [578, 1385, 773], wide: [960, 760, 402], show: [470, 800, 480] },        // the foot of its opening, its height
+  "egypt-gate": { tall: [560, 1350, 660], wide: [548, 765, 274] },                               // the foot of the gate's opening, its height
+  "well-dusk": { tall: [581, 994, 532], wide: [855, 544, 570], show: [470, 580, 600] },          // the mouth of the well, the width of its wall
+  // nothing is tied to these in the film: a point the cameras turn around, and a scale
+  "path-dusk": { tall: [540, 1100, 1000], wide: [690, 560, 909], show: [480, 560, 1000] },
+  "sky-night": { tall: [540, 800, 1000], wide: [960, 540, 1000], show: [960, 540, 1000] },
+  "granaries": { tall: [540, 1100, 1000], wide: [470, 620, 1000], show: [470, 620, 1000] },
+  // the film's desert is shown as it is painted, and has its own cameras (`wcam`) and its own drawings (`own`)
+  "desert-dusk": { tall: [540, 1100, 1000], wide: [960, 540, 1000], show: [960, 540, 1000] },
 };
+/** The translation and the scale that take the landmark `m` onto `to`. */
+const onto = (m: Mark, to: Mark): [number, number, number] => [to[0] - (to[2] / m[2]) * m[0], to[1] - (to[2] / m[2]) * m[1], to[2] / m[2]];
 
 /** What a scene knows: `u` seconds since it came, `at(n)` seconds since the n-th phrase said on it began (negative
  * before), `recited` 0 to 1 while a verse is recited, the frame. */
 type Ctx = { u: number; t: number; at: (n: number) => number; recited: number; f: Frame };
 /** A camera over a set: `k` times its size around (cx, cy), then moved by (dx, dy); in the short's frame. */
 type Cam = [k: number, cx: number, cy: number, dx?: number, dy?: number];
-type SetLayer = { id: string; o?: number; cam?: Cam; dim?: number; tied?: React.ReactNode;
+type SetLayer = { id: string; o?: number; cam?: Cam; dim?: number;
+  /** Drawn in the short's frame and tied to the set's landmark: it follows it into the film's frame. */
+  tied?: React.ReactNode;
   /** Drawn on the painting itself, in the coordinates of the frame it is painted for (a light in its window: the two
    * paintings of a set do not have the same window). */
-  own?: React.ReactNode };
+  own?: React.ReactNode;
+  /** The film only: a camera in the coordinates of the film's painting, in place of `cam`. */
+  wcam?: Cam };
 type QuietScene = {
   /** The painted sets, one over the other (`o`: how much of each), each with its camera, how dark it is laid (`dim`) and
    * what is tied to it. */
@@ -375,20 +393,32 @@ type QuietScene = {
   /** The short only: the title drawn on its first frame. */
   over?: (c: Ctx) => React.ReactNode };
 
+const camera = ([k, cx, cy, dx = 0, dy = 0]: Cam) => `translate(${cx + dx} ${cy + dy}) scale(${k}) translate(${-cx} ${-cy})`;
+/** What a scene draws, `by` lower in the film's frame: its top is the chapter's name and the page's, and LEFT cuts what
+ * the short has above its middle (a phone's head, two bubbles). */
+const lower = (c: Ctx, by: number, node: React.ReactNode) => c.f.wide ? <g transform={`translate(0 ${by})`}>{node}</g> : node;
 const SetOf: React.FC<{ l: SetLayer; f: Frame }> = ({ l, f }) => {
-  const [k, cx, cy, dx = 0, dy = 0] = l.cam ?? [1, 540, 960];
-  const cam = `translate(${cx + dx} ${cy + dy}) scale(${k}) translate(${-cx} ${-cy})`;
-  const m = MARKS[l.id];
-  const [a, b, s] = !f.wide ? [0, 0, 1] : m?.wide ? [m.wide[0] - (m.wide[2] / m.tall[2]) * m.tall[0], m.wide[1] - (m.wide[2] / m.tall[2]) * m.tall[1], m.wide[2] / m.tall[2]] : LEFT;
-  const to = `translate(${a} ${b}) scale(${s})`;
+  const cam = camera(l.cam ?? [1, 540, 960]);
+  let [picture, tied, edge] = [cam, cam, false];
+  if (f.wide) {
+    const m = MARKS[l.id];
+    const show = m.show ?? [LEFT[0] + LEFT[2] * m.tall[0], LEFT[1] + LEFT[2] * m.tall[1], LEFT[2] * m.tall[2]];
+    const [ta, tb, ts] = onto(m.tall, show);
+    const [pa, pb, pk] = onto(m.wide, show);
+    const placed = `translate(${pa} ${pb}) scale(${pk})`;
+    tied = `translate(${ta} ${tb}) scale(${ts}) ${cam}`;
+    picture = l.wcam ? `${placed} ${camera(l.wcam)}` : `${tied} scale(${1 / ts}) translate(${-ta} ${-tb}) ${placed}`;
+    edge = pa + pk * f.w < f.w + 2;
+  }
   return (
     <g opacity={l.o ?? 1}>
-      <g transform={`${to} ${cam} scale(${1 / s}) translate(${-a} ${-b})`}>
+      <g transform={picture}>
         <image href={staticFile(`yusuf/${l.id}${f.wide ? "-wide" : ""}-sober.jpg`)} x={0} y={0} width={f.w} height={f.h} preserveAspectRatio="xMidYMid slice" />
+        {edge ? <rect x={f.w - 460} y={-4} width={464} height={f.h + 8} fill="url(#yu-edge)" /> : null}
         {l.own}
       </g>
       {l.dim ? <rect width={f.w} height={f.h} fill={NIGHT} opacity={l.dim} /> : null}
-      {l.tied ? <g transform={`${to} ${cam}`}>{l.tied}</g> : null}
+      {l.tied ? <g transform={tied}>{l.tied}</g> : null}
     </g>
   );
 };
@@ -402,6 +432,7 @@ const quiet = (scenes: Record<string, QuietScene>, f: Frame): Drawn => {
     return (
       <>
         <rect width={f.w} height={f.h} fill={NIGHT} />
+        {f.wide ? <defs><linearGradient id="yu-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={NIGHT} stopOpacity={0} /><stop offset="1" stopColor={NIGHT} stopOpacity={1} /></linearGradient></defs> : null}
         {live.map(([id, o], i) => {
           const c: Ctx = { u: t - since(id), t, at: (n) => t - (said ? said(id, n) : since(id) + 1.6 * n), recited, f };
           const s = scenes[id];
@@ -439,13 +470,20 @@ const quiet = (scenes: Record<string, QuietScene>, f: Frame): Drawn => {
 
 const threshold = (cam: Cam, tied?: React.ReactNode, dim = 0): SetLayer => ({ id: "threshold-night", cam, tied, dim });
 /** The shirt laid on the doorstep, whole, stained; the lamp's light on it (`lamp`: how much of it is left). */
-const laid = (c: Ctx, lamp = 1) => (
-  <g>
-    <Soft cx={782} cy={1206} rx={230 + 8 * Math.sin(c.t * 5.1)} ry={270} o={0.2 * lamp * (0.85 + 0.15 * Math.sin(c.t * 7.3))} />
-    <ellipse cx={450} cy={1352} rx={300} ry={34} fill="#05060e" opacity={0.5} />
-    <g transform="translate(450 1158) rotate(-7) scale(1 0.5)"><Shirt x={0} y={0} s={0.98} stained spread={1} glow={0.5 + 0.4 * lamp} /></g>
-  </g>
-);
+const laid = (c: Ctx, lamp = 1) => {
+  // the film's painting has its lamp on the left of the door and a stone step under it: the light comes from that side,
+  // and the shirt lies a little lower, on the step
+  const [lx, ly, dx, dy] = c.f.wide ? [150, 1262, 40, 70] : [782, 1206, 0, 0];
+  return (
+    <g>
+      <Soft cx={lx} cy={ly} rx={230 + 8 * Math.sin(c.t * 5.1)} ry={270} o={0.2 * lamp * (0.85 + 0.15 * Math.sin(c.t * 7.3))} />
+      <g transform={`translate(${dx} ${dy})`}>
+        <ellipse cx={450} cy={1352} rx={300} ry={34} fill="#05060e" opacity={0.5} />
+        <g transform="translate(450 1158) rotate(-7) scale(1 0.5)"><Shirt x={0} y={0} s={0.98} stained spread={1} glow={0.5 + 0.4 * lamp} /></g>
+      </g>
+    </g>
+  );
+};
 /** The shirt held close, from the front: its collar. */
 const CLOSE = { x: 540, y: 500, s: 1.28 };
 /** The message of today's example (« كنت نايم والله »… « متصل الآن »). */
@@ -506,16 +544,14 @@ const DAMM: Record<string, QuietScene> = {
     );
   } },
   // today, an object: « كنت نايم والله »… and « متصل الآن »; « الكدب دايمًا بينسى حاجة. »: the two words shine
-  phone: { sets: () => [threshold([1.5, 571, 1200], null, 0.84)], draw: (c) => asleep(pop(c.at(1), 0, 0.35), ease(c.at(2), 0, 0.3), c.at(3) > 0 ? 0.6 + 0.4 * Math.sin(c.at(3) * 6) : 0) },
+  phone: { sets: () => [threshold([1.5, 571, 1200], null, 0.84)], draw: (c) => lower(c, 80, asleep(pop(c.at(1), 0, 0.35), ease(c.at(2), 0, 0.3), c.at(3) > 0 ? 0.6 + 0.4 * Math.sin(c.at(3) * 6) : 0)) },
   // « ويعقوب عليه السلام فهم… وما اشتكاش غير لربنا. »: back to the doorstep; the lamp goes down, the door stays ajar
   door: { sets: (c) => {
     const k = ease(c.at(1), -0.2, 1.6);
-    return [threshold([lerp(1.06, 1, ease(c.u, 0, 4)), 571, 1250], (
-      <g>
-        {laid(c, 1 - 0.7 * k)}
-        <rect x={700} y={772} width={22} height={560} fill={WARM} opacity={0.8 * ease(c.u, 0.2, 1.4)} style={{ filter: "drop-shadow(0 0 16px rgba(255,214,130,.9))" }} />
-      </g>
-    ), 0.2 * k)];
+    // the edge of the door, in each painting
+    const [x, y, w, h] = c.f.wide ? [1062, 388, 20, 412] : [700, 772, 22, 560];
+    return [{ ...threshold([lerp(1.06, 1, ease(c.u, 0, 4)), 571, 1250], laid(c, 1 - 0.7 * k), 0.2 * k),
+      own: <rect x={x} y={y} width={w} height={h} fill={WARM} opacity={0.8 * ease(c.u, 0.2, 1.4)} style={{ filter: "drop-shadow(0 0 16px rgba(255,214,130,.9))" }} /> }];
   } },
   // « ده قميص كشف كدبة. القميص التاني… هيبرّأ يوسف نفسه. »: this one folded away; beside it the shadow of a second shirt
   second: { sets: () => [threshold([1.2, 571, 1250], null, 0.72)], draw: (c) => (
@@ -539,34 +575,18 @@ const DAMM: Record<string, QuietScene> = {
   ) },
   // 12:100, recited, and what is said after it: the dream as it was seen, all of it there
   fulfilled: { sets: (c) => [{ id: "sky-night", cam: [lerp(1.12, 1.04, ease(c.u, 0, 40)), 540, 800] }], draw: (c) => <Dream t={c.t} y={c.f.wide ? -300 : 0} stars={11} sun={1} moon={1} /> },
-  // « قافلة طلّعته من البير… واتباع في مصر… واتربّى في بيت العزيز. »: the well, a rope and a bucket coming up; a road; the
-  // house in Egypt
-  road: { sets: (c) => {
-    const up = ease(c.u, 0.1, 2.4);
-    return [
-      { id: "well-dusk", cam: [1.06, 581, 1050], tied: (
-        <g>
-          <path d={`M 581 640 L 581 ${lerp(990, 800, up)}`} stroke="#cdbf9c" strokeWidth={5} />
-          <g transform={`translate(581 ${lerp(1000, 810, up)})`}>
-            <path d="M -34 0 L -28 62 L 28 62 L 34 0 Z" fill="#6b4a2c" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-            <path d="M -34 0 Q 0 -44 34 0" fill="none" stroke={INK} strokeWidth={5} />
-          </g>
-        </g>
-      ) },
-      { id: "path-dusk", o: ease(c.at(1), -0.35, 0.5), cam: [1.04, 540, 1100], tied: (
-        <g transform={`translate(${lerp(-26, 0, ease(c.at(1), 0, 3))} ${lerp(14, 0, ease(c.at(1), 0, 3))})`}>
-          {([[676, 1052, 0.62], [712, 1016, 0.5], [742, 986, 0.4]] as const).map(([cx, cy, k]) => <FarCamel key={cx} x={cx} y={cy} s={k} colour="#0f0b14" />)}
-        </g>
-      ) },
-      { id: "egypt-hall", o: ease(c.at(2), -0.35, 0.5), cam: [lerp(1, 1.08, ease(c.at(2), 0, 3)), 553, 1090] },
-    ];
-  } },
+  // « قافلة طلّعته من البير… واتباع في مصر… واتربّى في بيت العزيز. »: the well; the gate of Egypt; the hall of the house
+  road: { sets: (c) => [
+    { id: "well-dusk", cam: [lerp(1.02, 1.08, ease(c.u, 0, 4)), 581, 1050] },
+    { id: "egypt-gate", o: ease(c.at(1), -0.35, 0.5), cam: [lerp(1.06, 1, ease(c.at(1), 0, 3)), 540, 1100] },
+    { id: "egypt-hall", o: ease(c.at(2), -0.35, 0.5), cam: [lerp(1, 1.08, ease(c.at(2), 0, 3)), 553, 1090] },
+  ] },
   // « بير… وبيع… وسجن. وفي الآخر… الحلم اتحقق. »: three small pictures of the road; then the sky of the dream
   path: { sets: () => [{ id: "sky-night", cam: [1.04, 540, 800], dim: 0.25 }], draw: (c) => {
     const gone = ease(c.at(3), 0, 0.8);
     return (
       <g>
-        {(["well", "sale", "bars"] as const).map((kind, i) => <Mini key={kind} kind={kind} x={830 - i * 290} y={lerp(800, 700, gone)} k={pop(c.at(i), 0, 0.35)} o={1 - 0.8 * gone} />)}
+        {(["well", "sale", "bars"] as const).map((kind, i) => <Mini key={kind} kind={kind} x={830 - i * 290} y={lerp(800, 700, gone)} k={pop(c.at(i), 0, 0.35)} o={1 - (c.f.wide ? 1 : 0.8) * gone} />)}
         <Dream t={c.t} y={c.f.wide ? -300 : 0} stars={11} sun={1} moon={1} o={ease(c.at(4), -0.2, 0.8)} />
       </g>
     );
@@ -577,7 +597,8 @@ const DAMM: Record<string, QuietScene> = {
 
 const hall = (cam: Cam, tied?: React.ReactNode, dim = 0): SetLayer => ({ id: "egypt-hall", cam, tied, dim });
 const HUNG = { x: 540, y: 668, s: 1.02 };
-/** Under a verse: lower and smaller, the top of the picture is the reciter's. */
+/** Under a verse of the short: lower and smaller, the top of the picture is the reciter's (the film's verse has its own
+ * side: the shirt stays where it hangs). */
 const LOW = { x: 540, y: 980, s: 0.86 };
 const STILL: Cam = [1, 553, 1090];
 /** Today's example: two messages that say the opposite; then an older one comes back, its date in clear. */
@@ -604,25 +625,25 @@ const QUDDA: Record<string, QuietScene> = {
   // « اتّهم ظلم في بيت عزيز مصر… وما كانش فيه شهود. »: the hall, empty; its door
   hall: { sets: (c) => [hall([lerp(1.04, 1.24, ease(c.u, 0, 5)), 553, 1100])] },
   // « كلمته… قصاد كلمتها. »: two empty bubbles, face to face, on either side of the shirt
-  bubbles: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.2} />, 0.2)], draw: (c) => (
+  bubbles: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.2} />, 0.2)], draw: (c) => lower(c, 75, (
     <g>
       <Bubble x={880} y={500} k={pop(c.at(0), 0, 0.35)} />
       <Bubble x={200} y={500} k={pop(c.at(1), 0, 0.35)} />
     </g>
-  ) },
+  )) },
   // « لحد ما حد من أهلها هي… اتكلم. »: a third bubble opens on the side of the second
-  third: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.2} />, 0.2)], draw: (c) => (
+  third: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.2} />, 0.2)], draw: (c) => lower(c, 75, (
     <g>
       <Bubble x={880} y={500} k={1} />
       <Bubble x={200} y={500} k={1} />
       <Bubble x={180} y={860} w={250} h={170} k={pop(c.at(1), 0, 0.4)} dots={Math.floor(Math.max(0, c.at(1) - 0.3) * 4) + 1} />
     </g>
-  ) },
+  )) },
   // 12:26-28, recited in one go: the shirt turns slowly on itself. At « إن كان قميصه قد من قبل » (8.2 s) it is seen from
   // the front: whole; at « من دبر » (22 s) from behind: the tear; at 12:28 (28.3 s) it stays so, the tear in full light.
   turn: { sets: (c) => {
     const angle = Math.PI * (ease(c.u, 4.6, 8) + ease(c.u, 18.7, 21.8));
-    return [hall([lerp(1, 1.05, ease(c.u, 0, 40)), 553, 1200], <Hung {...LOW} angle={angle} sway={0.15 * Math.sin(c.t * 0.7)} lit={ease(c.u, 30.2, 33)} glow={0.8 + 0.2 * ease(c.u, 30.2, 33)} />, 0.3)];
+    return [hall([lerp(1, 1.05, ease(c.u, 0, 40)), 553, 1200], <Hung {...(c.f.wide ? HUNG : LOW)} angle={angle} sway={0.15 * Math.sin(c.t * 0.7)} lit={ease(c.u, 30.2, 33)} glow={0.8 + 0.2 * ease(c.u, 30.2, 33)} />, 0.3)];
   } },
   // « من ورا… يعني هو اللي كان بيهرب. » « ما كانش فيه شهود… فربنا خلّى القميص يشهد. »: the shirt from behind; a fine arrow
   // from it to the door
@@ -636,16 +657,16 @@ const QUDDA: Record<string, QuietScene> = {
     </g>
   ), 0.15)] },
   // today, an object: your word against theirs; then an old message, with its date
-  phone: { sets: () => [hall(STILL, null, 0.86)], draw: (c) => proof(pop(c.at(0), 0.2, 0.35), pop(c.at(1), 0, 0.35), ease(c.at(2), 0, 1), 0, 0) },
+  phone: { sets: () => [hall(STILL, null, 0.86)], draw: (c) => lower(c, 80, proof(pop(c.at(0), 0.2, 0.35), pop(c.at(1), 0, 0.35), ease(c.at(2), 0, 1), 0, 0)) },
   // « للحق علامات… ساعات بنشوفها، وساعات لأ. »: the date shines; then half the screen goes out
-  date: { sets: () => [hall(STILL, null, 0.86)], draw: (c) => proof(1, 1, 1, 0.75 + 0.25 * Math.sin(c.u * 5), ease(c.at(2), 0, 0.6)) },
+  date: { sets: () => [hall(STILL, null, 0.86)], draw: (c) => lower(c, 80, proof(1, 1, 1, 0.75 + 0.25 * Math.sin(c.u * 5), ease(c.at(2), 0, 0.6))) },
   // « والغريب؟ البراءة بانت… واتسجن برضه. »: back in the house of Egypt; behind the shirt, bars
   bars: { sets: (c) => [hall(STILL, <g><Bars k={ease(c.at(2), 0, 0.7)} /><Hung {...HUNG} lit={0.6} sway={0.2} /></g>, 0.2)] },
   // « ليه؟ الحكاية لسه ما خلصتش… وفاضل قميص. »: far away, the light of a third shirt
   last: { sets: () => [hall(STILL, <g><Bars k={1} o={0.8} /><Hung {...HUNG} lit={0.3} sway={0.2} glow={0.5} /></g>, 0.45)], draw: (c) => (
-    <Pop x={830} y={470} k={pop(c.at(2), 0, 0.5)}><ShirtFolded x={830} y={470} s={0.5} glow={1} /></Pop>
+    lower(c, 100, <Pop x={830} y={470} k={pop(c.at(2), 0, 0.5)}><ShirtFolded x={830} y={470} s={0.5} glow={1} /></Pop>)
   ) },
-  end: { sets: (c) => [hall(STILL, <Hung {...LOW} y={930} sway={0.15 * Math.sin(c.t * 0.7)} lit={0.3} />, 0.25)] },
+  end: { sets: (c) => [hall(STILL, <Hung {...(c.f.wide ? HUNG : { ...LOW, y: 930 })} sway={0.15 * Math.sin(c.t * 0.7)} lit={0.3} />, 0.25)] },
 
   // ---- the film's own picture
   // « سنين في السجن… وبعدها بقى عزيز مصر. »: bars; then the granaries of Egypt
@@ -657,28 +678,46 @@ const QUDDA: Record<string, QuietScene> = {
 
 // ------------------------------------------------------------------------------------- 3 · rih: the good news
 
+/** The desert at dusk has two paintings that share nothing. In the short's, the house stands at the right edge and the
+ * caravan comes from the left. In the film's, the house is at the left edge, the sun beside it, and the caravan walks on
+ * the far ridge at the right of the sun, toward the house. What is drawn on each is written for that painting. */
 const desert = (cam: Cam, tied?: React.ReactNode, dim = 0): SetLayer => ({ id: "desert-dusk", cam, tied, dim });
-/** The house of the desert picture, close: its doorway comes toward the middle of the frame, as far as the picture goes on
- * covering the frame (the house stands at its right edge). */
+/** The desert from afar: the caravan (`go`: how far it has walked) and the thread of wind (`grow`); `zoom`: 0 to 1. */
+const far = (c: Ctx, zoom: number, go: number, grow: number): SetLayer => c.f.wide
+  ? { id: "desert-dusk", wcam: [lerp(1, 1.04, zoom), 420, 600], own: (
+      <g>
+        <g transform="translate(790 606) scale(-0.6 0.6) translate(-270 -1010)"><Caravan t={c.t} go={go} /></g>
+        <Thread t={c.t} grow={grow} wide />
+      </g>
+    ) }
+  : desert([lerp(1, 1.04, zoom), 540, 1100], <g><Caravan t={c.t} go={go} /><Thread t={c.t} grow={grow} /></g>);
+/** The desert behind what a scene draws: darkened, nothing on it. */
+const behind = (c: Ctx, dim: number): SetLayer => c.f.wide ? { id: "desert-dusk", wcam: [1.15, 700, 600], dim } : desert([1.2, 540, 1100], null, dim);
+/** The house of the desert picture, close: its doorway comes toward the middle of the picture, as far as the painting goes
+ * on covering the frame (the house stands at its edge: the right one in the short, the left one in the film). */
 const HOME: Cam = [2, 911, 1200, -165, 60];
-/** The opening of the house wall in each of its two paintings (a window down to the ground, pitch dark, a stone sill
- * across it): its sides, its top and its foot, the top and the foot of the sill. */
-type Opening = { x0: number; x1: number; y0: number; y1: number; sill: [number, number] };
-const OPENING: { tall: Opening; wide?: Opening } = { tall: { x0: 402, x1: 755, y0: 612, y1: 1385, sill: [1040, 1085] } };
+const HOME_WIDE: Cam = [2, 0, 640];
+/** The opening of the house wall in each of its two paintings (pitch dark, down to the ground; in the short's a stone
+ * sill across it, none in the film's): its sides, its top and its foot, the top and the foot of the sill. */
+type Opening = { x0: number; x1: number; y0: number; y1: number; sill?: [number, number] };
+const OPENING: { tall: Opening & { sill: [number, number] }; wide: Opening } = {
+  tall: { x0: 402, x1: 755, y0: 612, y1: 1385, sill: [1040, 1085] },
+  wide: { x0: 774, x1: 1146, y0: 358, y1: 760 },
+};
 /** Where a scene of the house looks: the middle of the opening, in the short's frame. */
 const WINDOW = { x: 578, y: 1000 };
 /** The light of the house once the shirt has come: it fills the opening, the sill dark across it, and falls on the sand. */
 const Lit: React.FC<{ f: Frame; k: number }> = ({ f, k }) => {
   const id = useUid("lit");
-  const b = (f.wide && OPENING.wide) || OPENING.tall;
+  const b = f.wide ? OPENING.wide : OPENING.tall;
   const [cx, cy, w, h] = [(b.x0 + b.x1) / 2, (b.y0 + b.y1) / 2, b.x1 - b.x0, b.y1 - b.y0];
-  return k <= 0.01 || (f.wide && !OPENING.wide) ? null : (
+  return k <= 0.01 ? null : (
     <g opacity={k}>
       <defs><radialGradient id={id} cx="0.5" cy="0.42" r="0.75"><stop offset="0" stopColor="#fff2cc" /><stop offset="0.55" stopColor={WARM} /><stop offset="1" stopColor="#eeb158" /></radialGradient></defs>
       <Soft cx={cx} cy={cy} rx={w * 1.5} ry={h * 0.95} o={0.3} />
       <Soft cx={cx} cy={b.y1 + h * 0.1} rx={w * 0.9} ry={h * 0.12} o={0.22} />
       <rect x={b.x0} y={b.y0} width={w} height={h} fill={`url(#${id})`} style={{ filter: "drop-shadow(0 0 22px rgba(255,214,130,.8))" }} />
-      <rect x={b.x0 - 3} y={b.sill[0]} width={w + 6} height={b.sill[1] - b.sill[0]} fill="#1d1c26" />
+      {b.sill ? <rect x={b.x0 - 3} y={b.sill[0]} width={w + 6} height={b.sill[1] - b.sill[0]} fill="#1d1c26" /> : null}
     </g>
   );
 };
@@ -686,21 +725,29 @@ const Lit: React.FC<{ f: Frame; k: number }> = ({ f, k }) => {
  * house (« إني لأجد ريح يوسف », 4.4 s); the house, its window still dark (12:95, 13.1 s); the caravan arrives, the shirt
  * goes in, the doorway fills with light (12:96: « جاء البشير » 22.9 s, « ألقاه » 25.7 s, « فارتد بصيرا » 28.2 s). */
 const journey = (c: Ctx, u: number): SetLayer[] => {
-  const carried = ease(u, 25.6, 27.6);
-  const light = ease(u, 28.1, 30.6);
-  const layers: SetLayer[] = [
-    desert([1, 540, 1100], <g><Caravan t={c.t} go={lerp(-50, 40, ease(u, -2, 13))} /><Thread t={c.t} grow={ease(u, 4.4, 8.4)} /></g>),
+  const [arrived, carried, light] = [ease(u, 20, 23.4), ease(u, 25.6, 27.6), ease(u, 28.1, 30.6)];
+  const home: SetLayer = c.f.wide
+    ? { id: "desert-dusk", wcam: HOME_WIDE, own: (
+        <g>
+          <rect x={181} y={496} width={74} height={150} fill={WARM} opacity={0.95 * light} style={{ filter: "drop-shadow(0 0 8px rgba(255,214,130,.9))" }} />
+          <Soft cx={218} cy={575} rx={110} ry={120} o={0.45 * light} />
+          <g transform={`translate(${lerp(560, 392, arrived)} 742) scale(-1 1)`}><FarCamel x={0} y={0} s={0.9} colour="#1a1220" /></g>
+          <ShirtFolded x={lerp(lerp(567, 399, arrived), 218, carried)} y={lerp(674, 590, carried)} s={lerp(0.13, 0.085, carried)} glow={(1 - 0.6 * light) * 0.7} />
+        </g>
+      ) }
+    : desert(HOME, (
+        <g>
+          <rect x={866} y={1084} width={90} height={191} fill={WARM} opacity={0.95 * light} style={{ filter: "drop-shadow(0 0 14px rgba(255,214,130,.9))" }} />
+          <Soft cx={911} cy={1180} rx={190} ry={210} o={0.45 * light} />
+          <FarCamel x={lerp(640, 760, arrived)} y={1296} s={1.25} />
+          <ShirtFolded x={lerp(lerp(644, 764, arrived), 911, carried)} y={lerp(1206, 1196, carried)} s={lerp(0.22, 0.12, carried)} glow={1 - 0.6 * light} />
+        </g>
+      ));
+  return [
+    far(c, 0, lerp(-50, 40, ease(u, -2, 13)), ease(u, 4.4, 8.4)),
     { id: "house-wall", o: ease(u, 12.8, 13.7) * (1 - ease(u, 19.6, 20.5)), cam: [lerp(1.02, 1.1, ease(u, 13, 20)), WINDOW.x, WINDOW.y], dim: 0.1 },
-    { ...desert(HOME, (
-      <g>
-        <rect x={866} y={1084} width={90} height={191} fill={WARM} opacity={0.95 * light} style={{ filter: "drop-shadow(0 0 14px rgba(255,214,130,.9))" }} />
-        <Soft cx={911} cy={1180} rx={190} ry={210} o={0.45 * light} />
-        <FarCamel x={lerp(640, 760, ease(u, 20, 23.4))} y={1296} s={1.25} />
-        <ShirtFolded x={lerp(lerp(644, 764, ease(u, 20, 23.4)), 911, carried)} y={lerp(1206, 1196, carried)} s={lerp(0.22, 0.12, carried)} glow={1 - 0.6 * light} />
-      </g>
-    )), o: ease(u, 19.6, 20.5) },
+    { ...home, o: ease(u, 19.6, 20.5) },
   ];
-  return layers;
 };
 
 /** Three shirts, the first on the right as Arabic is read: the false blood, the tear, the light. */
@@ -730,9 +777,9 @@ const waiting = (on: number, t: number) => (
 );
 
 const RIH: Record<string, QuietScene> = {
-  first: { sets: (c) => [desert([1, 540, 1100], <g><Caravan t={c.t} /><Thread t={c.t} /></g>)] },
+  first: { sets: (c) => [far(c, 0, 0, 1)] },
   // « أب شمّ ريحة ابنه… والقميص لسه على بُعد 8 أيام. »
-  hook: { sets: (c) => [desert([lerp(1, 1.04, ease(c.u, 0, 5)), 540, 1100], <g><Caravan t={c.t} /><Thread t={c.t} /></g>)], over: (c) => <Title lines={["ريحة قميص…", "من 8 أيام؟"]} o={1 - ease(c.u, 4.4, 4.9)} /> },
+  hook: { sets: (c) => [far(c, ease(c.u, 0, 5), 0, 1)], over: (c) => <Title lines={["ريحة قميص…", "من 8 أيام؟"]} o={1 - ease(c.u, 4.4, 4.9)} /> },
   // « الأب يعقوب عليه السلام… بصره راح من الحزن على يوسف. »: the house; a window with no light. Nobody
   window: { sets: (c) => [{ id: "house-wall", cam: [lerp(1.02, 1.12, ease(c.u, 0, 14)), WINDOW.x, WINDOW.y], dim: 0.3 * ease(c.at(1), 0, 1.5) }] },
   // « ويوسف عليه السلام بقى عزيز مصر… وبعتله قميصه. »: Egypt; the shirt, folded, on a saddle
@@ -746,10 +793,10 @@ const RIH: Record<string, QuietScene> = {
   journey: { sets: (c) => journey(c, c.u) },
   // « الحزن على يوسف خد بصره… فريحة يوسف رجّعته. كل داء دواه في ضده. »: the window lit; the shirt on its sill
   lit: { sets: (c) => [{ id: "house-wall", cam: [lerp(1.1, 1.02, ease(c.u, 0, 8)), WINDOW.x, WINDOW.y], own: <Lit f={c.f} k={1} />,
-    tied: <ShirtFolded x={WINDOW.x} y={OPENING.tall.sill[0] - 50} s={0.55} /> }] },
+    tied: <ShirtFolded x={WINDOW.x} y={c.f.wide ? OPENING.tall.y1 - 44 : OPENING.tall.sill[0] - 50} s={0.55} /> }] },
   // « اللي جاب القميص ده… هو نفسه اللي جاب قميص الدم. » « عايز يمسح ده بده. »: the two shirts side by side; the light of
   // this one goes over the stains of that one
-  two: { sets: () => [desert([1.2, 540, 1100], null, 0.78)], draw: (c) => {
+  two: { sets: (c) => [behind(c, 0.78)], draw: (c) => {
     const wiped = ease(c.at(2), 0.2, 1.8);
     return (
       <g>
@@ -764,12 +811,17 @@ const RIH: Record<string, QuietScene> = {
   // « لو أبوك أو أمك مستنيين… اتصل النهارده. »: it lights up
   rings: { sets: () => [{ id: "house-wall", cam: [1.3, WINDOW.x, WINDOW.y], dim: 0.85 }], draw: (c) => waiting(ease(c.u, 0.1, 0.5), c.t) },
   // « واللي واثق في ربنا… بيشم الفرج قبل ما يوصل. »: the thread of wind, which arrives before the caravan
-  wind: { sets: (c) => [desert([lerp(1.04, 1, ease(c.u, 0, 4)), 540, 1100], <g><Caravan t={c.t} /><Thread t={c.t} grow={ease(c.u, 0, 2.4)} /></g>)] },
+  wind: { sets: (c) => [far(c, 1 - ease(c.u, 0, 4), 0, ease(c.u, 0, 2.4))] },
   // « تلات قمصان: واحد كدبوا بيه… واحد برّأه… وواحد رجّع النور. »
-  three: { sets: () => [desert([1.2, 540, 1100], null, 0.8)], draw: (c) => three([pop(c.at(1), 0, 0.4), pop(c.at(2), 0, 0.4), pop(c.at(3), 0, 0.4)], 640, 0.52) },
-  end: { sets: () => [desert([1.2, 540, 1100], null, 0.8)], draw: () => three([1, 1, 1], 1010, 0.44) },
+  three: { sets: (c) => [behind(c, 0.8)], draw: (c) => three([pop(c.at(1), 0, 0.4), pop(c.at(2), 0, 0.4), pop(c.at(3), 0, 0.4)], 640, 0.52) },
+  end: { sets: (c) => [behind(c, 0.8)], draw: () => three([1, 1, 1], 1010, 0.44) },
 
   // ---- the film's own pictures
+  // its first line, « وقميص رجّع بصر أب. »: the house from outside, its doorway full of light (the film's first lines are
+  // written across the frame: the lit window of `lit` would stand under them)
+  sight: { sets: (c) => [{ ...journey(c, 40)[2], o: 1 }] },
+  // « تلات قمصان… بيحكوا قصة يوسف… »: the three, one after the other, with no phrase to wait for
+  all: { sets: (c) => [behind(c, 0.8)], draw: (c) => three([pop(c.u, 0.2, 0.4), pop(c.u, 0.7, 0.4), pop(c.u, 1.2, 0.4)], 640, 0.52) },
   // 12:93-96 in the film: 12:93 first (11.7 s: the shirt on its saddle, in Egypt), then the journey as in the short
   sent: { sets: (c) => [
     ...journey(c, c.u - 11.68),

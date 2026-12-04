@@ -26,6 +26,13 @@ always: "wide horizontal composition, the subject in the left half of the pictur
 
 suffix: "-wide"              # its files: <id>-wide-<look>.jpg
 
+# Looked at enlarged before use (run 47295573423), and three files of video/public/yusuf/ were retouched by the session
+# on 2026-12-04, the sky, the ridge or the wall carried across what went; the PNGs of the pre-release still have them:
+# - well-dusk-wide-sober.jpg: small birds in the sky (animals), painted out;
+# - path-dusk-wide-sober.jpg: tiny bumps on the ridge that could be read as figures, painted out;
+# - egypt-hall-wide-sober.jpg: two framed pictures on the far wall (« no wall paintings »), painted out.
+# threshold-night has its lamp on the left of the door here (on the right in the 9:16 set) and a stone step: the
+# shirt of `laid` takes its light from the left and lies on the step in the film (Yusuf.tsx).
 sets:
   - { id: threshold-night, short: damm, seed: 211, prompt: "the doorway of a humble ancient mud-brick house at night, a closed wooden door, a wide worn stone doorstep, a small clay oil lamp glowing on the ground beside the step, a starry dark blue sky above the flat roof" }
   - { id: well-dusk, short: damm, seed: 223, prompt: "an old round stone well in open dry countryside at dusk, a rope and a wooden bucket on its edge, a dirt path leading away to distant hills, a fading orange sky" }

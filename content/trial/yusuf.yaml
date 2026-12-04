@@ -38,13 +38,13 @@ chapters:
     title: { ar: "تلات قمصان", en: "Three shirts" }
     segments:
       - narration: film-open
-        shots: [{ picture: damm, scene: hook }, { picture: qudda, scene: hook }, { picture: rih, scene: lit }]
+        shots: [{ picture: damm, scene: hook }, { picture: qudda, scene: hook }, { picture: rih, scene: sight }]
         lines:
           - ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
             en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."
       - narration: film-three
         picture: rih
-        scene: three
+        scene: all
         lines:
           - ar: "تلات قمصان… بيحكوا قصة يوسف عليه السلام من أولها لآخرها."
             en: "Three shirts… that tell the story of Yusuf, peace be upon him, from beginning to end."
