@@ -541,7 +541,7 @@ const HASUD_SCENES: Record<string, Scene> = {
     );
   } },
   // Nobody is left in the street, but one.
-  alone: { set: "street", back: street(VIEW.alone, () => ({ shut: { a: 1, b: 1 }, win: 0 })),      // the windows are open again: they watch draw: (u, t) => (
+  alone: { set: "street", back: street(VIEW.alone, () => ({ shut: { a: 1, b: 1 }, win: 0 })), draw: (u, t) => (      // the windows are open again: they watch
     <>
       <Watchers k={0.72} t={t} x0={VIEW.alone} />
       <TeaTable t={t} x0={VIEW.alone} />
