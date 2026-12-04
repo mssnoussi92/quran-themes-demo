@@ -160,8 +160,8 @@ vidéo :
   propres vidéos.
 - **La longueur mesurée sur le brouillon : 1:53**, contre « ≈ 1:30 » annoncé (voix de « الحسود » et de « الجار »
   réelles, les deux autres estimées) : le sketch finit à 0:47 (annoncé à 0:32), la partie sourcée dure 67 s (58
-  annoncées). Les silences des gags (2,4 s, 2,3 s, 3,0 s, 1,5 s, 3,4 s) sont à la session : ils se resserrent si la
-  vidéo traîne. À redire avec les deux voix qui manquent.
+  annoncées). Les silences des gags (2,0 s, 2,3 s, 3,0 s, 1,5 s, 3,4 s) sont à la session : ils se resserrent si la
+  vidéo traîne (le premier, de 2,4 s à 2,0 s : la première réplique à 2,7 s). À redire avec les deux voix qui manquent.
 - **Pas de bulle de dialogue** : la réplique d'un personnage s'écrit en bas comme les autres (l'arabe, sa traduction
   dessous), et la bouche de celui qui parle bouge au niveau de sa prise (`speakers`, `docs/model.md`). Une bulle en
   plus aurait répété la même phrase sur le dessin.

@@ -34,7 +34,7 @@ publish:      # proposés par la session, à valider par lui avec la vidéo
     ar: "الحسود وصل الشارع… وكل ما يبص على حاجة تبوظ! بنهزّر، بس العين حق (صحيح مسلم 2188)، ومفيش حاجة بتسبق القدر. ومش كل مصيبة عين، ولا حد «وشّه نحس» (صحيح البخاري 5754). والحماية في سورة الفلق (113)."
     en: "The envier walks into the street… and everything he looks at breaks! A joke, but the evil eye is real (Sahih Muslim 2188), and nothing outruns the decree. Not every misfortune is the eye, and nobody is “a jinx” (Sahih al-Bukhari 5754). The protection is in Surah al-Falaq (113)."
 segments:
-  - pause: 2.4
+  - pause: 2.0
     scene: arrive
     sfx: [[thud, 0.35], [thud, 0.8], [thud, 1.2], [clatter, 1.55]]      # les rideaux de fer tombent derrière lui, une fenêtre claque
   - narration: car

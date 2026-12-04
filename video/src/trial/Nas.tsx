@@ -541,7 +541,7 @@ const HASUD_SCENES: Record<string, Scene> = {
     );
   } },
   // Nobody is left in the street, but one.
-  alone: { set: "street", back: street(VIEW.alone, () => ({ shut: { a: 1, b: 1 }, win: 1 })), draw: (u, t) => (
+  alone: { set: "street", back: street(VIEW.alone, () => ({ shut: { a: 1, b: 1 }, win: 0 })),      // the windows are open again: they watch draw: (u, t) => (
     <>
       <Watchers k={0.72} t={t} x0={VIEW.alone} />
       <TeaTable t={t} x0={VIEW.alone} />
@@ -659,7 +659,7 @@ const TeaTable: React.FC<{ t: number; x0?: number }> = ({ t, x0 = VIEW.tea }) =>
 /** The juice shop: its counter in the opening, the seller behind it, his customers on the pavement. `broken`: the cut
  * after he has looked at it: three glasses split one after the other, the customers gone, the shutter down. */
 const JuiceShop: React.FC<{ u: number; t: number; talk: (who: string) => number; point?: boolean; broken?: boolean; said?: number }> = ({ u, t, talk, point, broken, said = -1 }) => {
-  const b = BUILDINGS[2];
+  const b = BUILDINGS.find((house) => house.id === "b")!;                    // by its name: a house added up the street moves every index
   const [sx, sw] = [b.x + SHOP_SIDE - VIEW.juice, b.w - 2 * SHOP_SIDE];
   const top = 1076;                                                         // the counter's top
   const cracks = [0.3, 0.75, 1.2].map((a) => (broken ? ease(u, a, a + 0.25) : 0));
