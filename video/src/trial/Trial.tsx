@@ -37,6 +37,7 @@ import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
 import { AMTHAL_LAYOUTS, AMTHAL_NAMED, AMTHAL_PICTURES } from "./Amthal";
+import { NAS_LAYOUTS, NAS_NAMED, NAS_PICTURES } from "./Nas";
 import { YUSUF_LAYOUTS, YUSUF_NAMED, YUSUF_PICTURES } from "./Yusuf";
 
 loadFonts();
@@ -65,7 +66,10 @@ type Line = { ar: string; en: string; phrases: Phrase[]; end: number };
  * from): a reference written small while they are said, never read (tools/trial/sources.py, `references`). */
 /** `on_card`: said while the hadith's card just before it stays on screen (« فاهمينها غلط », 2026-12-03): the card is
  * drawn, not the lines. */
-export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean };
+/** `speaker`, `mouth`: a line said by a character in his own voice (`cast` of the short's file, tools/trial/prepare.py):
+ * who he is on the picture, and how open his mouth is on each frame of the segment (30 a second, 0 to 1). */
+export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean;
+  speaker?: string; mouth?: number[] };
 /** `verses`: a passage (verses recited without a break, tools/trial/sources.py `passage`): where each verse starts
  * and ends among the words, and its translation. The pages turn between two verses. */
 export type Verse = {
@@ -174,8 +178,9 @@ export const Clip: React.FC<{ src: string; clipSeconds: number; picture: Picture
 
 /** How much a verse is being recited at time t, 0 to 1: a sketch darkens under its text (its sets are bright, nothing
  * veils them otherwise), from the cut that brings the verse's scene until the voice comes back. */
-export const reciting = (segments: { kind: string; start: number; seconds: number }[], t: number) => {
-  const verse = segments.find((s) => s.kind === "verse" && t >= s.start - 0.45 && t < s.start + s.seconds + 0.6);
+export const reciting = (segments: { kind: string; start: number; seconds: number; card?: boolean }[], t: number, cards = false) => {
+  // `cards`: a hadith's card too (a sketch's bright set under its white text: « فيه ناس كده », the card told by the narrator)
+  const verse = segments.find((s) => (s.kind === "verse" || (cards && s.kind === "reading" && s.card)) && t >= s.start - 0.45 && t < s.start + s.seconds + 0.6);
   if (!verse) return 0;
   const clamp = { extrapolateLeft: "clamp", extrapolateRight: "clamp" } as const;
   return Math.min(interpolate(t, [verse.start - 0.45, verse.start - 0.2], [0, 1], clamp), interpolate(t, [verse.start + verse.seconds, verse.start + verse.seconds + 0.6], [1, 0], clamp));
@@ -210,7 +215,10 @@ export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (
   titled?: boolean;
   /** The short itself, not a film that plays its scenes again: what only a short's first frame needs (« مثل ضربه النبي ﷺ »
    * of the parables, written while the voice says the fact; their film says it in its first line). */
-  alone?: boolean }>;
+  alone?: boolean;
+  /** How open the mouth of the character `who` is now, 0 to 1 (0: he says nothing): the level of his own voice, in a
+   * short with a cast (« فيه ناس كده »). */
+  talking?: (who: string) => number }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -526,7 +534,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES, ...NAS_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -622,7 +630,7 @@ export const NAMED: Record<string, [string, string]> = {
   ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
   // « واضرب لهم مثلًا », the parables played (2026-12-03)
-  ...AMTHAL_NAMED,
+  ...AMTHAL_NAMED, ...NAS_NAMED,
   ...YUSUF_NAMED,
 };
 
@@ -702,7 +710,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS, ...NAS_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -1342,13 +1350,18 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   const saidOn = (id: string, n: number) =>
     data.segments.flatMap((s) => (s.scene !== id ? [] : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start))
       : s.kind === "reading" ? (s.phrases ?? []).map((p) => s.start + p.start) : []))[n] ?? since(id) + n;
+  // A character speaks (a short with a cast of voices): how open his mouth is on this frame.
+  const talking = (who: string) => {
+    const seg = data.segments.find((s) => s.kind === "narration" && s.speaker === who && t >= s.start && t < s.start + s.seconds) as Narration | undefined;
+    return seg?.mouth?.[Math.floor((t - seg.start) * 30)] ?? 0;
+  };
   return (
     <AbsoluteFill style={{ background: picture.ground ?? "#04070f" }}>
       {/* the picture: it grows slowly around the horizon, the texts never move */}
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} alone />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t, sketch)} alone talking={talking} />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>

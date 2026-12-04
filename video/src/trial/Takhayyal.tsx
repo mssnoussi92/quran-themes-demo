@@ -49,6 +49,9 @@ export type FaceSpec = {
   sweat?: number;
   /** The anger mark on the temple. */
   vein?: boolean;
+  /** He is speaking: how open his mouth is now, 0 to 1 (the level of his voice: `talking` of a short with a cast,
+   * « فيه ناس كده »); over 0.06 it takes the place of `mouth`. */
+  open?: number;
 };
 
 export const FACES = {
@@ -72,7 +75,10 @@ const R = 168;      // the head's radius as drawn; on the figure it is scaled by
 const HEAD = 0.88;  // on the figure: the head is about two fifths of his height, as on the sketches the owner sent
 
 /** The big head, its centre at (0, 0): white, outlined, a few hairs, and a face that says everything. */
-export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "none"; skin?: string; t?: number }> = ({ face, hair = "spikes", skin = "#ffffff", t = 0 }) => {
+export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "none"; skin?: string; t?: number;
+  /** What tells one character from another, in the head's own measures (its centre at 0, 0, its radius 168): `under`
+   * the head (a beard that hangs under the chin), `over` the face (a moustache, a cap, hair). */
+  under?: React.ReactNode; over?: React.ReactNode }> = ({ face, hair = "spikes", skin = "#ffffff", t = 0, under, over }) => {
   const [lx, ly] = face.look ?? [0, 0];
   const fill = blend(skin, "#ff5a4a", face.rage ?? 0);
   const big = face.eyes === "bulge";
@@ -192,8 +198,20 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
     default:
       mouth = <path d={`M -44 ${my - 6} Q 0 ${my + 36} 44 ${my - 6}`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />;
   }
+  const open = face.open ?? 0;
+  if (open > 0.06) {
+    // speaking: a mouth that opens with the voice, the tongue showing when it is wide
+    const [mw, mh] = [38 + 18 * open, 14 + 64 * open];
+    mouth = (
+      <g>
+        <path d={`M ${-mw} ${my - 8} Q 0 ${my - 20 - 8 * open} ${mw} ${my - 8} Q ${mw + 8} ${my - 8 + mh} 0 ${my - 4 + mh} Q ${-mw - 8} ${my - 8 + mh} ${-mw} ${my - 8} Z`} fill="#6d1422" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        {open > 0.4 ? <path d={`M ${-mw * 0.62} ${my - 8 + mh * 0.84} Q 0 ${my - 8 + mh * 0.46} ${mw * 0.62} ${my - 8 + mh * 0.84} Q 0 ${my - 2 + mh} ${-mw * 0.62} ${my - 8 + mh * 0.84} Z`} fill="#ff7f8e" /> : null}
+      </g>
+    );
+  }
   return (
     <g>
+      {under}
       {hair === "spikes" ? (
         <path d={`M -86 ${-R + 26} L -104 ${-R - 34} M -44 ${-R + 8} L -52 ${-R - 60} M 0 ${-R + 2} L 4 ${-R - 70} M 44 ${-R + 8} L 60 ${-R - 56} M 86 ${-R + 26} L 112 ${-R - 26}`}
           stroke={INK} strokeWidth={13} strokeLinecap="round" fill="none" />
@@ -207,6 +225,7 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
           <path d="M -22 -6 q 14 -2 16 -18 M 6 -24 q 2 14 18 16 M 22 8 q -14 2 -16 18 M -6 24 q -2 -14 -18 -16" />
         </g>
       ) : null}
+      {over}
       {Array.from({ length: face.sweat ?? 0 }, (_, i) => {
         const [dx, dy] = [[-R - 34, -70], [R + 30, -96], [-R - 14, 26]][i % 3];
         return <path key={i} d={`M ${dx} ${dy + Math.sin(t * 3 + i) * 6} q -24 38 0 54 q 24 -16 0 -54 Z`} fill="#62c8f5" stroke={INK} strokeWidth={6} strokeLinejoin="round" />;
@@ -235,7 +254,9 @@ export const POSES = {
   clutch: P([-70, 60], [70, -60], [-10, 4], [10, -4], 0, 8),
 } satisfies Record<string, Pose>;
 
-type Look = { shirt: string; shorts: string; shoes: string; hair?: "spikes" | "tuft" | "none"; skin?: string };
+export type Look = { shirt: string; shorts: string; shoes: string; hair?: "spikes" | "tuft" | "none"; skin?: string;
+  /** What is drawn under and over his head (BigHead): a character of his own, in another series. `long`: trousers. */
+  under?: React.ReactNode; over?: React.ReactNode; long?: boolean };
 /** هاني: a teal shirt, navy shorts, red shoes; the others of a scene are greyed (LOOKS.other). */
 export const LOOKS: Record<"hany" | "pyjama" | "kid" | "other", Look> = {
   hany: { shirt: "#18a999", shorts: "#27356b", shoes: "#e3262d", hair: "spikes" },
@@ -302,7 +323,8 @@ export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = L
       ) : half ? null : (
         <>
           {ink([hp(-1), kL, fL])}{ink([hp(1), kR, fR])}
-          {cloth(hp(-1), kL, 0.82, 34, look.shorts)}{cloth(hp(1), kR, 0.82, 34, look.shorts)}
+          {cloth(hp(-1), kL, look.long ? 1 : 0.82, 34, look.shorts)}{cloth(hp(1), kR, look.long ? 1 : 0.82, 34, look.shorts)}
+          {look.long ? <>{cloth(kL, fL, 0.9, 30, look.shorts)}{cloth(kR, fR, 0.9, 30, look.shorts)}</> : null}
           {shoe(fL, -1)}{shoe(fR, 1)}
         </>
       )}
@@ -316,7 +338,7 @@ export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = L
       {cloth(sh(-1), eL, 0.5, 30, look.shirt)}{cloth(sh(1), eR, 0.5, 30, look.shirt)}
       {hand(hL, left)}{hand(hR, right)}
       <g transform={`translate(${head[0]} ${head[1]}) rotate(${p.lean + p.head}) scale(${(flip ? -HEAD : HEAD) * big} ${HEAD * big})`}>
-        <BigHead face={face} hair={look.hair} skin={look.skin} t={t} />
+        <BigHead face={face} hair={look.hair} skin={look.skin} t={t} under={look.under} over={look.over} />
       </g>
     </g>
   );
@@ -916,7 +938,9 @@ type Scene = { set: string; imagined?: boolean; wakes?: number; dreams?: number;
    * around a picture in a book). */
   back?: (frame: Frame, u: number, t: number, at: (n: number) => number) => React.ReactNode;
   over?: (frame: Frame, u: number, t: number) => React.ReactNode;
-  draw: (u: number, t: number, at: (n: number) => number, cover: boolean, film: boolean) => React.ReactNode };
+  /** `talk(who)`: how open the mouth of the character `who` is now (0 when he says nothing): a short with a cast of
+   * voices (« فيه ناس كده »); a scene told by the narrator alone leaves it. */
+  draw: (u: number, t: number, at: (n: number) => number, cover: boolean, film: boolean, talk: (who: string) => number) => React.ReactNode };
 
 /** A shot of the film: `[z, x, y]`, z times closer than the whole stage, the point (x, y) of the short's scene at the middle
  * of the picture (the frame above its subtitle). At z, the picture shows from y - 490 / z (under the cloud border, which
@@ -941,7 +965,8 @@ const shot = ([z, x, y]: Cam, frame: Frame) => {
   return `translate(${tx} ${ty}) scale(${z})`;
 };
 
-const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited, titled, alone }) => {
+const SILENT = () => 0;
+const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({ t, show, since, said, phrase, recited, titled, alone, talking }) => {
   const ids = Object.keys(scenes);
   const cover = !said && !phrase;                                         // a cover's still: no voice to time anything
   // hard cuts: the scene that is most there (a cross-fade's middle is 0.2 s before its segment)
@@ -963,7 +988,7 @@ const sketch = (scenes: Record<string, Scene>, frame: Frame = TALL): Drawn => ({
           {scene.back?.(frame, u, t, at)
             ?? <SetImage id={scene.set} look={SET_LOOK} w={frame.w} h={frame.h} painted={PAINTED.has(frame.wide ? `${scene.set}-wide` : scene.set)} wide={frame.wide} />}
         </g>
-        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}><Alone.Provider value={!!alone && !cover && !frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide)}</Alone.Provider></InFilm.Provider></g>
+        <g transform={frame.wide ? `translate(${(frame.w - W * WIDE_K) / 2} ${-WIDE_TOP * WIDE_K}) scale(${WIDE_K})` : undefined}><InFilm.Provider value={frame.wide}><Alone.Provider value={!!alone && !cover && !frame.wide}>{scene.draw(u, t, at, cover && !titled, frame.wide, talking ?? SILENT)}</Alone.Provider></InFilm.Provider></g>
       </g>
       {away < 1 ? <g transform={`translate(${cx} ${cy}) scale(${1 + away * 0.45}) translate(${-cx} ${-cy})`}><Imagined w={frame.w} h={frame.h} o={1 - away} k={frame.wide ? WIDE_PUFF : 1} /></g> : null}
       {scene.over && !cover ? scene.over(frame, u, t) : null}

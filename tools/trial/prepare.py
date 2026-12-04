@@ -495,7 +495,11 @@ def main() -> None:
         narrated = [seg for seg in spec["segments"] if "narration" in seg and not seg.get("silent") and seg.get("voice") == label]
         if said != [l[say] for seg in narrated for l in seg["lines"]]:
             sys.exit(f"error: {text.name if text else 'no voice text'} and the lines of the trial differ" + (f" (voice {label})" if label else ""))
-        whole = None if args.draft or not narrated else take_of(args.takes, label or args.voice, name, out_dir, args.trial)
+        # A draft made with --takes plays the voices whose take is already there (a cast is recorded over two days:
+        # ten requests a day) and leaves the others silent.
+        stem = f"{label or args.voice}-{re.sub(r'^[0-9]+-', '', name or '')}"
+        there = bool(args.takes) and any((args.takes / f"{stem}{ext}").is_file() for ext in (".flac", ".wav", ".mp3"))
+        whole = None if not narrated or (args.draft and not there) else take_of(args.takes, label or args.voice, name, out_dir, args.trial)
         starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec), say) if said else ([], [], 0.0)
         voices[label] = (whole, starts, gaps, take_end, trim(whole, rule_of(spec)))
         k = 0
