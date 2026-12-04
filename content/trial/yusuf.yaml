@@ -48,7 +48,7 @@ chapters:
     title: { ar: "تلات قمصان", en: "Three shirts" }
     segments:
       - narration: film-open
-        shots: [{ picture: damm, scene: hook }, { picture: qudda, scene: hook }, { picture: rih, scene: sight }]
+        shots: [{ picture: damm, scene: open }, { picture: qudda, scene: open }, { picture: rih, scene: sight }]
         lines:
           - ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
             en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."

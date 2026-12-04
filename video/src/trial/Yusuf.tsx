@@ -502,11 +502,15 @@ const asleep = (msg: number, online: number, shine: number) => (
   </Screen>
 );
 
+/** The first picture of the first short, as its hook shows it. */
+const atTheDoor = (c: Ctx): SetLayer[] => [threshold([lerp(1, 1.05, ease(c.u, 0, 4)), 571, 1250], laid(c))];
 const DAMM: Record<string, QuietScene> = {
-  // the first frame with no title on it: the cover, the film's opening
+  // the first frame with no title on it: the cover
   first: { sets: (c) => [threshold([1, 571, 1250], laid(c))] },
   // « قميص عليه دم… ومفيهوش قطع واحد. »
-  hook: { sets: (c) => [threshold([lerp(1, 1.05, ease(c.u, 0, 4)), 571, 1250], laid(c))], over: (c) => <Title lines={["دم…", "ومفيش قطع؟"]} o={1 - ease(c.u, 2.9, 3.4)} /> },
+  hook: { sets: atTheDoor, over: (c) => <Title lines={["دم…", "ومفيش قطع؟"]} o={1 - ease(c.u, 2.9, 3.4)} /> },
+  // the film's opening: the same picture, without the title the short draws on it (the film in 9:16 is in the short's frame)
+  open: { sets: atTheDoor },
   // « رموه في البير… ورجعوا لأبوهم بالقميص ده. »: the well at dusk; then the way back, empty
   well: { sets: (c) => [
     { id: "well-dusk", cam: [lerp(1.02, 1.1, ease(c.u, 0, 5)), 581, 1050] },
@@ -618,12 +622,16 @@ const proof = (first: number, reply: number, old: number, shine: number, half: n
   </Screen>
 );
 
+/** The first picture of the second short, as its hook shows it. */
+const inTheHall = (c: Ctx): SetLayer[] => [hall([lerp(1, 1.04, ease(c.u, 0, 3.4)), 553, 1090], <Hung {...HUNG} sway={0.35 + 0.12 * Math.sin(c.t * 0.9)} />)];
 const QUDDA: Record<string, QuietScene> = {
   first: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.35} />)] },
   // the cover (Cover.tsx writes its title where the shirt of `first` hangs): the same hall, the shirt lower
   cover: { sets: () => [hall(STILL, <Hung {...LOW} sway={0.35} />)] },
   // « قميص مقطوع من ورا… برّأ نبي. »
-  hook: { sets: (c) => [hall([lerp(1, 1.04, ease(c.u, 0, 3.4)), 553, 1090], <Hung {...HUNG} sway={0.35 + 0.12 * Math.sin(c.t * 0.9)} />)], over: (c) => <Title lines={["مقطوع من ورا…", "ليه؟"]} o={1 - ease(c.u, 2.3, 2.8)} /> },
+  hook: { sets: inTheHall, over: (c) => <Title lines={["مقطوع من ورا…", "ليه؟"]} o={1 - ease(c.u, 2.3, 2.8)} /> },
+  // the film's opening: the same picture, without the short's title
+  open: { sets: inTheHall },
   // « اتّهم ظلم في بيت عزيز مصر… وما كانش فيه شهود. »: the hall, empty; its door
   hall: { sets: (c) => [hall([lerp(1.04, 1.24, ease(c.u, 0, 5)), 553, 1100])] },
   // « كلمته… قصاد كلمتها. »: two empty bubbles, face to face, on either side of the shirt
