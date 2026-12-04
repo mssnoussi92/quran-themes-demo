@@ -1465,11 +1465,13 @@ morale en sketch) ; la voix dit peu ; « والقرآن قال: » avant chaque 
 page « Statistiques » : où l'on part pendant la lecture du hadith (rétention), contre « تخيّل لو… » (sketch seul,
 ≈ 1:05) et « الصاحب ساحب » (hadith lu après des scènes muettes).
 
-**À faire** : les fichiers (`content/trial/amthal.yaml` et un par short), les dessins (deux
-mondes : la parabole, et هاني repris de `Takhayyal.tsx`), les bruitages, quatre requêtes de voix (trois shorts, les
-répliques propres au film), les trois lectures à lui faire entendre dans les vidéos (`recording`, `proposed`).
+**Fait (2026-12-04)** : dessins, voix (quatre requêtes), rendus par le workflow `film` : `safina` 1:33, `rahila` 1:24,
+`khama` 1:23, le film 5:14 ; couvertures, deux vignettes dessinées (`ship`, `three`), textes
+(`docs/retention/publication-amthal.md`) ; envoyés le 4 décembre. Le film vertical pour Facebook
+(`amthal-9x16-candidate`, `publication-amthal-9x16.md`) : ses images propres mises en page pour le 9:16.
 
-**Ses décisions à venir** : les vidéos, les lectures des trois hadiths (à entendre dans les vidéos), les textes, la date.
+**Ses décisions à venir** : les vidéos (film vertical compris), les lectures des trois hadiths (`recording`,
+`proposed` : à entendre dans les vidéos), la vignette, les textes, les douze sources, la date.
 
 **En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
 couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier
@@ -1510,10 +1512,13 @@ pour le film), pré-releases `yusuf-sets-candidate` et `yusuf-wide-sets-candidat
 **Fait** : les fichiers (`content/trial/yusuf.yaml` et un par short), la chemise dessinée, **les quatre voix le
 2026-12-04** (textes 148 à 151, quatre requêtes, prises dans `content/trial/takes/`).
 
-**À faire** : les scènes des trois shorts et du film, les rendus, les couvertures, la vignette, les textes.
+**Fait (2026-12-04)** : les neuf décors peints en sobre dans les deux cadres, les scènes des trois shorts (1:08, 1:26,
+1:33) et du film (6:28) sur le moteur sobre (`docs/model.md`), les couvertures, deux vignettes dessinées (`three`,
+`blood`), les textes (`docs/retention/publication-yusuf.md`, `-9x16.md`), les rendus par le workflow `film`
+(`yusuf-candidate`, `yusuf-9x16-candidate`).
 
-**Ses décisions à venir** : les vidéos, la lecture de Bukhari 3390 (`recording`, `proposed`), les textes, les sources,
-la date.
+**Ses décisions à venir** : les vidéos (film vertical compris), la lecture de Bukhari 3390 (`recording`, `proposed`),
+la vignette, les textes, les vingt-huit sources, la date.
 
 ## Faits (ancien circuit)
 

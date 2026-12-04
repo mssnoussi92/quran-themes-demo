@@ -360,10 +360,35 @@ sans filet. Les deux ne se mêlent jamais dans une image. Une scène peut dessin
 porte un dessin fait pour le short dans le cadre du film. **Ce qui n'est jamais montré** : le naufrage (« هلكوا جميعا »
 est lu, l'image s'éteint avant), et là où le texte parle d'Allah seuls les mots restent sur le désert vide.
 **Les images propres au film** (`SAFINA_FILM`, `RAHILA_FILM`, `KHAMA_FILM` : `first`, `trio`, `page`, `why`, `leave`,
-`green`, `book`) n'existent que dans la table large (`AMTHAL_WIDE`) : l'ouverture (une image par phrase, les trois
-côte à côte, puis gardées sur une page de cahier), les deux liaisons, un mushaf ouvert sans main ni mot dessiné
-(des traits) pour 39:27. Dans le cadre du film, un dessin a le x du short de -690 à 1770 et, au-dessus de ses
-sous-titres, le y du short de 272 à 1360.
+`green`, `book`) : l'ouverture (une image par phrase, les trois côte à côte, puis gardées sur une page de cahier), les
+deux liaisons, un mushaf ouvert sans main ni mot dessiné (des traits) pour 39:27. Dans le cadre du film, un dessin a le
+x du short de -690 à 1770 et, au-dessus de ses sous-titres, le y du short de 272 à 1360. **Elles sont dans les deux
+tables** (`AMTHAL_WIDE` et, depuis le 2026-12-04, `AMTHAL_PICTURES`) : le film vertical (`only: tall`) joue dans le
+cadre du short, et une scène absente de la table du short y montrait la première du short, son titre compris. `draw`
+reçoit `film` : en 9:16 les trois images sont l'une sous l'autre (`STACKED`) puis gardées sur une page debout
+(`ON_A_TALL_PAGE`, `Page film={false}`). Un short ne nomme aucune de ces scènes : rien n'y change.
+
+**Le moteur sobre de « تلات قمصان »** (`video/src/trial/Yusuf.tsx`, `quiet()`, 2026-12-04 ; son choix « B · sober »).
+Ni clip filmé ni bonhomme : un décor peint, la chemise dessinée par-dessus, personne. Le layout dit `still: true`
+(l'image ne grossit pas d'elle-même : chaque scène a sa caméra). Une scène (`QuietScene`) a ses décors (`sets`, des
+`SetLayer` posés l'un sur l'autre : `id`, `o`, `cam`, `dim`, ce qui lui est attaché, `tied`), ce qu'elle dessine
+dessus dans le cadre du short (`draw`) et, dans le short seul, le titre de la première image (`over`). `c.at(n)` : depuis
+la n-ième phrase de la voix ; `c.recited` : pendant un verset.
+- **Un lieu a deux peintures** : `video/public/yusuf/<id>-sober.jpg` (9:16, `content/sets/yusuf.yaml`) et
+  `<id>-wide-sober.jpg` (16:9, `content/sets/yusuf-wide.yaml`, le sujet dans la moitié gauche), et rien n'y est au même
+  endroit. `MARKS[id]` donne le même repère dans chacune (`tall`, `wide` : x, y, taille ; le pied d'une porte et sa
+  hauteur) et, s'il le faut, où le film le montre (`show` ; par défaut là où l'image du short, posée à gauche du film
+  par `LEFT`, l'aurait) : la peinture large est déplacée et agrandie pour que son repère y soit, ce qui est attaché au
+  décor le suit, et là où elle finit avant le bord droit elle se fond dans la nuit (ce côté est celui des textes).
+  `own` : dessiné dans la peinture même, dans ses coordonnées (la lumière d'une fenêtre : les deux peintures n'ont pas
+  la même) ; `wcam` : une caméra propre au film sur la peinture large ; `lower(c, by, …)` : ce que le cadrage de
+  gauche couperait par le haut (un téléphone, deux bulles) descend dans le film.
+- **Les scènes propres au film** (`sky`, `stars`, `road`, `granary`, `window`, `arrive`, `fulfilled`, `path`, `sight`,
+  `all`, `open`) sont dans la table de leur short, donc dans les deux cadres : le film vertical les joue. `open` est
+  l'image du `hook` sans le titre que le short y dessine (l'ouverture du film en 9:16).
+- **Chaque décor peint est regardé agrandi avant d'être employé** (aucune personne, aucun animal, aucun texte) ; ce que
+  la session a effacé est noté dans le fichier des décors (une silhouette sur une crête, des oiseaux, deux cadres au
+  mur). Le lecteur des films donne à ces images `said` et `recited` (`QUIET` de `Film.tsx`).
 
 ### Les vignettes dédiées d'un film (`thumbnail.options`, choix du propriétaire, 2026-11-21)
 

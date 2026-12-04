@@ -1672,3 +1672,53 @@ production qui suit un script validé, les paraboles d'abord, puis Yusuf, dont l
 **Reste à lui** : le style de Yusuf (avant toute voix de cette série) ; puis, pour les deux séries, les vidéos, les
 lectures des hadiths, les textes, les dates.
 
+### 2026-12-04 · Les paraboles avec leur voix, livrées ; Yusuf dessiné d'un bout à l'autre
+
+**Demandé** : la suite de « Yes continue writing » (2026-12-03) : la production des deux séries dont il a validé le
+script. Ses deux choix sur l'image de Yusuf, le soir du 3 (questions à choix) : **« B · sober »** (des décors sombres et
+calmes, la chemise seule chose claire) et **« I validate the shirt »** (la chemise telle que dessinée dans ses trois
+états, personne de dessiné).
+
+**Les voix** : huit requêtes le 4 décembre (workflow `voice-test`, une par texte) : les paraboles (textes 144 à 147)
+et Yusuf (148 à 151), chaque phrase retrouvée dans sa prise (`tools/audio/align.py`). À lui dire : la voix dit
+« قميص » à l'égyptienne dans `rih` et dans les répliques du film, avec le ق dans `damm` et `qudda` (d'après Whisper) ;
+« كل داء دواه في ضده » entendu à 71 % ; refaire une prise coûte une requête par texte.
+
+**Les paraboles (« واضرب لهم مثلًا »), livrées** :
+
+- Rendues par le workflow `film` (runs 47300036252, puis 47304803639 pour le film seul après une correction) : `safina`
+  1:33, `rahila` 1:24, `khama` 1:23, le film 5:14, à -16 LUFS ; chaque vidéo regardée sur ses planches. Corrigé sur
+  planches avec la voix : le cèdre qui tombait avant sa réplique, le pupitre du mushaf sous un sous-titre, le titre de
+  la deuxième parabole qui sortait du cadre du film.
+- **Deux vignettes dessinées** pour le film (`AMTHAL_ART` : `ship`, le bateau seul ; `three`, les trois images côte à
+  côte), dans les lettres des vignettes de sketches ; `use: ship` en attendant son choix.
+- Envoyées le 4 décembre : les quatre vidéos, les trois couvertures, les deux vignettes, les textes
+  (`docs/retention/publication-amthal.md`). La session a vu des planches d'images, elle n'a pas entendu les vidéos.
+- **Le film vertical pour Facebook** : en 9:16 le film montrait, pour ses images propres (ouverture, liaisons,
+  conclusion), la première image de chaque short avec son titre. Ces scènes sont maintenant aussi dans la table des
+  shorts, mises en page pour le cadre vertical (les trois images l'une sous l'autre, puis sur une page debout) ; le
+  16:9 n'a pas bougé (vérifié sur images). Un sous-titre de sketch qui porte « صلى الله عليه وسلم » prenait trois
+  rangées par-dessus sa traduction : la formule compte pour un seul mot quand on choisit sa taille (`captionSize`).
+  Une légende courte pour Facebook (`publish.hook` du film, reprise de l'ouverture validée), proposée.
+  `tests/test_title_order.py` : un titre qui commence par un nombre (« 3 أمثال… ») commence bien en arabe.
+
+**Yusuf (« تلات قمصان »)** :
+
+- **Les décors** : les neuf lieux peints en « sobre », en 9:16 (workflow `sets`, run 47295556111) et en 16:9 pour le
+  film (run 47295573423), regardés un à un, agrandis. Effacés par la session, notés dans `content/sets/yusuf.yaml`
+  et `yusuf-wide.yaml` : une petite silhouette debout sur une crête du ciel de nuit (9:16) ; des oiseaux dans le ciel
+  du puits, des bosses sur la crête du chemin, deux cadres au mur de la salle (16:9). La « fenêtre » de la maison est
+  peinte comme une ouverture jusqu'au sol : les scènes la prennent telle qu'elle est.
+- **Le moteur sobre** (`quiet()` de `video/src/trial/Yusuf.tsx`, `docs/model.md`) : un décor peint, la chemise
+  dessinée dessus, personne ; les exemples de vie par des objets (un écran, un message daté, un téléphone qui attend) ;
+  les chameaux au loin, en ombre, sans cavalier. Les trois shorts dessinés d'un bout à l'autre et vus sur planches.
+- **Le film** : chaque scène replacée dans le cadre 16:9 (un lieu a deux peintures, reliées par un repère : `MARKS`),
+  vu sur 68 images ; deux scènes propres à son ouverture (`sight` : la maison vue de dehors, sa porte éclairée ;
+  `all` : les trois chemises) ; en 9:16, son ouverture sans les titres des shorts (`open`).
+- **Deux vignettes dessinées** (`YUSUF_ART` : `three`, les trois chemises ; `blood`, la première seule, en grand) ;
+  `use: three` en attendant son choix : elle dit le film, et la chemise tachée seule ressemblerait à la couverture du
+  short 1. La couverture du short 2 a sa propre scène (`cover` : la chemise plus bas, sous le titre).
+- Textes proposés : `docs/retention/publication-yusuf.md` et `-9x16.md` (légende courte du film vertical).
+
+**Reste à lui** : pour chaque série, les vidéos (film vertical compris), les lectures des hadiths (Bukhari 2493,
+6308, 5644 ; 3390), la vignette, les textes, les sources (12 et 28, `proposed`), la date.

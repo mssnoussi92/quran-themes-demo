@@ -264,13 +264,13 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sobres, la morale en sketch par هاني, « والقرآن قال: », le verset ; et **« تلات قمصان », Yusuf en trois chemises**
   (`docs/scripts/yusuf.md` : `damm` 12:18, `qudda` 12:26-28, `rih` 12:94-96 ; le film `yusuf`, ≈ 6:35, avec 12:4, 12:84,
   12:93, 12:100 et Bukhari 3390) : personne n'est dessiné, la chemise seule. Leurs 43 sources sont au registre, `proposed`,
-  avec quatre lectures de hadith à lui faire entendre dans les vidéos. **Les paraboles sont dessinées** (2026-12-03,
-  `video/src/trial/Amthal.tsx` : les trois shorts et les images propres au film, vus sur planches en brouillon sans voix ;
-  les phrases 5 et 6 du bateau se jouent l'une après l'autre, pas en image partagée : à lui dire avec les vidéos) ; **leurs
-  quatre voix partent le 4 décembre** (tâche planifiée de la session, textes 144 à 147), puis rendus, couvertures, textes.
-  **Yusuf : les trois premières images en deux styles** (`YusufStyle`, décors peints `yusuf-sets-candidate` : A peint,
-  B sobre) **lui sont envoyées le 2026-12-03 ; aucune voix de cette série avant son choix** ; ensuite ses dessins, ses voix
-  (textes 148 à 151), ses rendus. Les dates des deux séries sont à lui demander (fiches : `docs/themes.md`).
+  avec quatre lectures de hadith à lui faire entendre dans les vidéos. **Les deux séries sont produites le
+  2026-12-04** (huit voix, textes 144 à 151 ; `docs/history.md`) : les paraboles (1:33, 1:24, 1:23, le film 5:14 ;
+  `video/src/trial/Amthal.tsx`) **lui sont envoyées** avec couvertures, deux vignettes et textes ; Yusuf (1:08, 1:26,
+  1:33, le film 6:28) sur des décors peints en sobre, son choix du 3 (« B · sober », « I validate the shirt » ;
+  `video/src/trial/Yusuf.tsx`, le moteur sobre de `docs/model.md`), rendu par le workflow `film`. Chaque film a son
+  jumeau vertical pour Facebook. **Rien n'est validé** : pour chaque série, les vidéos, les lectures des hadiths, la
+  vignette, les textes, les sources et la date sont à lui demander (fiches : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
