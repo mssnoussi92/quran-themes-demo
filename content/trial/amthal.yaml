@@ -35,6 +35,9 @@ publish:
   title: { ar: "3 أمثال ضربها النبي ﷺ… عنك إنت", en: "3 parables the Prophet ﷺ told… about you" }
   series: { ar: "واضرب لهم مثلًا", en: "A Parable" }
   hashtags: ["#أمثال_النبي", "#حديث_نبوي"]
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), pas encore validée
+    ar: "سفينة هتتخرم من تحت، راجل ضاع منه جمله في الصحرا، وزرعة قدام أرزة… تلات أمثال، وكلها عنك إنت."
+    en: "A ship about to be holed from below, a man whose camel is lost in the desert, a stalk before a cedar… three parables, all about you."
   description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
     ar: "تلات أمثال ضربها النبي ﷺ: سفينة هتتخرم من تحت، راجل ضاع منه جمله في الصحرا، وزرعة قدام أرزة. كل مثل اتمثّل زي ما اتقال، وهاني عاشه النهارده… والقرآن قال (8:25 · 42:25 · 2:155 · 39:27). الأحاديث: صحيح البخاري 2493 · 6308 · 5644."
     en: "Three parables told by the Prophet ﷺ: a ship about to be holed from below, a man whose camel is lost in the desert, and a stalk before a cedar. Each is played as it was told, Hany lives it today… and the Quran speaks (8:25 · 42:25 · 2:155 · 39:27). Hadiths: Sahih al-Bukhari 2493 · 6308 · 5644."

@@ -750,7 +750,9 @@ const captionSize = (text: string, layout: Layout, largest: number, em = 0.41, w
   // the third (the film in 9:16, its opening). So the words are laid row after row, as the browser does, each letter
   // `words` em wide: 0.54 for Cairo Black, whose lines measure 0.44 to 0.57 em a letter (82 lines measured in Chromium:
   // none takes three rows at the size this gives, 0.50 left one).
-  const rows = (size: number) => text.split(" ").reduce(([r, x], w) => {
+  // A formula of blessing is one word here too, as `whole` writes it (2026-12-04, the parables' film in 9:16: « النبي
+  // صلى الله عليه وسلم… » counted word by word fitted two rows, and took three with its formula kept whole).
+  const rows = (size: number) => whole(text).split(" ").reduce(([r, x], w) => {
     const [word, gap] = [w.length * (words ?? em) * size, (words ?? em) * size];
     return x === 0 ? [r, word] : x + gap + word <= width ? [r, x + gap + word] : [r + 1, word];
   }, [1, 0])[0];

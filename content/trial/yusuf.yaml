@@ -36,6 +36,9 @@ publish:
   title: { ar: "قصة سيدنا يوسف في 3 قمصان", en: "The story of Yusuf in 3 shirts" }      # validé par lui le 2026-12-03 (« I validate both names »)
   series: { ar: "تلات قمصان", en: "Three Shirts" }
   hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), pas encore validée
+    ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
+    en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."
   description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
     ar: "قصة سيدنا يوسف عليه السلام من أولها لآخرها… بتلات قمصان: قميص عليه دم كدب، قميص مقطوع من ورا، وقميص رجّع بصر أب. من الحلم (12:4) لحد ما اتحقق (12:100)."
     en: "The story of Yusuf, peace be upon him, from beginning to end… told by three shirts: one with false blood, one torn from behind, and one that returned a father's sight. From the dream (12:4) to the day it came true (12:100)."

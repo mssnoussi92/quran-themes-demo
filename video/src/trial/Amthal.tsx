@@ -1335,33 +1335,44 @@ const Card: React.FC<{ n: number; x: number; y: number; w: number; h: number; k:
 type Spot = { x: number; y: number; w: number; h: number; k: number; r: number };
 const SIDE_BY_SIDE: Spot[] = [-250, 540, 1330].map((x) => ({ x, y: 846, w: 690, h: 850, k: 0.62, r: 0 }));
 const ON_A_PAGE: Spot[] = [{ x: -150, y: 770, r: -5 }, { x: 540, y: 830, r: 2 }, { x: 1230, y: 780, r: 5 }].map((c) => ({ ...c, w: 470, h: 600, k: 0.42 }));
+// The film in 9:16 (Film.tsx, FilmTall: the short's frame): the three pictures one under the other, the first on top,
+// then kept on a page that stands upright.
+const STACKED: Spot[] = [500, 846, 1192].map((y) => ({ x: 540, y, w: 680, h: 284, k: 0.42, r: 0 }));
+const ON_A_TALL_PAGE: Spot[] = [{ x: 350, y: 560, r: -5 }, { x: 730, y: 830, r: 3 }, { x: 370, y: 1100, r: 4 }].map((c) => ({ ...c, w: 420, h: 250, k: 0.33 }));
 const between2 = (a: Spot, b: Spot, k: number): Spot => ({ x: lerp(a.x, b.x, k), y: lerp(a.y, b.y, k), w: lerp(a.w, b.w, k), h: lerp(a.h, b.h, k), k: lerp(a.k, b.k, k), r: lerp(a.r, b.r, k) });
 
 /** A page of a notebook on a desk: where three pictures are kept. */
-const Page: React.FC<{ o?: number }> = ({ o = 1 }) => (
-  <g opacity={o}>
-    <rect x={X0} y={0} width={X1 - X0} height={Y1} fill="#b89468" />
-    {[0, 1, 2, 3, 4, 5].map((i) => <path key={i} d={`M ${X0} ${330 + i * 230} L ${X1} ${318 + i * 230}`} stroke="#a47f55" strokeWidth={6} opacity={0.7} />)}
-    <g transform="translate(540 806) rotate(-1.5)">
-      <rect x={-1116} y={-486} width={2260} height={1000} rx={14} fill="#00000030" />
-      <rect x={-1130} y={-500} width={2260} height={1000} rx={14} fill="#fbf6e6" stroke={INK} strokeWidth={7} />
-      {[0, 1, 2, 3, 4, 5, 6, 7, 8].map((i) => <path key={i} d={`M -1090 ${-400 + i * 104} L 1090 ${-400 + i * 104}`} stroke="#d9d2bd" strokeWidth={4} />)}
+const Page: React.FC<{ o?: number; film?: boolean }> = ({ o = 1, film = true }) => {
+  const [cy, w, h, rows] = film ? [806, 2260, 1000, 9] : [850, 960, 1040, 10];           // the sheet: upright in the short's frame
+  return (
+    <g opacity={o}>
+      <rect x={X0} y={0} width={X1 - X0} height={Y1} fill="#b89468" />
+      {[0, 1, 2, 3, 4, 5, 6, 7].map((i) => <path key={i} d={`M ${X0} ${330 + i * 230} L ${X1} ${318 + i * 230}`} stroke="#a47f55" strokeWidth={6} opacity={0.7} />)}
+      <g transform={`translate(540 ${cy}) rotate(-1.5)`}>
+        <rect x={-w / 2 + 14} y={-h / 2 + 14} width={w} height={h} rx={14} fill="#00000030" />
+        <rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="#fbf6e6" stroke={INK} strokeWidth={7} />
+        {Array.from({ length: rows }, (_, i) => <path key={i} d={`M ${-w / 2 + 40} ${-h / 2 + 100 + i * 104} L ${w / 2 - 40} ${-h / 2 + 100 + i * 104}`} stroke="#d9d2bd" strokeWidth={4} />)}
+      </g>
     </g>
-  </g>
-);
+  );
+};
 /** The pencil lines under a picture kept on the page: a caption nobody has to read. */
-const Scribble: React.FC<{ x: number; y: number; r: number; o: number }> = ({ x, y, r, o }) => (
-  <g transform={`translate(${x} ${y}) rotate(${r})`} opacity={o} stroke="#8d8672" strokeWidth={9} strokeLinecap="round" fill="none">
-    <path d="M -150 364 q 40 -12 80 0 t 80 0 t 80 0 t 60 0" /><path d="M -90 404 q 40 -12 80 0 t 80 0 t 30 0" />
+const Scribble: React.FC<{ x: number; y: number; r: number; o: number; under?: number; s?: number }> = ({ x, y, r, o, under = 364, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) translate(0 ${under}) scale(${s})`} opacity={o} stroke="#8d8672" strokeWidth={9} strokeLinecap="round" fill="none">
+    <path d="M -150 0 q 40 -12 80 0 t 80 0 t 80 0 t 60 0" /><path d="M -90 40 q 40 -12 80 0 t 80 0 t 30 0" />
   </g>
 );
-const page = (k: number, t: number) => (
-  <>
-    <Page o={k} />
-    {ON_A_PAGE.map((spot, n) => <Scribble key={`s${n}`} x={spot.x} y={spot.y} r={spot.r} o={ease(k, 0.7, 1)} />)}
-    {SIDE_BY_SIDE.map((from, n) => <Card key={n} n={n} t={t} {...between2(from, ON_A_PAGE[n], k)} />)}
-  </>
-);
+/** The three pictures, from where `trio` leaves them (k: 0) to the page that keeps them (k: 1); `film`: in its frame. */
+const page = (k: number, t: number, film = true) => {
+  const [from, kept] = film ? [SIDE_BY_SIDE, ON_A_PAGE] : [STACKED, ON_A_TALL_PAGE];
+  return (
+    <>
+      <Page o={k} film={film} />
+      {kept.map((spot, n) => <Scribble key={`s${n}`} x={spot.x} y={spot.y} r={spot.r} o={ease(k, 0.7, 1)} {...(film ? {} : { under: 186, s: 0.62 })} />)}
+      {from.map((spot, n) => <Card key={n} n={n} t={t} {...between2(spot, kept[n], k)} />)}
+    </>
+  );
+};
 
 /** An open mushaf on its stand. No hand; no word is drawn on its pages, lines only. */
 const Mushaf: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({ x, y, s = 1, glow = 0 }) => {
@@ -1392,33 +1403,34 @@ const SAFINA_FILM: Record<string, Scene> = {
   // the opening, a picture per phrase: « سفينة هتتخرم من تحت… »
   first: { set: "sea", back: seaBack(), over: border, cam: (u) => [lerp(1.25, 1.45, ease(u, 0, 4)), 550, 1090], draw: (_u, t) => EMBLEMS[0].draw(t) },
   // « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. »: the three pictures side by side
-  trio: { set: "paper", over: border, back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t) => (
+  trio: { set: "paper", over: border, back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t, _at, _cover, film) => (
     <>
-      {SIDE_BY_SIDE.map((spot, n) => {
+      {(film ? SIDE_BY_SIDE : STACKED).map((spot, n) => {
         const k = pop(u, 0.05 + n * 0.28, 0.4);
         return <Card key={n} n={n} t={t} {...spot} w={spot.w * k} h={spot.h * k} k={spot.k * k} o={k > 0.05 ? 1 : 0} />;
       })}
     </>
   ) },
   // « المثل صورة… تشوفها مرة، ما تنساهاش. »: the three become three small drawings kept on a page
-  page: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t) => page(ease(u, 0.1, 1.1), t) },
+  page: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t, _at, _cover, film) => page(ease(u, 0.1, 1.1), t, film) },
   // « طب ليه أمثال؟ ليه مش كلام مباشر؟ »: the same page; a question over it
-  why: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (_u, t, at) => (
+  why: { set: "paper", back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (_u, t, at, _cover, film) => (
     <>
-      {page(1, t)}
-      <Pop x={885} y={830} k={pop(at(0), 0.1, 0.35)} r={8}>
-        <text x={885} y={920} textAnchor="middle" fontFamily="Cairo, sans-serif" fontWeight={900} fontSize={270} fill={RED} stroke={INK} strokeWidth={12} paintOrder="stroke" strokeLinejoin="round">؟</text>
+      {page(1, t, film)}
+      <Pop x={film ? 885 : 800} y={film ? 830 : 1120} k={pop(at(0), 0.1, 0.35)} r={8}>
+        <text x={film ? 885 : 800} y={film ? 920 : 1210} textAnchor="middle" fontFamily="Cairo, sans-serif" fontWeight={900} fontSize={270} fill={RED} stroke={INK} strokeWidth={12} paintOrder="stroke" strokeLinejoin="round">؟</text>
       </Pop>
     </>
   ) },
   // the liaison: the ship goes away; the sand arrives. « ده مثل عنك وعن الناس. اللي جاي… عنك وعن ربنا. »
-  leave: { set: "sea", back: seaBack(), over: border, draw: (u, t, at) => {
+  leave: { set: "sea", back: seaBack(), over: border, draw: (u, t, at, _cover, film) => {
     const gone = ease(u, 0, 6);
+    const [x0, x1] = film ? [620, 1380] : [520, 900];                    // it sails off to the right, as far as the frame goes
     const sand = ease(at(1), 0, 1.5);
     const edge = lerp(X1 + 320, X0 - 420, sand);
     return (
       <>
-        <Placed x={lerp(620, 1380, gone)} k={lerp(0.66, 0.3, gone)}>
+        <Placed x={lerp(x0, x1, gone)} k={lerp(0.66, 0.3, gone)}>
           <Ship cut={0} sail={1} t={t}>{ALL.map((x) => <Man key={x} x={x} floor={DECK} />)}</Ship>
         </Placed>
         {sand > 0 ? (
@@ -1458,13 +1470,13 @@ const KHAMA_FILM: Record<string, Scene> = {
   // the liaison: « ولما ترجع… الدنيا مش هتبقى سهلة. المثل التالت عن كده. »: the desert of the dawn turns green; the field
   green: { set: "field", over: border,
     back: (f, _u, t, at) => <Wide f={f}><Desert t={t} dawn /><g opacity={ease(at(1), 0, 1.8)}><Field /></g></Wide>,
-    draw: (_u, t, at) => {
+    draw: (_u, t, at, _cover, film) => {
       const green = ease(at(1), 0, 1.8);
       const grown = ease(at(2), 0, 1.3);
       return (
         <>
           <g opacity={1 - green}><Tracks feet from={[1010, 1040]} via={[830, 1150]} to={[600, 1260]} n={12} k={[0.35, 1]} /></g>
-          <g transform="translate(130 0)">
+          <g transform={`translate(${film ? 130 : 0} 0)`}>
             <g opacity={ease(at(2), 0.5, 1.6)}><Cedar x={CEDAR} /></g>
             {green > 0.5 ? <Stalk x={STALK} h={lerp(40, 330, grown)} bend={0.05 * Math.sin(t * 1.4)} /> : null}
           </g>
@@ -1505,7 +1517,11 @@ const ThumbThree: React.FC = () => (
 /** What `thumbnail.options[].art` may name for the film of the parables (ThumbArt.tsx lists them in its ART table). */
 export const AMTHAL_ART = { ship: ThumbShip, three: ThumbThree };
 
-export const AMTHAL_PICTURES: Record<string, Drawn> = { safina: sketch(SAFINA), rahila: sketch(RAHILA), khama: sketch(KHAMA) };
+// The film's own pictures are in the shorts' table too: the film in 9:16 plays them in the short's frame (a short names
+// none of them, and its first scene stays the first of its table).
+export const AMTHAL_PICTURES: Record<string, Drawn> = {
+  safina: sketch({ ...SAFINA, ...SAFINA_FILM }), rahila: sketch({ ...RAHILA, ...RAHILA_FILM }), khama: sketch({ ...KHAMA, ...KHAMA_FILM }),
+};
 /** The same scenes in the film's frame (Film.tsx: no clip, no veil, no slow zoom under them). */
 export const AMTHAL_WIDE: Record<string, Drawn> = {
   safina: sketch({ ...SAFINA, ...SAFINA_FILM }, FILM), rahila: sketch({ ...RAHILA, ...RAHILA_FILM }, FILM), khama: sketch({ ...KHAMA, ...KHAMA_FILM }, FILM),
