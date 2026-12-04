@@ -1,4 +1,4 @@
-# Sketches dialogués · le pilote « الحسود » (2026-12-04)
+# « فيه ناس كده » · le pilote « الحسود » (2026-12-04)
 
 **Sa demande (2026-12-04)** : l'enregistrement d'écran d'un short YouTube (un sketch filmé, « الحسد ») et « Je veux créer
 une série animée funny comme cela, par exemple sur الحسد ». Analyse du short : `reference/hasad-sketch-analysis.md` ;
@@ -18,7 +18,10 @@ sketch ; puis la vidéo dit clairement que le mauvais œil est vrai, met en gard
 protège, **le Coran d'abord** (une sourate récitée plutôt qu'un du'a) ; **le hadith s'affiche en carte et le narrateur
 en dit le sens**, au discours indirect (pas de lecture par une vraie voix dans cette série).
 
-**Script : à valider par lui.** Aucune voix n'est demandée avant son « je valide le script ».
+**Script validé par lui le 2026-12-04** (question à choix : « Je valide le script du pilote « الحسود » »). **Le nom de
+la série, son choix du même jour : « فيه ناس كده »** · *Some People* (la session recommandait « ناس شارعنا » et lui a dit
+que ce nom-ci juge davantage). **« قول ما شاء الله » reste une réplique de personnage** (son choix : « Réplique de
+personnage ») : le narrateur n'enseigne rien dessus, la politique des hadiths ne change pas.
 
 ## L'idée
 
@@ -120,8 +123,8 @@ jugement s'écrit sous la référence ; la divergence est dite ici.
 - **« قول ما شاء الله » est une réplique de personnage, pas un enseignement du narrateur.** Ce que disent nos sources :
   « مَا شَآءَ ٱللَّهُ لَا قُوَّةَ إِلَّا بِٱللَّهِ » vient de 18:39, pour ce qu'on admire **chez soi** (Ibn Kathir) ; pour ce qu'on admire
   chez un autre, le texte est « فَلْيَدْعُ لَهُ بِالْبَرَكَةِ » (Ibn Majah 3509, authentique d'après al-Albani), **hors des trois
-  recueils de la politique**. Trois voies : la garder comme une réplique (recommandé) ; élargir la politique pour ce
-  hadith et l'enseigner en carte (« اللهم بارك ») ; l'enlever (« الحاج » dit seulement « اشرب. »).
+  recueils de la politique**. **Son choix du 2026-12-04 : une réplique de
+  personnage**, la politique des hadiths ne change pas.
 - **Le Coran d'abord, tel que la session l'a compris** : entre un verset et un du'a pour se protéger, le verset ; d'où
   la sourate 113, dont le dernier verset nomme « حَاسِدٍ إِذَا حَسَدَ ». Laissés de côté pour ne pas allonger : 68:51 (preuve du
   mauvais œil d'après Ibn Kathir, 16 s de plus), le du'a de Bukhari 3371 (« أَعُوذُ بِكَلِمَاتِ اللَّهِ التَّامَّةِ مِنْ كُلِّ شَيْطَانٍ وَهَامَّةٍ، وَمِنْ كُلِّ عَيْنٍ لاَمَّةٍ »), la sourate 114
@@ -129,13 +132,13 @@ jugement s'écrit sous la référence ; la divergence est dite ici.
 - **La voix de synthèse qui joue la comédie est l'inconnue.** Le rythme d'un gag (la coupe, le silence, la réplique à
   plat) se fait au montage, pas dans la prise ; les voix se jugent à son oreille sur la vidéo finie.
 
-## Ses décisions
+## Ses décisions (questions à choix, 2026-12-04)
 
-1. Le script : « je valide le script », ou ses corrections.
-2. Le nom de la série (recommandé : « ناس شارعنا » · *Our Street* ; autres : « واحد صاحبنا », « فيه ناس كده »).
-3. « قول ما شاء الله » : une réplique de personnage, une carte de plus (Ibn Majah 3509, politique élargie), ou rien.
+1. Le script : « Je valide le script du pilote « الحسود » ».
+2. Le nom de la série : « فيه ناس كده » (proposés aussi : « ناس شارعنا », recommandé par la session, et « واحد صاحبنا »).
+3. « قول ما شاء الله » : « Réplique de personnage ».
 
-## La suite, après sa validation
+## La suite
 
 - **L'outil** : plusieurs voix dans un short (une réplique nomme sa voix, une prise par voix) et une bouche qui parle,
   menée par le niveau de la prise ; la bulle de dialogue.

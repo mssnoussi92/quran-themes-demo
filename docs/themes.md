@@ -1548,7 +1548,7 @@ porte déjà la ligne. **À mesurer** : la part de la recherche (`search_pct`) d
 série sans nom d'histoire dans le titre. **Au calendrier** (son choix du même jour : « Yusuf 11 janv., paraboles
 18 janv. ») : le film le lundi 11 janvier, premier lundi sans film, les shorts les 12, 13 et 14. Tout est validé.
 
-## Série en préparation : des sketches dialogués, un défaut par épisode ; le pilote « الحسود » (idée du propriétaire, 2026-12-04)
+## Série en préparation : « فيه ناس كده », des sketches dialogués, un défaut par épisode ; le pilote « الحسود » (idée du propriétaire, 2026-12-04)
 
 **Sa demande (2026-12-04)** : l'enregistrement d'écran d'un short YouTube (un sketch filmé de `@bibito77`, « الحسد »,
 121 000 j'aime) et « Je veux créer une série animée funny comme cela, par exemple sur الحسد ». Analyse :
@@ -1630,13 +1630,14 @@ le du'a de Bukhari 3371, Tirmidhi 3575 (au registre), 68:51 (preuve du mauvais �
 sketch raconté), « فاهمينها غلط » (la scène muette) et « بس ربنا قال » (30 s). Le pilote dure environ 1:30 (32 s de
 sketch, 58 s de partie sourcée) : 25 s de plus que « تخيّل لو… », dit à lui.
 
-**Le pilote « الحسود »** : script, sources et ce que la session lui dit dans `docs/scripts/hasud.md`. **Script à
-valider par lui** ; aucune voix avant. Ses décisions en attente : le script ; le nom de la série (recommandé :
-« ناس شارعنا ») ; « قول ما شاء الله », réplique de personnage ou carte d'Ibn Majah 3509 (hors politique : à lui
-d'élargir). Sources au registre, `proposed` : `hadith.muslim.2188` et `hadith.bukhari.5754` (avec leur extrait),
+**Le pilote « الحسود »** : script, sources et ce que la session lui a dit dans `docs/scripts/hasud.md`. **Script
+validé par lui le 2026-12-04** (question à choix : « Je valide le script du pilote « الحسود » »). **Le nom de la série,
+son choix du même jour : « فيه ناس كده »** · *Some People* (la session recommandait « ناس شارعنا »). **« قول ما شاء
+الله » reste une réplique de personnage** (son choix) : pas de carte d'Ibn Majah 3509, la politique des hadiths ne
+change pas. Sources au registre, `proposed` : `hadith.muslim.2188` et `hadith.bukhari.5754` (avec leur extrait),
 `hadith.tirmidhi.2058`, `tafsir.saadi.113.5`, `tafsir.muyassar.113.5` ; la sourate 113 y était, ses coupes aussi.
 
-**À faire de neuf**, après sa validation :
+**À faire de neuf** :
 - **l'outil** : plusieurs voix dans un short (une réplique nomme sa voix, une prise par voix ; `prepare.py` n'en lit
   qu'une aujourd'hui), une bouche qui parle, menée par le niveau de la prise (`Takhayyal.tsx` n'en a pas), la bulle de
   dialogue ;

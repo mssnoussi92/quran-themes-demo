@@ -76,6 +76,6 @@ n'est repris.
   racontés par le narrateur.
 - **Retourner la flèche** : chez nous, l'envie abîme l'envieux. La source fait elle-même l'image du coiffeur :
   « دَبَّ إِلَيْكُمْ دَاءُ الأُمَمِ قَبْلَكُمُ الْحَسَدُ وَالْبَغْضَاءُ هِيَ الْحَالِقَةُ لاَ أَقُولُ تَحْلِقُ الشَّعْرَ وَلَكِنْ تَحْلِقُ الدِّينَ » (Tirmidhi 2510 ; « Al-Albani: Hasan », hadith-api).
-- La série et ses choix : `docs/themes.md`, « Série en préparation : des sketches dialogués, un défaut par épisode ».
+- La série et ses choix : `docs/themes.md`, « Série en préparation : « فيه ناس كده », des sketches dialogués… ».
   Son choix du 2026-12-04 pour le pilote : le ressort de la référence (le regard qui abîme), avec ses conditions, et
   non la flèche retournée ; nos gags, nos répliques et nos personnages restent les nôtres (`docs/scripts/hasud.md`).
