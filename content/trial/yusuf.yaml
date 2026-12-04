@@ -20,10 +20,17 @@ voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 151-trial-yusuf
 outro: 12
 shorts: [damm, qudda, rih]
-thumbnail:      # la vignette du film : à dessiner et à lui montrer (les trois chemises)
+thumbnail:
   title: "قصة يوسف"
   tag: "3 قمصان"
   panels: [damm, qudda, rih]
+  # Deux vignettes dessinées, proposées par la session (2026-12-04) : la chemise du film sur son ciel de nuit, les
+  # trois côte à côte ou la première seule, en grand. **Son choix reste à faire** ; `use` est la proposition de la
+  # session en attendant.
+  use: three
+  options:
+    - { name: three, art: yusuf-three, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: top }
+    - { name: blood, art: yusuf-blood, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: right }
 publish:
   out: docs/retention/publication-yusuf.md
   title: { ar: "قصة سيدنا يوسف في 3 قمصان", en: "The story of Yusuf in 3 shirts" }      # validé par lui le 2026-12-03 (« I validate both names »)

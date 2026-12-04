@@ -12,6 +12,7 @@ import { Praying, QIYAM } from "./Sahw";
 import { POSES, Stick } from "./Sahib";
 import { AMTHAL_ART } from "./Amthal";
 import { TAKHAYYAL_ART } from "./Takhayyal";
+import { YUSUF_ART } from "./Yusuf";
 import { FONT } from "../fonts";
 
 const W = 1920;
@@ -386,6 +387,9 @@ const TakhayyalThree = TAKHAYYAL_ART.three;
 // The parables (« واضرب لهم مثلًا »): the pictures of the film itself (Amthal.tsx).
 const AmthalShip = AMTHAL_ART.ship;
 const AmthalThree = AMTHAL_ART.three;
+// Yusuf in three shirts (« تلات قمصان »): the shirt of the film on its night sky (Yusuf.tsx).
+const YusufThree = YUSUF_ART.three;
+const YusufBlood = YUSUF_ART.blood;
 
 const ART: Record<string, React.FC> = {
   "hayyin-chair": HayyinChair,
@@ -404,6 +408,8 @@ const ART: Record<string, React.FC> = {
   "takhayyal-three": TakhayyalThree,
   "amthal-ship": AmthalShip,
   "amthal-three": AmthalThree,
+  "yusuf-three": YusufThree,
+  "yusuf-blood": YusufBlood,
 };
 
 export const ART_NAMES = Object.keys(ART);

@@ -620,6 +620,8 @@ const proof = (first: number, reply: number, old: number, shine: number, half: n
 
 const QUDDA: Record<string, QuietScene> = {
   first: { sets: () => [hall(STILL, <Hung {...HUNG} sway={0.35} />)] },
+  // the cover (Cover.tsx writes its title where the shirt of `first` hangs): the same hall, the shirt lower
+  cover: { sets: () => [hall(STILL, <Hung {...LOW} sway={0.35} />)] },
   // « قميص مقطوع من ورا… برّأ نبي. »
   hook: { sets: (c) => [hall([lerp(1, 1.04, ease(c.u, 0, 3.4)), 553, 1090], <Hung {...HUNG} sway={0.35 + 0.12 * Math.sin(c.t * 0.9)} />)], over: (c) => <Title lines={["مقطوع من ورا…", "ليه؟"]} o={1 - ease(c.u, 2.3, 2.8)} /> },
   // « اتّهم ظلم في بيت عزيز مصر… وما كانش فيه شهود. »: the hall, empty; its door
@@ -841,6 +843,36 @@ const RIH: Record<string, QuietScene> = {
 };
 
 // ------------------------------------------------------------------------------------------------- for the players
+
+// ---------------------------------------------------------------------------------------------- the film's thumbnail
+
+/** The night sky of the dream under a thumbnail's shirts: the film's own painting, nothing else. */
+const ThumbSky: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+    <image href={staticFile("yusuf/sky-night-wide-sober.jpg")} x={0} y={0} width={1920} height={1080} preserveAspectRatio="xMidYMid slice" />
+    {children}
+  </svg>
+);
+
+/** « three »: the three shirts side by side, the first on the right as Arabic is read (the false blood, the tear, the
+ * light). The hook keeps the top half; nothing in the bottom right corner (YouTube writes the duration there). */
+const ThumbThree: React.FC = () => (
+  <ThumbSky>
+    <Shirt x={1500} y={640} s={0.74} stained glow={0.55} />
+    <Shirt x={960} y={640} s={0.74} back torn={1} glow={0.55} />
+    <Shirt x={420} y={640} s={0.74} glow={1} />
+  </ThumbSky>
+);
+
+/** « blood »: the first shirt alone, large, on the left; the hook is written on the right. */
+const ThumbBlood: React.FC = () => (
+  <ThumbSky>
+    <Shirt x={520} y={150} s={1.5} stained glow={0.8} />
+  </ThumbSky>
+);
+
+/** What `thumbnail.options[].art` may name for the film of Yusuf (ThumbArt.tsx lists them in its ART table). */
+export const YUSUF_ART = { three: ThumbThree, blood: ThumbBlood };
 
 export const YUSUF_PICTURES: Record<string, Drawn> = { damm: quiet(DAMM, TALL), qudda: quiet(QUDDA, TALL), rih: quiet(RIH, TALL) };
 /** The same scenes in the film's frame (Film.tsx): the picture on the left, the film's text on the right. */
