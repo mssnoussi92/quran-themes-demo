@@ -18,14 +18,18 @@ text: 146-trial-khama
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
 cover: { scene: hook, title: "الهوا هيوقّع مين؟", tag: "واضرب لهم مثلًا · 3", focus: 1000 }
+# Textes (titre, accroche, description YouTube, hashtags) : validés par lui le 2026-12-04 (question à choix : « I validate all the texts »).
+# Les vidéos ne le sont pas encore (sa question du même jour sur l'ouverture) : `validated` s'écrira alors, avec
+# `publish` dans `what`.
 publish:
   title: { ar: "الهوا هيوقّع مين؟", en: "Which one will the wind bring down?" }
   part: 3
   hashtags: ["#الابتلاء", "#سورة_البقرة"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts »)
     ar: "زرعة طرية وشجرة أرز تقيلة… الهوا هيوقّع مين؟"
     en: "A tender stalk and a heavy cedar… which one will the wind bring down?"
-  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts ») ; sans texte de verset ni de hadith tapé à la main
     ar: "زرعة طرية وشجرة أرز تقيلة… الهوا هيوقّع مين؟ مثل ضربه النبي ﷺ للمؤمن (صحيح البخاري 5644). هاني بيميل كل يوم ويرجع يقف… والقرآن قال في سورة البقرة (2:155)."
     en: "A tender stalk and a heavy cedar… which one will the wind bring down? A parable the Prophet ﷺ told of the believer (Sahih al-Bukhari 5644). Hany bends every day and stands back up… and the Quran speaks in Surah Al-Baqarah (2:155)."
 segments:

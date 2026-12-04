@@ -1722,3 +1722,13 @@ et Yusuf (148 à 151), chaque phrase retrouvée dans sa prise (`tools/audio/alig
 
 **Reste à lui** : pour chaque série, les vidéos (film vertical compris), les lectures des hadiths (Bukhari 2493,
 6308, 5644 ; 3390), la vignette, les textes, les sources (12 et 28, `proposed`), la date.
+
+**Ses réponses sur les paraboles (2026-12-04, questions à choix, après l'envoi du film vertical : run 47311070394,
+5:14, -16,1 LUFS, vu sur planches)** : « The 3 readings and the 12 sources » (les lectures de Bukhari 2493, 6308 et
+5644, `recording.status: validated` ; les douze sources du registre), « A · the ship » (la vignette du film), « I
+validate all the texts » (titres, accroches, descriptions YouTube, hashtags, légende Facebook du film vertical :
+`hook.validated`). **Les cinq vidéos ne sont pas validées** : à leur question il a répondu par une idée, en français,
+« commencer par النبي صلى الله عليه وسلم ضرب مثل avant de citer les amthal pour que les gens continuent à regarder,
+qu'en penses-tu ? ». `validated` des quatre fichiers s'écrira avec les vidéos (`publish` dans `what`) : écrit avant,
+il ferait dire à `rules.py` que les répliques sont figées.
+

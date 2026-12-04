@@ -18,14 +18,18 @@ text: 145-trial-rahila
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
 cover: { scene: hook, title: "ضاع منه كل حاجة… في الصحرا", tag: "واضرب لهم مثلًا · 2", focus: 1000 }
+# Textes (titre, accroche, description YouTube, hashtags) : validés par lui le 2026-12-04 (question à choix : « I validate all the texts »).
+# Les vidéos ne le sont pas encore (sa question du même jour sur l'ouverture) : `validated` s'écrira alors, avec
+# `publish` dans `what`.
 publish:
   title: { ar: "ضاع منه كل حاجة… في الصحرا", en: "He lost everything… in the desert" }
   part: 2
   hashtags: ["#التوبة", "#سورة_الشورى"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts »)
     ar: "ضاع منه كل حاجة في الصحرا… وفرحته لما لقاها، فيه فرحة أكبر منها."
     en: "He lost everything in the desert… and there is a joy greater than his when he found it."
-  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts ») ; sans texte de verset ni de hadith tapé à la main
     ar: "راجل نام في الصحرا وصحي لقى جمله مشي بأكله وشربه… وفرحته لما لقاه، النبي ﷺ قارنها بفرحة أكبر (صحيح البخاري 6308). هاني عاشها مع موبايله… والقرآن قال في سورة الشورى (42:25)."
     en: "A man slept in the desert and woke to find his camel gone with his food and water… and his joy on finding it, the Prophet ﷺ compared to a greater joy (Sahih al-Bukhari 6308). Hany lived it with his phone… and the Quran speaks in Surah Ash-Shuraa (42:25)."
 segments:

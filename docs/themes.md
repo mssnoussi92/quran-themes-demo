@@ -1470,8 +1470,12 @@ page « Statistiques » : où l'on part pendant la lecture du hadith (rétention
 (`docs/retention/publication-amthal.md`) ; envoyés le 4 décembre. Le film vertical pour Facebook
 (`amthal-9x16-candidate`, `publication-amthal-9x16.md`) : ses images propres mises en page pour le 9:16.
 
-**Ses décisions à venir** : les vidéos (film vertical compris), les lectures des trois hadiths (`recording`,
-`proposed` : à entendre dans les vidéos), la vignette, les textes, les douze sources, la date.
+**Validé par lui le 2026-12-04** (questions à choix) : les trois lectures et les douze sources (« The 3 readings and
+the 12 sources »), la vignette du film (« A · the ship »), les textes (« I validate all the texts » : titres,
+accroches, descriptions YouTube, hashtags, légende Facebook du film vertical).
+
+**Ses décisions à venir** : les cinq vidéos (à la question des vidéos, il a répondu par une idée : ouvrir par
+« النبي صلى الله عليه وسلم ضرب مثل » avant de citer les paraboles, pour que les gens restent ; `docs/history.md`), la date.
 
 **En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
 couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier

@@ -8,7 +8,11 @@
 # - La conclusion : 39:27 (as-Sa'di : la parabole rapproche le sens et le fait retenir).
 # - Répliques de la session sans tafsir : l'ouverture, les deux liaisons, « ليه أمثال؟ », la fin. « اشترك… عشان المثل
 #   الجاي » engage la série à continuer (en réserve : docs/themes.md).
-# - Les lectures des trois hadiths (`bukhari_audiobook`, archive.org) sont `proposed` : à lui faire entendre dans les vidéos.
+# - Les lectures des trois hadiths (`bukhari_audiobook`, archive.org) et les douze sources : validées par lui le 2026-12-04
+#   (question à choix : « The 3 readings and the 12 sources »).
+# - Textes (titres, accroches, descriptions YouTube, hashtags, légende Facebook du film vertical) : validés par lui le
+#   2026-12-04 (« I validate all the texts »). Les cinq vidéos ne le sont pas encore (sa question du même jour sur l'ouverture) : `validated`
+#   s'écrira alors, avec `publish` dans `what`.
 id: amthal
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script »
 files: amthal                 # amthal-film-16x9.mp4, amthal-short-<n>-<id>.mp4
@@ -24,8 +28,8 @@ thumbnail:
   tag: "واضرب لهم مثلًا"
   panels: [safina, rahila, khama]
   # Deux vignettes dessinées, proposées par la session (2026-12-04) dans le style de celle de « تخيّل لو… » (lettres
-  # épaisses cernées) : le bateau seul, ou les trois paraboles côte à côte. **Son choix reste à faire** ; `use` est la
-  # proposition de la session en attendant (le bateau : une seule image, lisible en petit).
+  # épaisses cernées) : le bateau seul, ou les trois paraboles côte à côte. **Son choix du 2026-12-04 : le bateau**
+  # (question à choix : « A · the ship »).
   use: ship
   options:
     - { name: ship, art: amthal-ship, lines: ["3 أمثال", "كلها عنك إنت"], tag: "واضرب لهم مثلًا", place: right, face: sketch }
@@ -35,10 +39,11 @@ publish:
   title: { ar: "3 أمثال ضربها النبي ﷺ… عنك إنت", en: "3 parables the Prophet ﷺ told… about you" }
   series: { ar: "واضرب لهم مثلًا", en: "A Parable" }
   hashtags: ["#أمثال_النبي", "#حديث_نبوي"]
-  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), pas encore validée
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), validée par le propriétaire le 2026-12-04 (« I validate all the texts »)
     ar: "سفينة هتتخرم من تحت، راجل ضاع منه جمله في الصحرا، وزرعة قدام أرزة… تلات أمثال، وكلها عنك إنت."
     en: "A ship about to be holed from below, a man whose camel is lost in the desert, a stalk before a cedar… three parables, all about you."
-  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 (« I validate all the texts ») ; sans texte de verset ni de hadith tapé à la main
     ar: "تلات أمثال ضربها النبي ﷺ: سفينة هتتخرم من تحت، راجل ضاع منه جمله في الصحرا، وزرعة قدام أرزة. كل مثل اتمثّل زي ما اتقال، وهاني عاشه النهارده… والقرآن قال (8:25 · 42:25 · 2:155 · 39:27). الأحاديث: صحيح البخاري 2493 · 6308 · 5644."
     en: "Three parables told by the Prophet ﷺ: a ship about to be holed from below, a man whose camel is lost in the desert, and a stalk before a cedar. Each is played as it was told, Hany lives it today… and the Quran speaks (8:25 · 42:25 · 2:155 · 39:27). Hadiths: Sahih al-Bukhari 2493 · 6308 · 5644."
   narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
