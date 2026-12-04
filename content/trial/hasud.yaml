@@ -45,7 +45,7 @@ segments:
         en: "A new car?!… Why you?!"
   - pause: 2.3
     scene: flat
-    sfx: [[puff, 0.45], [puff, 0.75], [puff, 1.05], [puff, 1.35], [clatter, 1.8]]      # les quatre pneus, puis le pare-chocs
+    sfx: [[puff, 0.35], [puff, 0.6], [puff, 0.85], [puff, 1.1], [clatter, 1.6]]      # les quatre pneus, puis le pare-chocs ; puis un silence
   - narration: was
     voice: J
     scene: flat

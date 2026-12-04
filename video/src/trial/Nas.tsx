@@ -191,14 +191,6 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
       <ellipse cx={LAMP[0]} cy={LAMP[1] + 12} rx={40} ry={17} fill={lamp > 0.5 ? "#fff3a6" : "#cfd4dc"} stroke={INK} strokeWidth={7} />
       <rect x={POLE - 40} y={380} width={80} height={104} rx={10} fill="#aab2c0" stroke={INK} strokeWidth={8} />
       <path d={`M ${POLE + 6} 398 l -22 38 l 20 0 l -10 32 l 28 -44 l -20 0 Z`} fill={YELLOW} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
-      {/* the grocer's board */}
-      {board === undefined ? null : (
-        <g transform={`translate(${130 + 40 * board} ${lerp(908, KERB - 44, board * board)}) rotate(${board * 96})`}>
-          {board < 0.02 ? <path d="M -40 -34 L -40 -108 M 40 -34 L 40 -108" stroke={INK} strokeWidth={5} /> : null}
-          <rect x={-62} y={-34} width={124} height={68} rx={10} fill="#fff8ec" stroke={INK} strokeWidth={7} />
-          <text y={18} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={44} fill="#2f9e6b" style={{ direction: "rtl" }}>مفتوح</text>
-        </g>
-      )}
     </g>
     {/* the pavement, the kerb, the road */}
     <rect x={-200} y={BASE} width={W + 400} height={KERB - BASE} fill="#e6d9c5" stroke={INK} strokeWidth={7} />
@@ -210,6 +202,14 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
     <rect x={-200} y={KERB + 26} width={W + 400} height={H - KERB + 200} fill="#6b6f7e" />
     <rect x={-200} y={1640} width={W + 400} height={H - 1640 + 200} fill="#5f6372" />
     {Array.from({ length: 6 }, (_, i) => <rect key={i} x={((i * 300 - x0) % 1800 + 1800) % 1800 - 300} y={1800} width={150} height={16} rx={8} fill="#d9dbe2" opacity={0.8} />)}
+    {/* the grocer's board, over the pavement it falls on */}
+    {board === undefined ? null : (
+      <g transform={`translate(${130 + 190 * board - x0} ${lerp(908, KERB - 22, board * board)}) rotate(${Math.sin(board * Math.PI) * 64 - 9 * board}) scale(1 ${lerp(1, 0.46, ease(board, 0.7, 1))})`}>
+        {board < 0.02 ? <path d="M -40 -34 L -40 -108 M 40 -34 L 40 -108" stroke={INK} strokeWidth={5} /> : null}
+        <rect x={-62} y={-34} width={124} height={68} rx={10} fill="#fff8ec" stroke={INK} strokeWidth={7} />
+        <text y={18} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={44} fill="#2f9e6b" style={{ direction: "rtl" }}>مفتوح</text>
+      </g>
+    )}
     {/* the end of the day over all of it */}
     {dusk > 0.02 ? <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#ff7a2a" opacity={0.2 * dusk} style={{ mixBlendMode: "multiply" }} /> : null}
   </g>
@@ -304,7 +304,8 @@ const glassOf = (x: number, y: number, s = 0.95): Pt => [x - 116 * s, y - 250 * 
 // ------------------------------------------------------------------------------------------------------------ the things
 
 /** The neighbour's new car from the side, its wheels on y. `flat`: each of the four tyres, 0 to 1 (the two we see, then
- * the two behind); `bumper`: 0 on the car, 1 on the road; `shine`: it is new. */
+ * the two behind); `bumper`: 0 on the car, 1 lying on the road in front of the wheel, its whole length seen; `shine`:
+ * it is new. */
 const Car: React.FC<{ x: number; y: number; t: number; flat?: number[]; bumper?: number; shine?: number; s?: number }> = ({ x, y, t, flat = [0, 0, 0, 0], bumper = 0, shine = 0, s = 1.3 }) => {
   const [front, rear] = [flat[0] + flat[2] * 0.5, flat[1] + flat[3] * 0.5];
   const drop = (front + rear) * 9;
@@ -330,10 +331,15 @@ const Car: React.FC<{ x: number; y: number; t: number; flat?: number[]; bumper?:
         <g transform={`translate(8 -254) rotate(${-40 * Math.min(1, front + rear)})`}>
           <path d="M 0 0 Q -56 -64 -70 -18 Q -60 12 0 0 Q 56 -64 70 -18 Q 60 12 0 0 Z" fill={RED} stroke={INK} strokeWidth={7} strokeLinejoin="round" /><circle r={13} fill={RED} stroke={INK} strokeWidth={7} />
         </g>
-        {bumper < 0.02 ? <rect x={278} y={-72} width={46} height={30} rx={10} fill="#c9ced8" stroke={INK} strokeWidth={7} /> : null}
+        {bumper < 0.02 ? <rect x={278} y={-72} width={46} height={30} rx={10} fill="#c9ced8" stroke={INK} strokeWidth={7} /> : <rect x={292} y={-70} width={14} height={26} rx={5} fill="#15161c" />}
       </g>
       {tyre(-184, flat[1])}{tyre(186, flat[0])}
-      {bumper >= 0.02 ? <g transform={`translate(${300 + 46 * bumper} ${lerp(-56, -14, bumper * bumper)}) rotate(${bumper * 104})`}><rect x={-23} y={-15} width={46} height={30} rx={10} fill="#c9ced8" stroke={INK} strokeWidth={7} /></g> : null}
+      {bumper >= 0.02 ? (
+        <g transform={`translate(${lerp(301, 142, bumper)} ${lerp(-57, 34, bumper * bumper) - Math.sin(Math.min(1, bumper * 1.25) * Math.PI) * 22}) rotate(${(1 - bumper) * 200})`}>
+          <rect x={-lerp(23, 86, bumper)} y={-15} width={lerp(46, 172, bumper)} height={30} rx={12} fill="#c9ced8" stroke={INK} strokeWidth={7} />
+          <path d={`M ${-lerp(10, 60, bumper)} -4 L ${lerp(10, 60, bumper)} -4`} stroke="#eef1f6" strokeWidth={6} strokeLinecap="round" />
+        </g>
+      ) : null}
       {shine > 0 ? ([[-230, -214, 0], [150, -292, 1.3], [300, -196, 2.4]] as const).map(([sx, sy, ph], i) => {
         const k = 0.75 + 0.35 * Math.sin(t * 6 + ph);
         return <path key={i} transform={`translate(${sx} ${sy}) scale(${k * shine})`} d="M 0 -34 Q 5 -5 34 0 Q 5 5 0 34 Q -5 5 -34 0 Q -5 -5 0 -34 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />;
@@ -426,7 +432,7 @@ const Watchers: React.FC<{ k: number; t: number; face?: FaceSpec }> = ({ k, t, f
 
 const HASUD_SCENES: Record<string, Scene> = {
   // He walks into the street, and the street closes.
-  arrive: { set: "street", still: 1.7, back: street(VIEW.arrive, (u) => ({ shut: { z: slam(u, 0.35), a: slam(u, 0.8) }, win: slam(u, 1.2), board: ease(u, 1.55, 1.85) })),
+  arrive: { set: "street", still: 2.2, back: street(VIEW.arrive, (u) => ({ shut: { z: slam(u, 0.35), a: slam(u, 0.8) }, win: slam(u, 1.2), board: ease(u, 1.55, 1.85) })),
     draw: (u, t, _at, cover) => {
       const x = lerp(260, 520, ease(u, 0, 1.15));
       const scan = u < 1.2 ? 0.75 : Math.sin((u - 1.2) * 4.5) * 0.85;
@@ -439,7 +445,7 @@ const HASUD_SCENES: Record<string, Scene> = {
             </g>
           ) : null}
           <Hany x={x} y={F + 44} pose={u < 1.15 ? walking(u + 0.25) : POSES.stand} face={look(HF.stare, scan, -0.1)} look={HASUD} t={t} />
-          {u > 1.2 && u < 2.1 ? <Marks x={x} y={F - 520} r={190} n={5} from={-150} span={120} /> : null}
+          {u > 1.2 ? <Marks x={x} y={F - 520} r={190} n={5} from={-150} span={120} /> : null}
           {cover ? null : <SketchTitle x={560} y={452} lines={[{ text: "الحسود", size: 126 }, { text: "وصل!!", band: true, size: 126 }]} />}
         </>
       );
@@ -458,17 +464,16 @@ const HASUD_SCENES: Record<string, Scene> = {
       </>
     );
   } },
-  // Four tyres, then the bumper; and what its owner has to say.
-  flat: { set: "street", back: street(VIEW.car, () => SHUT_BEHIND), draw: (u, t, at, _cover, _film, talk) => {
-    const times = [0.45, 0.75, 1.05, 1.35];
+  // Four tyres, then the bumper; a silence; and what its owner has to say, without a look at his car.
+  flat: { set: "street", back: street(VIEW.car, () => SHUT_BEHIND), draw: (u, t, _at, _cover, _film, talk) => {
+    const times = [0.35, 0.6, 0.85, 1.1];
     const cx = CAR_AT - VIEW.car;
-    const said = at(0) > -0.1;                                              // « كانت جديدة. »
     return (
       <>
-        <Car x={cx} y={F + 24} t={t} flat={times.map((a) => ease(u, a, a + 0.16))} bumper={ease(u, 1.8, 2.02)} />
+        <Car x={cx} y={F + 24} t={t} flat={times.map((a) => ease(u, a, a + 0.16))} bumper={ease(u, 1.45, 1.72)} />
         {times.map((a, i) => <Puff key={i} x={cx + [300, -300, 160, -160][i]} y={F + (i < 2 ? 4 : -60)} k={(u - a) / 0.5} />)}
-        <Hany x={152} y={F + 62} pose={POSES.stand} face={look(DEADPAN, said ? 0.9 : 0.6, said ? -0.1 : 0.45, talk("jar"))} look={JAR} t={t} />
-        <Hany x={925} y={F + 62} flip pose={u < 0.5 ? AIM : POSES.stand} face={u < 0.45 ? look(HF.envy, -0.85, 0) : look(HF.innocent, u > 2 ? 0.2 : 0.7, -0.75)} look={HASUD} t={t} />
+        <Hany x={152} y={F + 62} pose={POSES.stand} face={look(DEADPAN, 0.9, -0.1, talk("jar"))} look={JAR} t={t} />
+        <Hany x={925} y={F + 62} flip pose={u < 0.4 ? AIM : POSES.stand} face={u < 0.35 ? look(HF.envy, -0.85, 0) : look(HF.innocent, u > 1.75 ? 0.2 : 0.7, -0.75)} look={HASUD} t={t} />
       </>
     );
   } },
@@ -528,11 +533,10 @@ const HASUD_SCENES: Record<string, Scene> = {
         <g transform={zoomed(close)}>
           <Watchers k={u < 1 ? 1 - ease(u, 0.12, 0.3) : ease(u, 2.8, 3.2)} t={t} face={u < 1 ? FACES.panic : { eyes: "bulge", brows: "up", mouth: "gasp" }} />
           <TeaTable t={t} />
-          <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={sip > 0.5 ? look(SERENE, 0, 0) : look({ eyes: "half", brows: "none", mouth: "smile" }, -0.5, 0.2)} t={t} sip={sip} />
+          <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={sip > 0.5 ? look(SERENE, 0, 0) : look({ eyes: u > 1.62 && u < 1.8 ? "closed" : "half", brows: "none", mouth: "smile" }, -0.5, 0.2)} t={t} sip={sip} />
           <Hany x={300} y={F + 50} pose={u < 1 ? { ...GLASS, lean: 18, head: 10 } : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
             face={look(u < 2.35 ? HF.envy : HF.lost, 0.85, 0.25)} look={HASUD} t={t} />
         </g>
-        {close ? [0, 1, 2].map((i) => <Pop key={i} x={96 + i * 100} y={650} k={pop(u, 1.3 + i * 0.3, 0.25)}><circle cx={96 + i * 100} cy={650} r={26} fill="#fff" stroke={INK} strokeWidth={11} /></Pop>) : null}
       </>
     );
   } },

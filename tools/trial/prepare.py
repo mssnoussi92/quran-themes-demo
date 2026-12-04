@@ -258,7 +258,7 @@ def narration(whole: Path | None, starts: list[float], gaps: list, end: float, f
 
 def mouth(wav: Path | None, made: dict) -> list[float]:
     """How open the mouth of the character who says `made` is on each frame of it, 0 (closed) to 1: the level of its
-    voice in the cut `wav`, against the loud moments of that same cut, opened at once and closed over a few frames.
+    voice in the cut `wav`, against the loudest moments of that same cut, opened at once and closed over a few frames.
     No voice yet (a draft): the mouth flaps while each phrase is written, so that stills show who speaks."""
     frames = max(1, round(made["seconds"] * FPS))
     if wav is None:
@@ -278,10 +278,10 @@ def mouth(wav: Path | None, made: dict) -> list[float]:
     for f in range(frames):
         piece = pcm[round(f * rate / FPS):round((f + 1) * rate / FPS)]
         levels.append((sum(x * x for x in piece) / len(piece)) ** 0.5 if piece else 0.0)
-    loud = sorted(levels)[int(len(levels) * 0.9)] or 1.0
+    loud = sorted(levels)[int(len(levels) * 0.97)] or 1.0     # wide open on the loudest syllables only, not on every vowel
     out, held = [], 0.0
     for level in levels:
-        now = 0.0 if level < 0.12 * loud else min(1.0, level / (0.8 * loud))
+        now = 0.0 if level < 0.1 * loud else min(1.0, level / loud) ** 0.8
         held = max(now, held * 0.55)                    # opens at once, closes over three or four frames
         out.append(round(held if held > 0.05 else 0.0, 2))
     return out
