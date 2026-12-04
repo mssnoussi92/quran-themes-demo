@@ -1246,7 +1246,7 @@ const J_CUP: Pt = [392, GLASS_Y];                                          // th
 const G_REST: Pt = [-96, -150];                                            // الحاج's hand on the table's edge (his own measure)
 const B_ZOOM: [number, number, number] = [2.3, 524, 980];                  // him alone: what his hands do, in the middle of the frame
 const J_ZOOM: [number, number, number] = [1.5, 372, 1030];                 // the two of them, and what is between them
-const BIS_ZOOM: [number, number, number] = [2.0, 570, 960];                // him and what he holds up at his side
+const BIS_ZOOM: [number, number, number] = [2.0, 600, 960];                // him and what he holds up at his side (his glass clear of the line)
 const B_COVER: [number, number, number] = [1.9, 524, 898];                 // the cover: him under the title, the one tea bag, the three glasses
 const B_WINDOWS = [238, 562, 838];                                         // the windows over the table (the frame's measure)
 
