@@ -29,6 +29,7 @@ const slam = (u: number, a: number) => Math.max(0, Math.min(1, (u - a) / 0.11));
 type Building = { id: string; x: number; w: number; top: number; wall: string; trim: string; sign: string; awn: string; cafe?: boolean };
 /** The street, from left to right: the envier walks in from the left. Shop names are ours. */
 const BUILDINGS: Building[] = [
+  { id: "y", x: -1200, w: 600, top: 80, wall: "#f1cfae", trim: "#cf9a6c", sign: "فرن", awn: "#f29b30" },
   { id: "z", x: -600, w: 600, top: 340, wall: "#ead9b8", trim: "#c9a97c", sign: "مكوجي", awn: "#8e6fd8" },
   { id: "a", x: 0, w: 600, top: 70, wall: "#f4d8a0", trim: "#d9a65f", sign: "بقالة", awn: "#e3262d" },
   { id: "b", x: 600, w: 600, top: 340, wall: "#f0b98c", trim: "#cf8a58", sign: "عصير قصب", awn: "#2f9e6b" },
@@ -38,6 +39,7 @@ const BUILDINGS: Building[] = [
 /** Where things of the street are, in its own measures: the lamp post between the juice shop and the café, the pipe and
  * its tap on the café's wall. */
 const [POLE, PIPE] = [1190, 1428];
+const [BOARD_AT, BIN_AT] = [-470, -104];
 const LAMP: Pt = [1040, 262];
 const TAP: Pt = [PIPE + 4, 1092];
 
@@ -127,22 +129,24 @@ const House: React.FC<{ b: Building; shut: number; win: number; lit: number }> =
 
 type StreetState = {
   /** How far each shop's shutter is down (the café has none). */
-  shut?: Partial<Record<"z" | "a" | "b" | "d", number>>;
+  shut?: Partial<Record<"y" | "z" | "a" | "b" | "d", number>>;
   /** The windows of the upper floors, 0 open to 1 shut. */
   win?: number;
   /** The street lamp and the lit windows, 0 to 1; the tap's water, 0 to 1. */
   lamp?: number; water?: number;
   /** The end of the day, 0 to 1. */
   dusk?: number;
-  /** The grocer's hanging board « مفتوح »: 0 hanging, 1 on the pavement. */
+  /** The hanging board « مفتوح » of the ironing shop: 0 hanging, 1 on the pavement. */
   board?: number;
+  /** The lid of the bin on the pavement: 0 off (leaning against it), 1 on. On when nothing is said. */
+  lid?: number;
   /** A closer shot: `[z, x, y]`, the point (x, y) of the picture at the middle of the frame. */
   zoom?: [number, number, number];
 };
 const zoomed = (zoom?: [number, number, number]) => (zoom ? `translate(${W / 2 - zoom[1] * zoom[0]} ${H / 2 - zoom[2] * zoom[0]}) scale(${zoom[0]})` : undefined);
 
 /** The street from `x0` (its own measure at the frame's left edge). */
-const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut = {}, win = 0, lamp = 0, water = 0, dusk = 0, board, zoom }) => (
+const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut = {}, win = 0, lamp = 0, water = 0, dusk = 0, board, lid = 1, zoom }) => (
   <g transform={zoomed(zoom)}>
     <defs>
       <linearGradient id="nas-sky" x1="0" y1="0" x2="0" y2="1">
@@ -157,8 +161,8 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
     )}
     {/* the houses far behind, which move less than the street */}
     <g transform={`translate(${-x0 * 0.45} 0)`}>
-      {Array.from({ length: 12 }, (_, i) => {
-        const [bx, top] = [-700 + i * 250, 150 + rnd(i + 5) * 170];
+      {Array.from({ length: 14 }, (_, i) => {
+        const [bx, top] = [-1200 + i * 250, 150 + rnd(i + 5) * 170];
         return (
           <g key={i}>
             <rect x={bx} y={top} width={236} height={BASE - top} fill={i % 2 ? "#d7c6b4" : "#cbb9a6"} />
@@ -168,7 +172,7 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
       })}
     </g>
     <g transform={`translate(${-x0} 0)`}>
-      {BUILDINGS.map((b) => <House key={b.id} b={b} shut={b.cafe ? 0 : shut[b.id as "z" | "a" | "b" | "d"] ?? (b.id === "d" ? 1 : 0)} win={win} lit={lamp} />)}
+      {BUILDINGS.map((b) => <House key={b.id} b={b} shut={b.cafe ? 0 : shut[b.id as "y" | "z" | "a" | "b" | "d"] ?? (b.id === "d" ? 1 : 0)} win={win} lit={lamp} />)}
       {/* the laundry between two windows of the grocer's house */}
       <path d="M 232 404 Q 300 440 368 404" stroke={INK} strokeWidth={4} fill="none" />
       <path d="M 256 414 l 0 54 l 34 0 l 0 -48 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><path d="M 306 424 l -6 60 l 44 0 l -6 -62 Z" fill="#62c8f5" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
@@ -202,9 +206,20 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
     <rect x={-200} y={KERB + 26} width={W + 400} height={H - KERB + 200} fill="#6b6f7e" />
     <rect x={-200} y={1640} width={W + 400} height={H - 1640 + 200} fill="#5f6372" />
     {Array.from({ length: 6 }, (_, i) => <rect key={i} x={((i * 300 - x0) % 1800 + 1800) % 1800 - 300} y={1800} width={150} height={16} rx={8} fill="#d9dbe2" opacity={0.8} />)}
-    {/* the grocer's board, over the pavement it falls on */}
+    {/* the bin, its lid */}
+    <g transform={`translate(${BIN_AT - x0} ${KERB - 26})`}>
+      <ellipse cx={0} cy={4} rx={66} ry={12} fill="rgba(20,12,30,.26)" />
+      <path d="M -50 -128 L -44 0 Q 0 12 44 0 L 50 -128 Z" fill="#8d97a8" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d="M -26 -112 L -22 -14 M 0 -110 L 0 -8 M 26 -112 L 22 -14" stroke="#6f7786" strokeWidth={6} strokeLinecap="round" />
+      <ellipse cx={0} cy={-128} rx={50} ry={13} fill="#3d4350" stroke={INK} strokeWidth={8} />
+      <g transform={`translate(${lerp(70, 0, lid)} ${lerp(-56, -134, lid)}) rotate(${lerp(68, 0, lid)})`}>
+        <ellipse cx={0} cy={0} rx={58} ry={15} fill="#a7b0bf" stroke={INK} strokeWidth={8} />
+        <path d="M -14 -12 q 14 -22 28 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+      </g>
+    </g>
+    {/* the board, over the pavement it falls on */}
     {board === undefined ? null : (
-      <g transform={`translate(${130 + 190 * board - x0} ${lerp(908, KERB - 22, board * board)}) rotate(${Math.sin(board * Math.PI) * 64 - 9 * board}) scale(1 ${lerp(1, 0.46, ease(board, 0.7, 1))})`}>
+      <g transform={`translate(${BOARD_AT + 190 * board - x0} ${lerp(908, KERB - 22, board * board)}) rotate(${Math.sin(board * Math.PI) * 64 - 9 * board}) scale(1 ${lerp(1, 0.46, ease(board, 0.7, 1))})`}>
         {board < 0.02 ? <path d="M -40 -34 L -40 -108 M 40 -34 L 40 -108" stroke={INK} strokeWidth={5} /> : null}
         <rect x={-62} y={-34} width={124} height={68} rx={10} fill="#fff8ec" stroke={INK} strokeWidth={7} />
         <text y={18} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={44} fill="#2f9e6b" style={{ direction: "rtl" }}>مفتوح</text>
@@ -387,6 +402,22 @@ const Peeker: React.FC<{ id: string; box: [number, number, number, number]; s: n
   </g>
 );
 
+/** A street cat seen from the side, its paws on (x, y). */
+const Cat: React.FC<{ x: number; y: number; t: number; scared?: boolean; turn?: number }> = ({ x, y, t, scared, turn = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${-turn})`}>
+    <path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={INK} strokeWidth={19} fill="none" strokeLinecap="round" /><path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke="#ef9a3c" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d="M -34 0 L -34 -24 M -10 0 L -10 -24 M 22 0 L 22 -24 M 42 0 L 42 -24" stroke={INK} strokeWidth={13} strokeLinecap="round" />
+    <ellipse cx={0} cy={-44} rx={56} ry={30} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
+    <g transform="translate(50 -78)">
+      <path d="M -30 -18 L -24 -52 L -4 -30 Z M 30 -18 L 24 -52 L 4 -30 Z" fill="#ef9a3c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <circle r={34} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
+      {[-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={scared ? 10 : 6} fill={scared ? "#fff" : INK} stroke={INK} strokeWidth={scared ? 4 : 0} />)}
+      {scared ? [-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={3.5} fill={INK} />) : null}
+      <path d="M -5 10 L 5 10 L 0 16 Z" fill="#c2495a" />
+    </g>
+  </g>
+);
+
 // ------------------------------------------------------------------------------------------------------------- the poses
 
 /** The right arm straight out at something; up at something; a glass held in front of him; a hand behind the head. */
@@ -415,12 +446,11 @@ const look = (f: FaceSpec, x: number, y: number, open = 0): FaceSpec => ({ ...f,
 const CAR_AT = 60;                 // the car, in the street's measure
 const HAGG_AT = 1650;              // الحاج's chair
 /** The shots of the street (its measure at the frame's left edge). */
-const VIEW = { arrive: -420, car: -480, juice: 400, blame: 560, alone: 810, tea: 890 };
-const SHUT_BEHIND = { shut: { z: 1, a: 1 }, win: 1, board: 1 };
+const VIEW = { arrive: -1060, car: -480, juice: 400, blame: 560, alone: 810, tea: 890 };
+const SHUT_BEHIND = { shut: { y: 1, z: 1, a: 1 }, win: 1, board: 1 };
 
 /** Those who watch from the café while he looks at the tea: `k` 1 watching, 0 hidden. */
-const Watchers: React.FC<{ k: number; t: number; face?: FaceSpec }> = ({ k, t, face = WATCHING }) => {
-  const x0 = VIEW.tea;
+const Watchers: React.FC<{ k: number; t: number; face?: FaceSpec; x0?: number }> = ({ k, t, face = WATCHING, x0 = VIEW.tea }) => {
   return (
     <>
       <Peeker id="door" box={[1256 - x0, 840, 140, 350]} s={0.5} k={k} side face={look(face, 0.6, 0.2)} t={t} />
@@ -430,20 +460,27 @@ const Watchers: React.FC<{ k: number; t: number; face?: FaceSpec }> = ({ k, t, f
   );
 };
 
+/** Sitting cross-legged on the pavement, beside الحاج's table: the figure's anchor (its feet when standing) for hips on
+ * the pavement. */
+const SEAT: Pt = [292, KERB - 44 + 188];
+
 const HASUD_SCENES: Record<string, Scene> = {
-  // He walks into the street, and the street closes.
-  arrive: { set: "street", still: 2.2, back: street(VIEW.arrive, (u) => ({ shut: { z: slam(u, 0.35), a: slam(u, 0.8) }, win: slam(u, 1.2), board: ease(u, 1.55, 1.85) })),
+  // He walks into the street, and the street closes: two shutters, the windows, the board, and a cat into the bin.
+  arrive: { set: "street", still: 2.2, back: street(VIEW.arrive, (u) => ({ shut: { y: slam(u, 0.35), z: slam(u, 0.8) }, win: slam(u, 1.2), board: ease(u, 0.85, 1.15), lid: u < 1.3 ? 0 : ease(u, 1.5, 1.58) })),
     draw: (u, t, _at, cover) => {
-      const x = lerp(260, 520, ease(u, 0, 1.15));
+      const x = lerp(170, 400, ease(u, 0, 1.15));
       const scan = u < 1.2 ? 0.75 : Math.sin((u - 1.2) * 4.5) * 0.85;
       const gone = ease(u, 0.2, 0.74);
+      const bin = BIN_AT - VIEW.arrive;
+      const jump = ease(u, 1.25, 1.5);                                      // the cat: off the pavement, into the bin
       return (
         <>
           {gone < 1 ? (
             <g opacity={1 - ease(u, 0.6, 0.74)}>
-              <Hany x={lerp(790, 720, gone)} y={lerp(F - 20, BASE + 6, gone)} s={lerp(0.74, 0.5, gone)} pose={u < 0.2 ? POSES.stand : walking(u * 2)} face={u < 0.2 ? FACES.calm : FACES.panic} look={LOOKS.other} t={t} flip />
+              <Hany x={lerp(800, 730, gone)} y={lerp(F - 20, BASE + 6, gone)} s={lerp(0.74, 0.5, gone)} pose={u < 0.2 ? POSES.stand : walking(u * 2)} face={u < 0.2 ? FACES.calm : FACES.panic} look={LOOKS.other} t={t} flip />
             </g>
           ) : null}
+          {jump < 1 ? <Cat x={lerp(bin - 150, bin, jump)} y={lerp(KERB - 30, KERB - 170, jump) - Math.sin(jump * Math.PI) * 150} t={t} scared={u > 0.9} turn={jump * 80} /> : null}
           <Hany x={x} y={F + 44} pose={u < 1.15 ? walking(u + 0.25) : POSES.stand} face={look(HF.stare, scan, -0.1)} look={HASUD} t={t} />
           {u > 1.2 ? <Marks x={x} y={F - 520} r={190} n={5} from={-150} span={120} /> : null}
           {cover ? null : <SketchTitle x={560} y={452} lines={[{ text: "الحسود", size: 126 }, { text: "وصل!!", band: true, size: 126 }]} />}
@@ -457,23 +494,24 @@ const HASUD_SCENES: Record<string, Scene> = {
     return (
       <>
         <Car x={CAR_AT - VIEW.car} y={F + 24} t={t} shine={1} />
-        <Hany x={152} y={F + 62} pose={you ? POSES.stand : P([-20, 14], [78 + rub, 16], [-10, 4], [12, -4], 6, 2)} face={you ? look({ eyes: "open", brows: "worried", mouth: "flat" }, 0.85, 0) : look(FACES.joy, 0.4, 0.2)} look={JAR} t={t}
+        <Hany x={925} y={F + 62} flip pose={you ? POSES.stand : P([-20, 14], [78 + rub, 16], [-10, 4], [12, -4], 6, 2)} face={you ? look({ eyes: "open", brows: "worried", mouth: "flat" }, -0.85, 0) : look(FACES.joy, -0.4, 0.2)} look={JAR} t={t}
           right={you ? null : <rect x={-24} y={-18} width={50} height={40} rx={10} fill={YELLOW} stroke={INK} strokeWidth={7} transform="rotate(14)" />} />
-        <Hany x={925} y={F + 62} flip pose={keyed(u, [[0, POSES.stand], [0.25, AIM]])} face={look(you ? HF.envy : HF.stare, -0.85, you ? -0.05 : 0.25, talk("hasud"))} look={HASUD} t={t} />
-        {you ? <Pop x={370} y={700} k={pop(at(1), 0, 0.3)}><Marks x={152} y={F - 464} r={186} n={4} from={-60} span={70} /></Pop> : null}
+        <Hany x={152} y={F + 62} pose={keyed(u, [[0, POSES.stand], [0.25, AIM]])} face={look(you ? HF.envy : HF.stare, 0.85, you ? -0.05 : 0.25, talk("hasud"))} look={HASUD} t={t} />
+        {you ? <Pop x={710} y={700} k={pop(at(1), 0, 0.3)}><Marks x={925} y={F - 464} r={186} n={4} from={-190} span={70} /></Pop> : null}
       </>
     );
   } },
   // Four tyres, then the bumper; a silence; and what its owner has to say, without a look at his car.
-  flat: { set: "street", back: street(VIEW.car, () => SHUT_BEHIND), draw: (u, t, _at, _cover, _film, talk) => {
+  flat: { set: "street", back: street(VIEW.car, () => SHUT_BEHIND), draw: (u, t, at, _cover, _film, talk) => {
     const times = [0.35, 0.6, 0.85, 1.1];
     const cx = CAR_AT - VIEW.car;
+    const said = at(0) > -0.15;                                             // « كانت جديدة. »
     return (
       <>
         <Car x={cx} y={F + 24} t={t} flat={times.map((a) => ease(u, a, a + 0.16))} bumper={ease(u, 1.45, 1.72)} />
         {times.map((a, i) => <Puff key={i} x={cx + [300, -300, 160, -160][i]} y={F + (i < 2 ? 4 : -60)} k={(u - a) / 0.5} />)}
-        <Hany x={152} y={F + 62} pose={POSES.stand} face={look(DEADPAN, 0.9, -0.1, talk("jar"))} look={JAR} t={t} />
-        <Hany x={925} y={F + 62} flip pose={u < 0.4 ? AIM : POSES.stand} face={u < 0.35 ? look(HF.envy, -0.85, 0) : look(HF.innocent, u > 1.75 ? 0.2 : 0.7, -0.75)} look={HASUD} t={t} />
+        <Hany x={925} y={F + 62} flip pose={POSES.stand} face={look(DEADPAN, said ? -0.9 : 0, said ? -0.1 : 0.1, talk("jar"))} look={JAR} t={t} />
+        <Hany x={152} y={F + 62} pose={u < 0.4 ? AIM : POSES.stand} face={u < 0.35 ? look(HF.envy, 0.85, 0) : look(HF.innocent, u > 1.75 ? -0.2 : -0.7, -0.75)} look={HASUD} t={t} />
       </>
     );
   } },
@@ -505,8 +543,10 @@ const HASUD_SCENES: Record<string, Scene> = {
   // Nobody is left in the street, but one.
   alone: { set: "street", back: street(VIEW.alone, () => ({ shut: { a: 1, b: 1 }, win: 1 })), draw: (u, t) => (
     <>
+      <Watchers k={0.72} t={t} x0={VIEW.alone} />
+      <TeaTable t={t} x0={VIEW.alone} />
       <Hagg x={HAGG_AT - VIEW.alone} y={KERB - 12} face={look(SERENE, -0.3, 0)} t={t} sip={0.5 + 0.5 * Math.sin(u * 2.4)} />
-      <Hany x={320} y={F + 50} pose={u < 0.8 ? SAG : POSES.stand} face={u < 0.8 ? look(HF.hurt, 0, 0.6) : look(HF.stare, 0.85, 0)} look={HASUD} t={t} />
+      <Hany x={SEAT[0] + VIEW.tea - VIEW.alone} y={SEAT[1] - 34 * (1 - ease(u, 0, 0.28)) ** 2} sit shadow={false} pose={SAG} face={u < 0.9 ? look(HF.hurt, 0, 0.6) : look(HF.stare, 0.85, 0.1)} look={HASUD} t={t} />
       <g transform={`translate(${lerp(1100, -80, u / 1.5)} ${F + 150 - Math.abs(Math.sin(u * 5)) * 60}) rotate(${u * 300})`}><rect x={-30} y={-22} width={60} height={44} rx={6} fill="#fff8ec" stroke={INK} strokeWidth={6} /></g>
     </>
   ) },
@@ -515,10 +555,10 @@ const HASUD_SCENES: Record<string, Scene> = {
     const eyes = at(2) > 0;                                                 // « حتى الشاي بتاعك… »
     return (
       <>
-        <Watchers k={ease(at(2), 0.1, 0.45)} t={t} />
+        <Watchers k={0.72 + 0.28 * ease(at(2), 0.1, 0.45)} t={t} />
         <TeaTable t={t} />
         <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(SERENE, -0.5, 0, talk("hagg"))} t={t} sip={at(1) < 0 ? 0.4 * ease(u, 0.2, 0.7) : 0} />
-        <Hany x={300} y={F + 50} pose={eyes ? keyed(at(2), [[0, GLASS], [0.3, { ...GLASS, lean: 18, head: 10 }]]) : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
+        <Hany x={SEAT[0]} y={SEAT[1]} sit shadow={false} pose={eyes ? keyed(at(2), [[0, GLASS], [0.3, { ...GLASS, lean: 18, head: 10 }]]) : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
           face={look(eyes ? (at(3) > 0 ? HF.envy : HF.stare) : at(1) > 0 ? HF.lost : HF.stare, 0.85, eyes ? 0.3 : 0, talk("hasud"))} look={HASUD} t={t} />
         {at(3) > 0 ? <Marks x={glassOf(HAGG_AT - VIEW.tea, KERB - 12)[0]} y={glassOf(HAGG_AT - VIEW.tea, KERB - 12)[1]} r={70} n={6} from={150} span={240} /> : null}
       </>
@@ -534,7 +574,7 @@ const HASUD_SCENES: Record<string, Scene> = {
           <Watchers k={u < 1 ? 1 - ease(u, 0.12, 0.3) : ease(u, 2.8, 3.2)} t={t} face={u < 1 ? FACES.panic : { eyes: "bulge", brows: "up", mouth: "gasp" }} />
           <TeaTable t={t} />
           <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={sip > 0.5 ? look(SERENE, 0, 0) : look({ eyes: u > 1.62 && u < 1.8 ? "closed" : "half", brows: "none", mouth: "smile" }, -0.5, 0.2)} t={t} sip={sip} />
-          <Hany x={300} y={F + 50} pose={u < 1 ? { ...GLASS, lean: 18, head: 10 } : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
+          <Hany x={SEAT[0]} y={SEAT[1]} sit shadow={false} pose={u < 1 ? { ...GLASS, lean: 18, head: 10 } : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
             face={look(u < 2.35 ? HF.envy : HF.lost, 0.85, 0.25)} look={HASUD} t={t} />
         </g>
       </>
@@ -548,7 +588,7 @@ const HASUD_SCENES: Record<string, Scene> = {
         <Watchers k={1} t={t} face={{ eyes: "open", brows: "up", mouth: "smile" }} />
         <TeaTable t={t} />
         <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(SERENE, -0.5, 0, talk("hagg"))} t={t} offer={give} />
-        <Hany x={300} y={F + 50} pose={give > 0.5 ? { ...GLASS, armL: [-70, -40] } : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
+        <Hany x={SEAT[0]} y={SEAT[1]} sit shadow={false} pose={give > 0.5 ? { ...GLASS, armL: [-70, -40] } : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} pale steam={false} /></g>}
           face={look(give > 0.5 ? HF.innocent : HF.lost, 0.85, 0.1)} look={HASUD} t={t} />
       </>
     );
@@ -574,22 +614,22 @@ const HASUD_SCENES: Record<string, Scene> = {
     );
   } },
   // The end of the day: the three of them, and what protects. Veiled while the surah is recited.
-  sunset: { set: "street", back: street(VIEW.tea, () => ({ dusk: 1, lamp: 1 })), draw: (u, t) => (
+  sunset: { set: "street", back: street(VIEW.tea, (_u, _t, at) => ({ dusk: 1, lamp: 1, shut: { b: 1 - ease(at(0), 0.5, 1.1), d: 1 - ease(at(0), 1.3, 1.9) } })), draw: (u, t) => (
     <>
       <TeaTable t={t} />
       <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(SERENE, -0.4, 0)} t={t} sip={Math.max(0, Math.sin(u * 0.9 - 1)) ** 2} />
-      <Hany x={168} y={F + 44} s={0.9} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(FACES.calm, 0.7, 0)} look={JAR} t={t} />
-      <Hany x={424} y={F + 56} s={0.9} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(HF.innocent, 0.7, 0)} look={HASUD} t={t} />
+      <Hany x={150} y={F + 44} s={0.9} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(FACES.calm, 0.7, 0)} look={JAR} t={t} />
+      <Hany x={SEAT[0] + 110} y={SEAT[1]} sit shadow={false} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(HF.innocent, 0.7, 0)} look={HASUD} t={t} />
     </>
   ) },
-  end: { set: "street", back: street(VIEW.tea, () => ({ dusk: 1, lamp: 1 })), draw: (_u, t, at) => (
+  end: { set: "street", back: street(VIEW.tea, () => ({ dusk: 1, lamp: 1, shut: { b: 0, d: 0 } })), draw: (_u, t, at) => (
     <>
       <defs><linearGradient id="nas-call" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1226" stopOpacity={0} /><stop offset="0.3" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="0.72" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="1" stopColor="#1b1226" stopOpacity={0} /></linearGradient></defs>
       <rect x={0} y={330} width={W} height={430} fill="url(#nas-call)" opacity={ease(at(2), -0.15, 0.25)} />
       <TeaTable t={t} />
       <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(SERENE, -0.2, 0)} t={t} />
-      <Hany x={168} y={F + 44} s={0.9} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(FACES.calm, 0.3, 0)} look={JAR} t={t} />
-      <Hany x={440} y={F + 70} s={1} pose={at(2) > 0 ? keyed(at(2), [[0, GLASS], [0.3, { ...GLASS, armR: [96, 60] }]]) : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>}
+      <Hany x={150} y={F + 44} s={0.9} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(FACES.calm, 0.3, 0)} look={JAR} t={t} />
+      <Hany x={SEAT[0] + 110} y={SEAT[1]} sit shadow={false} pose={at(2) > 0 ? keyed(at(2), [[0, GLASS], [0.3, { ...GLASS, armR: [96, 60] }]]) : GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>}
         face={at(1) > 0 ? look(FACES.joy, 0, 0) : look(HF.innocent, 0, 0)} look={HASUD} t={t} />
     </>
   ) },
@@ -602,8 +642,8 @@ function closeUp(u: number): [number, number, number] | undefined {
 }
 
 /** A low table between them: a tray, a teapot. */
-const TeaTable: React.FC<{ t: number }> = ({ t }) => {
-  const x = 1490 - VIEW.tea;
+const TeaTable: React.FC<{ t: number; x0?: number }> = ({ t, x0 = VIEW.tea }) => {
+  const x = 1490 - x0;
   return (
     <g transform={`translate(${x} ${KERB - 8})`}>
       <path d="M -50 0 L -34 -150 M 50 0 L 34 -150" stroke={INK} strokeWidth={18} strokeLinecap="round" />
