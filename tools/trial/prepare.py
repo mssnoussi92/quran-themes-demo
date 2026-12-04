@@ -42,6 +42,12 @@ One narration take per voice holds every line of the short (the free tier of Gem
 day): each line is cut into phrases after « … ! ؟ ? . : » as everywhere else, each phrase is found in the
 take by its words as Whisper hears them (tools/audio/align.py; --by-pauses: by the longest silences, the
 first way, for a few lines only), and the take is cut between its segments, in the pause.
+
+Several voices in one short (`cast` of the file; the sketches « فيه ناس كده », 2026-12-04): a narration segment
+that carries `voice: <label>` is said by a character, from that voice's own take (`cast.<label>.text`, the take
+<label>-<text>.flac, one request per voice); the others stay the narrator's (--voice). Each voice has its own
+text, phrases and level; a character's segment also carries `speaker` (the character drawn, `cast.<label>.who`)
+and `mouth`, how open its mouth is on each frame while it speaks (the level of its voice, 30 a second).
 """
 from __future__ import annotations
 
@@ -73,6 +79,7 @@ HOOK_TEXT = "109-trial-reel-hook"   # the three questions of the word's screen, 
 OPEN_BEFORE = 0.35  # the word alone, before the voice asks
 OPEN_AFTER = 0.35   # after the question, before the short's own first second (LEAD) starts
 QUESTION = {"ar": "تعرف معناها؟", "en": "Do you know what this word means?"}   # the screen's lines, as on the reels' screen
+FPS = 30            # the videos' frames a second: a character's `mouth` has one value per frame
 
 
 def run(*cmd: str) -> str:
@@ -247,6 +254,37 @@ def narration(whole: Path | None, starts: list[float], gaps: list, end: float, f
     for i, line in enumerate(made):               # a line stays until the next one starts
         line["end"] = made[i + 1]["phrases"][0]["start"] if i + 1 < len(made) else length
     return {"kind": "narration", "seconds": length, "file": None if whole is None else f"trial/{out.name}", "lines": made}
+
+
+def mouth(wav: Path | None, made: dict) -> list[float]:
+    """How open the mouth of the character who says `made` is on each frame of it, 0 (closed) to 1: the level of its
+    voice in the cut `wav`, against the loud moments of that same cut, opened at once and closed over a few frames.
+    No voice yet (a draft): the mouth flaps while each phrase is written, so that stills show who speaks."""
+    frames = max(1, round(made["seconds"] * FPS))
+    if wav is None:
+        spoken = []
+        phrases = [ph for line in made["lines"] for ph in line["phrases"]]
+        for i, ph in enumerate(phrases):
+            stop = phrases[i + 1]["start"] - 0.3 if i + 1 < len(phrases) else made["seconds"] - 0.2
+            spoken.append((ph["start"], max(ph["start"] + 0.3, stop)))
+        return [round(0.35 + 0.65 * (f % 6 < 3), 2) if any(a <= f / FPS < b for a, b in spoken) else 0.0 for f in range(frames)]
+    import array
+    rate = 8000
+    raw = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", str(wav), "-ac", "1", "-ar", str(rate), "-f", "s16le", "-"],
+                         capture_output=True, check=True).stdout
+    pcm = array.array("h")
+    pcm.frombytes(raw[:len(raw) // 2 * 2])
+    levels = []
+    for f in range(frames):
+        piece = pcm[round(f * rate / FPS):round((f + 1) * rate / FPS)]
+        levels.append((sum(x * x for x in piece) / len(piece)) ** 0.5 if piece else 0.0)
+    loud = sorted(levels)[int(len(levels) * 0.9)] or 1.0
+    out, held = [], 0.0
+    for level in levels:
+        now = 0.0 if level < 0.12 * loud else min(1.0, level / (0.8 * loud))
+        held = max(now, held * 0.55)                    # opens at once, closes over three or four frames
+        out.append(round(held if held > 0.05 else 0.0, 2))
+    return out
 
 
 def take_of(takes: Path, voice: str, text: str, out_dir: Path, name: str) -> Path:
@@ -444,24 +482,29 @@ def main() -> None:
     # The narration: one take per voice for the whole short (the lines of content/voice-test/<text>.txt, in
     # order), cut here between its segments, in the middle of the pause before each one.
     # A short with no voice at all (adhkar to read: every narration `silent`) has no voice text.
-    text = ROOT / "content" / "voice-test" / f"{spec['text']}.txt" if spec.get("text") else None
-    said = [l.strip() for l in text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if text else []
     # A `silent` narration (the fast opening of « خريطة كلمة ») is written on screen only: no voice says it, it is not
     # in the voice text, and it is timed from its length (and its `hold`), as a draft is.
-    narrated = [seg for seg in spec["segments"] if "narration" in seg and not seg.get("silent")]
-    if said != [l[say] for seg in narrated for l in seg["lines"]]:
-        sys.exit(f"error: {text.name if text else 'no voice text'} and the lines of the trial differ")
-    phrases = [ph for seg in narrated for l in seg["lines"] for ph in PHRASE_CUT.split(l[say].strip())]
-    whole = None if args.draft or not narrated else take_of(args.takes, args.voice, spec["text"], out_dir, args.trial)
-    starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec), say) if said else ([], [], 0.0)
-    gain = trim(whole, rule_of(spec))
+    # Several voices (`cast`): the narrator's take holds the segments with no `voice`, each character's take its own;
+    # `voices[label]` is where each one's phrases are (label None: the narrator).
+    cast = spec.get("cast") or {}
+    voices, first = {}, {}                                  # first: narration id -> its first phrase in its voice's take
+    for label in [None, *cast]:
+        name = cast[label]["text"] if label else spec.get("text")
+        text = ROOT / "content" / "voice-test" / f"{name}.txt" if name else None
+        said = [l.strip() for l in text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if text else []
+        narrated = [seg for seg in spec["segments"] if "narration" in seg and not seg.get("silent") and seg.get("voice") == label]
+        if said != [l[say] for seg in narrated for l in seg["lines"]]:
+            sys.exit(f"error: {text.name if text else 'no voice text'} and the lines of the trial differ" + (f" (voice {label})" if label else ""))
+        whole = None if args.draft or not narrated else take_of(args.takes, label or args.voice, name, out_dir, args.trial)
+        starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec), say) if said else ([], [], 0.0)
+        voices[label] = (whole, starts, gaps, take_end, trim(whole, rule_of(spec)))
+        k = 0
+        for seg in narrated:
+            first[seg["narration"]] = k
+            k += sum(len(PHRASE_CUT.split(l[say].strip())) for l in seg["lines"])
     tag = f"{args.trial}-{args.voice}" + ("-cut" if args.cut else "")   # the names of the files of this version
     drop_whole, drop_lines, drop_verses = parse_drop(spec) if args.cut else left_out(spec)
     trimmed = args.cut or bool(drop_whole or drop_lines or drop_verses)      # a segment may be played in several runs
-    first, k = {}, 0                                        # narration id -> its first phrase in the take
-    for seg in narrated:
-        first[seg["narration"]] = k
-        k += sum(len(PHRASE_CUT.split(l[say].strip())) for l in seg["lines"])
 
     gap = float((spec.get("pace") or {}).get("gap", GAP))      # a short's `pace.gap`: a quicker passage between segments
     t, segments, pairs = LEAD, [], []             # pairs: (the segment of the file, what it made), for the sound effects
@@ -483,7 +526,12 @@ def main() -> None:
                     made = narration(None, *place([l[say] for l in lines], None, lang=say), 0, shown(lines), Path("-"))
                 else:
                     wav = out_dir / (f"{tag}-{seg['narration']}-{n}.wav" if trimmed else f"{args.trial}-{args.voice}-{seg['narration']}.wav")
+                    whole, starts, gaps, take_end, gain = voices[seg.get("voice")]
                     made = narration(whole, starts, gaps, take_end, first[seg["narration"]] + before, shown(lines), wav, gain)
+                    if seg.get("voice"):
+                        # A character speaks: who it is on the picture, and how open its mouth is on each frame.
+                        made["speaker"] = cast[seg["voice"]]["who"]
+                        made["mouth"] = mouth(None if whole is None else wav, made)
                 if seg.get("hold") and made["seconds"] < seg["hold"]:
                     # A series with no voice (« خريطة كلمة »): its text stays the time it takes to read it and to see what
                     # it shows, not the time a voice would take to say it.
@@ -585,6 +633,8 @@ def main() -> None:
         print("not validated by the owner yet: " + "; ".join(sources.proposed))
     for s in segments:
         what = " | ".join(f"{ph['text']}@{ph['start']}" for l in s.get("lines", []) for ph in l["phrases"]) or s.get("reference")
+        if s.get("speaker"):
+            what = f"[{s['speaker']}] {what}"
         if s["kind"] == "opening":
             what = f"«{s['word']}» ({s['reference']}) {s['question']['ar']}"
         print(f"{s['start']:6.2f}  {'(silent)' if s.get('silent') else s['kind']:9s} {s['seconds']:5.2f} s  {s['scene']:6s} {what}")
