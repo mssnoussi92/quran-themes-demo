@@ -61,7 +61,7 @@ export const RemotionRoot: React.FC = () => (
     <Still id="SahibStyle" component={SahibStyle} width={1080} height={1920} defaultProps={{ shot: "jalis" } as SahibStyleProps} />
     <Still id="TakhayyalStyle" component={TakhayyalStyle} width={1080} height={1920} defaultProps={{ shot: "tharwa", look: "cartoon", painted: false } as TakhayyalStyleProps} />
     <Still id="TakhayyalStyleWide" component={TakhayyalStyleWide} width={1920} height={1080} defaultProps={{ look: "cartoon", painted: false }} />
-    <Still id="YusufStyle" component={YusufStyle} width={1080} height={1920} defaultProps={{ shot: "damm", look: "paint" } as YusufStyleProps} />
+    <Still id="YusufStyle" component={YusufStyle} width={1080} height={1920} defaultProps={{ shot: "damm", look: "sober" } as YusufStyleProps} />
     <Composition id="Trial916" component={Trial} fps={TRIAL_FPS} durationInFrames={1} width={1080} height={1920}
       defaultProps={{ trial: "boat", voice: "D", data: null } satisfies TrialProps} calculateMetadata={trialMetadata} />
     {/* Covers of the trial videos, proposed: one 9:16 cover per short, the 16:9 thumbnail of the long film. Their

@@ -3,7 +3,7 @@
 **Son choix (2026-12-02, question à choix, « Les 3 »)** : après « تخيّل لو… » et les paraboles jouées, Yusuf en trois
 chemises, « pas en bonshommes ». **Sa demande (2026-12-03)** : « Yes continue writing ».
 
-**Script validé par lui le 2026-12-03** (question à choix : « I validate the Yusuf script », l'option nommait les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3 et les exemples de vie montrés par des objets). **Les deux noms validés le même jour** (« I validate both names ») : la série « تلات قمصان » · *Three Shirts*, le film « قصة سيدنا يوسف في 3 قمصان · The story of Yusuf in 3 shirts ». L'image reste à lui montrer avant toute voix.
+**Script validé par lui le 2026-12-03** (question à choix : « I validate the Yusuf script », l'option nommait les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3 et les exemples de vie montrés par des objets). **Les deux noms validés le même jour** (« I validate both names ») : la série « تلات قمصان » · *Three Shirts*, le film « قصة سيدنا يوسف في 3 قمصان · The story of Yusuf in 3 shirts ». **L'image validée par lui le 2026-12-03** (deux questions à choix, sur la première image de chaque short en deux rendus) : « B · sober » (des décors peints sombres et calmes, la chemise seule chose claire ; pour les trois shorts et le film) et « I validate the shirt » (la chemise telle que dessinée dans ses trois états, personne de dessiné).
 
 ## L'idée
 
@@ -26,9 +26,9 @@ Ce qui vaut pour les trois : chaque verset est récité **en entier** par Tawfiq
 raisonnement lui-même, on ne le coupe pas) ; le nom du tafsir s'écrit sous la phrase de sens, jamais dit ; notre voix ne
 dit jamais les mots d'un verset ; les nombres en 123 ; une ambiance sous la narration, rien sous un verset.
 
-**L'image** est à lui montrer avant toute voix (deux pistes : des décors peints comme ceux de « بس ربنا قال », ou des
-clips filmés comme le premier film ; la session penche pour les décors peints : une porte la nuit et une maison d'Égypte
-ancienne ne se trouvent pas en clip).
+**L'image** : des décors peints (workflow `sets`, `content/sets/yusuf.yaml` et `yusuf-wide.yaml`) dans le rendu sobre
+qu'il a choisi le 2026-12-03 (« B · sober », contre « A · paint », le rendu de « بس ربنا قال ») ; la chemise et tout ce
+qui bouge sont dessinés par nous par-dessus (`video/src/trial/Yusuf.tsx`).
 
 ## 1 · `damm` · « قميص عليه دم… ومفيهوش قطع واحد » · *A shirt covered in blood… without a single tear* (≈ 1:10)
 

@@ -3,7 +3,7 @@
 // moves as cloth does, over a painted set (content/sets/yusuf.yaml: a doorstep at night, a house of ancient Egypt, the
 // desert at dusk). The life example of each short is an object too (a phone's screen).
 // This file holds the shirt and the style images shown to the owner before any voice of the series (`YusufStyle`): the
-// first frame of each short, on a set painted in two looks.
+// first frame of each short, which he validated on 2026-12-03 in the sober look, with the shirt as drawn.
 import React from "react";
 import { AbsoluteFill, staticFile } from "remotion";
 import { FONT, loadFonts } from "../fonts";
@@ -107,7 +107,8 @@ const FarCamel: React.FC<{ x: number; y: number; s?: number; colour?: string }> 
 
 // --------------------------------------------------------------------------------------------- the style images
 
-export type YusufStyleProps = { shot: "damm" | "qudda" | "rih"; look: "paint" | "sober" };
+/** `look`: the one he chose on 2026-12-03 (« B · sober »); the `paint` pictures he compared it with are gone. */
+export type YusufStyleProps = { shot: "damm" | "qudda" | "rih"; look: "sober" };
 
 const SHOTS = {
   damm: { set: "threshold-night", n: "1", title: ["دم…", "ومفيش قطع؟"], ar: ["قميص عليه دم…", "ومفيهوش قطع واحد."], en: "A shirt covered in blood… without a single tear." },
@@ -115,8 +116,8 @@ const SHOTS = {
   rih: { set: "desert-dusk", n: "3", title: ["ريحة قميص…", "من 8 أيام؟"], ar: ["أب شمّ ريحة ابنه…", "والقميص لسه على بُعد 8 أيام."], en: "A father caught his son's scent… with the shirt still 8 days away." },
 } as const;
 
-/** The first frame of each short as it would look, on its painted set: for the owner to choose the look (paint, sober)
- * before any voice of the series. */
+/** The first frame of each short as it would look, on its painted set: what the owner chose the look on (sober, over
+ * paint) before any voice of the series. */
 export const YusufStyle: React.FC<YusufStyleProps> = ({ shot, look }) => {
   const c = SHOTS[shot];
   const shadow = "drop-shadow(0 3px 14px rgba(4,6,18,.95))";

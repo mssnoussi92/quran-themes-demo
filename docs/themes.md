@@ -1501,11 +1501,19 @@ et la durée regardée du short 2 pendant ses 44 s de versets.
 image du short 3, son nom écrit dessous ; celui qui porte la chemise (Mujahid et as-Suddi, chez Ibn Kathir sous 12:96) :
 « واتقال ». La prosternation de 12:100 a sa ligne d'avertissement, jamais coupée (al-Muyassar).
 
-**À faire** : l'image à lui montrer avant toute voix (décors peints par le workflow `sets`, ou
-clips filmés) ; les fichiers (`content/trial/yusuf.yaml` et un par short) ; la chemise dessinée (un tissu qui bouge,
-trois états) ; quatre requêtes de voix ; la lecture de Bukhari 3390 (`recording`, `proposed`).
+**L'image, validée par lui le 2026-12-03** (deux questions à choix, sur la première image de chaque short peinte en deux
+rendus) : « B · sober » (des décors sombres et calmes, la chemise seule chose claire ; « I validate look B for the three
+shorts and the film… All remaining sets get painted in this look ») et « I validate the shirt » (la chemise telle que
+dessinée dans ses trois états, personne de dessiné). Décors : `content/sets/yusuf.yaml` (9:16) et `yusuf-wide.yaml` (16:9
+pour le film), pré-releases `yusuf-sets-candidate` et `yusuf-wide-sets-candidate`.
 
-**Ses décisions à venir** : l'image (avant toute voix), les vidéos, la lecture de Bukhari 3390, les textes, la date.
+**Fait** : les fichiers (`content/trial/yusuf.yaml` et un par short), la chemise dessinée, **les quatre voix le
+2026-12-04** (textes 148 à 151, quatre requêtes, prises dans `content/trial/takes/`).
+
+**À faire** : les scènes des trois shorts et du film, les rendus, les couvertures, la vignette, les textes.
+
+**Ses décisions à venir** : les vidéos, la lecture de Bukhari 3390 (`recording`, `proposed`), les textes, les sources,
+la date.
 
 ## Faits (ancien circuit)
 

@@ -8,7 +8,8 @@
 # - Bukhari 3390 est lu par une vraie voix (`recording` du registre, `proposed` : à lui faire entendre dans le film).
 # - Répliques de la session sans tafsir : l'ouverture, les liaisons, « بير… وبيع… وسجن », la fin. « اشترك… عشان القصة
 #   الجاية » engage une histoire suivante.
-# - L'image (décors peints ou clips filmés) est à lui montrer avant toute voix : aucune requête avant son mot.
+# - L'image : décors peints en rendu sobre (« B · sober », pour les trois shorts et le film) et la chemise telle que dessinée,
+#   personne de dessiné : validés par lui le 2026-12-03 (deux questions à choix). Voix faite le 2026-12-04.
 id: yusuf
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script »
 files: yusuf                  # yusuf-film-16x9.mp4, yusuf-short-<n>-<id>.mp4
