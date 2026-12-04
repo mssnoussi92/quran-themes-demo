@@ -79,6 +79,7 @@ video/out/                     (ignoré) rendus
 | `verses` | seulement dans le premier film : l'ancien épisode préparé d'où viennent ses versets ; un fichier sans `verses` lit le registre (`tools/trial/sources.py`) |
 | `voices` | les voix connues : `D` (Gemini, Algieba), `V` (VoiceTut, secours), `X` (brouillon muet) |
 | `text` | son texte de voix : `content/voice-test/<text>.txt` |
+| `speakers` | seulement pour un short à plusieurs voix (« فيه ناس كده ») : la voix de chaque personnage, `<label>: { text: <son texte de voix>, who: <le personnage dessiné> }` ; une narration dite par lui porte `voice: <label>` (voir « Plusieurs voix dans un short ») |
 | `cover` | la couverture 9:16 : `scene` montrée, `title` en grand, `tag` au-dessus, `focus` (hauteur du sujet), `at` (la seconde du clip, tel que le short le joue, que montrent la couverture et le panneau de la vignette : sans lui, le début du clip), `file` (nom du fichier livré) |
 | `publish` | `title` et `description` (ar, en), `hook` (`ar`, `en` : l'accroche de la légende courte de Facebook, Instagram et TikTok, reprise de la description ; `validated` : la date du « je valide » du propriétaire), `part` (son numéro dans la série) |
 | `segments` | dans l'ordre : `narration: <nom>` avec `scene` et `lines` (`ar`, `en` ; `kept: <épisode>.<scène>` pour une réplique validée reprise d'un ancien épisode), `verse: quran.S.A` ou `reading: hadith.<recueil>.<n>` (lu par une vraie voix) avec `scene` ; `card: hadith.<recueil>.<n>` avec `part` (un dhikr à lire, adhkar à enregistrer, 2026-11-17 : l'extrait d'une partie du registre, sans enregistrement, à l'écran le temps de le lire, sans aucun son que l'ambiance ; `count` et `label`, nos mots, « 3 مرات », « بعد المغرب » ; `hold` pour forcer sa durée) ; la narration qui suit une carte peut porter `on_card: true` : elle est dite pendant que la carte reste à l'écran, ses répliques ne s'écrivent pas, la carte dure le temps de la voix (0,6 s avant, 1 s après), au lieu d'une carte muette puis de la voix (demande du propriétaire, 2026-12-03, sur « فاهمينها غلط ») ; `verses: [quran.S.A, quran.S.B, …]` : des versets qui se suivent, récités d'une traite (un récitateur qui enchaîne des versets courts ne laisse aucun silence où couper : leurs coupes se touchent, posées par `recitation.py --set`) ; sur une narration, `sources: [<id>, …]` : ce sur quoi elle repose, écrit à l'écran en référence et dans la description, jamais lu (le hadith dont elle raconte le récit avec ses mots, le passage de tafsir d'où vient le sens qu'elle dit ; depuis le 2026-12-03, « تلات قمصان » : **un verset qu'elle raconte avec ses mots**, `quran.S.A`, dont le numéro s'écrit, « يوسف 15 » · *Yusuf 12:15* : notre voix n'en dit toujours aucun mot, chaque réplique est comparée à tous les versets du registre ; le tafsir d'un verset ainsi raconté est accepté comme celui d'un verset récité, et les crédits le nomment « told in the narration's own words ») |
@@ -271,6 +272,26 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   une réplique de sens** (`sources:` d'une narration du film, ou celles de la réplique reprise) est écrite par
   `film.py` (`refs`) et montrée par le film des sketches seulement : les films d'avant ne l'écrivent pas (constaté le
   2026-12-03, laissés tels quels). Le film vertical joue les mêmes scènes dans le cadre et avec le layout du short.
+  **Plusieurs voix dans un short** (« فيه ناس كده », 2026-12-04 : des sketches dialogués). `speakers` du fichier nomme
+  la voix de chaque personnage (`H: { text: 153-trial-hasud-hasud, who: hasud }` ; le label est dans `voices`, jamais
+  `D`, `X` ni `V`), et une narration qu'il dit porte `voice: H` ; sans `voice`, c'est le narrateur. Une prise par voix,
+  une requête chacune (`content/trial/takes/<label>-<texte>.flac`). `rules.py` compare chaque texte de voix aux
+  répliques de sa voix et refuse à un personnage ce qui est au narrateur (`sources`, `on_card`, `subscribe`) ; « la voix
+  de synthèse ne dit ni verset ni hadith » vaut pour chaque voix. `prepare.py` coupe chaque réplique dans la prise de sa
+  voix et écrit sur le segment `speaker` (le personnage) et `mouth` (l'ouverture de sa bouche image par image, d'après
+  le niveau de sa voix : grande ouverte sur les syllabes les plus fortes seulement, fermée en trois ou quatre images).
+  `Trial.tsx` donne au dessin `talking(who)` ; une scène de `sketch()` le reçoit en sixième paramètre (`talk`) et le
+  passe au visage (`open` de `FaceSpec` : `look(face, x, y, talk("hasud"))`). Un brouillon avec `--takes` joue les
+  voix déjà enregistrées, les autres restent muettes (quatre voix s'enregistrent sur deux jours quand le quota du jour
+  est pris).
+  **Une rue dessinée** (`video/src/trial/Nas.tsx`) : le décor de cette série n'est pas peint, parce que les scènes le
+  changent (rideaux de fer qui tombent, volets, lampe, robinet, soir) : `Street` (`x0` : où commence le plan dans la
+  mesure de la rue ; `shut`, `win`, `lamp`, `water`, `dusk`, `board`, `zoom` pour un gros plan), cinq boutiques
+  (`BUILDINGS`), les plans dans `VIEW`. Les personnages sont des `Hany` habillés autrement (`Look` : `under` et `over`
+  pour un bonnet, une moustache, une barbe ; `long` pour un pantalon) ; الحاج, assis, a son propre dessin (`Hagg`).
+  **Une carte de hadith posée sur un sketch** voile l'image comme une récitation (`reciting(…, cards)` de `Trial.tsx`) :
+  ses décors sont clairs, la carte ne s'y lirait pas. Ce qui tombe se dessine après ce sur quoi cela tombe (la pancarte
+  après le trottoir) et à côté des jambes d'un personnage, jamais derrière : sinon son bruit n'a pas d'image.
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri
@@ -651,6 +672,9 @@ dit quoi faire.
 4. **Formats pas encore éprouvés.** Une histoire est validée, les idées reçues sont en cours (le du'a) ; pour une
    collection ou un texte expliqué, la structure du film et des shorts se propose d'abord au propriétaire (skill
    `choose-format`).
+5. **Un film ne reprend pas les répliques d'un personnage.** `reuse` ne lit que la prise du narrateur d'un short :
+   un film fait d'un short à plusieurs voix (`speakers`) n'est pas encore jouable. À faire avec le premier film de
+   « فيه ناس كده » (`tools/trial/film.py` : la prise et la bouche de chaque voix, comme `prepare.py`).
 
 Comblés le 2026-11-11, avec le du'a : **une source se lit dans le registre** (`tools/trial/sources.py` : texte,
 référence, coupe de récitation, lecture du hadith ; un fichier qui nomme un ancien épisode dans `verses`, comme le

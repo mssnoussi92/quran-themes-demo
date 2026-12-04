@@ -43,10 +43,10 @@ day): each line is cut into phrases after « … ! ؟ ? . : » as everywhere els
 take by its words as Whisper hears them (tools/audio/align.py; --by-pauses: by the longest silences, the
 first way, for a few lines only), and the take is cut between its segments, in the pause.
 
-Several voices in one short (`cast` of the file; the sketches « فيه ناس كده », 2026-12-04): a narration segment
-that carries `voice: <label>` is said by a character, from that voice's own take (`cast.<label>.text`, the take
+Several voices in one short (`speakers` of the file; the sketches « فيه ناس كده », 2026-12-04): a narration segment
+that carries `voice: <label>` is said by a character, from that voice's own take (`speakers.<label>.text`, the take
 <label>-<text>.flac, one request per voice); the others stay the narrator's (--voice). Each voice has its own
-text, phrases and level; a character's segment also carries `speaker` (the character drawn, `cast.<label>.who`)
+text, phrases and level; a character's segment also carries `speaker` (the character drawn, `speakers.<label>.who`)
 and `mouth`, how open its mouth is on each frame while it speaks (the level of its voice, 30 a second).
 """
 from __future__ import annotations
@@ -484,18 +484,18 @@ def main() -> None:
     # A short with no voice at all (adhkar to read: every narration `silent`) has no voice text.
     # A `silent` narration (the fast opening of « خريطة كلمة ») is written on screen only: no voice says it, it is not
     # in the voice text, and it is timed from its length (and its `hold`), as a draft is.
-    # Several voices (`cast`): the narrator's take holds the segments with no `voice`, each character's take its own;
+    # Several voices (`speakers`): the narrator's take holds the segments with no `voice`, each character's take its own;
     # `voices[label]` is where each one's phrases are (label None: the narrator).
-    cast = spec.get("cast") or {}
+    speakers = spec.get("speakers") or {}
     voices, first = {}, {}                                  # first: narration id -> its first phrase in its voice's take
-    for label in [None, *cast]:
-        name = cast[label]["text"] if label else spec.get("text")
+    for label in [None, *speakers]:
+        name = speakers[label]["text"] if label else spec.get("text")
         text = ROOT / "content" / "voice-test" / f"{name}.txt" if name else None
         said = [l.strip() for l in text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")] if text else []
         narrated = [seg for seg in spec["segments"] if "narration" in seg and not seg.get("silent") and seg.get("voice") == label]
         if said != [l[say] for seg in narrated for l in seg["lines"]]:
             sys.exit(f"error: {text.name if text else 'no voice text'} and the lines of the trial differ" + (f" (voice {label})" if label else ""))
-        # A draft made with --takes plays the voices whose take is already there (a cast is recorded over two days:
+        # A draft made with --takes plays the voices whose take is already there (several voices are recorded over two days:
         # ten requests a day) and leaves the others silent.
         stem = f"{label or args.voice}-{re.sub(r'^[0-9]+-', '', name or '')}"
         there = bool(args.takes) and any((args.takes / f"{stem}{ext}").is_file() for ext in (".flac", ".wav", ".mp3"))
@@ -534,7 +534,7 @@ def main() -> None:
                     made = narration(whole, starts, gaps, take_end, first[seg["narration"]] + before, shown(lines), wav, gain)
                     if seg.get("voice"):
                         # A character speaks: who it is on the picture, and how open its mouth is on each frame.
-                        made["speaker"] = cast[seg["voice"]]["who"]
+                        made["speaker"] = speakers[seg["voice"]]["who"]
                         made["mouth"] = mouth(None if whole is None else wav, made)
                 if seg.get("hold") and made["seconds"] < seg["hold"]:
                     # A series with no voice (« خريطة كلمة »): its text stays the time it takes to read it and to see what

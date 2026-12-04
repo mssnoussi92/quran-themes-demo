@@ -547,7 +547,7 @@ class Checker:
         """The voice text says the lines of the file, in the file's order. `any_order` (a film's own lines): the text
         keeps the order of its take and the film may play its narrations in another one (tools/trial/film.py,
         `in_take_order`; the owner, 2026-12-04): said as an information, so that a moved line is seen. `name`: the
-        text of one voice of the `cast` (a short with several voices), else the file's own `text`."""
+        text of one voice of `speakers` (a short with several voices), else the file's own `text`."""
         name = name or spec.get("text")
         if not name:
             return
@@ -595,37 +595,37 @@ class Checker:
         if not isinstance(n, int) or isinstance(n, bool) or not 1 <= n <= len(asked):
             self.out.error(file, f"opening: `voice: {n}` is not a line of content/voice-test/{OPENING_TEXT}.txt ({len(asked)} lines)")
 
-    # -- the voices of the characters (`cast`, the series « فيه ناس كده », 2026-12-04; tools/trial/prepare.py)
-    def cast(self, file: str, spec: dict) -> dict:
-        """`cast: { <label>: { text: <voice text>, who: <the character drawn> } }`: one take per voice, one request
+    # -- the voices of the characters (`speakers`, the series « فيه ناس كده », 2026-12-04; tools/trial/prepare.py)
+    def speakers(self, file: str, spec: dict) -> dict:
+        """`speakers: { <label>: { text: <voice text>, who: <the character drawn> } }`: one take per voice, one request
         each. A label is a key of `voices` (what the voice is, for the credits), never the narrator's nor the draft's,
         and two voices never share a text or a character."""
-        cast = spec.get("cast")
-        if cast is None:
+        speakers = spec.get("speakers")
+        if speakers is None:
             return {}
-        if not isinstance(cast, dict) or not cast:
-            self.out.error(file, "`cast` is a mapping of voice labels: { H: { text: …, who: … } }")
+        if not isinstance(speakers, dict) or not speakers:
+            self.out.error(file, "`speakers` is a mapping of voice labels: { H: { text: …, who: … } }")
             return {}
         seen: dict[tuple, str] = {}
-        for label, entry in cast.items():
+        for label, entry in speakers.items():
             if not isinstance(entry, dict):
-                self.out.error(file, f"`cast.{label}` is a mapping: {{ text: …, who: … }}")
-                cast = {**cast, label: {}}
+                self.out.error(file, f"`speakers.{label}` is a mapping: {{ text: …, who: … }}")
+                speakers = {**speakers, label: {}}
                 continue
             if label in ("D", "X", "V"):
-                self.out.error(file, f"`cast.{label}`: {label} is the narrator's label (or the draft's), a character takes another")
+                self.out.error(file, f"`speakers.{label}`: {label} is the narrator's label (or the draft's), a character takes another")
             if label not in (spec.get("voices") or {}):
-                self.out.error(file, f"`cast.{label}` is not in `voices`: say what voice it is")
+                self.out.error(file, f"`speakers.{label}` is not in `voices`: say what voice it is")
             for key in ("text", "who"):
                 if not entry.get(key):
-                    self.out.error(file, f"missing field `cast.{label}.{key}`")
+                    self.out.error(file, f"missing field `speakers.{label}.{key}`")
                 elif (key, entry[key]) in seen:
-                    self.out.error(file, f"`cast.{label}.{key}` is `cast.{seen[(key, entry[key])]}.{key}` too: one {'text' if key == 'text' else 'character'} per voice")
+                    self.out.error(file, f"`speakers.{label}.{key}` is `speakers.{seen[(key, entry[key])]}.{key}` too: one {'text' if key == 'text' else 'character'} per voice")
                 else:
                     seen[(key, entry[key])] = label
             if entry.get("text") and entry["text"] == spec.get("text"):
-                self.out.error(file, f"`cast.{label}.text` is the narrator's text")
-        return cast
+                self.out.error(file, f"`speakers.{label}.text` is the narrator's text")
+        return speakers
 
     # -- a short
     def short(self, path: Path) -> dict | None:
@@ -687,8 +687,8 @@ class Checker:
                 else:
                     self.out.error(file, f"`sources` on a segment that is not a narration: {seg_name(seg)}")
         lines, voiced = [], []
-        cast = self.cast(file, spec)
-        by_voice: dict[str, list[dict]] = {label: [] for label in cast}
+        speakers = self.speakers(file, spec)
+        by_voice: dict[str, list[dict]] = {label: [] for label in speakers}
         for seg in segments:
             if "voice" in seg and "narration" not in seg:
                 self.out.error(file, f"`voice` is for a narration segment: {seg_name(seg)}")
@@ -699,8 +699,8 @@ class Checker:
                     self.narration_lines(file, seg.get("lines") or [], f"narration {seg['narration']}", hadiths)
                 lines += seg.get("lines") or []
                 who = seg.get("voice")
-                if who is not None and who not in cast:
-                    self.out.error(file, f"narration {seg['narration']}: `voice: {who}` is not a voice of `cast`")
+                if who is not None and who not in speakers:
+                    self.out.error(file, f"narration {seg['narration']}: `voice: {who}` is not a voice of `speakers`")
                 elif who is not None and seg.get("silent"):
                     self.out.error(file, f"narration {seg['narration']}: a `silent` line has no `voice`")
                 elif who is not None:
@@ -714,9 +714,9 @@ class Checker:
         self.voice_text(file, spec, voiced)
         for label, said in by_voice.items():
             if not said:
-                self.out.error(file, f"`cast.{label}` says no line: no narration carries `voice: {label}`")
-            elif cast[label].get("text"):
-                self.voice_text(file, spec, said, name=cast[label]["text"])
+                self.out.error(file, f"`speakers.{label}` says no line: no narration carries `voice: {label}`")
+            elif speakers[label].get("text"):
+                self.voice_text(file, spec, said, name=speakers[label]["text"])
         first = next(iter(lines), None)
         if first and first.get(self.say):
             phrase = [p for p in script.PHRASE_CUT.split(first[self.say].strip()) if p][0]

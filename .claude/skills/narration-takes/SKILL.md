@@ -21,7 +21,8 @@ is read by a real reader (skill `find-hadith-recording`).
 - **The text is validated by the owner before the request** (skill `new-theme`, step 4). Work on the
   pictures with a draft (`--draft`, no voice) until then.
 - **A take made is kept** (`content/trial/takes/`, FLAC, committed) and never asked for again.
-- One voice. Never a second Google project or account to get more requests; never a paid tier
+- One voice for the narration; a short with characters who speak has one more voice per character, each its own
+  text and its own request (§8). Never a second Google project or account to get more requests; never a paid tier
   without the owner's word (zero spending).
 
 ## 1. The voice text
@@ -137,3 +138,26 @@ content/trial/takes`).
 
 The voice heard on the whole videos (`validated`, `what: [voice, …]`), never a take on its own, and
 never by you. Until then a take can be replaced.
+
+## 8. Several voices in one short (« فيه ناس كده », 2026-12-04)
+
+A sketch with dialogue: each character has a voice of his own, the narrator keeps `D`. `docs/model.md`, « Plusieurs
+voix dans un short ».
+
+- **The file**: `speakers: { H: { text: 153-trial-hasud-hasud, who: hasud }, … }`, each label in `voices` with the
+  voice's name; a narration a character says carries `voice: H`. One voice text per voice
+  (`content/voice-test/NNN-trial-<id>-<who>.txt`): its style line says it is ONE character (who he is, how he speaks),
+  that each line is a separate reply with a clear silence after it, and that only the written lines are said, never a
+  verse nor a hadith. `rules.py` checks each text against the lines of its voice.
+- **The budget**: one request per voice, so a short with three characters and a narrator costs four. Count the day's
+  requests of both repositories before dispatching (book-vs-science shares the key while its own is not made).
+- **One run per voice**: `gemini_voices: "H=Fenrir"`, `gemini_texts: content/voice-test/153-trial-hasud-hasud.txt`,
+  `gemini_max_requests: "1"`. The take is `H-trial-hasud-hasud.flac` in the release `voice-test-latest`: download it
+  into `content/trial/takes/`, commit, align (`tools/audio/align.py <take> <text>`).
+- **Choosing a voice** is the owner's ear: send him each character's take as an MP3 as soon as it is made, with the
+  voice's name; a voice he dislikes is asked again with another name, the next day if the quota is spent. The voices
+  are validated on the whole video like the narrator's.
+- **A short line said alone** (two words) is where a voice drifts: check the alignment of every phrase, and listen
+  for words outside the text (`!! … said, and in no line of the text`).
+- `prepare.py` takes each line from the take of its voice; `--draft --takes content/trial/takes` plays the voices
+  already recorded and keeps the others silent, to time the pictures before the last takes are made.

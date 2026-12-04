@@ -6,7 +6,7 @@
 # seul pilote ; « قول ما شاء الله » en réplique de personnage. Script validé par lui le 2026-12-04.
 # - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
 #   telle dès sa première parole (« بنهزّر… »). Rien du short de référence n'est repris.
-# - Les voix : `cast` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; une narration qui
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; une narration qui
 #   porte `voice:` est dite par elle, la bouche de ce personnage bouge (docs/model.md, « Plusieurs voix »).
 # - Répliques du narrateur sans texte : « بس مش كل مصيبة… تبقى عين. », le rapprochement « وشّه نحس » / « تطيّر », la fin.
 # - Laissés de côté pour la durée : la sourate 114, 68:51, le du'a de Bukhari 3371 (docs/themes.md).
@@ -15,7 +15,7 @@ script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix d
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", H: "Gemini 3.8 Flash TTS, Fenrir", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }
 text: 152-trial-hasud
-cast:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   H: { text: 153-trial-hasud-hasud, who: hasud }
   J: { text: 154-trial-hasud-jar, who: jar }
   G: { text: 155-trial-hasud-hagg, who: hagg }

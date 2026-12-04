@@ -49,7 +49,7 @@ export type FaceSpec = {
   sweat?: number;
   /** The anger mark on the temple. */
   vein?: boolean;
-  /** He is speaking: how open his mouth is now, 0 to 1 (the level of his voice: `talking` of a short with a cast,
+  /** He is speaking: how open his mouth is now, 0 to 1 (the level of his voice: `talking` of a short with `speakers`,
    * « فيه ناس كده »); over 0.06 it takes the place of `mouth`. */
   open?: number;
 };

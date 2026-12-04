@@ -66,7 +66,7 @@ type Line = { ar: string; en: string; phrases: Phrase[]; end: number };
  * from): a reference written small while they are said, never read (tools/trial/sources.py, `references`). */
 /** `on_card`: said while the hadith's card just before it stays on screen (« فاهمينها غلط », 2026-12-03): the card is
  * drawn, not the lines. */
-/** `speaker`, `mouth`: a line said by a character in his own voice (`cast` of the short's file, tools/trial/prepare.py):
+/** `speaker`, `mouth`: a line said by a character in his own voice (`speakers` of the short's file, tools/trial/prepare.py):
  * who he is on the picture, and how open his mouth is on each frame of the segment (30 a second, 0 to 1). */
 export type Narration = { kind: "narration"; scene: string; start: number; seconds: number; file: string | null; lines: Line[]; refs?: { ar: string; en: string }; silent?: boolean; on_card?: boolean;
   speaker?: string; mouth?: number[] };
@@ -217,7 +217,7 @@ export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (
    * of the parables, written while the voice says the fact; their film says it in its first line). */
   alone?: boolean;
   /** How open the mouth of the character `who` is now, 0 to 1 (0: he says nothing): the level of his own voice, in a
-   * short with a cast (« فيه ناس كده »). */
+   * short with `speakers` (« فيه ناس كده »). */
   talking?: (who: string) => number }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
@@ -1350,7 +1350,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   const saidOn = (id: string, n: number) =>
     data.segments.flatMap((s) => (s.scene !== id ? [] : s.kind === "narration" ? s.lines.flatMap((l) => l.phrases.map((p) => s.start + p.start))
       : s.kind === "reading" ? (s.phrases ?? []).map((p) => s.start + p.start) : []))[n] ?? since(id) + n;
-  // A character speaks (a short with a cast of voices): how open his mouth is on this frame.
+  // A character speaks (a short with `speakers`): how open his mouth is on this frame.
   const talking = (who: string) => {
     const seg = data.segments.find((s) => s.kind === "narration" && s.speaker === who && t >= s.start && t < s.start + s.seconds) as Narration | undefined;
     return seg?.mouth?.[Math.floor((t - seg.start) * 30)] ?? 0;
