@@ -1,0 +1,168 @@
+# Série « فيه ناس كده » (docs/scripts/hasud.md ; demande du propriétaire, 2026-12-04 : « une série animée funny comme
+# cela, par exemple sur الحسد », d'après un sketch filmé qu'il a envoyé : reference/hasad-sketch-analysis.md). Le pilote :
+# « الحسود ». Ses choix du même jour (questions à choix) : une galerie de défauts ; le ressort de la référence (le regard qui
+# abîme), contre l'avis de la session, en disant que le mauvais œil est vrai, ce qui protège (le Coran d'abord) et en
+# mettant en garde contre le « تطيّر » ; le hadith en carte, son sens dit par le narrateur ; des voix de personnages ; un
+# seul pilote ; « قول ما شاء الله » en réplique de personnage. Script validé par lui le 2026-12-04.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »). Rien du short de référence n'est repris.
+# - Les voix : `cast` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; une narration qui
+#   porte `voice:` est dite par elle, la bouche de ce personnage bouge (docs/model.md, « Plusieurs voix »).
+# - Répliques du narrateur sans texte : « بس مش كل مصيبة… تبقى عين. », le rapprochement « وشّه نحس » / « تطيّر », la fin.
+# - Laissés de côté pour la durée : la sourate 114, 68:51, le du'a de Bukhari 3371 (docs/themes.md).
+id: hasud
+script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide le script du pilote « الحسود » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", H: "Gemini 3.8 Flash TTS, Fenrir", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }
+text: 152-trial-hasud
+cast:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  H: { text: 153-trial-hasud-hasud, who: hasud }
+  J: { text: 154-trial-hasud-jar, who: jar }
+  G: { text: 155-trial-hasud-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # une rue calme, le matin ; rien sous la sourate
+cover: { scene: arrive, title: "الحسود وصل!!", tag: "فيه ناس كده · 1", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "الحسود وصل!!", en: "The envier is here!!" }
+  part: 1
+  hashtags: ["#الحسد", "#سورة_الفلق"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "كل ما يبص على حاجة… تبوظ! العين حق… بس مش كل مصيبة عين."
+    en: "Everything he looks at breaks! The evil eye is real… but not every misfortune is the eye."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "الحسود وصل الشارع… وكل ما يبص على حاجة تبوظ! بنهزّر، بس العين حق (صحيح مسلم 2188)، ومفيش حاجة بتسبق القدر. ومش كل مصيبة عين، ولا حد «وشّه نحس» (صحيح البخاري 5754). والحماية في سورة الفلق (113)."
+    en: "The envier walks into the street… and everything he looks at breaks! A joke, but the evil eye is real (Sahih Muslim 2188), and nothing outruns the decree. Not every misfortune is the eye, and nobody is “a jinx” (Sahih al-Bukhari 5754). The protection is in Surah al-Falaq (113)."
+segments:
+  - pause: 2.4
+    scene: arrive
+    sfx: [[thud, 0.35], [thud, 0.8], [thud, 1.2], [clatter, 1.55]]      # les rideaux de fer tombent derrière lui, une fenêtre claque
+  - narration: car
+    voice: H
+    scene: car
+    lines:
+      - ar: "عربية جديدة؟!… واشمعنى إنت؟!"
+        en: "A new car?!… Why you?!"
+  - pause: 2.3
+    scene: flat
+    sfx: [[puff, 0.45], [puff, 0.75], [puff, 1.05], [puff, 1.35], [clatter, 1.8]]      # les quatre pneus, puis le pare-chocs
+  - narration: was
+    voice: J
+    scene: flat
+    lines:
+      - ar: "كانت جديدة."
+        en: "It was new."
+  - narration: juice
+    voice: H
+    scene: juice
+    lines:
+      - ar: "وده كمان… الزباين كلها عنده!"
+        en: "And him too… every customer is his!"
+  - pause: 3.0
+    scene: cracked
+    sfx: [[crack, 0.3], [crack, 0.75], [crack, 1.2], [whoosh, 1.9]]      # les verres un par un ; le rideau du vendeur descend
+  - narration: said
+    voice: H
+    scene: cracked
+    lines:
+      - ar: "هو أنا قلت حاجة؟"
+        en: "Did I say something?"
+  - narration: power
+    voice: J
+    scene: blame
+    lines:
+      - ar: "النور قطع إمبارح… إنت!"
+        en: "The power went out last night… you!"
+      - ar: "والمية قطعت الصبح… برضه إنت!"
+        en: "The water was cut this morning… you again!"
+  - narration: asleep
+    voice: H
+    scene: blame
+    lines:
+      - ar: "أنا كنت نايم!"
+        en: "I was asleep!"
+  - narration: jinx
+    voice: J
+    scene: blame
+    lines:
+      - ar: "حتى وإنت نايم… وشّك نحس!"
+        en: "Even asleep… you're a jinx!"
+  - pause: 1.5
+    scene: alone
+  - narration: afraid
+    voice: H
+    scene: tea
+    lines:
+      - ar: "إنت مش خايف مني يا حاج؟"
+        en: "Aren't you afraid of me, Hajj?"
+  - narration: adhkar
+    voice: G
+    scene: tea
+    lines:
+      - ar: "أنا قايل أذكار الصبح."
+        en: "I've said my morning adhkar."
+  - narration: envy
+    voice: H
+    scene: tea
+    lines:
+      - ar: "حتى الشاي بتاعك… أحسن من بتاعي!"
+        en: "Even your tea… is better than mine!"
+  - pause: 3.4
+    scene: duck
+    sfx: [[crowd-gasp, 0.15]]      # toutes les têtes plongent ; puis le silence, le verre intact, la gorgée
+  - narration: drink
+    voice: G
+    scene: offer
+    lines:
+      - ar: "قول ما شاء الله… واشرب."
+        en: "Say ma sha' Allah… and drink."
+  - card: hadith.muslim.2188
+    scene: offer
+  - narration: eye
+    scene: offer
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 : « affiche le hadith mais on dit le meaning par narrateur »)
+    sources: [hadith.muslim.2188]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن العين حقيقة."
+        en: "We're joking… but the Prophet ﷺ said the evil eye is real."
+      - ar: "وإن مفيش حاجة بتسبق القدر… حتى هي."
+        en: "And that nothing outruns the decree… not even the eye."
+  - narration: warn
+    scene: causes
+    lines:
+      - ar: "بس مش كل مصيبة… تبقى عين."
+        en: "But not every misfortune… is the evil eye."
+      - ar: "ومفيش حد «وشّه نحس»… ده اسمه تَطَيُّر."
+        en: "And nobody is “a jinx”… that is tatayyur: believing in bad omens."
+  - card: hadith.bukhari.5754
+    scene: causes
+  - narration: omen
+    scene: causes
+    on_card: true
+    sources: [hadith.bukhari.5754]
+    lines:
+      - ar: "والنبي ﷺ قال إنه ملوش أصل… وإن أحسن منه… الكلمة الحلوة اللي تسمعها."
+        en: "The Prophet ﷺ said it has no basis… and that better than it… is a good word you hear."
+  - narration: refuge
+    scene: sunset
+    sources: [hadith.tirmidhi.2058]
+    lines:
+      - ar: "طب والعين؟ النبي ﷺ كان بيستعيذ بربنا منها…"
+        en: "And the eye? The Prophet ﷺ used to seek refuge in Allah from it…"
+      - ar: "ولما نزلت سورة الفلق وسورة الناس… اكتفى بيهم."
+        en: "and when Surah al-Falaq and Surah an-Nas were revealed… he kept to them."
+  - verses: [quran.113.1, quran.113.2, quran.113.3, quran.113.4, quran.113.5]
+    scene: sunset
+  - narration: meaning
+    scene: sunset
+    sources: [tafsir.muyassar.113.5, tafsir.saadi.113.5]
+    lines:
+      - ar: "يعني تحتمي بربنا من كل شر… ومن شر الحاسد… واللي بيصيب بعينه واحد منهم."
+        en: "Meaning: you take refuge in Allah from every evil… from the envier's evil… and the one whose eye strikes is one of them."
+  - narration: close
+    scene: end
+    lines:
+      - ar: "اقراهم… واطمّن."
+        en: "Read them… and be at ease."
+      - ar: "ابعتها لحد خايف من العين."
+        en: "Send it to someone afraid of the evil eye."

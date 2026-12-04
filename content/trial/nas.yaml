@@ -1,0 +1,18 @@
+# « فيه ناس كده » (docs/scripts/hasud.md, fiche : docs/themes.md ; demande du propriétaire, 2026-12-04) : des sketches
+# dialogués, une rue, un personnage-type et son défaut par épisode ; puis le hadith en carte, son sens dit par le
+# narrateur, et le Coran d'abord pour ce qu'il faut retenir. Le nom : son choix du 2026-12-04 (la session recommandait
+# « ناس شارعنا »). Un seul épisode pilote (son choix) : « الحسود ».
+id: nas
+files: nas                       # début du nom des vidéos : nas-short-<n>-<id>.mp4
+title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, à valider avec les textes
+shorts: [hasud]
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-nas.md
+  series: { en: "Some People", ar: "فيه ناس كده" }
+  hashtags: ["#فيه_ناس_كده", "#آية_لقلبك"]
+  narration: { D: "Voices: AI-generated (Gemini TTS, Egyptian Arabic): the characters and the narrator · أصوات الشخصيات والراوي مولَّدة بالذكاء الاصطناعي", X: "No voice yet: draft · مسودة بدون صوت" }
+  lines:
+    ai_voice: "🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices"
+    ai_voice_facebook: "🎙️ أصوات بالذكاء الاصطناعي · AI voices"
