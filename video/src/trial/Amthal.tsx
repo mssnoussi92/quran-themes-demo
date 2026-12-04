@@ -1221,7 +1221,9 @@ const KHAMA: Record<string, Scene> = {
   both: { set: "field", back: fieldBack(), over: border, cam: () => [1.08, 540, 960], draw: (_u, _t, at) => pair(
     <>
       <Stalk x={STALK} bend={0.6 * (ease(at(0), 0.1, 0.8) - ease(at(1), 0, 0.7))} />
-      <Cedar x={CEDAR} fall={1} />
+      {/* it stands while the stalk bends and rises, and comes down on « لحد ما تقع » (it lay there from the first frame:
+          seen with the voice, 2026-12-04, the picture did not say « ما بتميلش ») */}
+      <Cedar x={CEDAR} fall={ease(at(3), 0, 0.7)} />
     </>,
   ) },
   // « زي هاني: فاتورة تميّله… دور برد يميّله… همّ الشغل يميّله. »
@@ -1429,14 +1431,16 @@ const SAFINA_FILM: Record<string, Scene> = {
     );
   } },
   // « القرآن نفسه مليان أمثال… وقال ليه: », 39:27 recited, « عشان المثل بيقرّب المعنى… »: an open mushaf, set down; no hand
-  book: { set: "paper", over: border, cam: (u) => [lerp(1.02, 1.1, ease(u, 0, 30)), 540, 820],
+  // The stand keeps clear of the two-line caption and its tafsir credit: the camera closes in around its feet (seen with the
+  // voice, 2026-12-04: zoomed around the middle of the frame, the legs slid under « عشان المثل بيقرّب المعنى… »).
+  book: { set: "paper", over: border, cam: (u) => [lerp(1.02, 1.1, ease(u, 0, 30)), 540, 1300],
     back: (f) => (
       <Wide f={f}>
         <Paper id="book" a="#efe6cf" b="#dcc9a0" />
-        <rect x={X0} y={1318} width={X1 - X0} height={Y1 - 1318} fill="#b89468" /><path d={`M ${X0} 1318 L ${X1} 1318`} stroke={INK} strokeWidth={6} opacity={0.6} />
+        <rect x={X0} y={1250} width={X1 - X0} height={Y1 - 1250} fill="#b89468" /><path d={`M ${X0} 1250 L ${X1} 1250`} stroke={INK} strokeWidth={6} opacity={0.6} />
       </Wide>
     ),
-    draw: (u) => <Mushaf x={540} y={1066} s={1.12} glow={0.6 + 0.4 * ease(u, 0, 2)} /> },
+    draw: (u) => <Mushaf x={540} y={1030} s={1} glow={0.6 + 0.4 * ease(u, 0, 2)} /> },
 };
 const RAHILA_FILM: Record<string, Scene> = {
   // « راجل ضاع منه جمله في الصحرا… »
