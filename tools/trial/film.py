@@ -8,7 +8,8 @@ al-Khidr), after each of its shorts was prepared here (their clips are reused):
 
 The film says three kinds of narration lines, and asks the voice for the third kind only:
 - `reuse`: lines of a short, cut out of that short's take (the same take, the same words);
-- `narration`: its own lines, one take for all of them (content/voice-test/<text>.txt);
+- `narration`: its own lines, one take for all of them (content/voice-test/<text>.txt). The voice text keeps the
+  order the take was said in; the film may play its narrations in another order (`in_take_order`);
 and recites the verses (the prepared episode `verses`), and plays a hadith read by a real voice (the
 reader's extract cut by tools/audio/build.py for that episode: build/audio/<episode>/readings/).
 
@@ -42,14 +43,30 @@ def lines_of(spec: dict) -> list[dict]:
             for i, line in enumerate(seg["lines"])]
 
 
+def in_take_order(lines: list[dict], said: list[str]) -> list[dict] | None:
+    """The lines of a file put back in the order its voice text says them, or None when they are not the same lines.
+
+    A take is one recording and is never asked for twice: when the owner moves a narration of a film after its voice
+    was made (2026-12-04, the parables' film opens on its second line: « تلات أمثال ضربها النبي… » before the three
+    pictures), the voice text stays as the take was said and the file says the order played. A line said twice keeps
+    the order of its two places. The lines of one narration must still follow each other in the take (`segment`)."""
+    left: dict[str, list[dict]] = {}
+    for line in lines:
+        left.setdefault(line["ar"], []).append(line)
+    found = [left[text].pop(0) if left.get(text) else None for text in said]
+    return None if len(said) != len(lines) or None in found else found
+
+
 class Take:
     """One voice text (a short's, or the film's own lines): where each of its phrases is in its take."""
 
     def __init__(self, name: str, spec: dict, args, out_dir: Path) -> None:
-        self.name, self.lines = name, lines_of(spec)
         text = P.ROOT / "content" / "voice-test" / f"{spec['text']}.txt"
         said = [l.strip() for l in text.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("#")]
-        if said != [l["ar"] for l in self.lines]:
+        played = lines_of(spec)
+        # A short says its lines in the order it plays them; a film (`chapters`) may play its own in another order.
+        self.name, self.lines = name, (in_take_order(played, said) if "chapters" in spec else played)
+        if self.lines is None or said != [l["ar"] for l in self.lines]:
             sys.exit(f"error: {text.name} and the lines of {name} differ")
         self.whole = None if args.draft else P.take_of(args.takes, args.voice, spec["text"], out_dir, name)
         self.starts, self.gaps, self.end = P.place(said, self.whole, rule=P.rule_of(spec))

@@ -51,17 +51,21 @@ chapters:
   - id: open
     title: { ar: "3 أمثال", en: "3 parables" }
     segments:
-      - narration: film-open
-        shots: [{ picture: safina, scene: first }, { picture: rahila, scene: first }, { picture: khama, scene: first }]
-        lines:
-          - ar: "سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة."
-            en: "A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar."
+      # L'ouverture nomme le Prophète ﷺ dès la première seconde : son idée du 2026-12-04 (« commencer par النبي صلى الله
+      # عليه وسلم ضرب مثل avant de citer les amthal pour que les gens continuent à regarder »), son choix par question
+      # (« Film dit, shorts écrit »). Les deux répliques sont celles du script validé, échangées : la prise est la même
+      # (content/voice-test/147-trial-amthal.txt garde l'ordre dans lequel elle a été dite ; tools/trial/film.py).
       - narration: film-three
         picture: safina
         scene: trio
         lines:
           - ar: "تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك."
             en: "Three parables told by the Prophet ﷺ… and each one is about you."
+      - narration: film-open
+        shots: [{ picture: safina, scene: first }, { picture: rahila, scene: first }, { picture: khama, scene: first }]
+        lines:
+          - ar: "سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة."
+            en: "A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar."
       - narration: film-picture
         picture: safina
         scene: page

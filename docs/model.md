@@ -229,6 +229,13 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   sous-titre ancré en bas (`SKETCH_LAYOUT`, `caption.flow` : l'arabe sur une ligne à la plus grande taille qui tient,
   l'anglais et la référence dessous, jamais l'un sur l'autre), le chapitre et le nom de la page cernés. Un titre trop
   haut pour le 16:9 se place ailleurs dans le film (`wide: [x, y]` de `SketchTitle`, contexte `InFilm`).
+  **Une ligne au-dessus du titre, dans le short seulement** (les paraboles, 2026-12-04, son choix « Film dit, shorts
+  écrit ») : `above: "<texte>"` de `SketchTitle` écrit une pastille (jaune sur encre, « ﷺ » dessiné par la police arabe)
+  au-dessus du titre, qui s'écrit alors à 78 % et finit à la même hauteur ; seulement quand le short se joue lui-même
+  (contexte `Alone`, donné par `alone` de `Trial.tsx`) : ni la couverture, ni le film, ni le film vertical ne la
+  portent, le film le dit par sa voix. Une scène s'ouvre poussée de 5 % : ce qui est en haut monte d'environ 30 px sur
+  la première image, la pastille est posée pour rester sous la ligne du nom de la série (`py0 − 80`). Sans `above`,
+  rien ne change (« تخيّل لو… », validé).
   Le sous-titre d'un sketch tient sur deux rangées dans le short et dans le film vertical : `captionSize` pose ses mots
   rangée après rangée (0,54 em par lettre de Cairo Black, mesuré sur 82 répliques, 2026-12-03) ; une réplique du film
   de plus de 60 lettres s'y écrit plus petit (48 à 52 px), jamais sur trois rangées avec l'anglais dessus.
@@ -336,6 +343,15 @@ le dhikr dit par un récitateur dans « ذكر وحكايته », ses temps sont
 partie, le film le tout). `picture` (un
 short) et `scene` disent l'image, gardés d'un segment au suivant ; `shots` donne une image par phrase
 (l'ouverture) ; `subscribe: true` fait passer le rappel d'abonnement pendant ce segment.
+
+**Les répliques propres d'un film dans un autre ordre que sa prise** (les paraboles, 2026-12-04) : une prise ne se
+retouche pas, mais ses répliques peuvent se jouer dans un autre ordre, sans requête de voix. Le texte de voix reste
+tel qu'il a été dit ; le fichier du film écrit ses segments dans l'ordre joué. `film.py` retrouve chaque réplique dans
+la prise par ses mots (`in_take_order` : les mêmes répliques, mot pour mot, une réplique dite deux fois comptée deux
+fois) ; `rules.py` l'accepte pour un film seulement et le dit en information (« the film plays its own lines in
+another order… »), et refuse toujours un mot changé, comme un short dont deux narrations seraient échangées
+(`tests/test_trial_rules.py`). À écouter après coup : une réplique dite pour suivre une autre peut sonner autrement
+en premier (Whisper entend les deux coupes entières sur `amthal` ; l'oreille du propriétaire juge).
 
 **Un hadith joué phrase par phrase** (les paraboles, « واضرب لهم مثلًا », 2026-12-03). Une lecture entière s'écrit d'un
 bloc, entre « », pendant toute sa durée ; une parabole se joue au contraire à mesure qu'elle est lue. Le registre le

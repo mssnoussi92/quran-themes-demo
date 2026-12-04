@@ -22,6 +22,12 @@ import type { Drawn, LayoutOverride } from "./Trial";
 
 loadFonts();
 
+/** Written above the title on the first picture of each short, in the short only (`above` of a SketchTitle): the owner,
+ * 2026-12-04, « commencer par النبي صلى الله عليه وسلم ضرب مثل… pour que les gens continuent à regarder », then his choice by
+ * question, « Film dit, shorts écrit ». The Prophet ﷺ is named from the first second while the voice says the fact: on
+ * Facebook and Instagram a short is watched 4 to 8 s, and the voice names him at 6 or 7 s. */
+const TOLD = "مثل ضربه النبي ﷺ";
+
 const GOLD = "#d8b25a";
 const BLUE = "#62c8f5";
 
@@ -460,7 +466,7 @@ const SAFINA: Record<string, Scene> = {
           <Ring x={MARK[0]} y={MARK[1]} t={t} w={8} />
           {decided ? <Marks x={MARK[0]} y={MARK[1] - 10} r={86} n={5} from={-160} span={140} /> : null}
         </Ship>
-        {cover ? null : <SketchTitle x={540} y={452} wide={[-190, 690]} lines={[{ text: "هيخرموا", size: 116 }, { text: "السفينة؟!", band: true, size: 130 }]} />}
+        {cover ? null : <SketchTitle x={540} y={452} wide={[-190, 690]} above={TOLD} lines={[{ text: "هيخرموا", size: 116 }, { text: "السفينة؟!", band: true, size: 130 }]} />}
       </>
     );
   } },
@@ -918,7 +924,7 @@ const RAHILA: Record<string, Scene> = {
       <>
         <Tracks />
         <Man x={640} floor={SAND} low={1} pose={{ ...GROUNDED, torso: 14, head: -14 }} face="worried" />
-        {cover ? null : <SketchTitle x={540} y={452} wide={[-70, 690]} lines={[{ text: "ضاع منه كل حاجة…", size: 88 }, { text: "في الصحرا", band: true, size: 128 }]} />}
+        {cover ? null : <SketchTitle x={540} y={452} wide={[-70, 690]} above={TOLD} lines={[{ text: "ضاع منه كل حاجة…", size: 88 }, { text: "في الصحرا", band: true, size: 128 }]} />}
       </>
     ) },
   // its prints, close: the wind wipes them
@@ -1206,7 +1212,7 @@ const KHAMA: Record<string, Scene> = {
       <Cedar x={CEDAR} />
       <Stalk x={STALK} bend={0.04 * Math.sin(t * 1.4)} />
       <Gusts t={t} k={cover ? 1 : ease(at(2), 0, 0.3)} until={300} top={900} bottom={1230} />
-      {cover ? null : <SketchTitle x={540} y={452} wide={[-190, 690]} lines={[{ text: "الهوا", size: 122 }, { text: "هيوقّع مين؟", band: true, size: 126 }]} />}
+      {cover ? null : <SketchTitle x={540} y={452} wide={[-190, 690]} above={TOLD} lines={[{ text: "الهوا", size: 122 }, { text: "هيوقّع مين؟", band: true, size: 126 }]} />}
     </>
   ) },
   wind: { set: "field", back: fieldBack(), over: border, cam: () => [1.08, 540, 960], draw: (u, t) => (
@@ -1333,7 +1339,9 @@ const Card: React.FC<{ n: number; x: number; y: number; w: number; h: number; k:
 };
 
 type Spot = { x: number; y: number; w: number; h: number; k: number; r: number };
-const SIDE_BY_SIDE: Spot[] = [-250, 540, 1330].map((x) => ({ x, y: 846, w: 690, h: 850, k: 0.62, r: 0 }));
+// Inside the film's frame with room to spare: the film opens on them (2026-12-04) and a scene opens pushed in by 5 %,
+// which cut the outer two at the frame's edges and put the page's name over their top (690 x 850 at -250, 540, 1330).
+const SIDE_BY_SIDE: Spot[] = [-230, 540, 1310].map((x) => ({ x, y: 856, w: 650, h: 800, k: 0.585, r: 0 }));
 const ON_A_PAGE: Spot[] = [{ x: -150, y: 770, r: -5 }, { x: 540, y: 830, r: 2 }, { x: 1230, y: 780, r: 5 }].map((c) => ({ ...c, w: 470, h: 600, k: 0.42 }));
 // The film in 9:16 (Film.tsx, FilmTall: the short's frame): the three pictures one under the other, the first on top,
 // then kept on a page that stands upright.
@@ -1402,12 +1410,15 @@ const Mushaf: React.FC<{ x: number; y: number; s?: number; glow?: number }> = ({
 const SAFINA_FILM: Record<string, Scene> = {
   // the opening, a picture per phrase: « سفينة هتتخرم من تحت… »
   first: { set: "sea", back: seaBack(), over: border, cam: (u) => [lerp(1.25, 1.45, ease(u, 0, 4)), 550, 1090], draw: (_u, t) => EMBLEMS[0].draw(t) },
-  // « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. »: the three pictures side by side
+  // « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. »: the three pictures side by side. The film
+  // opens on them since 2026-12-04 (the owner's choice: the Prophet ﷺ named in the first line): they are there on the
+  // first frame, and each swells a little in its turn before the voice begins (they used to pop in one by one, which
+  // left frame 0 an empty page).
   trio: { set: "paper", over: border, back: (f) => <Wide f={f}><Paper id="trio" /></Wide>, draw: (u, t, _at, _cover, film) => (
     <>
       {(film ? SIDE_BY_SIDE : STACKED).map((spot, n) => {
-        const k = pop(u, 0.05 + n * 0.28, 0.4);
-        return <Card key={n} n={n} t={t} {...spot} w={spot.w * k} h={spot.h * k} k={spot.k * k} o={k > 0.05 ? 1 : 0} />;
+        const k = 1 + 0.06 * Math.sin(Math.PI * Math.min(1, Math.max(0, (u - 0.2 - n * 0.3) / 0.4)));
+        return <Card key={n} n={n} t={t} {...spot} w={spot.w * k} h={spot.h * k} k={spot.k * k} o={1} />;
       })}
     </>
   ) },

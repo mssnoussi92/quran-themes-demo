@@ -207,7 +207,10 @@ export type Drawn = React.FC<{ t: number; show: (id: string) => number; since: (
   /** `reciting` now: a verse is being recited (a sketch veils itself under it). */
   recited?: number;
   /** A cover that keeps what the scene writes itself (a sketch's drawn title): the cover of its short, not a panel. */
-  titled?: boolean }>;
+  titled?: boolean;
+  /** The short itself, not a film that plays its scenes again: what only a short's first frame needs (« مثل ضربه النبي ﷺ »
+   * of the parables, written while the voice says the fact; their film says it in its first line). */
+  alone?: boolean }>;
 
 /** The boat (18:71, 18:79): `holed` close, `fleet` the king's ships behind it, `sail` going on its way, `sea` the sea alone;
  * `bird`: the sparrow of the hadith on its edge, before anything was torn (a scene of the film, shown by its vertical version). */
@@ -1345,7 +1348,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / H) * 100}%` }}>
         <Clip src={data.clip} clipSeconds={data.clip_seconds} picture={picture} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0, opacity: 1 - opened }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} cast={cast} lang={lang} said={saidOn} recited={reciting(data.segments, t)} alone />
           {(PLAYED[art] ?? []).map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={data.segments} show={show} since={since} phrase={phrase} lang={lang} />)}
         </svg>
       </AbsoluteFill>

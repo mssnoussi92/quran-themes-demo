@@ -138,10 +138,15 @@ as-Sa'di (« والمحن تمحص لا تهلك »).
 
 Les trois shorts, réplique pour réplique, sans leur appel au partage ; ce que le film ajoute :
 
+**L'ouverture, son choix du 2026-12-04** (son idée : commencer par « النبي ﷺ ضرب مثل » avant de citer les paraboles ;
+question à choix, sa réponse : « Film dit, shorts écrit ») : le film dit d'abord « تلات أمثال ضربها النبي صلى الله عليه وسلم… »,
+puis ses trois images (les deux premières répliques échangées, la même prise, aucune requête de voix) ; chaque short
+garde son fait en premier dans la voix et écrit « مثل ضربه النبي ﷺ » en or au-dessus de son titre, sur sa première image.
+
 | Où | Image | Voix · sous-titre |
 | --- | --- | --- |
-| Ouverture | Une image par phrase : le cercle en pointillé dans la cale ; les traces de sabots dans le sable ; la tige devant le cèdre. | « سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة. » · *A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar.* |
-| | Les trois images côte à côte. | « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. » · *Three parables told by the Prophet ﷺ… and each one is about you.* |
+| Ouverture | Les trois images côte à côte, dès la première image. | « تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك. » · *Three parables told by the Prophet ﷺ… and each one is about you.* |
+| | Une image par phrase : le cercle en pointillé dans la cale ; les traces de sabots dans le sable ; la tige devant le cèdre. | « سفينة هتتخرم من تحت… راجل ضاع منه جمله في الصحرا… وزرعة واقفة قدام أرزة. » · *A ship about to be holed from below… a man whose camel is lost in the desert… and a stalk standing before a cedar.* |
 | | Les trois images deviennent trois petits dessins, comme sur une page. | « المثل صورة… تشوفها مرة، ما تنساهاش. » · *A parable is a picture… see it once, and you never forget it.* |
 | Chapitre 1 · السفينة · *The ship* | le short `safina` | |
 | Liaison | Le bateau s'éloigne ; le sable arrive. | « ده مثل عنك وعن الناس. اللي جاي… عنك وعن ربنا. » · *That one was about you and people. The next… is about you and your Lord.* |

@@ -1732,3 +1732,28 @@ validate all the texts » (titres, accroches, descriptions YouTube, hashtags, l�
 qu'en penses-tu ? ». `validated` des quatre fichiers s'écrira avec les vidéos (`publish` dans `what`) : écrit avant,
 il ferait dire à `rules.py` que les répliques sont figées.
 
+**L'ouverture des paraboles, son idée et son choix (2026-12-04)**. Son idée : commencer par « النبي ﷺ ضرب مثل » avant
+de citer les paraboles, « pour que les gens continuent à regarder ». L'avis de la session, donné avec la question à
+choix : oui dans le film, non dans la voix des shorts. Dans le film, la phrase existe déjà (sa deuxième réplique,
+« تلات أمثال ضربها النبي صلى الله عليه وسلم… وكل مثل فيهم بيتكلم عنك ») : il suffit de l'échanger avec la première, sans
+requête de voix. Dans un short, dite par la voix, elle prendrait les 2,5 premières secondes, celles où le spectateur
+décide (26 % seulement passent 3 s sur khidr-01, et nos shorts sont regardés 4 à 8 s en moyenne sur Facebook) ; la
+première image ne porterait qu'elle, et le short la redirait 7 s plus tard (« النبي صلى الله عليه وسلم ضرب بيها مثل: ») ;
+trois requêtes de voix de plus. La session a donc proposé de l'écrire : son nom donne l'autorité dès la première image,
+le fait étrange reste dit en premier. **Sa réponse : « Film dit, shorts écrit »**.
+
+Fait le même jour, sans requête de voix :
+
+- **Le film** : ses deux premières répliques échangées, tirées de la même prise (`in_take_order` de
+  `tools/trial/film.py` ; `rules.py` l'accepte pour un film et le dit en information ; un test) ; il s'ouvre sur les
+  trois images côte à côte, là dès la première image (elles arrivaient une à une et laissaient une page vide), plus
+  petites en 16:9 pour ne pas toucher les bords ni le nom de la page. 5:14, Whisper entend les deux coupes entières.
+- **Les trois shorts** : « مثل ضربه النبي ﷺ » en pastille au-dessus du titre de la première image (`above` de
+  `SketchTitle`, contexte `Alone` : le short seulement, ni la couverture ni le film), le titre écrit à 78 % pour lui
+  laisser la place sous la ligne du nom de la série. Un premier essai sous le dessin recouvrait le sous-titre arabe.
+- Les cinq vidéos sont rendues de nouveau (workflow `film` : `all`, puis `tall`) et lui sont renvoyées ; leur
+  validation et la date restent à lui.
+- **À mesurer** : les trois shorts à 48 h (accroche à 3 s, durée regardée) contre ceux de « تخيّل لو… », même moteur,
+  sans la pastille ; un seul changement entre les deux n'est pas isolé (le sujet change aussi) : une direction, pas
+  une preuve.
+

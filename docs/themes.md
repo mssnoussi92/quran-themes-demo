@@ -1474,8 +1474,13 @@ page « Statistiques » : où l'on part pendant la lecture du hadith (rétention
 the 12 sources »), la vignette du film (« A · the ship »), les textes (« I validate all the texts » : titres,
 accroches, descriptions YouTube, hashtags, légende Facebook du film vertical).
 
-**Ses décisions à venir** : les cinq vidéos (à la question des vidéos, il a répondu par une idée : ouvrir par
-« النبي صلى الله عليه وسلم ضرب مثل » avant de citer les paraboles, pour que les gens restent ; `docs/history.md`), la date.
+**L'ouverture, son choix du 2026-12-04** (« Film dit, shorts écrit » ; son idée : ouvrir par « النبي ﷺ ضرب مثل » pour
+que les gens restent) : le film dit d'abord « تلات أمثال ضربها النبي صلى الله عليه وسلم… » (ses deux premières répliques
+échangées, la même prise) ; chaque short écrit « مثل ضربه النبي ﷺ » au-dessus du titre de sa première image, la voix
+dit toujours le fait d'abord. **À mesurer** : l'accroche à 3 s des trois shorts contre ceux de « تخيّل لو… » (même
+moteur, sans cette ligne). Les cinq vidéos sont rendues de nouveau (`docs/history.md`).
+
+**Ses décisions à venir** : les cinq vidéos refaites, la date.
 
 **En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
 couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier

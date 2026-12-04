@@ -543,7 +543,10 @@ class Checker:
             if get(spec, path) is None:
                 self.out.error(file, f"missing field `{path}`")
 
-    def voice_text(self, file: str, spec: dict, lines: list[dict]) -> None:
+    def voice_text(self, file: str, spec: dict, lines: list[dict], any_order: bool = False) -> None:
+        """The voice text says the lines of the file, in the file's order. `any_order` (a film's own lines): the text
+        keeps the order of its take and the film may play its narrations in another one (tools/trial/film.py,
+        `in_take_order`; the owner, 2026-12-04): said as an information, so that a moved line is seen."""
         name = spec.get("text")
         if not name:
             return
@@ -557,7 +560,11 @@ class Checker:
         first = next((l for l in rows if l.strip()), "")
         if not first.startswith("# style:"):
             self.out.warn(file, f"voice text {name}.txt does not start with a « # style: » line")
-        if said != want:
+        if any_order and said != want and sorted(said) == sorted(want):
+            moved = next(i for i in range(len(want)) if said[i] != want[i])
+            self.out.info(file, f"the film plays its own lines in another order than voice text {name}.txt says them "
+                                f"(the take's order), from line {moved + 1}: « {want[moved]} »")
+        elif said != want:
             at = next((i for i in range(min(len(said), len(want))) if said[i] != want[i]), min(len(said), len(want)))
             heard = said[at] if at < len(said) else "(nothing)"
             seen = want[at] if at < len(want) else "(nothing)"
@@ -791,7 +798,7 @@ class Checker:
                 elif "narration" in seg:
                     self.narration_lines(file, seg.get("lines") or [], f"{where}, narration {seg['narration']}", hadiths)
                     own += seg.get("lines") or []
-        self.voice_text(file, spec, own)
+        self.voice_text(file, spec, own, any_order=True)
         for label, text in (("film title", get(spec, "title.ar")), ("thumbnail title", get(spec, "thumbnail.title")),
                             ("thumbnail tag", get(spec, "thumbnail.tag")), ("title", get(spec, "publish.title.ar")),
                             ("youtube title", get(spec, "publish.youtube_title.ar")),

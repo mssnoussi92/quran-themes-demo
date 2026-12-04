@@ -270,8 +270,9 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   1:33, le film 6:28) sur des décors peints en sobre, son choix du 3 (« B · sober », « I validate the shirt » ;
   `video/src/trial/Yusuf.tsx`, le moteur sobre de `docs/model.md`), rendu par le workflow `film`. Chaque film a son
   jumeau vertical pour Facebook. **Les paraboles, validé par lui le 2026-12-04** : les trois lectures et les douze
-  sources, la vignette (le bateau), les textes ; **pas encore les cinq vidéos** (son idée : ouvrir par « النبي ﷺ ضرب
-  مثل » avant de citer les paraboles ; l'avis de la session et sa décision : `docs/history.md`), ni la date. **Yusuf :
+  sources, la vignette (le bateau), les textes, et **l'ouverture** (son idée, son choix « Film dit, shorts écrit » : le
+  film dit d'abord « تلات أمثال ضربها النبي ﷺ… », chaque short écrit « مثل ضربه النبي ﷺ » sur sa première image ;
+  `docs/history.md`) ; **pas encore les cinq vidéos**, refaites ainsi, ni la date. **Yusuf :
   rien n'est validé** (vidéos, lecture de Bukhari 3390, vignette, textes, 28 sources, date : à lui demander ; fiches :
   `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,

@@ -771,6 +771,43 @@ def test_the_film_reads_no_silent_line_in_a_short_s_voice_text():
     assert [(l["narration"], l["index"]) for l in lines] == [("open", 0), ("open", 1)]
 
 
+def test_a_film_may_play_its_own_lines_in_another_order_than_its_take(copy):
+    """2026-12-04 (the owner's idea, his choice by question): the parables' film opens on « تلات أمثال ضربها النبي… »,
+    its second line in the take. A take is never asked for twice: the voice text keeps the take's order, the file says
+    the order played, tools/trial/film.py finds each line where the take has it and the rules say so without refusing.
+    A short still says its lines in the order it plays them, and a moved line with a word changed is still refused."""
+    film = tool("film")
+    spec = copy.load("content/trial/amthal.yaml")
+    played = film.lines_of(spec)
+    voice = copy.root / "content" / "voice-test" / f"{spec['text']}.txt"
+    said = [r.strip() for r in voice.read_text(encoding="utf-8").splitlines() if r.strip() and not r.startswith("#")]
+    assert [l["narration"] for l in played[:2]] == ["film-three", "film-open"]      # his choice, in the real file
+    assert [l["ar"] for l in played] != said and sorted(l["ar"] for l in played) == sorted(said)
+    found = film.in_take_order(played, said)
+    assert [l["ar"] for l in found] == said and [l["narration"] for l in found[:2]] == ["film-open", "film-three"]
+
+    twice = [{"narration": "a", "ar": "والقرآن قال:"}, {"narration": "b", "ar": "سطر"}, {"narration": "c", "ar": "والقرآن قال:"}]
+    assert [l["narration"] for l in film.in_take_order(twice, ["سطر", "والقرآن قال:", "والقرآن قال:"])] == ["b", "a", "c"]
+    assert film.in_take_order(twice, ["سطر", "والقرآن قال:"]) is None
+    assert film.in_take_order(twice, ["سطر", "والقرآن قال:", "سطر تاني"]) is None
+
+    done = copy.rules("--film", "amthal")
+    assert done.returncode == 0, done.stdout[-2500:]
+    assert "the film plays its own lines in another order than voice text 147-trial-amthal.txt says them" in done.stdout
+
+    opening = next(s for c in spec["chapters"] for s in c["segments"] if s.get("narration") == "film-three")
+    opening["lines"][0]["ar"] += " يا"
+    copy.dump("content/trial/amthal.yaml", spec)
+    refused(copy.rules("--film", "amthal"), "voice text 147-trial-amthal.txt differs from the lines of the file")
+
+    short = copy.load("content/trial/safina.yaml")
+    said_at = [i for i, s in enumerate(short["segments"]) if "narration" in s][:2]
+    a, b = said_at
+    short["segments"][a], short["segments"][b] = short["segments"][b], short["segments"][a]
+    copy.dump("content/trial/safina.yaml", short)
+    refused(copy.rules("--film", "amthal"), f"voice text {short['text']}.txt differs from the lines of the file")
+
+
 def test_a_drawn_thumbnail_and_the_chosen_one_are_checked(copy):
     """2026-11-21 (owner's choice): a thumbnail drawn for itself (`art`, a scene of ThumbArt.tsx) or a moment of the film
     (`at`), never both; `thumbnail.use` names the option YouTube gets."""
