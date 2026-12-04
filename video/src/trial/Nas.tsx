@@ -284,11 +284,12 @@ const Tea: React.FC<{ t?: number; pale?: boolean; steam?: boolean; s?: number }>
 );
 
 /** الحاج on his chair, the chair's feet at (x, y): a pale robe, prayer beads in the hand that rests, his tea in the other.
- * `sip`: the glass goes to his mouth; `offer`: he holds it out to the one on his right (our left). */
-const Hagg: React.FC<{ x: number; y: number; s?: number; face: FaceSpec; t: number; sip?: number; offer?: number }> = ({ x, y, s = 0.95, face, t, sip = 0, offer = 0 }) => {
+ * `sip`: the glass goes to his mouth; `offer`: he holds it out to the one on his right (our left), or to the point `to`
+ * of his own measure; `holding`: what that hand holds instead of his tea (null: nothing). */
+const Hagg: React.FC<{ x: number; y: number; s?: number; face: FaceSpec; t: number; sip?: number; offer?: number; to?: Pt; holding?: React.ReactNode }> = ({ x, y, s = 0.95, face, t, sip = 0, offer = 0, to = [-236, -296], holding }) => {
   const [robe, wood] = ["#dfe7f2", "#b07a4a"];
   const sh: Pt = [-62, -322];
-  const hand: Pt = [lerp(lerp(-116, -30, sip), -236, offer), lerp(lerp(-222, -366, sip), -296, offer)];
+  const hand: Pt = [lerp(lerp(-116, -30, sip), to[0], offer), lerp(lerp(-222, -366, sip), to[1], offer)];
   const elbow: Pt = [(sh[0] + hand[0]) / 2 - 36 * (1 - offer), (sh[1] + hand[1]) / 2 + 46 * (1 - offer * 0.6)];
   const wooden = (path: string, w = 16) => <><path d={path} stroke={INK} strokeWidth={w + 14} strokeLinecap="round" fill="none" /><path d={path} stroke={wood} strokeWidth={w} strokeLinecap="round" fill="none" /></>;
   const sleeve = (a: Pt, b: Pt) => <><path d={d([a, b])} stroke={INK} strokeWidth={44} strokeLinecap="round" /><path d={d([a, b])} stroke={robe} strokeWidth={30} strokeLinecap="round" /></>;
@@ -313,7 +314,7 @@ const Hagg: React.FC<{ x: number; y: number; s?: number; face: FaceSpec; t: numb
       {sleeve(sh, elbow)}
       <path d={d([elbow, hand])} stroke={INK} strokeWidth={14} strokeLinecap="round" />
       <g transform={`translate(${hand[0]} ${hand[1]}) rotate(${-24 * sip * (1 - offer)})`}>
-        <g transform="translate(0 -14)"><Tea t={t} s={1.5} steam={sip < 0.5} /></g>
+        {holding === undefined ? <g transform="translate(0 -14)"><Tea t={t} s={1.5} steam={sip < 0.5} /></g> : holding}
         <circle r={17} fill="#fff" stroke={INK} strokeWidth={8} />
       </g>
     </g>
@@ -1200,8 +1201,616 @@ const HISHARI_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES) };
+// ------------------------------------------------------------------------------------------------------------ « البخيل »
+// Episode 4 (docs/scripts/nas-2-5.md). The three of them sit behind a long table in front of the café, facing us: what
+// his hands do on that table is the sketch, so each silent moment is a closer shot of the same picture (`zoom`).
+
+/** البخيل: round glasses, three hairs combed over a bare head, a cream shirt buttoned to the neck, a bow tie, a brown
+ * waistcoat (`Vest`, drawn over the shirt). */
+const BAKHIL: Look = {
+  shirt: "#f3e7c9", shorts: "#4a3b32", shoes: "#2f2a2a", hair: "none", long: true,
+  over: (
+    <g>
+      {[-1, 1].map((s) => <path key={s} d={`M ${s * 165} -30 Q ${s * 206} -52 ${s * 190} -98 Q ${s * 176} -126 ${s * 140} -93 Q ${s * 152} -62 ${s * 165} -30 Z`} fill="#6b5a4a" stroke={INK} strokeWidth={7} strokeLinejoin="round" />)}
+      <path d="M -128 -108 Q 0 -192 128 -108 M -138 -94 Q 0 -170 138 -94 M -112 -124 Q 0 -212 112 -124" stroke="#6b5a4a" strokeWidth={6} fill="none" strokeLinecap="round" />
+      {[-1, 1].map((s) => <ellipse key={s} cx={s * 68} cy={-16} rx={66} ry={76} fill="rgba(160,214,255,.16)" stroke={INK} strokeWidth={10} />)}
+      <path d="M -134 -30 L -164 -46 M 134 -30 L 164 -46" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+    </g>
+  ),
+};
+const BF = {
+  /** It has cost him nothing. */
+  sly: { eyes: "half", brows: "one", mouth: "smile" },
+  proud: { eyes: "closed", brows: "up", mouth: "grin" },
+  host: { eyes: "open", brows: "up", mouth: "grin" },
+  /** Precise work. */
+  careful: { eyes: "squint", brows: "angry", mouth: "flat" },
+  sorry: { eyes: "open", brows: "worried", mouth: "frown" },
+  caught: { eyes: "bulge", brows: "worried", mouth: "wobble", sweat: 2 },
+  mine: { eyes: "squint", brows: "angry", mouth: "grit" },
+  wow: { eyes: "bulge", brows: "up", mouth: "grin" },
+  stern: { eyes: "half", brows: "angry", mouth: "flat" },
+} satisfies Record<string, FaceSpec>;
+const RAISED: FaceSpec = { eyes: "open", brows: "up", mouth: "flat" };
+const SHUT: FaceSpec = { eyes: "closed", brows: "worried", mouth: "flat" };
+
+const B_VIEW = 800;                                                        // the café behind them (the street's measure)
+const B_S = 0.88;                                                          // the two who are drawn with the figure
+const [T_FAR, T_NEAR, GLASS_Y] = [1140, 1300, 1226];                       // the table's top: its far edge, its near one; where a glass stands on it
+const [JX, BX, GX] = [196, 524, HAGG_AT - B_VIEW];                         // الجار, البخيل, الحاج
+const SITS = T_FAR + 50 + 188 * B_S;                                       // the feet of one who sits behind it: his hips under its far edge
+const STANDS = KERB - 12;                                                  // standing behind it, on the pavement (الحاج's chair is there)
+const ON_CHAIR = T_FAR + 50;                                               // standing on his chair
+const BILL: Pt = [668, 1200];                                              // the saucer the bill comes on
+const J_CUP: Pt = [392, GLASS_Y];                                          // the neighbour's glass, pushed back to the one who served it
+const G_REST: Pt = [-96, -150];                                            // الحاج's hand on the table's edge (his own measure)
+const B_ZOOM: [number, number, number] = [2.3, 524, 980];                  // him alone: what his hands do, in the middle of the frame
+const J_ZOOM: [number, number, number] = [1.5, 372, 1030];                 // the two of them, and what is between them
+const BIS_ZOOM: [number, number, number] = [2.0, 570, 960];                // him and what he holds up at his side
+const B_COVER: [number, number, number] = [1.9, 524, 898];                 // the cover: him under the title, the one tea bag, the three glasses
+const B_WINDOWS = [238, 562, 838];                                         // the windows over the table (the frame's measure)
+
+const mix = (a: string, b: string, k: number) => {
+  const [x, y] = [a, b].map((c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)));
+  return `rgb(${x.map((v, i) => Math.round(v + (y[i] - v) * Math.max(0, Math.min(1, k)))).join(",")})`;
+};
+/** A point that goes from one keyed place to the next (`[second, x, y]`), eased between two. */
+const along = (u: number, keys: [number, number, number][]): Pt => {
+  for (let i = 1; i < keys.length; i++) {
+    if (u <= keys[i][0]) { const k = ease(u, keys[i - 1][0], keys[i][0]); return [lerp(keys[i - 1][1], keys[i][1], k), lerp(keys[i - 1][2], keys[i][2], k)]; }
+  }
+  return [keys[keys.length - 1][1], keys[keys.length - 1][2]];
+};
+/** An arm of the figure (`Hany`) whose hand is on a point of the figure's own measure (from its feet): its two angles,
+ * its shoulder, its elbow and its hand. The elbow goes outwards, unless that would lift it over the shoulder (a hand in
+ * front of the chest, or raised): then it stays down, at his side. A point out of reach: the arm is straight towards it. */
+const reach = (side: -1 | 1, [tx, ty]: Pt, lean = 0, lift = 0) => {
+  const l = (lean * Math.PI) / 180;
+  const shoulder: Pt = [Math.sin(l) * 186 + side * 50 * Math.cos(l), -188 - lift - Math.cos(l) * 186 + side * 50 * Math.sin(l)];
+  const phi = Math.atan2(tx - shoulder[0], ty - shoulder[1]);
+  const dist = Math.max(10, Math.min(203, Math.hypot(tx - shoulder[0], ty - shoulder[1])));
+  const bend = Math.acos((104 * 104 + dist * dist - 100 * 100) / (2 * 104 * dist));
+  const a = Math.cos(phi + bend * side) < -0.15 ? phi - bend * side : phi + bend * side;
+  const elbow: Pt = [shoulder[0] + Math.sin(a) * 104, shoulder[1] + Math.cos(a) * 104];
+  const hand: Pt = [shoulder[0] + Math.sin(phi) * dist, shoulder[1] + Math.cos(phi) * dist];
+  const angles: [number, number] = [(a * 180) / Math.PI, ((Math.atan2(hand[0] - elbow[0], hand[1] - elbow[1]) - a) * 180) / Math.PI];
+  return { angles, shoulder, elbow, hand };
+};
+/** A pose whose hands are on two points of the figure's own measure. */
+const holds = (l: Pt, r: Pt, more: Partial<Pose> = {}): Pose =>
+  ({ ...P(reach(-1, l, more.lean ?? 0, more.lift ?? 0).angles, reach(1, r, more.lean ?? 0, more.lift ?? 0).angles, [-8, 2], [8, -2]), ...more });
+/** A point of the picture, in the measure of a figure whose feet are at (x, y). */
+const inFig = (x: number, y: number) => ([px, py]: Pt): Pt => [(px - x) / B_S, (py - y) / B_S];
+/** Sitting at the table, the hands in the lap (under it). */
+const sat = (more: Partial<Pose> = {}): Pose => ({ ...POSES.stand, ...more });
+/** The megaphone of two hands. */
+const CALL = holds([-150, -450], [150, -450]);
+
+/** The lower arm and the hand of a figure whose feet are at `feet`, the hand on `to` (a point of the picture): drawn
+ * again over what hides them (the table's cloth, his own head), with what the hand holds. */
+const HandOver: React.FC<{ feet: Pt; side: -1 | 1; to: Pt; lean?: number; children?: React.ReactNode }> = ({ feet: [x, y], side, to, lean = 0, children }) => {
+  const { elbow, hand } = reach(side, inFig(x, y)(to), lean);
+  return (
+    <g transform={`translate(${x} ${y}) scale(${B_S})`}>
+      <path d={d([elbow, hand])} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+      <g transform={`translate(${hand[0]} ${hand[1]})`}>{children}<circle r={17} fill="#fff" stroke={INK} strokeWidth={8} /></g>
+    </g>
+  );
+};
+/** An arm that reaches further than the figure's own: from a shoulder to a point of the picture, its sleeve, its hand. */
+const LongArm: React.FC<{ from: Pt; to: Pt; sleeve: string }> = ({ from, to, sleeve }) => {
+  const mid: Pt = [lerp(from[0], to[0], 0.68), lerp(from[1], to[1], 0.68)];
+  return (
+    <g>
+      <path d={d([from, to])} stroke={INK} strokeWidth={14 * B_S} strokeLinecap="round" />
+      <path d={d([from, mid])} stroke={INK} strokeWidth={44 * B_S} strokeLinecap="round" /><path d={d([from, mid])} stroke={sleeve} strokeWidth={30 * B_S} strokeLinecap="round" />
+      <circle cx={to[0]} cy={to[1]} r={17 * B_S} fill="#fff" stroke={INK} strokeWidth={8 * B_S} />
+    </g>
+  );
+};
+
+/** A bank note, its middle at (0, 0). */
+const Note: React.FC = () => (
+  <g>
+    <rect x={-42} y={-23} width={84} height={46} rx={6} fill="#8fd18a" stroke={INK} strokeWidth={6} />
+    <circle r={11} fill="none" stroke="#2f7d4a" strokeWidth={5} /><path d="M -31 -12 L -31 12 M 31 -12 L 31 12" stroke="#2f7d4a" strokeWidth={4} strokeLinecap="round" />
+  </g>
+);
+/** His wallet, fat with notes, a padlock on its strap; its middle at (0, 0). `open`: the padlock hangs open. */
+const Wallet: React.FC<{ s?: number; open?: boolean }> = ({ s = 1, open }) => {
+  const shackle = open ? "M -11 -14 L -11 -30 Q -11 -44 2 -44 Q 14 -44 14 -32" : "M -11 -14 L -11 -26 Q -11 -38 0 -38 Q 11 -38 11 -26 L 11 -14";
+  return (
+    <g transform={`scale(${s})`}>
+      <path d="M -40 -36 L 44 -44 L 47 -24 L -38 -18 Z" fill="#8fd18a" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+      <path d="M -34 -32 L 40 -36" stroke="#2f7d4a" strokeWidth={3} />
+      <rect x={-56} y={-30} width={112} height={66} rx={18} fill="#6b3f2a" stroke={INK} strokeWidth={8} />
+      <path d="M -56 2 Q 0 18 56 2" stroke={INK} strokeWidth={5} fill="none" />
+      <rect x={-13} y={-34} width={26} height={34} rx={6} fill="#4f2d1d" stroke={INK} strokeWidth={5} />
+      <g transform={`translate(0 6) rotate(${open ? 22 : 0})`}>
+        <path d={shackle} stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round" /><path d={shackle} stroke="#c9ced8" strokeWidth={5.5} fill="none" strokeLinecap="round" />
+        <rect x={-21} y={-16} width={42} height={34} rx={7} fill="#ffd81f" stroke={INK} strokeWidth={6} />
+        <circle cx={0} cy={-2} r={4.5} fill={INK} /><path d="M 0 -2 L 0 8" stroke={INK} strokeWidth={4} strokeLinecap="round" />
+      </g>
+    </g>
+  );
+};
+/** A dry biscuit, its middle at (0, 0): whole, sawn in three (`split`: how far apart), or one third of it. */
+const Biscuit: React.FC<{ s?: number; split?: number; third?: boolean; cuts?: number }> = ({ s = 1, split = 0, third, cuts = 0 }) => (
+  <g transform={`scale(${s})`}>
+    {(third ? [0] : [-1, 0, 1]).map((i) => (
+      <g key={i} transform={`translate(${i * (32 + split)} 0)`}>
+        <rect x={-16} y={-32} width={32} height={64} rx={third || split > 0 ? 3 : 0} fill="#e8b96a" stroke={INK} strokeWidth={third || split > 0 ? 6 : 0} />
+        <circle cx={0} cy={-14} r={3.5} fill="#b9843c" /><circle cx={0} cy={14} r={3.5} fill="#b9843c" />
+      </g>
+    ))}
+    {third || split > 0 ? null : <rect x={-48} y={-32} width={96} height={64} rx={9} fill="none" stroke={INK} strokeWidth={7} />}
+    {third || split > 0 ? null : [0, 1].slice(0, cuts).map((i) => <path key={i} d={`M ${-16 + i * 32} -32 L ${-16 + i * 32} 32`} stroke={INK} strokeWidth={5} />)}
+  </g>
+);
+/** What he wears over his shirt, in the figure's measure from its feet: a brown waistcoat, a bow tie, a chest pocket
+ * (`chest`: what shows out of it) and, at his waist, the pocket the table hides while he sits: a fat wallet, padlocked. */
+const Vest: React.FC<{ wallet?: boolean; chest?: "biscuit" | "hanky" | "phone" | null }> = ({ wallet = true, chest = null }) => (
+  <g>
+    <path d="M -64 -176 L -68 -350 Q -66 -392 -34 -396 L 0 -296 L 34 -396 Q 66 -392 68 -350 L 64 -176 L 24 -164 L 0 -188 L -24 -164 Z" fill="#8a5a3c" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M 0 -296 L 0 -188" stroke={INK} strokeWidth={6} />
+    {[-268, -232].map((y) => <circle key={y} cx={13} cy={y} r={6} fill="#ffd81f" stroke={INK} strokeWidth={3} />)}
+    <path d="M 0 -364 L -32 -384 L -32 -344 Z M 0 -364 L 32 -384 L 32 -344 Z" fill="#c2273a" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><circle cx={0} cy={-364} r={8} fill="#c2273a" stroke={INK} strokeWidth={5} />
+    {chest === "biscuit" ? <g transform="translate(41 -336) rotate(10)"><Biscuit s={0.42} /></g> : null}
+    {chest === "hanky" ? <path d="M 26 -326 L 33 -350 L 41 -334 L 49 -352 L 56 -326 Z" fill="#fff" stroke={INK} strokeWidth={4} strokeLinejoin="round" /> : null}
+    {chest === "phone" ? <rect x={28} y={-348} width={24} height={30} rx={5} fill="#22242c" stroke={INK} strokeWidth={4} /> : null}
+    <path d="M 22 -330 L 60 -330 L 58 -294 L 24 -294 Z" fill="#7a4d31" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    {wallet ? <g transform="translate(-40 -214)"><Wallet s={0.72} /></g> : null}
+    <path d="M -74 -202 L -8 -202 L -12 -170 L -70 -170 Z" fill="#7a4d31" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  </g>
+);
+/** One finger up, at the hand that raises it. */
+const FINGER = <g><path d="M 0 -12 L 0 -52" stroke={INK} strokeWidth={22} strokeLinecap="round" /><path d="M 0 -12 L 0 -52" stroke="#fff" strokeWidth={9} strokeLinecap="round" /></g>;
+
+/** A café glass, its foot at (0, 0): hot water (`tint` 0), what one tea bag leaves when it passes (0.5), tea (1). One
+ * sees through it: what is dipped in it is drawn before it. */
+const Cup: React.FC<{ tint?: number; t?: number; s?: number; steam?: boolean }> = ({ tint = 0, t = 0, s = 1.9, steam = true }) => (
+  <g transform={`scale(${s})`}>
+    {steam ? [0, 1].map((i) => <path key={i} d={`M ${-8 + i * 16} -68 q ${9 * Math.sin(t * 3 + i * 2)} -13 0 -26`} stroke="#fff" strokeWidth={4.5} fill="none" strokeLinecap="round" opacity={0.85} />) : null}
+    <path d="M -21 -60 L 21 -60 L 15 0 L -15 0 Z" fill="rgba(244,251,255,.5)" stroke={INK} strokeWidth={5.5} strokeLinejoin="round" />
+    <path d="M -18.6 -44 L 18.6 -44 L 13.8 -3.5 L -13.8 -3.5 Z" fill={tint <= 0.5 ? mix("#bfe3f2", "#eedfa6", tint * 2) : mix("#eedfa6", "#a8321a", tint * 2 - 1)} opacity={lerp(0.72, 0.94, tint)} />
+    <path d="M -15 -52 L -11.5 -10" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+    {tint > 0.9 ? <ellipse cx={4} cy={-46} rx={9} ry={4} fill="#3fae52" /> : null}
+  </g>
+);
+/** The one tea bag, hanging by its string from the fingers that hold its tag at (0, 0). */
+const TeaBag: React.FC = () => (
+  <g>
+    <path d="M 0 0 L 0 44" stroke={INK} strokeWidth={4} />
+    <rect x={-9} y={-14} width={18} height={20} rx={3} fill="#ffd81f" stroke={INK} strokeWidth={4} />
+    <path d="M -17 44 L 17 44 L 19 84 L -19 84 Z" fill="#fff8ec" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <rect x={-11} y={56} width={22} height={22} rx={4} fill="#8a5a2a" />
+  </g>
+);
+/** His handkerchief, its middle at (0, 0): folded small (`open` 0), or open on what it wraps: one tea bag. */
+const Hanky: React.FC<{ open: number; bag?: boolean }> = ({ open, bag }) => {
+  const r = lerp(30, 78, open);
+  return (
+    <g>
+      <path d={`M 0 ${-r} L ${r} 0 L 0 ${r} L ${-r} 0 Z`} fill="#fff" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <path d={`M 0 ${-r + 13} L ${r - 13} 0 L 0 ${r - 13} L ${-r + 13} 0 Z`} fill="none" stroke="#62a8f0" strokeWidth={5} strokeLinejoin="round" />
+      {open < 0.5 ? <path d={`M ${-r + 8} 0 L ${r - 8} 0 M 0 ${-r + 8} L 0 ${r - 8}`} stroke={INK} strokeWidth={4} strokeLinecap="round" /> : null}
+      {bag && open > 0.5 ? (
+        <g transform="translate(-6 -6)">
+          <path d="M 0 -14 q 26 -22 40 -2" stroke={INK} strokeWidth={4} fill="none" /><rect x={32} y={-10} width={17} height={19} rx={3} fill="#ffd81f" stroke={INK} strokeWidth={4} />
+          <path d="M -17 -14 L 17 -14 L 19 26 L -19 26 Z" fill="#fff8ec" stroke={INK} strokeWidth={5} strokeLinejoin="round" /><rect x={-11} y={-2} width={22} height={22} rx={4} fill="#8a5a2a" />
+        </g>
+      ) : null}
+    </g>
+  );
+};
+/** A little tin of sugar, its foot at (0, 0); its lid lifts on what is in it. */
+const SugarTin: React.FC<{ open: number }> = ({ open }) => (
+  <g>
+    {open > 0.6 ? [-18, -4, 10].map((x, i) => <rect key={x} x={x} y={-54 - (i % 2) * 5} width={10} height={10} rx={2} fill="#fff" stroke={INK} strokeWidth={3} />) : null}
+    <rect x={-34} y={-44} width={68} height={44} rx={8} fill="#e3262d" stroke={INK} strokeWidth={6} />
+    <rect x={-22} y={-33} width={44} height={20} rx={4} fill="#fff8ec" stroke={INK} strokeWidth={3} />
+    <g transform={`translate(34 -44) rotate(${105 * open})`}><rect x={-68} y={-13} width={68} height={14} rx={5} fill="#b81d24" stroke={INK} strokeWidth={6} /></g>
+  </g>
+);
+/** Tweezers, held at (0, 0), their tips 60 below; `grain`: the one grain of sugar between them. */
+const Tweezers: React.FC<{ grain?: boolean }> = ({ grain }) => (
+  <g>
+    {[-1, 1].map((s) => <g key={s}><path d={`M ${s * 11} -8 Q ${s * 9} 30 ${s * (grain ? 5 : 2)} 60`} stroke={INK} strokeWidth={9} fill="none" strokeLinecap="round" /><path d={`M ${s * 11} -8 Q ${s * 9} 30 ${s * (grain ? 5 : 2)} 60`} stroke="#c9ced8" strokeWidth={4} fill="none" strokeLinecap="round" /></g>)}
+    {grain ? <rect x={-6} y={55} width={12} height={12} rx={2.5} fill="#fff" stroke={INK} strokeWidth={3.5} /> : null}
+  </g>
+);
+/** A small saw, its handle at (0, 0), its blade to the left. */
+const Saw: React.FC = () => (
+  <g>
+    <path d={`M -22 -16 L -170 -8 L -170 10 ${Array.from({ length: 12 }, (_, i) => `L ${-164 + i * 12} 20 L ${-158 + i * 12} 10`).join(" ")} L -22 12 Z`} fill="#dfe5ec" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <path d="M -26 -24 Q 26 -34 30 0 Q 26 30 -26 22 Z" fill="#b07a4a" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  </g>
+);
+/** A saucer, its middle at (0, 0), and what is on it. */
+const Saucer: React.FC<{ children?: React.ReactNode }> = ({ children }) => (
+  <g><ellipse cx={0} cy={0} rx={62} ry={18} fill="#f4f4f4" stroke={INK} strokeWidth={7} /><ellipse cx={0} cy={-2} rx={40} ry={10} fill="#e3e6ec" />{children}</g>
+);
+/** The bill on its saucer; `notes`: the bank notes laid on it. */
+const BillSaucer: React.FC<{ notes?: number }> = ({ notes = 0 }) => (
+  <Saucer>
+    <g transform="rotate(-7) skewX(-8)"><rect x={-24} y={-58} width={50} height={60} rx={4} fill="#fff" stroke={INK} strokeWidth={5} /><path d="M -13 -44 L 16 -44 M -13 -32 L 16 -32 M -13 -20 L 4 -20" stroke="#9aa3b2" strokeWidth={4} strokeLinecap="round" /></g>
+    {Array.from({ length: notes }, (_, i) => <g key={i} transform={`translate(${14 + i * 12} ${-4 - i * 9}) rotate(${-10 + i * 18}) scale(0.9 0.56)`}><Note /></g>)}
+  </Saucer>
+);
+/** The neighbour's phone, flat on the table, its middle at (0, 0); `ring`: it shakes. */
+const FlatPhone: React.FC<{ ring: boolean; t: number }> = ({ ring, t }) => (
+  <g transform={ring ? `translate(${Math.sin(t * 47) * 4} 0) rotate(${Math.sin(t * 60) * 5})` : undefined}>
+    <rect x={-50} y={-18} width={100} height={36} rx={9} fill="#22242c" stroke={INK} strokeWidth={7} />
+    <rect x={-40} y={-11} width={80} height={22} rx={4} fill={ring ? "#b9f0c8" : "#4a5060"} />
+    {ring ? <path d="M -68 -24 q -14 24 0 48 M -88 -32 q -20 32 0 64 M 68 -24 q 14 24 0 48 M 88 -32 q 20 32 0 64" stroke={INK} strokeWidth={7} fill="none" strokeLinecap="round" /> : null}
+  </g>
+);
+/** The back of a café chair behind the table. */
+const ChairBack: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} ${T_FAR + 6})`}>
+    {[-98, 98].map((dx) => <g key={dx}><path d={`M ${dx} 0 L ${dx} -300`} stroke={INK} strokeWidth={30} strokeLinecap="round" /><path d={`M ${dx} 0 L ${dx} -300`} stroke="#b07a4a" strokeWidth={16} strokeLinecap="round" /></g>)}
+    <rect x={-106} y={-296} width={212} height={42} rx={10} fill="#b07a4a" stroke={INK} strokeWidth={8} />
+    <rect x={-106} y={-190} width={212} height={26} rx={8} fill="#b07a4a" stroke={INK} strokeWidth={8} />
+  </g>
+);
+/** The long table, a blue cloth down to the ground (the lines of the sketch are written over it). */
+const LongTable: React.FC = () => (
+  <g>
+    <path d={`M 30 ${T_NEAR} L 1050 ${T_NEAR} L 1050 1640 ${"q -42.5 34 -85 0 ".repeat(12)}Z`} fill="#2f86e0" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+    <path d="M 35 1606 L 1045 1606" stroke="#fff8ec" strokeWidth={12} />
+    <path d={`M 96 ${T_FAR} L 984 ${T_FAR} L 1050 ${T_NEAR} L 30 ${T_NEAR} Z`} fill="#62a8f0" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+  </g>
+);
+/** The heads that lean out of the windows over the table: `k` 0 nobody, 1 all of them. */
+const AtWindows: React.FC<{ k: number; t: number; face: FaceSpec }> = ({ k, t, face }) => (
+  <>{B_WINDOWS.map((x, i) => <Peeker key={x} id={`b${i}`} box={[x - 62, 382, 124, 176]} s={0.42} k={k} face={look(face, Math.max(-1, Math.min(1, (BX - x) / 300)), 0.8)} t={t} />)}</>
+);
+/** The table and those who sit behind it: `behind` them, the three of them (البخيل over his neighbours), the table, and
+ * what is `on` it. `zoom`: a closer shot (`B_ZOOM`: him alone; `J_ZOOM`: the two of them, الحاج out of the frame). */
+const AtTable: React.FC<{ j?: React.ReactNode; b: React.ReactNode; g?: React.ReactNode; on?: React.ReactNode; behind?: React.ReactNode; zoom?: [number, number, number] }> = ({ j, b, g, on, behind, zoom }) => (
+  <g transform={zoomed(zoom)}>
+    {behind}
+    {j ? <ChairBack x={JX} /> : null}<ChairBack x={BX} />
+    {j}{g}{b}
+    <LongTable />
+    {on}
+  </g>
+);
+
+const B_CUP: Pt = [466, GLASS_Y];                                          // his own glass
+const THIRDS = [236, 556, 800];                                            // a third of the biscuit in front of each
+const [bSat, jSat] = [inFig(BX, SITS), inFig(JX, SITS)];
+const WELCOME = P([-70, -30], [70, 30], [-8, 2], [8, -2]);
+/** الحاج's glass, in his hand: what the one tea bag left in it. */
+const paleCup = (t: number) => <g transform="translate(0 -10)"><Cup t={t} tint={0.5} s={1.95} /></g>;
+const B_TITLE = <SketchTitle x={540} y={430} lines={[{ text: "البخيل", size: 132 }, { text: "عازمنا!!", band: true, size: 132 }]} />;
+/** What stands on the table once he has served: the neighbour's glass and his own, a third of the biscuit each. */
+const Served: React.FC<{ t: number; thirds?: boolean; tint?: number }> = ({ t, thirds, tint = 0.5 }) => (
+  <>
+    <g transform={`translate(${J_CUP[0]} ${J_CUP[1]})`}><Cup t={t} tint={tint} /></g>
+    <g transform={`translate(${B_CUP[0]} ${B_CUP[1]})`}><Cup t={t + 1} tint={tint} /></g>
+    {thirds ? THIRDS.map((x) => <g key={x} transform={`translate(${x} 1262)`}><Saucer><g transform="translate(0 -7) scale(1.1 0.7)"><Biscuit third /></g></Saucer></g>) : null}
+  </>
+);
+
+const BAKHIL_SCENES: Record<string, Scene> = {
+  // The café. One ring on the neighbour's phone, from the chair beside him.
+  ring: { set: "street", back: street(B_VIEW, (_u, _t, at) => ({ win: 1, zoom: at(0) < -0.15 ? undefined : J_ZOOM })), draw: (u, t, at, _cover, _film, talk) => {
+    const wide = at(0) < -0.15;                                             // the title, on the three of them; then the two who talk
+    const rings = u < 0.72;                                                 // one ring, and the one beside him hangs up
+    const jSays = at(0) > -0.1 && at(2) < -0.12;
+    const points = jSays && at(1) > -0.1;                                   // « وإنت قاعد جنبي! »
+    const one = at(2) > -0.1 && at(3) < -0.05;                              // « رنّة… »
+    const away = ease(at(3), 0, 0.4);                                       // « عشان تكلمني إنت. »: back to his pocket
+    const phone: Pt = [lerp(-74, 44, away), lerp(u > 0.72 && u < 0.82 ? -252 : -262, -322, away)];
+    return (
+      <AtTable zoom={wide ? undefined : J_ZOOM}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={points ? holds([-60, -200], [168, -330]) : sat()} look={JAR} t={t}
+          face={jSays ? look(points ? JF.cross : JF.wary, 0.85, 0, talk("jar")) : look(u < 1.0 ? FACES.calm : JF.wary, u < 1.0 ? 0.5 : 0.85, u < 1.0 ? 0.9 : 0)} />}
+        g={wide ? <Hagg x={GX} y={STANDS} face={look(DEADPAN, -0.2, 0.8)} t={t} offer={1} to={G_REST} holding={null} /> : null}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(phone, one ? [172, -420] : [70, -200])} look={BAKHIL} t={t} front={<Vest chest={away > 0.9 ? "phone" : null} />}
+          face={at(2) > -0.1 ? look(away > 0.5 ? BF.proud : BF.sly, -0.8, 0, talk("bakhil")) : look(BF.sly, rings ? -0.4 : 0.7, rings ? 0.8 : -0.7)}
+          left={away > 0.9 ? null : <Phone glow={rings ? undefined : "#4a5060"} />} right={one ? FINGER : null} />}
+        on={<>
+          <g transform="translate(296 1212)"><FlatPhone ring={rings} t={t} /></g>
+          {wide ? B_TITLE : null}
+        </>}
+      />
+    );
+  } },
+  // He stands, his arms open: tea is on him. The neighbour feels his forehead; the windows of the street open.
+  treat: { set: "street", back: street(B_VIEW, (_u, _t, at) => ({ win: 1 - ease(at(1), 0.5, 0.75) })), draw: (u, t, at, _cover, _film, talk) => {
+    const up = ease(u, -0.15, 0.1);
+    const open = at(1) > -0.1;                                              // « الشاي عليّا النهارده! »
+    const feel = ease(at(3), -0.3, -0.02);                                  // « إنت تعبان؟ »: a hand on his forehead
+    const by = lerp(SITS, STANDS, up) - Math.sin(up * Math.PI) * 26;
+    const jy = lerp(SITS, STANDS, feel);
+    const brow: Pt = [BX - 52, by - 534 * B_S - 40];
+    const arm = reach(1, inFig(JX, jy)(brow), 10 * feel);
+    return (
+      <AtTable
+        behind={<AtWindows k={pop(at(1), 0.7, 0.35)} t={t} face={WATCHING} />}
+        j={<Hany x={JX} y={jy} s={B_S} half={feel < 0.5} pose={{ ...sat(), armR: feel > 0 ? arm.angles : [14, -8], lean: 10 * feel }} look={JAR} t={t}
+          face={at(2) > -0.1 ? look(feel > 0.5 ? JF.wary : FACES.shock, 0.85, -0.2, talk("jar")) : look(open ? FACES.shock : FACES.calm, 0.85, -0.3)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(open ? RAISED : DEADPAN, -0.85, -0.1)} t={t} offer={1} to={G_REST} holding={null} />}
+        b={<Hany x={BX} y={by} s={B_S} half={up < 0.5} pose={!open ? holds([-70, -200], [150, -330]) : at(2) > -0.1 ? WELCOME : P([-128, -14], [128, 14], [-8, 2], [8, -2], 0, -4)} look={BAKHIL} t={t}
+          front={<Vest chest="phone" />} face={at(2) > -0.1 ? look(BF.host, -0.7, 0.1) : look(BF.host, 0, 0, talk("bakhil"))} />}
+        on={feel > 0.2 ? <LongArm from={[JX + arm.shoulder[0] * B_S, jy + arm.shoulder[1] * B_S]} to={[lerp(JX + arm.hand[0] * B_S, brow[0], feel), lerp(jy + arm.hand[1] * B_S, brow[1], feel)]} sleeve={JAR.shirt} /> : null}
+      />
+    );
+  } },
+  // One tea bag out of a handkerchief, a second in each of the three glasses, and back into the handkerchief. The neighbour
+  // holds his glass up to the light. (The cover: the one tea bag over the three glasses.)
+  bag: { set: "street", back: street(B_VIEW, (_u, _t, at) => ({ win: 0, zoom: at(0) === at(1) ? B_COVER : at(0) < -0.2 ? B_ZOOM : J_ZOOM })), draw: (u, t, at, _cover, _film, talk) => {
+    const frozen = at(0) === at(1);                                         // the cover's still
+    if (frozen || at(0) < -0.2) {                                           // the silent moment: his hands, closer (and the cover, under its title)
+      const XS = [430, 524, 618];
+      const dip = (i: number) => 1.05 + 0.45 * i;
+      const open = frozen ? 1 : ease(u, 0.12, 0.45);
+      const taken = frozen || u > 0.86;                                     // the tea bag is in his fingers
+      const off = frozen ? 1 : ease(u, 0.86, 1.02);
+      const cloth: Pt = [lerp(524, 368, off), lerp(1062, 1128, off)];
+      const r = lerp(30, 78, open);
+      const hand: Pt = frozen ? [640, 972] : along(u, [[0.86, 524, 1046], ...XS.flatMap((x, i): [number, number, number][] => [[dip(i), x, 1030], [dip(i) + 0.1, x, 1100], [dip(i) + 0.24, x, 1100], [dip(i) + 0.33, x, 1030]]), [2.55, 590, 1000]]);
+      const left: Pt = taken ? [cloth[0], cloth[1] - 52 * off] : [cloth[0] - r - 2, cloth[1]];
+      const right: Pt = taken ? hand : [cloth[0] + r + 2, cloth[1]];
+      const face = frozen ? look(BF.sly, 0.5, 0.2) : u < 0.12 ? look(BF.sly, Math.sin(u * 16) * 0.9, 0) : u < 0.86 ? look(BF.proud, 0, 0.6) : look(BF.careful, (hand[0] - BX) / 110, 0.9);
+      return (
+        <>
+        <AtTable zoom={frozen ? B_COVER : B_ZOOM}
+          b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(bSat(left), bSat(right))} look={BAKHIL} t={t} front={<Vest />} face={face} />}
+          on={<>
+            <ellipse cx={524} cy={GLASS_Y + 2} rx={176} ry={24} fill="#c9ced8" stroke={INK} strokeWidth={8} />
+            {taken ? <HandOver feet={[BX, SITS]} side={1} to={right}><g transform={frozen ? "scale(1.45)" : undefined}><TeaBag /></g></HandOver> : null}
+            {XS.map((x, i) => <g key={x} transform={`translate(${x} ${GLASS_Y})`}><Cup t={t + i} tint={frozen ? 0 : 0.5 * ease(u, dip(i) + 0.1, dip(i) + 0.3)} /></g>)}
+            <g transform={`translate(${cloth[0]} ${cloth[1]}) scale(${lerp(1, 0.72, off)})`}><Hanky open={open} bag={!taken} /></g>
+            <HandOver feet={[BX, SITS]} side={-1} to={left} />
+            {taken ? null : <HandOver feet={[BX, SITS]} side={1} to={right} />}
+            {!frozen && u > 0.5 && u < 0.86 ? <><Marks x={cloth[0]} y={cloth[1]} r={104} n={3} from={-28} span={56} /><Marks x={cloth[0]} y={cloth[1]} r={104} n={3} from={152} span={56} /></> : null}
+          </>}
+        />
+        {frozen ? B_TITLE : null}
+        </>
+      );
+    }
+    const wrap = ease(at(0), 0.1, 0.7);                                     // the bag goes back into its handkerchief
+    const pocket = ease(at(2), 0.1, 0.5);                                   // « خفيف… », and into his pocket
+    const lit = ease(at(0), -0.15, 0.15) - ease(at(4), -0.25, 0.05);        // the neighbour's glass against the light, then back on the table
+    const cloth: Pt = [lerp(524, 559, pocket), lerp(1066, 1072, pocket)];
+    const jHand: Pt = [lerp(J_CUP[0] - 16, JX + 165, lit), lerp(1128, 941, lit)];
+    const answers = at(2) > -0.1 && at(4) < -0.1;
+    return (
+      <AtTable zoom={J_ZOOM}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={holds([-60, -200], jSat(jHand))} look={JAR} t={t}
+          face={at(4) > -0.1 ? look(JF.fedup, 0.85, 0, talk("jar")) : look(JF.wary, 0.8, lit > 0.5 && !answers ? -0.6 : 0, talk("jar"))}
+          right={lit > 0.06 ? <g transform="translate(0 -6)"><circle cx={0} cy={-62} r={92} fill="#fff6c4" opacity={0.9 * lit} /><Cup t={t} tint={0.5} s={2.1} steam={false} /></g> : null} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={pocket > 0.95 ? holds([-70, -200], [44, -318]) : holds(bSat([cloth[0] - 36, cloth[1]]), bSat([cloth[0] + 36, cloth[1]]))} look={BAKHIL} t={t}
+          front={<Vest chest={pocket > 0.95 ? "hanky" : null} />} face={look(at(3) > -0.1 && answers ? BF.proud : BF.sly, at(2) > -0.1 ? -0.7 : 0, at(2) > -0.1 ? 0 : 0.7, talk("bakhil"))} />}
+        on={<>
+          {lit > 0.06 ? null : <g transform={`translate(${J_CUP[0]} ${J_CUP[1]})`}><Cup t={t} tint={0.5} /></g>}
+          <g transform={`translate(${B_CUP[0]} ${B_CUP[1]})`}><Cup t={t + 1} tint={0.5} /></g>
+          {pocket > 0.95 ? null : (
+            <>
+              <g transform={`translate(${cloth[0]} ${cloth[1]})`}><Hanky open={1 - wrap} bag={wrap < 0.35} /></g>
+              <HandOver feet={[BX, SITS]} side={-1} to={[cloth[0] - 36, cloth[1]]} /><HandOver feet={[BX, SITS]} side={1} to={[cloth[0] + 36, cloth[1]]} />
+            </>
+          )}
+        </>}
+      />
+    );
+  } },
+  // « طب والسكر؟ » A little tin, tweezers: one grain of sugar, one, falls into the glass.
+  grain: { set: "street", back: street(B_VIEW, () => ({ win: 0, zoom: J_ZOOM })), draw: (u, t, at, _cover, _film, talk) => {
+    const lid = ease(u, 0.3, 0.55) - ease(u, 2.1, 2.3);
+    const tin = along(u, [[-0.1, 562, 1080], [0.25, 618, 1098], [2.45, 618, 1098], [2.9, 562, 1080]]);
+    const hand = along(u, [[0.55, 470, 1120], [0.85, 600, 990], [1.0, 600, 1006], [1.15, 600, 984], [1.6, J_CUP[0], 990], [2.2, J_CUP[0], 990], [2.5, 470, 1120]]);
+    const has = u > 1.0 && u < 1.75;
+    const fall = ease(u, 1.75, 2.0);
+    const said = at(0) > -0.1;                                              // « السكر مضر. »
+    return (
+      <AtTable zoom={J_ZOOM}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t}
+          face={u < 1.15 ? look(FACES.calm, 0.9, 0.4) : u < 2.05 ? look(FACES.shock, lerp(0.95, 0.75, ease(u, 1.15, 1.6)), lerp(0.1, 0.7, fall)) : look(JF.fedup, 0.85, 0)} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(bSat(hand), bSat([tin[0], tin[1] + 8]))} look={BAKHIL} t={t} front={<Vest chest="hanky" />}
+          face={said ? look(BF.stern, -0.7, 0, talk("bakhil")) : u > 2.0 ? look(BF.proud, 0, 0) : look(BF.careful, (hand[0] - BX) / 140, 0.8)} />}
+        on={<>
+          <g transform={`translate(${J_CUP[0]} ${J_CUP[1]})`}><Cup t={t} tint={0.5} /></g>
+          {u > 0.6 && u < 2.45 ? <g transform={`translate(${hand[0]} ${hand[1]}) scale(1.3)`}><Tweezers grain={has} /></g> : null}
+          {u < 2.85 ? <g transform={`translate(${tin[0]} ${tin[1]})`}><SugarTin open={lid} /></g> : null}
+          {u >= 1.75 && u < 2.0 ? <rect x={J_CUP[0] - 6} y={lerp(hand[1] + 74, GLASS_Y - 92, fall) - 6} width={12} height={12} rx={2.5} fill="#fff" stroke={INK} strokeWidth={3.5} /> : null}
+          {u >= 2.0 && u < 2.35 ? <ellipse cx={J_CUP[0]} cy={GLASS_Y - 84} rx={10 + (u - 2.0) * 70} ry={3 + (u - 2.0) * 16} fill="none" stroke={INK} strokeWidth={3} opacity={1 - (u - 2.0) / 0.35} /> : null}
+          {u > 1.15 && u < 1.7 ? <><Marks x={hand[0]} y={hand[1] + 80} r={30} n={2} from={-25} span={50} /><Marks x={hand[0]} y={hand[1] + 80} r={30} n={2} from={155} span={50} /></> : null}
+        </>}
+      />
+    );
+  } },
+  // « ومعاه بسكوت! »: out of his chest pocket, held up like a prize.
+  biscuit: { set: "street", back: street(B_VIEW, () => ({ win: 0, zoom: BIS_ZOOM })), draw: (u, t, _at, _cover, _film, talk) => {
+    const out = ease(u, -0.12, 0.16);
+    const hand: Pt = [lerp(44, 200, out), lerp(-318, -440, out)];
+    return (
+      <AtTable zoom={BIS_ZOOM}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={holds([-70, -200], hand)} look={BAKHIL} t={t} front={<Vest chest={out < 0.3 ? "biscuit" : "hanky"} />}
+          face={look(BF.host, 0, 0, talk("bakhil"))} right={<g transform="translate(0 -46)"><Biscuit s={0.9} /></g>} />}
+        on={<>
+          <Served t={t} />
+          {out > 0.9 ? <Marks x={BX + hand[0] * B_S} y={SITS + (hand[1] - 46) * B_S} r={60} n={4} from={-80} span={90} /> : null}
+        </>}
+      />
+    );
+  } },
+  // A small saw: the biscuit in three. A crumb flies off: he catches it, and keeps it. Then a third each.
+  saw: { set: "street", back: street(B_VIEW, (_u, _t, at) => ({ win: 0, zoom: at(0) < -0.2 ? B_ZOOM : undefined })), draw: (u, t, at, _cover, _film, talk) => {
+    if (at(0) < -0.2) {
+      const sawing = (u > 0.2 && u < 0.72) || (u > 0.84 && u < 1.28);
+      const stroke = sawing ? Math.sin(u * Math.PI * 11) * 18 : 0;
+      const away = ease(u, 1.34, 1.5);
+      const BIS: Pt = [524, 1196];
+      const handle: Pt = [BIS[0] + (u < 0.78 ? -20 : 20) + 74 + stroke * 0.64 + away * 60, 1108 - stroke * 0.77 + away * 60];
+      const tau = u - 1.28;                                                  // the crumb's flight
+      const crumb: Pt = [BIS[0] + 16 - 150 * tau, 1178 - 420 * tau + 450 * tau * tau];
+      const caught = tau >= 0.46;
+      const left: Pt = along(u, [[1.5, 462, 1178], [1.74, 462, 1084], [1.95, 462, 1084], [2.25, 559, 1076]]);
+      return (
+        <AtTable zoom={B_ZOOM}
+          b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(bSat(left), bSat(away > 0.95 ? [586, 1180] : handle))} look={BAKHIL} t={t} front={<Vest chest="hanky" />}
+            face={u < 1.3 ? look(BF.careful, 0, 0.9) : !caught ? look(BF.caught, -0.6, -0.3) : u > 2.25 ? look(BF.proud, 0, 0) : look(BF.wow, -0.5, 0.3)} />}
+          on={<>
+            <g transform={`translate(${BIS[0]} ${BIS[1]}) scale(1.3 0.78)`}><Biscuit split={ease(u, 1.28, 1.4) * 9} cuts={u < 0.72 ? 0 : u < 1.28 ? 1 : 2} /></g>
+            {away < 0.95 ? <g transform={`translate(${handle[0]} ${handle[1]}) rotate(-50) scale(${1 - away * 0.5})`}><Saw /></g> : null}
+            {u < 1.52 ? <HandOver feet={[BX, SITS]} side={-1} to={left} /> : null}
+            {tau > 0 && !caught ? <rect x={crumb[0] - 6} y={crumb[1] - 6} width={12} height={12} rx={3} fill="#e8b96a" stroke={INK} strokeWidth={3.5} /> : null}
+            {caught && u < 2.0 ? <><Marks x={left[0]} y={left[1]} r={32} n={2} from={-25} span={50} /><Marks x={left[0]} y={left[1]} r={32} n={2} from={155} span={50} /></> : null}
+          </>}
+        />
+      );
+    }
+    const wags = at(0) > -0.1;                                              // « ما تتعودوش! »
+    return (
+      <AtTable
+        behind={<AtWindows k={1} t={t} face={WATCHING} />}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(JF.fedup, 0.3, 0.9)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(DEADPAN, -0.3, 0.9)} t={t} holding={paleCup(t)} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(wags ? [-172 + Math.sin(t * 14) * 12, -420] : [-70, -200], [70, -200])} look={BAKHIL} t={t} front={<Vest chest="hanky" />}
+          face={look(BF.stern, wags ? Math.sin(t * 3) * 0.8 : 0, 0, talk("bakhil"))} left={wags ? FINGER : null} />}
+        on={<Served t={t} thirds />}
+      />
+    );
+  } },
+  // The bill comes down the table and stops in front of him. He pats every pocket but one.
+  bill: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at, _cover, _film, talk) => {
+    const slide = ease(u, -0.05, 0.4);
+    const up = ease(u, 0.55, 0.8);
+    const shrugs = at(1) > -0.1;                                            // « نسيت المحفظة! »
+    const pats: [Pt, Pt] = Math.floor(Math.max(0, u) * 7) % 2 ? [[-42, -302], [62, -208]] : [[-58, -352], [44, -312]];
+    return (
+      <AtTable
+        behind={<AtWindows k={1} t={t} face={WATCHING} />}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(shrugs ? JF.wary : FACES.calm, 0.85, shrugs ? 0.5 : 0)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(DEADPAN, lerp(0.9, -0.7, slide), 0.5)} t={t} holding={paleCup(t)} />}
+        b={<Hany x={BX} y={lerp(SITS, STANDS, up)} s={B_S} half={up < 0.5} pose={shrugs ? holds([-160, -330], [160, -330]) : up > 0.5 ? holds(pats[0], pats[1]) : sat()} look={BAKHIL} t={t}
+          front={<Vest chest="hanky" />} face={shrugs ? look(BF.sorry, -0.6, 0, talk("bakhil")) : look(up > 0.5 ? { ...BF.sorry, sweat: 1 } : BF.caught, u < 0.6 ? 0.6 : 0, u < 0.6 ? 0.8 : 0.6, talk("bakhil"))} />}
+        on={<>
+          <Served t={t} thirds />
+          <g transform={`translate(${lerp(1190, BILL[0], slide)} ${BILL[1]}) rotate(${(1 - slide) * 24})`}><BillSaucer /></g>
+        </>}
+      />
+    );
+  } },
+  // The neighbour's finger on the pocket the table was hiding: a fat wallet, padlocked. He hugs it.
+  wallet: { set: "street", back: street(B_VIEW, () => ({ win: 0, zoom: J_ZOOM })), draw: (_u, t, at, _cover, _film, talk) => {
+    const poke = ease(at(0), -0.1, 0.18) - ease(at(1), 0.1, 0.4);
+    const hugs = at(1) > 0;                                                 // « دي… للطوارئ! »
+    const pocket: Pt = [BX - 40 * B_S - 30, STANDS - 214 * B_S];
+    return (
+      <AtTable zoom={J_ZOOM}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={{ ...sat(), armR: poke > 0.02 ? reach(1, jSat(pocket), 14 * poke).angles : [14, -8], lean: 14 * poke }} look={JAR} t={t}
+          face={hugs && poke < 0.3 ? look(JF.fedup, 0.85, -0.1) : look(JF.wary, 0.9, 0.5, talk("jar"))} right={poke > 0.3 ? <g transform="rotate(104)">{FINGER}</g> : null} />}
+        b={<Hany x={BX} y={STANDS} s={B_S} pose={hugs ? { ...HUG, head: at(2) > -0.1 ? 8 : 0 } : holds([-160, -330], [160, -330])} look={BAKHIL} t={t}
+          front={<><Vest chest="hanky" wallet={!hugs} />{hugs ? <g transform="translate(4 -300)"><Wallet s={1.25} /></g> : null}</>}
+          face={hugs ? look(BF.mine, -0.8, 0.1, talk("bakhil")) : look(BF.caught, -0.5, 0.8)} />}
+        on={<>
+          <Served t={t} thirds /><g transform={`translate(${BILL[0]} ${BILL[1]})`}><BillSaucer /></g>
+          {poke > 0.9 && at(0) < 0.7 ? <Marks x={pocket[0] + 30} y={pocket[1] - 10} r={60} n={5} from={-170} span={160} /> : null}
+        </>}
+      />
+    );
+  } },
+  // « الحساب عندي »: الحاج lays a note on the bill.
+  pay: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (_u, t, at, _cover, _film, talk) => {
+    const give = ease(at(0), 0.05, 0.55) - ease(at(1), 0.4, 0.8);
+    const laid = at(1) > 0.4;
+    return (
+      <AtTable
+        behind={<AtWindows k={1} t={t} face={WATCHING} />}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(laid ? FACES.joy : FACES.shock, 0.9, 0)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.3, talk("hagg"))} t={t} offer={give} to={[(BILL[0] + 26 - GX) / 0.95, (BILL[1] - 92 - STANDS) / 0.95]} holding={laid ? null : <g transform="rotate(-12)"><Note /></g>} />}
+        b={<Hany x={BX} y={STANDS} s={B_S} pose={{ ...HUG, head: laid ? -6 : 0 }} look={BAKHIL} t={t} front={<><Vest chest="hanky" wallet={false} /><g transform="translate(4 -300)"><Wallet s={1.25} /></g></>}
+          face={laid ? look(BF.wow, 0.7, 0.3) : look(BF.mine, lerp(0.9, 0.7, give), lerp(-0.1, 0.6, give))} />}
+        on={<>
+          <Served t={t} thirds /><g transform={`translate(800 ${GLASS_Y})`}><Cup t={t + 2} tint={0.5} /></g>
+          <g transform={`translate(${BILL[0]} ${BILL[1]})`}><BillSaucer notes={laid ? 1 : 0} /></g>
+        </>}
+      />
+    );
+  } },
+  // Then the whole street is invited: he is on his chair, his hands a megaphone. It comes: the windows, the juice seller,
+  // the workers, the cat. The picture stays under the hadith's card.
+  street: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at, _cover, _film, talk) => {
+    const hop = ease(at(1), -0.32, -0.04);
+    const by = lerp(STANDS, ON_CHAIR, hop) - Math.sin(hop * Math.PI) * 70;
+    const calls = at(1) > -0.04;                                            // « يبقى الشارع كله معزوم! »
+    const crowd: [number, number, Look, number][] = [[40, -260, SELLER, 0], [352, -420, WORKER, 1.3], [694, 1500, PLUMBER, 2.1], [1016, 1420, LOOKS.other, 0.7]];
+    const cat = ease(u, 3.5, 4.1);
+    const palm: Pt = [JX + 16, SITS - 534 * B_S + 6];
+    return (
+      <AtTable
+        behind={<>
+          <AtWindows k={1 - ease(u, 3.0, 3.25)} t={t} face={calls ? FACES.joy : WATCHING} />
+          {u > 3.25 ? crowd.map(([x, from, l, ph], i) => {
+            const k = ease(u, 3.25 + i * 0.12, 3.95 + i * 0.12);
+            return <Hany key={i} x={lerp(from, x, k)} y={STANDS - 22} s={B_S} shadow={false} pose={k < 1 ? { ...walking(u * 2.6 + ph), armL: [-150, -16], armR: [150, 16] } : { ...REACH_UP, lift: Math.abs(Math.sin(t * 5 + ph)) * 34 }}
+              face={look(FACES.joy, x < BX ? 0.6 : -0.6, 0.2)} look={l} t={t + ph} />;
+          }) : null}
+        </>}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={calls ? { ...sat(), armR: reach(1, jSat(palm)).angles } : sat()} look={JAR} t={t} face={calls ? SHUT : look(FACES.shock, 0.9, -0.2)} />}
+        g={<Hagg x={GX} y={STANDS} face={calls ? SHUT : look(RAISED, -0.85, -0.2)} t={t} holding={paleCup(t)} sip={ease(u, 3.4, 3.9) * 0.9} />}
+        b={<Hany x={BX} y={by} s={B_S} pose={calls ? CALL : holds([-34, -330], [34, -330])} look={BAKHIL} t={t} front={<Vest chest="hanky" />}
+          face={calls ? look({ eyes: "happy", brows: "up", mouth: "shout" }, 0, -0.3, talk("bakhil")) : look(BF.wow, 0.8, 0, talk("bakhil"))} />}
+        on={<>
+          <Served t={t} thirds /><g transform={`translate(${BILL[0]} ${BILL[1]})`}><BillSaucer notes={1} /></g>
+          {calls ? <HandOver feet={[JX, SITS]} side={1} to={palm} /> : null}
+          {calls && u < 3.2 ? <><Marks x={BX} y={by - 450 * B_S} r={176} n={3} from={-28} span={56} /><Marks x={BX} y={by - 450 * B_S} r={176} n={3} from={152} span={56} /></> : null}
+          {cat > 0 ? <g transform={`translate(${lerp(1200, 934, cat)} ${1246 - Math.sin(cat * Math.PI) * 70}) scale(-1 1)`}><Cat x={0} y={0} t={t} /></g> : null}
+        </>}
+      />
+    );
+  } },
+  // The verse, and after it: the padlock is open, and he lays a note on the bill himself; the glasses are full, of real tea.
+  pays: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at) => {
+    const lay = ease(at(0), 0.25, 0.85);                                    // « ما تمسكش إيدك عن الخير… »
+    const back = ease(at(1), 0.1, 0.6);
+    const hand: Pt = [lerp(lerp(612, BILL[0] + 8, lay), 606, back), lerp(lerp(1092, BILL[1] - 30, lay), 1124, back)];
+    return (
+      <AtTable
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(SERENE, 0.8, 0.2)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.2)} t={t} sip={Math.max(0, Math.sin(u * 0.8 - 1)) ** 2 * 0.9} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={holds([-70, -200], bSat(hand))} look={BAKHIL} t={t} front={<Vest chest="hanky" wallet={false} />} face={look(lay >= 1 ? FACES.joy : FACES.calm, 0.5, 0.6)} />}
+        on={<>
+          <Served t={t} tint={1} />
+          <g transform="translate(548 1258)"><Wallet s={0.95} open /></g>
+          <g transform={`translate(${BILL[0]} ${BILL[1]})`}><BillSaucer notes={lay >= 1 ? 1 : 0} /></g>
+          <HandOver feet={[BX, SITS]} side={1} to={hand}>{lay >= 1 ? null : <g transform="rotate(-10)"><Note /></g>}</HandOver>
+        </>}
+      />
+    );
+  } },
+  // The three of them, real tea, a whole biscuit each.
+  end: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at) => {
+    const up = ease(u, 0.0, 0.35);
+    const whole = <g transform="translate(0 -8) scale(0.95 0.6)"><Biscuit /></g>;
+    return (
+      <>
+        <defs><linearGradient id="nas-call-4" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1226" stopOpacity={0} /><stop offset="0.3" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="0.72" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="1" stopColor="#1b1226" stopOpacity={0} /></linearGradient></defs>
+        <rect x={0} y={330} width={W} height={430} fill="url(#nas-call-4)" opacity={ease(at(0), -0.15, 0.25)} />
+        <AtTable
+          j={<Hany x={JX} y={SITS} s={B_S} half pose={holds([-60, -200], jSat([lerp(300, 322, up), lerp(1128, 1096, up)]))} look={JAR} t={t} face={look(FACES.joy, 0.7, 0)}
+            right={<g transform="translate(0 -6)"><Cup t={t} tint={1} s={2.1} /></g>} />}
+          g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0)} t={t} sip={0.3 * up} />}
+          b={<Hany x={BX} y={SITS} s={B_S} half pose={holds(bSat([lerp(430, 398, up), lerp(1128, 1090, up)]), [150, -300])} look={BAKHIL} t={t} front={<Vest chest="hanky" wallet={false} />} face={look(FACES.joy, -0.3, 0)}
+            left={<g transform="translate(0 -6)"><Cup t={t + 1} tint={1} s={2.1} /></g>} right={<g transform="translate(0 -42)"><Biscuit s={0.8} /></g>} />}
+          on={<>
+            {[236, 800].map((x) => <g key={x} transform={`translate(${x} 1258)`}><Saucer>{whole}</Saucer></g>)}
+            {u > 0.35 && u < 0.8 ? <Marks x={360} y={966} r={36} n={5} from={-160} span={140} /> : null}
+          </>}
+        />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"] };

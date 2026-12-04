@@ -321,6 +321,42 @@ vidéo.
   brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : la plaque d'égout soulevée, ses yeux à hauteur du sac, le titre au-dessus.
 
+### Épisode 4 · `bakhil` (dessins faits le 2026-12-04, sans voix)
+
+- **Le personnage** (proposé par la session, à son œil sur la vidéo) : lunettes rondes, trois cheveux rabattus sur un
+  crâne nu, chemise crème boutonnée jusqu'au col, nœud papillon rouge, gilet marron ; à sa taille, la poche que la table
+  cache tant qu'il est assis : un gros portefeuille, des billets qui dépassent, un cadenas jaune.
+- **Le lieu** : le café de la rue du pilote, vu de face. Les trois sont assis derrière une longue table à nappe bleue
+  (« الجار » à gauche, « البخيل » au milieu, « الحاج » à droite) ; les répliques s'écrivent sur la nappe. Aux fenêtres
+  au-dessus, trois têtes regardent.
+- **Trois cadrages de la même image** (nouveau dans la série ; `B_ZOOM`, `J_ZOOM`, `BIS_ZOOM` de
+  `video/src/trial/Nas.tsx`) : le plan large (les trois, la rue), un plan à deux (« الجار » et « البخيل ») pour leurs
+  échanges, un gros plan sur lui seul pour chaque gag muet (le sachet, le biscuit brandi, la scie). Ce que font ses
+  mains sur la table est le sketch : c'est sa consigne du 2026-12-04, « se concentrer plus sur le sketch ».
+- **La longueur mesurée sur le brouillon muet : 1:19**, contre « ≈ 1:15 » annoncé : le sketch finit à 0:45, la partie
+  sourcée dure 34 s. À redire avec les voix.
+- **L'image, là où elle précise ou s'écarte de la colonne « Image »** :
+  - les silences du fichier validé sont gardés tels quels (2,4 s, 2 s, 2 s, 1,2 s, 1 s) : le sachet trempe donc une
+    demi-seconde dans chaque verre, pas « une seconde » ;
+  - « إنت تعبان؟ » : « الجار » se lève à demi, et son bras s'allonge jusqu'au front de l'autre ;
+  - le verre levé « à la lumière » : un halo clair derrière le verre ;
+  - le mouchoir du sachet va dans sa poche de poitrine, et c'est de cette poche que sort le biscuit ; la miette
+    rattrapée y finit aussi ;
+  - l'addition arrive en glissant sur la table, depuis la droite : personne ne l'apporte, aucun serveur n'est dessiné ;
+  - il se lève pour tâter ses poches : on voit alors le portefeuille à sa taille, avant que le doigt de « الجار » ne
+    le montre ;
+  - « الحاج » pose son billet sur la soucoupe de l'addition ;
+  - la rue qui accourt : les têtes quittent les fenêtres ; le vendeur de jus, les ouvriers de la rue du pilote et un
+    passant arrivent derrière la table, le chat par le trottoir ; « الجار » a la main sur le visage, « الحاج » boit les
+    yeux fermés ;
+  - sous le verset : un vrai thé, rouge, une feuille de menthe ; le cadenas ouvert, le portefeuille sur la table, et
+    c'est lui qui pose le billet ;
+  - la fin : ils trinquent, un biscuit entier chacun.
+- **Ce qui attend les voix** : les gestes tombent sur les phrases (`at(n)`) ; les gags muets sont réglés sur les silences
+  du brouillon ; les planches sont à relire une fois les quatre prises alignées.
+- **Couverture** (proposée) : lui, le sachet de thé au bout des doigts au-dessus des trois verres d'eau, le titre
+  au-dessus.
+
 ## Ses décisions attendues
 
 Les quatre scripts : validés le 2026-12-04. À la vidéo : la voix de chaque personnage à son oreille, les textes (titre,
