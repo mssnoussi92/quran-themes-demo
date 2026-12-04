@@ -2453,7 +2453,8 @@
     book: 60
     hadith_in_book: 64
     retrieved: '2026-12-03'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« الكريم ابن الكريم ابن الكريم ابن الكريم يوسف بن يعقوب بن إسحاق بن إبراهيم » : qui est Yusuf, lu par une vraie voix à l'ouverture du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
   text_ar: أَخْبَرَنِي عَبْدَةُ، حَدَّثَنَا عَبْدُ الصَّمَدِ، عَنْ عَبْدِ الرَّحْمَنِ، عَنْ أَبِيهِ، عَنِ ابْنِ عُمَرَ ـ رضى الله عنهما ـ عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ "‏ الْكَرِيمُ ابْنُ الْكَرِيمِ ابْنِ الْكَرِيمِ ابْنِ الْكَرِيمِ يُوسُفُ بْنُ يَعْقُوبَ بْنِ إِسْحَاقَ بْنِ إِبْرَاهِيمَ عَلَيْهِمِ السَّلاَمُ ‏"‏‏.‏
   text_en: Narrated Ibn `Umar:The Prophet (ﷺ) said, "The honorable, the son of the honorable, the son of the honorable, the son of the honorable, (was) Joseph, the son of Jacob, the son of Isaac, the son of Abraham
@@ -2465,4 +2466,5 @@
     end: 21.75
     heard: الكريم بن الكريم بن الكريم بن الكريم يوسف بن يعقوب بن إسحاف بن إبراهيم عليهم السلام
     license: none stated on the archive.org item
-    status: proposed
+    status: validated
+    validated_by: mssnoussi92

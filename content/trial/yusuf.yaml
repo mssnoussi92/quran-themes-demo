@@ -5,13 +5,23 @@
 # - Personne n'est dessiné : la chemise, des lieux, le ciel du rêve (onze étoiles, le soleil, la lune).
 # - La boucle : le rêve au début (12:4), le rêve accompli à la fin (12:100). La prosternation de 12:100 a sa ligne
 #   d'avertissement, jamais coupée (al-Muyassar : « تحية وتكريمًا، لا عبادة… وقد حرم في شريعتنا »).
-# - Bukhari 3390 est lu par une vraie voix (`recording` du registre, `proposed` : à lui faire entendre dans le film).
+# - Bukhari 3390 est lu par une vraie voix (`recording` du registre, validé par lui le 2026-12-04, entendu dans le film).
 # - Répliques de la session sans tafsir : l'ouverture, les liaisons, « بير… وبيع… وسجن », la fin. « اشترك… عشان القصة
 #   الجاية » engage une histoire suivante.
 # - L'image : décors peints en rendu sobre (« B · sober », pour les trois shorts et le film) et la chemise telle que dessinée,
 #   personne de dessiné : validés par lui le 2026-12-03 (deux questions à choix). Voix faite le 2026-12-04.
 id: yusuf
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script »
+# Validé par lui le 2026-12-04 (questions à choix, après l'envoi des cinq vidéos, runs 47309741330 et 47311432936) :
+# « Je valide les 5 vidéos » (les trois shorts, le film 16:9 et le film vertical tels qu'envoyés : voix, décors peints,
+# chemise, exemples de vie, bruitages, ambiance, 3 couvertures) ; « La lecture et les 28 sources » (Bukhari 3390 lu par
+# Abu Malik Ibn Abd'Azeez, et tout le registre de la série) ; la vignette « A · les trois chemises ». Son choix du même
+# jour sur l'ouverture : « Shorts : la ligne, film inchangé » (le film garde son ouverture sur les trois chemises).
+# Les textes (`publish` : titres, accroches, descriptions, légende Facebook du film vertical) restent à valider.
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, thumbnail] }
+# Le film vertical (Facebook) : la vidéo est validée avec les quatre autres ; sa légende courte (`publish.hook`) reste à valider.
+tall:
+  validated: { by: mssnoussi92, on: 2026-12-04, what: [montage] }
 files: yusuf                  # yusuf-film-16x9.mp4, yusuf-short-<n>-<id>.mp4
 title: { ar: "تلات قمصان", en: "Three Shirts" }
 handle: "@quran_words_daily"
@@ -25,8 +35,7 @@ thumbnail:
   tag: "3 قمصان"
   panels: [damm, qudda, rih]
   # Deux vignettes dessinées, proposées par la session (2026-12-04) : la chemise du film sur son ciel de nuit, les
-  # trois côte à côte ou la première seule, en grand. **Son choix reste à faire** ; `use` est la proposition de la
-  # session en attendant.
+  # trois côte à côte ou la première seule, en grand. **Son choix du 2026-12-04 : « A · les trois chemises »** (`three`).
   use: three
   options:
     - { name: three, art: yusuf-three, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: top }

@@ -12,6 +12,7 @@
 # - « تابعنا عشان القصة الجاية » engage une histoire suivante.
 id: rih
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script » (les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3, les exemples de vie montrés par des objets)
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover] }      # questions à choix du 2026-12-04, après l'envoi des cinq vidéos (runs 47309741330 et 47311432936) : « Je valide les 5 vidéos » (les shorts damm, qudda, rih, le film 16:9 et le film vertical : voix, décors peints, chemise, exemples de vie, bruitages, ambiance, 3 couvertures), avec sa réponse « Shorts : la ligne, film inchangé » (« من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts, vue sur l'image B ; rendus de nouveau avec cette seule ligne) ; les textes (`publish`) restent à valider
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 150-trial-rih

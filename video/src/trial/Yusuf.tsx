@@ -184,13 +184,27 @@ const FarCamel: React.FC<{ x: number; y: number; s?: number; colour?: string }> 
 
 // ---------------------------------------------------------------------------------------------- what else is drawn
 
-/** The title drawn on the first frame of a short. */
-const Title: React.FC<{ lines: [string, string]; o: number }> = ({ lines, o }) => o <= 0.01 ? null : (
-  <g opacity={o} fontFamily={HEAVY} fontWeight={900} textAnchor="middle" style={{ direction: "rtl" }} stroke="rgba(8,9,20,.92)" strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
-    <text x={540} y={430} fontSize={lines[0].length > 10 ? 104 : 128} fill="#fff">{lines[0]}</text>
-    <text x={540} y={574} fontSize={lines[1].length > 9 ? 112 : 132} fill={GOLD}>{lines[1]}</text>
-  </g>
-);
+/** Whose story a short tells, written over the title of its first frame, in the short itself only (`alone` of a
+ * context): the voice names Yusuf at its second line, about 4 s in. */
+const FROM = "من قصة يوسف عليه السلام";
+/** The title drawn on the first frame of a short; `above`: a line over it, between two rules, under the row of the
+ * series' name (which ends near y = 300): the title is then written at 80 % and ends at the same height. */
+const Title: React.FC<{ lines: [string, string]; o: number; above?: string }> = ({ lines, o, above }) => {
+  if (o <= 0.01) return null;
+  const k = above ? 0.8 : 1;
+  return (
+    <g opacity={o} fontFamily={HEAVY} fontWeight={900} textAnchor="middle" style={{ direction: "rtl" }} stroke="rgba(8,9,20,.92)" strokeWidth={12} strokeLinejoin="round" paintOrder="stroke">
+      {above ? (
+        <g>
+          <text x={540} y={352} fontSize={46} fontWeight={700} fill={GOLD} strokeWidth={9}>{above}</text>
+          {[-1, 1].map((d) => <path key={d} d={`M ${540 + d * (above.length * 12 + 30)} 337 h ${d * 64}`} stroke={GOLD} strokeWidth={3} strokeLinecap="round" opacity={0.8} />)}
+        </g>
+      ) : null}
+      <text x={540} y={above ? 458 : 430} fontSize={(lines[0].length > 10 ? 104 : 128) * k} fill="#fff">{lines[0]}</text>
+      <text x={540} y={574} fontSize={(lines[1].length > 9 ? 112 : 132) * k} fill={GOLD}>{lines[1]}</text>
+    </g>
+  );
+};
 
 const THREAD = "M 300 934 C 470 850 560 1040 700 1010 S 930 1150 880 1290";
 /** The thread of wind from the folded shirt to the house: dashes that travel along it. `grow`: how far it has come. */
@@ -373,7 +387,9 @@ const onto = (m: Mark, to: Mark): [number, number, number] => [to[0] - (to[2] / 
 
 /** What a scene knows: `u` seconds since it came, `at(n)` seconds since the n-th phrase said on it began (negative
  * before), `recited` 0 to 1 while a verse is recited, the frame. */
-type Ctx = { u: number; t: number; at: (n: number) => number; recited: number; f: Frame };
+type Ctx = { u: number; t: number; at: (n: number) => number; recited: number; f: Frame;
+  /** The short itself is playing, not a film that plays its scenes again. */
+  alone: boolean };
 /** A camera over a set: `k` times its size around (cx, cy), then moved by (dx, dy); in the short's frame. */
 type Cam = [k: number, cx: number, cy: number, dx?: number, dy?: number];
 type SetLayer = { id: string; o?: number; cam?: Cam; dim?: number;
@@ -427,14 +443,14 @@ const SetOf: React.FC<{ l: SetLayer; f: Frame }> = ({ l, f }) => {
  * it, as much as it shows, so that two scenes cross with no dark frame between them. */
 const quiet = (scenes: Record<string, QuietScene>, f: Frame): Drawn => {
   const ids = Object.keys(scenes);
-  const Picture: Drawn = ({ t, show, since, said, recited = 0 }) => {
+  const Picture: Drawn = ({ t, show, since, said, recited = 0, alone }) => {
     const live = ids.map((id) => [id, show(id)] as const).filter(([, o]) => o > 0.004).sort((p, q) => q[1] - p[1]);
     return (
       <>
         <rect width={f.w} height={f.h} fill={NIGHT} />
         {f.wide ? <defs><linearGradient id="yu-edge" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor={NIGHT} stopOpacity={0} /><stop offset="1" stopColor={NIGHT} stopOpacity={1} /></linearGradient></defs> : null}
         {live.map(([id, o], i) => {
-          const c: Ctx = { u: t - since(id), t, at: (n) => t - (said ? said(id, n) : since(id) + 1.6 * n), recited, f };
+          const c: Ctx = { u: t - since(id), t, at: (n) => t - (said ? said(id, n) : since(id) + 1.6 * n), recited, f, alone: !!alone && !f.wide };
           const s = scenes[id];
           return (
             <g key={id} opacity={i === 0 ? 1 : o}>
@@ -508,7 +524,7 @@ const DAMM: Record<string, QuietScene> = {
   // the first frame with no title on it: the cover
   first: { sets: (c) => [threshold([1, 571, 1250], laid(c))] },
   // « قميص عليه دم… ومفيهوش قطع واحد. »
-  hook: { sets: atTheDoor, over: (c) => <Title lines={["دم…", "ومفيش قطع؟"]} o={1 - ease(c.u, 2.9, 3.4)} /> },
+  hook: { sets: atTheDoor, over: (c) => <Title lines={["دم…", "ومفيش قطع؟"]} o={1 - ease(c.u, 2.9, 3.4)} above={c.alone ? FROM : undefined} /> },
   // the film's opening: the same picture, without the title the short draws on it (the film in 9:16 is in the short's frame)
   open: { sets: atTheDoor },
   // « رموه في البير… ورجعوا لأبوهم بالقميص ده. »: the well at dusk; then the way back, empty
@@ -629,7 +645,7 @@ const QUDDA: Record<string, QuietScene> = {
   // the cover (Cover.tsx writes its title where the shirt of `first` hangs): the same hall, the shirt lower
   cover: { sets: () => [hall(STILL, <Hung {...LOW} sway={0.35} />)] },
   // « قميص مقطوع من ورا… برّأ نبي. »
-  hook: { sets: inTheHall, over: (c) => <Title lines={["مقطوع من ورا…", "ليه؟"]} o={1 - ease(c.u, 2.3, 2.8)} /> },
+  hook: { sets: inTheHall, over: (c) => <Title lines={["مقطوع من ورا…", "ليه؟"]} o={1 - ease(c.u, 2.3, 2.8)} above={c.alone ? FROM : undefined} /> },
   // the film's opening: the same picture, without the short's title
   open: { sets: inTheHall },
   // « اتّهم ظلم في بيت عزيز مصر… وما كانش فيه شهود. »: the hall, empty; its door
@@ -789,7 +805,7 @@ const waiting = (on: number, t: number) => (
 const RIH: Record<string, QuietScene> = {
   first: { sets: (c) => [far(c, 0, 0, 1)] },
   // « أب شمّ ريحة ابنه… والقميص لسه على بُعد 8 أيام. »
-  hook: { sets: (c) => [far(c, ease(c.u, 0, 5), 0, 1)], over: (c) => <Title lines={["ريحة قميص…", "من 8 أيام؟"]} o={1 - ease(c.u, 4.4, 4.9)} /> },
+  hook: { sets: (c) => [far(c, ease(c.u, 0, 5), 0, 1)], over: (c) => <Title lines={["ريحة قميص…", "من 8 أيام؟"]} o={1 - ease(c.u, 4.4, 4.9)} above={c.alone ? FROM : undefined} /> },
   // « الأب يعقوب عليه السلام… بصره راح من الحزن على يوسف. »: the house; a window with no light. Nobody
   window: { sets: (c) => [{ id: "house-wall", cam: [lerp(1.02, 1.12, ease(c.u, 0, 14)), WINDOW.x, WINDOW.y], dim: 0.3 * ease(c.at(1), 0, 1.5) }] },
   // « ويوسف عليه السلام بقى عزيز مصر… وبعتله قميصه. »: Egypt; the shirt, folded, on a saddle
