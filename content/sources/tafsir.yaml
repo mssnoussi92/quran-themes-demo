@@ -2936,3 +2936,42 @@
   status: proposed
   notes: "le sens de 113:5 ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: ومن شر حاسد مبغض للناس إذا حسدهم على ما وهبهم الله من نعم، وأراد زوالها عنهم، وإيقاع الأذى بهم.
+- id: tafsir.muyassar.61.2
+  type: tafsir
+  ref: {edition: muyassar, surah: 61, ayah: 2}
+  url: https://quran.com/61:2/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/61:2
+    edition: Tafsir Muyassar
+    verses: ["61:2"]
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "le sens de 61:2 (promettre ou dire, et ne pas tenir) ; sketch « جاي حالًا!! », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، لِمَ تَعِدون وعدًا، أو تقولون قولا ولا تفون به؟! وهذا إنكار على مَن يخالف فعلُه قولَه.
+- id: tafsir.muyassar.17.29
+  type: tafsir
+  ref: {edition: muyassar, surah: 17, ayah: 29}
+  url: https://quran.com/17:29/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/17:29
+    edition: Tafsir Muyassar
+    verses: ["17:29"]
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "le sens de 17:29 (ni retenir sa main du bien, ni dépenser au-delà de ses moyens) ; sketch « البخيل », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: ولا تمسك يدك عن الإنفاق في سبيل الخير، مضيِّقًا على نفسك وأهلك والمحتاجين، ولا تسرف في الإنفاق، فتعطي فوق طاقتك، فتقعد ملومًا يلومك الناس ويذمونك، نادمًا على تبذيرك وضياع مالك.
+- id: tafsir.muyassar.17.36
+  type: tafsir
+  ref: {edition: muyassar, surah: 17, ayah: 36}
+  url: https://quran.com/17:36/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/17:36
+    edition: Tafsir Muyassar
+    verses: ["17:36"]
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "le sens de 17:36 (ne pas suivre ce qu'on ne sait pas, vérifier ; on répond de ce qu'on a fait de son ouïe et de sa vue) ; sketch « الحشري », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: ولا تتبع -أيها الإنسان- ما لا تعلم، بل تأكَّد وتثبَّت. إن الإنسان مسؤول عما استعمَل فيه سمعه وبصره وفؤاده، فإذا استعمَلها في الخير نال الثواب، وإذا استعملها في الشر نال العقاب.

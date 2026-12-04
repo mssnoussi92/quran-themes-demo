@@ -5311,3 +5311,60 @@
   text_ar: وَرَفَعَ أَبَوَيْهِ عَلَى ٱلْعَرْشِ وَخَرُّوا۟ لَهُۥ سُجَّدًا ۖ وَقَالَ يَـٰٓأَبَتِ هَـٰذَا تَأْوِيلُ رُءْيَـٰىَ مِن قَبْلُ قَدْ جَعَلَهَا رَبِّى حَقًّا ۖ وَقَدْ أَحْسَنَ بِىٓ إِذْ أَخْرَجَنِى مِنَ ٱلسِّجْنِ وَجَآءَ بِكُم مِّنَ ٱلْبَدْوِ مِنۢ بَعْدِ أَن نَّزَغَ ٱلشَّيْطَـٰنُ بَيْنِى وَبَيْنَ إِخْوَتِىٓ ۚ إِنَّ رَبِّى لَطِيفٌ لِّمَا يَشَآءُ ۚ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ
   text_en: And he raised his parents upon the throne, and they bowed to him in prostration. And he said, "O my father, this is the explanation of my vision of before. My Lord has made it reality. And He was certainly good to me when He took me out of prison and brought you [here] from bedouin life after Satan had induced [estrangement] between me and my brothers. Indeed, my Lord is Subtle in what He wills. Indeed, it is He who is the Knowing, the Wise.
   text_fr: 'Et il éleva ses parents sur le trône, et tous tombèrent devant lui, prosternés Et il dit : "Ô mon père ! Voilà l’interprétation de mon rêve de jadis. Allah l’a bel et bien réalisé... Et Il m’a certainement fait du bien quand Il m’a fait sortir de prison et qu’Il vous a fait venir de la campagne, [du désert], après que le Diable (Satan) ait suscité la discorde entre mes frères et moi. Mon Seigneur est plein de douceur pour ce qu’Il veut. Et c’est Lui L’Omniscient, le Sage.'
+- id: quran.61.2
+  type: ayah
+  ref: {surah: 61, ayah: 2}
+  url: https://quran.com/61/2
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=61:2
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=61:2
+    translator: Saheeh International
+    surah_ar: الصف
+    surah_en: As-Saf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=61:2
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "« pourquoi dites-vous ce que vous ne faites pas ? » : le verset du sketch « جاي حالًا!! » (celui qui est toujours « en route ») ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ
+  text_en: O you who have believed, why do you say what you do not do?
+  text_fr: Ô vous qui avez cru ! Pourquoi dites-vous ce que vous ne faites pas ?
+- id: quran.17.29
+  type: ayah
+  ref: {surah: 17, ayah: 29}
+  url: https://quran.com/17/29
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=17:29
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=17:29
+    translator: Saheeh International
+    surah_ar: الإسراء
+    surah_en: Al-Isra
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:29
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "ni la main attachée au cou, ni grande ouverte : le verset du sketch « البخيل » ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: وَلَا تَجْعَلْ يَدَكَ مَغْلُولَةً إِلَىٰ عُنُقِكَ وَلَا تَبْسُطْهَا كُلَّ ٱلْبَسْطِ فَتَقْعُدَ مَلُومًا مَّحْسُورًا
+  text_en: And do not make your hand [as] chained to your neck or extend it completely and [thereby] become blamed and insolvent.
+  text_fr: Et ne porte pas ta main enchaînée à ton cou [par avarice], et ne l’étend pas non plus trop largement, sinon tu te trouveras blâmé et chagriné.
+- id: quran.17.36
+  type: ayah
+  ref: {surah: 17, ayah: 36}
+  url: https://quran.com/17/36
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=17:36
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=17:36
+    translator: Saheeh International
+    surah_ar: الإسراء
+    surah_en: Al-Isra
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:36
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "ne suis pas ce dont tu n'as aucune connaissance ; l'ouïe, la vue et le cœur, on en répondra : le verset du sketch « الحشري » (le curieux qui demande, déduit et répète) ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
+  text_ar: وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا
+  text_en: And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart - about all those [one] will be questioned.
+  text_fr: 'Et ne poursuis pas ce dont tu n’as aucune connaissance. L’ouïe, la vue et le cœur: sur tout cela, en vérité, on sera interrogé.'
