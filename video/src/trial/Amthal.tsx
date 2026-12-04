@@ -16,7 +16,7 @@ import { keyed, walking } from "./Hooks";
 import { walk } from "./Lens";
 import { POSES as SP, Stick } from "./Sahib";
 import type { Face as SFace, Pose as SPose } from "./Sahib";
-import { F, FACES, FILM, FloorRug, Hany, INK, LOOKS, Marks, P, POSE, POSES, Phone, Pop, RED, Say, SketchTitle, TAKHAYYAL_LAYOUTS, TheSet, WIDE_K, WIDE_TOP, Window, YELLOW, ease, lerp, pop, rnd, sketch } from "./Takhayyal";
+import { F, FACES, FILM, FloorRug, Hany, INK, LOOKS, Marks, P, POSE, POSES, Phone, Pop, RED, Rays, Say, SketchTitle, TAKHAYYAL_LAYOUTS, TheSet, WIDE_K, WIDE_TOP, Window, YELLOW, ease, lerp, pop, rnd, sketch } from "./Takhayyal";
 import type { FaceSpec, Frame, Scene } from "./Takhayyal";
 import type { Drawn, LayoutOverride } from "./Trial";
 
@@ -1472,6 +1472,38 @@ const KHAMA_FILM: Record<string, Scene> = {
       );
     } },
 };
+
+// ------------------------------------------------------------------------------------------------ the film's thumbnail
+// Drawn in 1920x1080 (ThumbFrame.tsx reduces it and writes the hook over it): the side of the hook is left calm, and
+// nothing that matters is in the bottom right corner, where YouTube writes the duration.
+
+/** « ship »: the ship of the first parable, opened like a drawing in a book and close, its stern out of the frame: the
+ * three below look at the red mark where they would make their hole. The hook keeps the right. */
+const ThumbShip: React.FC = () => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+    <g transform="translate(-305 -820) scale(1.3)">
+      <Sea t={0.4} />
+      <Ship sail={0.5}>
+        {/* the three of the deck stand a little further in than in the film: the frame cuts the stern, never one of them */}
+        {[300, 420, 640].map((x, i) => <Man key={`u${x}`} x={x} floor={DECK} facing={i === 0 ? -1 : 1} />)}
+        {LOW.map((x, i) => <Man key={`l${x}`} x={x} floor={HOLD} facing={i === 2 ? -1 : 1} pose={lookDown} />)}
+        <Ring x={MARK[0]} y={MARK[1]} rx={86} ry={21} t={0.4} w={14} />
+      </Ship>
+    </g>
+  </svg>
+);
+
+/** « three »: the three parables as three pictures side by side, the first on the right as Arabic is read (the ship, the
+ * prints in the sand, the stalk before the cedar). The hook keeps the top. */
+const ThumbThree: React.FC = () => (
+  <svg width={1920} height={1080} viewBox="0 0 1920 1080">
+    <Rays id="am-rays-three" cx={960} cy={810} a="#ecdfba" b="#f5ecd4" />
+    {([[1590, 3], [960, -2], [330, -4]] as const).map(([x, r], n) => <Card key={n} n={n} x={x} y={806} w={500} h={420} k={0.5} r={r} t={0.4} />)}
+  </svg>
+);
+
+/** What `thumbnail.options[].art` may name for the film of the parables (ThumbArt.tsx lists them in its ART table). */
+export const AMTHAL_ART = { ship: ThumbShip, three: ThumbThree };
 
 export const AMTHAL_PICTURES: Record<string, Drawn> = { safina: sketch(SAFINA), rahila: sketch(RAHILA), khama: sketch(KHAMA) };
 /** The same scenes in the film's frame (Film.tsx: no clip, no veil, no slow zoom under them). */

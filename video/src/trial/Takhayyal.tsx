@@ -1476,7 +1476,7 @@ const SARMAD: Record<string, Scene> = {
 export const SKETCH_INK = { ink: INK, yellow: YELLOW, red: RED, face: SKETCH };
 
 /** Flat rays in two tones turning around (cx, cy), inside the band from x to x + w. */
-const Rays: React.FC<{ id: string; cx: number; cy: number; a: string; b: string; n?: number; x?: number; w?: number }> = ({ id, cx, cy, a, b, n = 16, x = 0, w = 1920 }) => (
+export const Rays: React.FC<{ id: string; cx: number; cy: number; a: string; b: string; n?: number; x?: number; w?: number }> = ({ id, cx, cy, a, b, n = 16, x = 0, w = 1920 }) => (
   <g>
     <defs><clipPath id={id}><rect x={x} y={0} width={w} height={1080} /></clipPath></defs>
     <g clipPath={`url(#${id})`}>

@@ -19,10 +19,17 @@ voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 147-trial-amthal
 outro: 12
 shorts: [safina, rahila, khama]
-thumbnail:      # la vignette du film : à dessiner et à lui montrer (un dessin par parabole, ou le bateau seul)
+thumbnail:
   title: "3 أمثال… عنك إنت"
   tag: "واضرب لهم مثلًا"
   panels: [safina, rahila, khama]
+  # Deux vignettes dessinées, proposées par la session (2026-12-04) dans le style de celle de « تخيّل لو… » (lettres
+  # épaisses cernées) : le bateau seul, ou les trois paraboles côte à côte. **Son choix reste à faire** ; `use` est la
+  # proposition de la session en attendant (le bateau : une seule image, lisible en petit).
+  use: ship
+  options:
+    - { name: ship, art: amthal-ship, lines: ["3 أمثال", "كلها عنك إنت"], tag: "واضرب لهم مثلًا", place: right, face: sketch }
+    - { name: three, art: amthal-three, lines: ["3 أمثال", "كلها عنك إنت"], tag: "واضرب لهم مثلًا", place: top, face: sketch }
 publish:
   out: docs/retention/publication-amthal.md
   title: { ar: "3 أمثال ضربها النبي ﷺ… عنك إنت", en: "3 parables the Prophet ﷺ told… about you" }

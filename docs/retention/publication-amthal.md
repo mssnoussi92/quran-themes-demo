@@ -4,7 +4,7 @@ Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, 
 
 ## Le film · 3 parables the Prophet ﷺ told… about you · 3 أمثال ضربها النبي ﷺ… عنك إنت
 
-`amthal-film-16x9.mp4` · 5:14 · 16:9 · YouTube · miniature : `amthal-film-thumbnail.jpg`
+`amthal-film-16x9.mp4` · 5:14 · 16:9 · YouTube · miniature : `amthal-film-thumbnail-ship.jpg`
 
 Textes du film (titre, description, chapitres) **proposés par la session, pas encore validés par le propriétaire**.
 
