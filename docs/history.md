@@ -1793,5 +1793,26 @@ oreille seule juge : « قميص » dit de deux façons selon les prises, « ك�
 - Le calendrier relu par le lecteur de quran-reels (`themepub/calendar.py` de `main`) : 74 lignes, aucun problème ;
   les deux films liés à leurs deux textes (16:9 pour YouTube, vertical pour Facebook).
 
-Les deux séries sont entièrement validées : PR, `page-files` (`amthal`, `amthal-9x16`, `yusuf`, `yusuf-9x16`), sa page.
+Les deux séries sont entièrement validées. **La suite, le même jour** :
+
+- **PR #120** : checks verts (`video`, `content`), fusionnée (méthode `merge`).
+- **`page-files`** sur `main` pour `yusuf`, `yusuf-9x16`, `amthal`, `amthal-9x16` (run 47363062489) : les quatre
+  pré-releases publiques tiennent les fichiers que les textes nomment ; les dix vidéos ont les mêmes empreintes que
+  celles qu'il a reçues et validées, les couvertures de Yusuf rendues de nouveau sont identiques aux premières.
+- **Le contrôle de quran-reels** (`check_upcoming` de `themepub/run.py`, `main`, lancé dans la session sur ce
+  calendrier et ces textes, les fichiers publics atteints pour de bon) : du 9 au 27 janvier, chaque ligne trouve sa
+  vidéo par plateforme et ses fichiers, aucun problème ; les titres YouTube des shorts de Yusuf commencent par
+  « قصة يوسف: ».
+- **Sa page** « Films et shorts à publier » : Yusuf et les paraboles en tête (film, film vertical, trois shorts, leurs
+  textes), le calendrier du jour ; « آية وحكايتها » 3, publié par quran-reels ce 4 décembre à 16 h (`themes.json`),
+  barré et sorti de la page. Les 63 autres cartes sont identiques à celles d'avant.
+- **La page aurait dépassé ce que tient un artefact** (≈ 280 Mio pour 256 avec les deux séries ; `gallery.py` ne le
+  voyait pas : il compte les vidéos-témoins, 85 Mo). Les quatorze aperçus de films en faisaient presque la moitié :
+  ils passent à 15 images par seconde et en mono (`preview` de `gallery.py` ; « تخيّل لو… » en 16:9 : 9,0 → 5,5 Mo,
+  la même lisibilité sur une image arrêtée), les shorts ne changent pas. Les huit films déjà en ligne sont repris de
+  leurs releases publiques, encodés de nouveau et envoyés d'abord (mêmes chemins), puis les deux séries et la page :
+  147 fichiers, ≈ 239 Mio. La marche à suivre est dans le skill `release-render` (§7).
+- **À mesurer** (dans `trials` de quran-reels, PR à part) : Yusuf à partir du 11 janvier (le film contre les films du
+  lundi, les trois shorts et leur part de recherche sur YouTube avec « قصة يوسف: »), les paraboles à partir du 18 (les
+  shorts contre ceux de « تخيّل لو… », même moteur, sans la ligne de première image).
 
