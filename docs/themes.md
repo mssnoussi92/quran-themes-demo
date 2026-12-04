@@ -1552,7 +1552,9 @@ série sans nom d'histoire dans le titre. **Au calendrier** (son choix du même 
 
 **Sa demande (2026-12-04)** : l'enregistrement d'écran d'un short YouTube (un sketch filmé de `@bibito77`, « الحسد »,
 121 000 j'aime) et « Je veux créer une série animée funny comme cela, par exemple sur الحسد ». Analyse :
-`reference/hasad-sketch-analysis.md`. Fiche de la session (skill `choose-format`), puis ses choix.
+`reference/hasad-sketch-analysis.md`. Fiche de la session (skill `choose-format`), puis ses choix. **Sa précision du
+même jour** : l'enregistrement est un extrait (29 s, coupé par lui à cause de la taille du fichier) ; le short est plus
+long et a d'autres scènes, plus drôles d'après lui, que la session n'a pas vues.
 
 **Ses choix (questions à choix, 2026-12-04)** :
 1. **La série : « Galerie de défauts »** : un personnage-type par épisode, un défaut poussé à l'absurde, l'envieux
@@ -1628,7 +1630,9 @@ le du'a de Bukhari 3371, Tirmidhi 3575 (au registre), 68:51 (preuve du mauvais �
 
 À lire sur la page « Statistiques » : l'accroche à 3 s, la durée regardée, les partages, contre « تخيّل لو… » (le
 sketch raconté), « فاهمينها غلط » (la scène muette) et « بس ربنا قال » (30 s). Le pilote dure environ 1:30 (32 s de
-sketch, 58 s de partie sourcée) : 25 s de plus que « تخيّل لو… », dit à lui.
+sketch, 58 s de partie sourcée) : 25 s de plus que « تخيّل لو… », dit à lui. **Mesuré sur le brouillon dessiné
+(2026-12-04) : 1:53** (47 s de sketch, 67 s de partie sourcée), à redire avec toutes les voix
+(`docs/scripts/hasud.md`, « Depuis sa validation »).
 
 **Le pilote « الحسود »** : script, sources et ce que la session lui a dit dans `docs/scripts/hasud.md`. **Script
 validé par lui le 2026-12-04** (question à choix : « Je valide le script du pilote « الحسود » »). **Le nom de la série,

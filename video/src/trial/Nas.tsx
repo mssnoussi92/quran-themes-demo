@@ -606,9 +606,9 @@ const HASUD_SCENES: Record<string, Scene> = {
         {at(1) > 0.15 && at(1) < 0.9 ? <Marks x={LAMP[0] - VIEW.blame} y={LAMP[1] + 16} r={70} n={8} from={0} span={315} /> : null}
         <Hany x={TAP[0] - VIEW.blame + 150} y={KERB - 6} s={0.62} flip pose={POSE.bend} face={at(1) > 0.6 ? FACES.joy : { eyes: "squint", brows: "angry", mouth: "flat" }} look={PLUMBER} t={t}
           right={<path d="M 0 0 L 0 -70 M -16 -70 q 16 -26 32 0" stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round" />} />
-        <Hany x={180} y={F + 56} pose={peace ? P([-20, 14], [70, 30], [-10, 4], [12, -4], 4, 2) : sorry ? SCRATCH : POSES.stand}
+        <Hany x={212} y={F + 56} pose={peace ? P([-20, 14], [70, 30], [-10, 4], [12, -4], 4, 2) : sorry ? SCRATCH : POSES.stand}
           face={peace ? look(FACES.calm, 0.8, 0) : sorry ? look(FACES.guilty, 0.6, 0.5) : look({ eyes: "bulge", brows: "up", mouth: "gasp" }, 0.8, -0.5)} look={JAR} t={t} />
-        <Hany x={500} y={F + 56} pose={peace ? P([-70, 30], [20, -14], [-10, 4], [12, -4], -4, -2) : POSES.stand}
+        <Hany x={532} y={F + 56} pose={peace ? P([-70, 30], [20, -14], [-10, 4], [12, -4], -4, -2) : POSES.stand}
           face={peace ? look(FACES.joy, -0.6, 0) : sorry ? look(HF.innocent, -0.7, 0) : look({ eyes: "bulge", brows: "up", mouth: "gasp" }, 0.7, -0.5)} look={HASUD} t={t} />
       </>
     );

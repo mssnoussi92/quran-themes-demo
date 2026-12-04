@@ -2,7 +2,11 @@
 
 Un short envoyé par le propriétaire (« Je veux créer une série animée funny comme cela, par exemple sur الحسد »). Il est
 étudié d'après l'enregistrement d'écran qu'il a fait le 4 décembre 2026 : 29 s, coupées avant la fin du short (la
-dernière chute manque). Les chiffres sont lus sur l'enregistrement. Les répliques sont ce que Whisper entend
+dernière chute manque). **Sa précision du même jour** : le short est plus long ; il a coupé l'enregistrement à cause
+de la taille du fichier, pour montrer une seule situation, et le reste contient d'autres scènes, plus drôles d'après
+lui. La session n'a donc vu qu'un extrait : la durée du short, le nombre de ses gags et ses chutes les plus fortes ne
+sont pas connus, et tout ce qui suit (temps, compte des gags, hypothèses) vaut pour cet extrait. Les chiffres sont lus
+sur l'enregistrement. Les répliques sont ce que Whisper entend
 (`large-v3-turbo`), relu contre l'image : de l'égyptien de la rue, dit vite, donc **approché**, et marqué « entendu ».
 La session n'entend pas : les niveaux sonores sont mesurés. Texte seulement, comme le reste du dossier : aucun visuel
 n'est repris.
@@ -14,7 +18,7 @@ n'est repris.
 | Chaîne | `@bibito77` (YouTube Shorts) |
 | Légende | « الحسد #اكسبلور #النظافه » |
 | Chiffres (lus le 2026-12-04) | 121 000 j'aime, 863 commentaires |
-| Durée vue | 29 s (l'enregistrement s'arrête avant la fin) |
+| Durée vue | 29 s : un extrait coupé par le propriétaire (la taille du fichier) ; le short entier est plus long, sa durée n'est pas connue |
 | Forme | un sketch filmé au téléphone, en 9:16, joué par des acteurs dans des lieux réels : un salon de coiffure, puis un café en plein air un soir de match |
 | Voix | le dialogue seul ; ni narrateur, ni titre, ni texte à l'écran |
 | Son | pas de musique dans la première scène : entre deux répliques le niveau tombe à -43 dB (à 4,5 s) et à -41 dB (à 9 s), contre -15 à -20 dB sous les voix. Dans la seconde, le brouhaha du café (-14 à -21 dB) |
@@ -46,7 +50,8 @@ n'est repris.
 - **La réputation** : dans la seconde scène, tout le monde sait déjà. La peur des autres fait rire avant même qu'il
   parle.
 - **Le quotidien** : le coiffeur, le café un soir de match.
-- **Aucune introduction** : on entre au milieu d'une phrase, la première chute est à 4 s, quatre gags en 29 s.
+- **Aucune introduction** : on entre au milieu d'une phrase, la première chute est à 4 s, quatre gags dans les 29 s
+  de l'extrait.
 - **Le dialogue seul** : la drôlerie est dans les répliques et dans le jeu. Personne ne raconte.
 
 ## Ce qui ne va pas avec nos règles

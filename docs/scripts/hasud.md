@@ -147,3 +147,33 @@ jugement s'écrit sous la référence ; la divergence est dite ici.
 - **Les dessins** : la rue (un décor qui resservira), les trois personnages, le vendeur ; les bruitages (rideaux de fer,
   pneus, verres, la gorgée).
 - Puis le rendu, les textes à coller, sa validation des vidéos, et une date à la revue.
+
+## Depuis sa validation : notes de production (2026-12-04)
+
+Le script ci-dessus reste tel qu'il l'a validé. Ce qui a changé ou s'est précisé en le produisant, à lui dire avec la
+vidéo :
+
+- **La référence est plus longue que ce que la session en a vu** (sa précision du 2026-12-04 : « le vidéo est plus
+  long mais à cause de taille j'ai le couper pour montrer une seule situation mais il contient plus de scène plus
+  drôle »). La comparaison écrite plus haut, « plus du double de la référence (environ 40 s) », reposait sur l'extrait
+  de 29 s : elle tombe, la durée du short entier n'est pas connue. Pour juger la longueur il reste ce que mesurent nos
+  propres vidéos.
+- **La longueur mesurée sur le brouillon : 1:53**, contre « ≈ 1:30 » annoncé (voix de « الحسود » et de « الجار »
+  réelles, les deux autres estimées) : le sketch finit à 0:47 (annoncé à 0:32), la partie sourcée dure 67 s (58
+  annoncées). Les silences des gags (2,4 s, 2,3 s, 3,0 s, 1,5 s, 3,4 s) sont à la session : ils se resserrent si la
+  vidéo traîne. À redire avec les deux voix qui manquent.
+- **Pas de bulle de dialogue** : la réplique d'un personnage s'écrit en bas comme les autres (l'arabe, sa traduction
+  dessous), et la bouche de celui qui parle bouge au niveau de sa prise (`speakers`, `docs/model.md`). Une bulle en
+  plus aurait répété la même phrase sur le dessin.
+- **L'image, là où elle s'écarte de la colonne « Image »** :
+  - 0:00 : deux rideaux de fer tombent (le four, le repasseur), les volets des fenêtres claquent, la pancarte
+    « مفتوح » tombe, le chat plonge dans la poubelle dont le couvercle retombe. « الجار » n'est pas dans ce plan : on
+    le découvre à la coupe, de face, le chiffon sur sa voiture.
+  - 0:05 : « الجار » ne reste pas de dos : il fixe la caméra, impassible, pendant que les pneus se vident.
+  - 0:15 : il ne compte pas sur ses doigts : une croix rouge se pose sur le lampadaire, puis sur le robinet, à chaque
+    accusation.
+  - 0:23 : les têtes sont à la porte et aux fenêtres du café, pas sous les rideaux.
+  - 0:30 : « الحاج » lui tend son propre verre (« الحسود » tient déjà le sien, plus pâle), pas un second verre.
+  - 1:03 : sous la sourate, l'image voilée est celle du thé au soleil couchant, les trois ensemble et les rideaux
+    relevés ; le pneu regonflé à deux n'est pas dessiné. La réconciliation se joue avant, quand l'électricien et le
+    plombier ont réparé : « الجار » s'excuse, les deux se serrent la main.
