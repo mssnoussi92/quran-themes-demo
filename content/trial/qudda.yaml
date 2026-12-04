@@ -16,9 +16,9 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix d
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 149-trial-qudda
-clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
-cover: { scene: hook, title: "قميص مقطوع من ورا… برّأ نبي", tag: "تلات قمصان · 2 من 3", focus: 1000 }
+cover: { scene: first, title: "قميص مقطوع من ورا… برّأ نبي", tag: "تلات قمصان · 2 من 3", focus: 1000 }
 publish:
   title: { ar: "قميص مقطوع من ورا… برّأ نبي", en: "A shirt torn from behind… cleared a prophet" }
   part: 2

@@ -20,6 +20,7 @@ import { QADAR_WIDE } from "./Qadar";
 import { HAYYIN_WIDE } from "./Hayyin";
 import { AMTHAL_WIDE } from "./Amthal";
 import { TAKHAYYAL_WIDE } from "./Takhayyal";
+import { YUSUF_WIDE } from "./Yusuf";
 
 loadFonts();
 
@@ -303,10 +304,14 @@ const WIDE: Record<string, Drawn> = {
   ...SAHW_WIDE,
   ...TAKHAYYAL_WIDE,
   ...AMTHAL_WIDE,
+  ...YUSUF_WIDE,
 };
 /** The sketches (« تخيّل لو… », 2026-12-03): a picture that fills the wide frame with its own painted set and cuts hard.
  * No filmed clip under it, no veil, no slow zoom; its narration is a subtitle, as in its short (SKETCH_LAYOUT). */
 const SKETCHES = new Set([...Object.keys(TAKHAYYAL_WIDE), ...Object.keys(AMTHAL_WIDE)]);
+/** « تلات قمصان » (2026-12-04): painted sets under their own cameras, in the film's usual frame (the picture on the left,
+ * the text on the right, the veils); what they draw is timed on the words said and on the recitation, as in the shorts. */
+const QUIET = new Set(Object.keys(YUSUF_WIDE));
 
 /** When the n-th phrase is said of the narration a scene is shown on (its last time so far in this stretch), as a short's
  * `phrase` (Trial.tsx): what a short's drawing times by the words (a figure that turns, a row of a table) keeps its time. */
@@ -365,7 +370,8 @@ const Stage: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; from:
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `${picture.side === "left" ? 28 : 72}% ${(picture.horizon / H) * 100}%` }}>
         <Clip src={picture.clip} clipSeconds={picture.clip_seconds} picture={{ shift: picture.shift, brightness: picture.brightness, rate: picture.rate }} />
         <svg width={W} height={H} viewBox={`0 0 ${W} ${H}`} style={{ position: "absolute", inset: 0 }}>
-          <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon} phrase={phraseIn(shots, segments, t, from)} />
+          <Drawing t={t} show={(id) => sceneOpacity(shots, id, t)} since={(id) => shots.find((s) => s.scene === id)?.start ?? from} horizon={picture.horizon} phrase={phraseIn(shots, segments, t, from)}
+            {...(QUIET.has(name) ? { said: saidIn(shots, segments, from, from + durationInFrames / fps), recited: reciting(segments, t) } : {})} />
         </svg>
       </AbsoluteFill>
       <AbsoluteFill style={{ background: veil }} />
@@ -506,7 +512,7 @@ const StageTall: React.FC<{ picture: FilmPicture; name: string; shots: Shot[]; f
       <AbsoluteFill style={{ transform: `scale(${zoom})`, transformOrigin: `50% ${(horizon / TALL_H) * 100}%` }}>
         <Clip src={picture.clip} clipSeconds={picture.clip_seconds} picture={tall} />
         <svg width={TALL_W} height={TALL_H} viewBox={`0 0 ${TALL_W} ${TALL_H}`} style={{ position: "absolute", inset: 0 }}>
-          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} />
+          <Drawing t={t} show={show} since={since} horizon={horizon} phrase={phrase} {...(QUIET.has(name) ? { said: saidIn(shots, segments, from, from + durationInFrames / fps), recited: reciting(segments, t) } : {})} />
           {/* the scenes its figures play, as the short plays them (its teasers in a card are the short's opening only) */}
           {played.map((p, i) => <PlayedLayer key={i} p={p} t={t} segments={[]} show={show} since={since} phrase={phrase} />)}
         </svg>

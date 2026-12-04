@@ -35,8 +35,13 @@ sets:
   - { id: desert-dusk, short: rih, seed: 241, prompt: "a vast sand desert at sunset, long soft dunes to the horizon, a small humble mud-brick house with one dark window in the foreground on the right, an orange and purple sky" }
   # painted after his choice of the look (2026-12-04)
   - { id: path-dusk, short: damm, seed: 251, prompt: "an empty dirt path winding away between dry low hills at dusk, a tiny distant mud-brick house at the end of the path, a fading orange horizon under a deep blue sky" }
+  # painted as an opening down to the ground with a stone sill across it, not a small window: the scenes take it as it
+  # is (its light, once the shirt has come, fills the opening: OPENING of Yusuf.tsx, measured on the picture)
   - { id: house-wall, short: rih, seed: 257, prompt: "the plain front wall of a humble ancient mud-brick house at dusk seen from close and straight on, one small square window opening in the middle of the wall, pitch dark inside, a thick wooden lintel above it and a stone sill below it, sand in front of the wall" }
   - { id: egypt-gate, short: rih, seed: 263, prompt: "the tall gateway of an ancient Egyptian walled town at dusk seen from the sandy road outside, plain high mud-brick walls, two date palms beside the gate, the road running out into the open desert" }
   - { id: granaries, short: qudda, seed: 271, prompt: "the mud-brick granaries of ancient Egypt at dusk, a row of tall rounded grain silos with small outer stairs, a wide empty sand courtyard in front, date palms behind, the last warm light on the domes" }
-  # the sky of the dream (12:4, 12:100): the eleven stars, the sun and the moon are drawn by us; no ground to keep free
+  # the sky of the dream (12:4, 12:100): the eleven stars, the sun and the moon are drawn by us; no ground to keep free.
+  # FLUX painted a tiny standing figure on the dune's ridge all the same (run 47295556111): the session painted it out
+  # of video/public/yusuf/sky-night-sober.jpg (the ridge and the sky carried across it, 2026-12-04); the PNG of the
+  # pre-release still has it. Every set is looked at, enlarged, before it is used.
   - { id: sky-night, short: damm, seed: 269, prompt: "a vast clear night sky filling the whole picture, deep blue, a faint milky band of tiny stars, a thin line of low dark desert hills along the very bottom edge", always: "vertical composition, no moon, no sun, no clouds, no people, no characters, no animals, no text, no letters, no signs" }

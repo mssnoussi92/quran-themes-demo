@@ -918,7 +918,7 @@ const RAHILA: Record<string, Scene> = {
       <>
         <Tracks />
         <Man x={640} floor={SAND} low={1} pose={{ ...GROUNDED, torso: 14, head: -14 }} face="worried" />
-        {cover ? null : <SketchTitle x={540} y={452} wide={[-190, 690]} lines={[{ text: "ضاع منه كل حاجة…", size: 88 }, { text: "في الصحرا", band: true, size: 128 }]} />}
+        {cover ? null : <SketchTitle x={540} y={452} wide={[-70, 690]} lines={[{ text: "ضاع منه كل حاجة…", size: 88 }, { text: "في الصحرا", band: true, size: 128 }]} />}
       </>
     ) },
   // its prints, close: the wind wipes them

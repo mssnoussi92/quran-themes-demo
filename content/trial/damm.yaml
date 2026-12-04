@@ -14,9 +14,9 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix d
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 148-trial-damm
-clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 110, level: -38 }
-cover: { scene: hook, title: "قميص عليه دم… ومفيهوش قطع واحد", tag: "تلات قمصان · 1 من 3", focus: 1000 }
+cover: { scene: first, title: "قميص عليه دم… ومفيهوش قطع واحد", tag: "تلات قمصان · 1 من 3", focus: 1000 }
 publish:
   title: { ar: "قميص عليه دم… ومفيهوش قطع واحد", en: "A shirt covered in blood… without a single tear" }
   part: 1

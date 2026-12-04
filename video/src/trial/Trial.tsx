@@ -37,6 +37,7 @@ import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
 import { AMTHAL_LAYOUTS, AMTHAL_NAMED, AMTHAL_PICTURES } from "./Amthal";
+import { YUSUF_LAYOUTS, YUSUF_NAMED, YUSUF_PICTURES } from "./Yusuf";
 
 loadFonts();
 
@@ -522,7 +523,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -619,6 +620,7 @@ export const NAMED: Record<string, [string, string]> = {
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
   // « واضرب لهم مثلًا », the parables played (2026-12-03)
   ...AMTHAL_NAMED,
+  ...YUSUF_NAMED,
 };
 
 export const SeriesBadge: React.FC<{ name: string; n: string; sketch?: boolean }> = ({ name, n, sketch }) => sketch ? (
@@ -678,6 +680,9 @@ export type Layout = {
    * it, the card has the middle of the frame (a dhikr to read, its count under it). The bubble shorts of 2026-12-02 keep
    * their translation at 860: the card's rows must stop above it. */
   cardRoom?: number;
+  /** « تلات قمصان » (2026-12-04): a picture with its own slow cameras, scene by scene: the whole frame does not grow on top
+   * of them (what is drawn stays where its scene puts it, under the verse and over the subtitle). */
+  still?: boolean;
 };
 export const PORTRAIT: Layout = {
   width: W, left: 70, right: 70, top: 340, size: 104, height: 450, verseTop: 316, verseSize: 66, verseComfortable: 150,
@@ -694,7 +699,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -1312,7 +1317,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
   // A sketch (« تخيّل لو… »): bright painted sets cut one after the other, each with its own small push; no slow growth
   // of the whole picture (its cloud border would leave the frame) and no dark veil over it.
   const sketch = layout.caption?.face === "sketch";
-  const zoom = sketch ? 1 : interpolate(frame, [0, durationInFrames], [1, 1.07]);
+  const zoom = sketch || layout.still ? 1 : interpolate(frame, [0, durationInFrames], [1, 1.07]);
   // The word's screen (`opening`): what the first scene draws and writes over its clip waits until the screen is gone
   // (a scene may draw the very word asked, or something in the middle of the frame).
   const first = data.segments[0];

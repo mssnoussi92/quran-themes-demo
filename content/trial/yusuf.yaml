@@ -119,7 +119,7 @@ chapters:
     title: { ar: "قميص البشارة", en: "The shirt of good news" }
     segments:
       - { reuse: rih.hook, picture: rih, scene: hook }
-      - { verses: [quran.12.93, quran.12.94, quran.12.95, quran.12.96], picture: rih, scene: journey }
+      - { verses: [quran.12.93, quran.12.94, quran.12.95, quran.12.96], picture: rih, scene: sent }
       - { reuse: rih.cure, picture: rih, scene: lit }
       - { reuse: rih.bearer, picture: rih, scene: two }
       - { reuse: rih.waiting, picture: rih, scene: phone }
@@ -134,10 +134,10 @@ chapters:
         lines:
           - ar: "وبعد كل ده… أبوه وإخواته دخلوا عليه مصر."
             en: "And after all that… his father and his brothers came to him in Egypt."
-      - { verse: quran.12.100, picture: damm, scene: stars }
+      - { verse: quran.12.100, picture: damm, scene: fulfilled }
       - narration: film-greeting
         picture: damm
-        scene: stars
+        scene: fulfilled
         sources: [tafsir.muyassar.12.100]
         lines:
           - ar: "والسجود ده كان تحية عندهم… مش عبادة. وفي شريعتنا مش جايز."
@@ -150,7 +150,7 @@ chapters:
             en: "A well… a sale… a prison. And in the end… the dream came true."
       - narration: film-subtle
         picture: damm
-        scene: stars
+        scene: fulfilled
         sources: [tafsir.saadi.12.100]
         lines:
           - ar: "ربنا لطيف… يعني بيوصّلك لأعلى مكان… من طريق إنت كارهه."
