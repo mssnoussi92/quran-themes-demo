@@ -1480,7 +1480,11 @@ que les gens restent) : le film dit d'abord « تلات أمثال ضربها ا
 dit toujours le fait d'abord. **À mesurer** : l'accroche à 3 s des trois shorts contre ceux de « تخيّل لو… » (même
 moteur, sans cette ligne). Les cinq vidéos sont rendues de nouveau (`docs/history.md`).
 
-**Ses décisions à venir** : les cinq vidéos refaites, la date.
+**Les cinq vidéos refaites, validées par lui le 2026-12-04** (« Je valide les 5 vidéos » : les trois shorts, le film
+16:9 et le film vertical avec la nouvelle ouverture ; la session lui a dit que la réplique d'ouverture du film, dite en
+deuxième par la voix, a l'intonation d'une suite). **Au calendrier** (son choix du même jour : « Yusuf 11 janv.,
+paraboles 18 janv. ») : le film le lundi 18 janvier, les shorts les 19, 20 et 21, après Yusuf et après les premières
+mesures de « تخيّل لو… », joué sur le même moteur. Tout est validé : rien ne reste à décider.
 
 **En réserve** : le corps (Bukhari 6011, 49:10) ; la pluie et les trois terres (Bukhari 79 : une lecture de 109 s, à
 couper ou à garder pour un film) ; les deux cottes de fer (Bukhari 1443) ; le grain aux sept épis (2:261) ; le palmier
@@ -1536,7 +1540,13 @@ Yusuf n'était nulle part sur la première image, la voix ne le dit qu'à 4 s) ;
 chemises (une énigme résolue à 0:09, et son titre dit déjà Yusuf). Les trois shorts sont rendus de nouveau avec cette
 seule ligne. **À mesurer** : leur accroche à 3 s contre les séries sans cette ligne.
 
-**Ses décisions à venir** : les textes (titres, accroches, descriptions, légende Facebook du film vertical), la date.
+**Les textes, validés par lui le 2026-12-04** (question à choix : « « قصة يوسف: » sur YouTube ») : titres, accroches,
+descriptions du film et des trois shorts, légende Facebook du film vertical ; **sur YouTube seulement, les titres des
+shorts commencent par « قصة يوسف: »** (`publish.youtube_title` de chaque short, 97, 90 et 95 caractères : aucun titre
+court ne disait Yusuf, et c'est ce qu'on cherche), Facebook et Instagram gardent le titre court, la première image
+porte déjà la ligne. **À mesurer** : la part de la recherche (`search_pct`) de ces trois shorts contre les shorts de
+série sans nom d'histoire dans le titre. **Au calendrier** (son choix du même jour : « Yusuf 11 janv., paraboles
+18 janv. ») : le film le lundi 11 janvier, premier lundi sans film, les shorts les 12, 13 et 14. Tout est validé.
 
 ## Faits (ancien circuit)
 

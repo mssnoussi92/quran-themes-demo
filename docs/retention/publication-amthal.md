@@ -1,12 +1,12 @@
 # A Parable · واضرب لهم مثلًا : textes de publication
 
-Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **proposés par la session, pas encore validés par le propriétaire** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-04**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, pas encore validée.
+Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-04** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-04**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Le film · 3 parables the Prophet ﷺ told… about you · 3 أمثال ضربها النبي ﷺ… عنك إنت
 
 `amthal-film-16x9.mp4` · 5:14 · 16:9 · YouTube · miniature : `amthal-film-thumbnail-ship.jpg`
 
-Textes du film (titre, description, chapitres) **proposés par la session, pas encore validés par le propriétaire**.
+Textes du film **validés par le propriétaire le 2026-12-04**.
 
 **YouTube · Titre (73/100)**
 

@@ -11,10 +11,15 @@
 # - Les lectures des trois hadiths (`bukhari_audiobook`, archive.org) et les douze sources : validées par lui le 2026-12-04
 #   (question à choix : « The 3 readings and the 12 sources »).
 # - Textes (titres, accroches, descriptions YouTube, hashtags, légende Facebook du film vertical) : validés par lui le
-#   2026-12-04 (« I validate all the texts »). Les cinq vidéos ne le sont pas encore (sa question du même jour sur l'ouverture) : `validated`
-#   s'écrira alors, avec `publish` dans `what`.
+#   2026-12-04 (« I validate all the texts »). Les cinq vidéos : validées par lui le 2026-12-04, refaites avec l'ouverture
+#   de son choix (« Film dit, shorts écrit » : le film dit d'abord « تلات أمثال ضربها النبي ﷺ… », runs 47353678906 et
+#   47353736225) : « Je valide les 5 vidéos » (les trois shorts, le film 16:9, le film vertical).
 id: amthal
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script »
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, thumbnail, publish] }
+# Le film vertical (Facebook) : la vidéo validée avec les quatre autres, sa légende courte (`publish.hook`) avec les textes.
+tall:
+  validated: { by: mssnoussi92, on: 2026-12-04, what: [montage, publish] }
 files: amthal                 # amthal-film-16x9.mp4, amthal-short-<n>-<id>.mp4
 title: { ar: "واضرب لهم مثلًا", en: "A Parable" }
 handle: "@quran_words_daily"
@@ -36,6 +41,7 @@ thumbnail:
     - { name: three, art: amthal-three, lines: ["3 أمثال", "كلها عنك إنت"], tag: "واضرب لهم مثلًا", place: top, face: sketch }
 publish:
   out: docs/retention/publication-amthal.md
+  film_validated: 2026-12-04      # les textes du film en 16:9 (titre, description, chapitres) : « I validate all the texts »
   title: { ar: "3 أمثال ضربها النبي ﷺ… عنك إنت", en: "3 parables the Prophet ﷺ told… about you" }
   series: { ar: "واضرب لهم مثلًا", en: "A Parable" }
   hashtags: ["#أمثال_النبي", "#حديث_نبوي"]

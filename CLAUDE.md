@@ -272,10 +272,14 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   jumeau vertical pour Facebook. **Les paraboles, validé par lui le 2026-12-04** : les trois lectures et les douze
   sources, la vignette (le bateau), les textes, et **l'ouverture** (son idée, son choix « Film dit, shorts écrit » : le
   film dit d'abord « تلات أمثال ضربها النبي ﷺ… », chaque short écrit « مثل ضربه النبي ﷺ » sur sa première image ;
-  `docs/history.md`) ; **pas encore les cinq vidéos**, refaites ainsi, ni la date. **Yusuf, validé par
-  lui le 2026-12-04** : les cinq vidéos, la lecture de Bukhari 3390, les 28 sources, la vignette (les trois chemises), et
+  `docs/history.md`), puis **les cinq vidéos refaites ainsi** (« Je valide les 5 vidéos »). **Yusuf, validé par
+  lui le 2026-12-04** : les cinq vidéos, la lecture de Bukhari 3390, les 28 sources, la vignette (les trois chemises),
   « من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts (son choix : « Shorts : la ligne, film
-  inchangé » ; shorts rendus de nouveau) ; **pas encore ses textes, ni la date** (fiches : `docs/themes.md`).
+  inchangé » ; shorts rendus de nouveau), et **ses textes, avec « قصة يوسف: » en tête des titres YouTube des shorts**
+  (`youtube_title` ; Facebook et Instagram gardent le titre court). **Tout est donc validé, et au calendrier** (son choix
+  du même jour : « Yusuf 11 janv., paraboles 18 janv. ») : Yusuf, le film le lundi 11 janvier et ses shorts du 12 au 14 ;
+  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (15, 16, 22 et
+  23, 25, 26 janvier) : le stock finit le mardi 26 janvier (fiches : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

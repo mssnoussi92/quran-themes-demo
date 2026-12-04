@@ -13,7 +13,7 @@
 #   براءة يوسف »). L'exemple (le message daté) est une scène type.
 id: qudda
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the Yusuf script » (les trois shorts, les répliques propres au film, « 8 أيام » sur la première image du short 3, les exemples de vie montrés par des objets)
-validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover] }      # questions à choix du 2026-12-04, après l'envoi des cinq vidéos (runs 47309741330 et 47311432936) : « Je valide les 5 vidéos » (les shorts damm, qudda, rih, le film 16:9 et le film vertical : voix, décors peints, chemise, exemples de vie, bruitages, ambiance, 3 couvertures), avec sa réponse « Shorts : la ligne, film inchangé » (« من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts, vue sur l'image B ; rendus de nouveau avec cette seule ligne) ; les textes (`publish`) restent à valider
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-04, après l'envoi des cinq vidéos (runs 47309741330 et 47311432936) : « Je valide les 5 vidéos » (les shorts damm, qudda, rih, le film 16:9 et le film vertical : voix, décors peints, chemise, exemples de vie, bruitages, ambiance, 3 couvertures), avec sa réponse « Shorts : la ligne, film inchangé » (« من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts, vue sur l'image B ; rendus de nouveau avec cette seule ligne) ; les textes (`publish`) restent à valider
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 149-trial-qudda
@@ -22,12 +22,16 @@ ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: J
 cover: { scene: cover, title: "قميص مقطوع من ورا… برّأ نبي", tag: "تلات قمصان · 2 من 3", focus: 1000 }
 publish:
   title: { ar: "قميص مقطوع من ورا… برّأ نبي", en: "A shirt torn from behind… cleared a prophet" }
+  # Sur YouTube seulement, « قصة يوسف: » en tête (son choix du 2026-12-04 : ce que les gens cherchent) ; Facebook et
+  # Instagram gardent le titre court, la première image porte déjà « من قصة يوسف عليه السلام ».
+  youtube_title: { ar: "قصة يوسف: قميص مقطوع من ورا… برّأ نبي", en: "Yusuf: a shirt torn from behind… cleared a prophet" }
   part: 2
   hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
-  hook:      # légende courte de Facebook et Instagram ; proposée par la session, pas encore validée
+  hook:      # légende courte de Facebook et Instagram ; proposée par la session, validée par le propriétaire le 2026-12-04 (« « قصة يوسف: » sur YouTube » : tous les textes de Yusuf)
     ar: "قميص مقطوع من ورا… هو اللي برّأ يوسف عليه السلام."
     en: "A shirt torn from behind… is what cleared Yusuf, peace be upon him."
-  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 ; sans texte de verset ni de hadith tapé à la main
     ar: "يوسف عليه السلام اتّهم ظلم، ومفيش شهود… لحد ما قميصه نفسه شهد. تاني قميص من تلاتة في قصة سيدنا يوسف (سورة يوسف 12:26-28)."
     en: "Yusuf, peace be upon him, was falsely accused, with no witnesses… until his own shirt bore witness. The second of three shirts in the story of Yusuf (Surah Yusuf 12:26-28)."
 segments:

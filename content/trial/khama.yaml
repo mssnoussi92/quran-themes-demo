@@ -12,6 +12,7 @@
 # - « ده مش ضعف… دي الزرعة » et « ما تتخدعش » sont de nous (le sens du hadith).
 id: khama
 script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix du 2026-12-03 : « I validate the parables script » (les trois shorts, les répliques propres au film, l'homme de Bukhari 6308 en bonhomme sobre)
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-04 : « I validate all the texts », puis « Je valide les 5 vidéos » (les trois shorts, le film 16:9 et le film vertical refaits avec la nouvelle ouverture : voix, montage, décors, bruitages, ambiances, couvertures)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 146-trial-khama
@@ -19,8 +20,8 @@ clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 5, seconds: 110, level: -37 }
 cover: { scene: hook, title: "الهوا هيوقّع مين؟", tag: "واضرب لهم مثلًا · 3", focus: 1000 }
 # Textes (titre, accroche, description YouTube, hashtags) : validés par lui le 2026-12-04 (question à choix : « I validate all the texts »).
-# Les vidéos ne le sont pas encore (sa question du même jour sur l'ouverture) : `validated` s'écrira alors, avec
-# `publish` dans `what`.
+# Les vidéos : validées par lui le 2026-12-04, refaites avec l'ouverture de son choix (« Film dit, shorts écrit » :
+# « مثل ضربه النبي ﷺ » au-dessus du titre de la première image), runs 47353678906 et 47353736225 : « Je valide les 5 vidéos ».
 publish:
   title: { ar: "الهوا هيوقّع مين؟", en: "Which one will the wind bring down?" }
   part: 3

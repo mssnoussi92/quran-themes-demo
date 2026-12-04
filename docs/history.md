@@ -1774,5 +1774,24 @@ oreille seule juge : « قميص » dit de deux façons selon les prises, « ك�
   titre comme sa vignette disent déjà Yusuf (dans les paraboles, les trois images ne voulaient rien dire sans le nom
   du Prophète ﷺ). Les trois shorts sont rendus de nouveau (run 47355865027), à contrôler sur planches et à lui renvoyer.
 
-**Reste à lui** : les textes de Yusuf, les cinq vidéos des paraboles refaites, la date des deux séries.
+**Ses trois dernières réponses, le 2026-12-04** (questions à choix, après l'envoi du film vertical des paraboles, run
+47353736225, et des trois shorts de Yusuf rendus avec leur ligne, run 47355865027 : 1:08, 1:27, 1:33, vus sur planches) :
+
+- « Je valide les 5 vidéos » des paraboles, avec la nouvelle ouverture : `validated` de `safina`, `rahila`, `khama` et
+  d'`amthal` (avec `publish`, les textes étant validés depuis le matin), `tall.validated`, `film_validated`. La session
+  lui avait dit que rien n'était écouté et que la réplique d'ouverture du film, dite en deuxième par la voix, a
+  l'intonation d'une suite.
+- « « قصة يوسف: » sur YouTube » : tous les textes de Yusuf validés (`publish` dans `validated.what`, `hook.validated`,
+  `film_validated`, `tall.validated`), et `youtube_title` sur les trois shorts : « قصة يوسف: » en tête (97, 90, 95
+  caractères), Facebook et Instagram gardant le titre court. La raison donnée : aucun titre de short ne disait Yusuf,
+  et « قصة يوسف » est ce qu'on cherche ; à mesurer sur `search_pct`.
+- « Yusuf 11 janv., paraboles 18 janv. » : `docs/retention/calendar.md`. Yusuf, le film le lundi 11 janvier (premier
+  lundi sans film), ses shorts les 12, 13, 14 ; les paraboles, le film le lundi 18, ses shorts les 19, 20, 21. Les six
+  shorts qui tenaient cette semaine reculent : « بص تاني » 1, 2, 3 aux 15, 16 et 22 janvier, « خريطة كلمة » 1, 2, 3 aux
+  23, 25 et 26 ; le stock finit le mardi 26 janvier, le lundi 25 n'a pas de film. La session déconseillait décembre
+  (les films des 21 et 28 décembre et du 4 janvier ont déjà reculé une fois).
+- Le calendrier relu par le lecteur de quran-reels (`themepub/calendar.py` de `main`) : 74 lignes, aucun problème ;
+  les deux films liés à leurs deux textes (16:9 pour YouTube, vertical pour Facebook).
+
+Les deux séries sont entièrement validées : PR, `page-files` (`amthal`, `amthal-9x16`, `yusuf`, `yusuf-9x16`), sa page.
 

@@ -1,12 +1,12 @@
 # Three Shirts · تلات قمصان : textes de publication
 
-Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **proposés par la session, pas encore validés par le propriétaire** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **proposées par la session, pas encore validées par le propriétaire** : rien n'est publié avec elles avant. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-04** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-04**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Le film · The story of Yusuf in 3 shirts · قصة سيدنا يوسف في 3 قمصان
 
 `yusuf-film-16x9.mp4` · 6:28 · 16:9 · YouTube · miniature : `yusuf-film-thumbnail-three.jpg`
 
-Textes du film (titre, description, chapitres) **proposés par la session, pas encore validés par le propriétaire**.
+Textes du film **validés par le propriétaire le 2026-12-04**.
 
 **YouTube · Titre (58/100)**
 
@@ -110,10 +110,10 @@ A shirt covered in blood… without a single tear. That shirt exposed a lie.
 #قصة_يوسف #القرآن_الكريم #Quran #سورة_يوسف
 ```
 
-**YouTube · Titre (80/100)**
+**YouTube · Titre (97/100)**
 
 ```text
-قميص عليه دم… ومفيهوش قطع واحد · A shirt covered in blood… without a single tear
+قصة يوسف: قميص عليه دم… ومفيهوش قطع واحد · Yusuf: a shirt covered in blood… without a single tear
 ```
 
 **YouTube · Description**
@@ -199,10 +199,10 @@ A shirt torn from behind… is what cleared Yusuf, peace be upon him.
 #قصة_يوسف #القرآن_الكريم #Quran #سورة_يوسف
 ```
 
-**YouTube · Titre (73/100)**
+**YouTube · Titre (90/100)**
 
 ```text
-قميص مقطوع من ورا… برّأ نبي · A shirt torn from behind… cleared a prophet
+قصة يوسف: قميص مقطوع من ورا… برّأ نبي · Yusuf: a shirt torn from behind… cleared a prophet
 ```
 
 **YouTube · Description**
@@ -288,10 +288,10 @@ A father caught his son's scent… with the shirt still 8 days away.
 #قصة_يوسف #القرآن_الكريم #Quran #سورة_يوسف
 ```
 
-**YouTube · Titre (78/100)**
+**YouTube · Titre (95/100)**
 
 ```text
-أب شمّ ريحة ابنه… من 8 أيام سفر · A father caught his son's scent… 8 days away
+قصة يوسف: أب شمّ ريحة ابنه… من 8 أيام سفر · Yusuf: a father caught his son's scent… 8 days away
 ```
 
 **YouTube · Description**

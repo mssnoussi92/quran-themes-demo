@@ -17,11 +17,12 @@ script_validated: { by: mssnoussi92, on: 2026-12-03 }      # question à choix d
 # chemise, exemples de vie, bruitages, ambiance, 3 couvertures) ; « La lecture et les 28 sources » (Bukhari 3390 lu par
 # Abu Malik Ibn Abd'Azeez, et tout le registre de la série) ; la vignette « A · les trois chemises ». Son choix du même
 # jour sur l'ouverture : « Shorts : la ligne, film inchangé » (le film garde son ouverture sur les trois chemises).
-# Les textes (`publish` : titres, accroches, descriptions, légende Facebook du film vertical) restent à valider.
-validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, thumbnail] }
-# Le film vertical (Facebook) : la vidéo est validée avec les quatre autres ; sa légende courte (`publish.hook`) reste à valider.
+# Les textes (`publish` : titres, accroches, descriptions, légende Facebook du film vertical) : validés par lui le 2026-12-04 (question à choix : « « قصة يوسف: » sur YouTube »),
+# avec « قصة يوسف: » en tête des titres YouTube des trois shorts (`youtube_title` de chaque short).
+validated: { by: mssnoussi92, on: 2026-12-04, what: [voice, montage, sets, sound, ambience, thumbnail, publish] }
+# Le film vertical (Facebook) : la vidéo validée avec les quatre autres, sa légende courte (`publish.hook`) avec les textes.
 tall:
-  validated: { by: mssnoussi92, on: 2026-12-04, what: [montage] }
+  validated: { by: mssnoussi92, on: 2026-12-04, what: [montage, publish] }
 files: yusuf                  # yusuf-film-16x9.mp4, yusuf-short-<n>-<id>.mp4
 title: { ar: "تلات قمصان", en: "Three Shirts" }
 handle: "@quran_words_daily"
@@ -42,13 +43,15 @@ thumbnail:
     - { name: blood, art: yusuf-blood, lines: ["قصة يوسف", "في 3 قمصان"], tag: "تلات قمصان", place: right }
 publish:
   out: docs/retention/publication-yusuf.md
+  film_validated: 2026-12-04      # les textes du film en 16:9 (titre, description, chapitres) : validés avec ceux des shorts
   title: { ar: "قصة سيدنا يوسف في 3 قمصان", en: "The story of Yusuf in 3 shirts" }      # validé par lui le 2026-12-03 (« I validate both names »)
   series: { ar: "تلات قمصان", en: "Three Shirts" }
   hashtags: ["#قصة_يوسف", "#سورة_يوسف"]
-  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), pas encore validée
+  hook:      # légende courte du film vertical sur Facebook ; proposée par la session (reprise de l'ouverture du script validé), validée par le propriétaire le 2026-12-04 (« « قصة يوسف: » sur YouTube » : tous les textes de Yusuf)
     ar: "قميص عليه دم كدب… قميص مقطوع من ورا… وقميص رجّع بصر أب."
     en: "A shirt with false blood… a shirt torn from behind… and a shirt that returned a father's sight."
-  description:      # YouTube ; proposée par la session, pas encore validée ; sans texte de verset ni de hadith tapé à la main
+    validated: 2026-12-04
+  description:      # YouTube ; proposée par la session, validée par le propriétaire le 2026-12-04 ; sans texte de verset ni de hadith tapé à la main
     ar: "قصة سيدنا يوسف عليه السلام من أولها لآخرها… بتلات قمصان: قميص عليه دم كدب، قميص مقطوع من ورا، وقميص رجّع بصر أب. من الحلم (12:4) لحد ما اتحقق (12:100)."
     en: "The story of Yusuf, peace be upon him, from beginning to end… told by three shirts: one with false blood, one torn from behind, and one that returned a father's sight. From the dream (12:4) to the day it came true (12:100)."
   narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No narration voice yet: draft · مسودة بدون صوت" }
