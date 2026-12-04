@@ -65,13 +65,16 @@ def stamp(t: float) -> str:
 def preview(src: Path, dest: Path, wide: bool, film: bool = False) -> None:
     """`src` encoded small into `dest`: 540 px wide for a short; a film (16:9 or 9:16) smaller, 360 px on its short side
     (2026-11-21: the page had reached the 256 MiB an artifact holds, and a film is watched there to be checked, not
-    enjoyed); again at a set bitrate if too big."""
+    enjoyed), at 15 frames a second with a mono sound (2026-12-04: fourteen films made half of the page, which two new
+    series would have taken to 280 MiB; 39 % lighter, as readable on a still); again at a set bitrate if too big."""
     if dest.exists() and dest.stat().st_mtime >= src.stat().st_mtime and dest.stat().st_size <= MOST:
         return
-    scale = ("scale=640:360" if wide else "scale=360:640") if film else ("scale=854:480" if wide else "scale=540:960")
+    scale = ((("scale=640:360" if wide else "scale=360:640") + ",fps=15") if film
+             else ("scale=854:480" if wide else "scale=540:960"))
     base = ["ffmpeg", "-nostdin", "-v", "error", "-y", "-i", str(src), "-vf", scale, "-c:v", "libx264", "-preset", "medium",
-            "-pix_fmt", "yuv420p", "-g", "60", "-c:a", "aac", "-b:a", "64k" if film else "80k", "-ac", "2", "-movflags", "+faststart"]
-    run(base + ["-crf", "29" if film else "27", str(dest)])
+            "-pix_fmt", "yuv420p", "-g", "60", "-c:a", "aac", "-b:a", "40k" if film else "80k", "-ac", "1" if film else "2",
+            "-movflags", "+faststart"]
+    run(base + ["-crf", "31" if film else "27", str(dest)])
     if dest.stat().st_size > MOST:
         rate = int(MOST * 8 / seconds(src) / 1000) - 90          # kbit/s left for the picture
         run(base + ["-b:v", f"{rate}k", "-maxrate", f"{rate}k", "-bufsize", f"{2 * rate}k", str(dest)])

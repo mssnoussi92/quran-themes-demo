@@ -199,6 +199,12 @@ uv run --with pyyaml python3 tools/trial/gallery.py --film film=<dir> --film dua
   nothing larger). Look at the page once (a screenshot of `index.html`), then publish it with the artifacts
   server from those files: `list_artifacts` finds the page by its title, `get_artifact` gives the version to
   republish over; send `index.html` and the media that changed, 64 MiB at most a call (`files.json` lists them).
+- **The page holds 256 MiB.** `gallery.py` stops above it, but with witness videos its own total is not the page's:
+  add what you send to the sizes `list_files` gives for the page online, less what leaves it (2026-12-04: 85 MB
+  counted locally, 280 MiB for real with two new series). A film's preview is 360 px, 15 frames a second, mono
+  (about 5 MB for six minutes); when the encoding of films changes, the films already on the page are encoded
+  again from their public files (`page-<doc>`, `page-<doc>-9x16`) put in place of their witnesses, and sent in a
+  call of their own before the page (the same paths: the page online keeps working), 64 MiB a call.
 - The page says what is validated from the files (`validated`): never mark by hand. It only shows; the files to
   publish are the full ones (the draft release, or the conversation for the first film).
 - **The calendar** opens the page: read from `docs/retention/calendar.md` (the hour, the week's grid, the measures
