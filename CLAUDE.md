@@ -287,8 +287,12 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   « الحسود », le ressort de la référence (le regard qui abîme), **contre l'avis de la session**, en disant que le mauvais
   œil est vrai, ce qui protège (le Coran d'abord) et en mettant en garde contre le « تطيّر » ; **le hadith en carte, son
   sens dit par le narrateur** ; des voix de personnages ; un seul pilote ; le nom de la série ; « قول ما شاء الله » en
-  réplique de personnage. **Script validé par lui le 2026-12-04** (`docs/scripts/hasud.md`, environ 1:30). À faire :
-  l'outil (plusieurs voix dans un short, une bouche qui parle), les dessins, quatre voix (fiche : `docs/themes.md`).
+  réplique de personnage. **Script du pilote validé par lui le 2026-12-04** (`docs/scripts/hasud.md`) ; l'outil (plusieurs
+  voix dans un short, `speakers`) et les dessins (`video/src/trial/Nas.tsx`) sont faits, deux voix sur quatre aussi ;
+  restent « الحاج » et le narrateur (le 5 décembre), puis le rendu (workflow `film`, `only: hasud`) et ses validations.
+  **Quatre épisodes de plus, à sa demande du même soir** (« On prend les 4 », forme « Sketch 50 s + 20 s ») : « الحشري »,
+  « جاي حالًا!! », « البخيل », « المنفوخ » (`hishari`, `gayy`, `bakhil`, `manfukh`) : **scripts écrits, à valider par lui
+  un à un** (`docs/scripts/nas-2-5.md`) ; aucune voix avant son mot (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

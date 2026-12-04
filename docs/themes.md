@@ -1600,9 +1600,11 @@ son personnage-type. Sans film d'abord ; un film de trois personnages se monte e
 | Épisode | Le type | Le sketch | Ce qui porte la partie sourcée | Récité (Tawfiq As-Sayegh) |
 | --- | --- | --- | --- | --- |
 | 1, le pilote | « الحسود » | dans la rue : ce qu'il jalouse tout haut est perdu (la voiture neuve, les clients du vendeur de jus) ; le voisin finit par l'accuser de tout (« وشّك نحس ») ; « الحاج », qui a dit ses adhkar, ne bouge pas | Muslim 2188 et Bukhari 5754 en cartes, leur sens dit par le narrateur ; Tirmidhi 2058 (« Al-Albani: Sahih ») raconté | la sourate 113 entière (21 s), sens d'après al-Muyassar et as-Sa'di (113:5) |
-| piste | « البخيل » | chaque économie lui coûte le double | 47:38 (39,3 s) ou 92:8-11 (16,6 s) ; Bukhari 1442 | à choisir |
+| 2 | « الحشري » · « رايح فين؟! » | il sort de partout (la fenêtre, la poubelle, la bouche d'égout, le lampadaire, le salon du voisin) avec une question de plus ; de trois tomates il déduit un festin et le répète ; « الحاج » lui renvoie sa question : « دي خصوصيات! » | Tirmidhi 2317 en carte (« Al-Albani: Sahih ») ; al-Muyassar sur 17:36 | 17:36 (13,1 s) |
+| 3 | « اللي «في السكة» » · « جاي حالًا!! » | « خمس دقايق! » depuis son lit, sa douche, son canapé ; la barbe du voisin pousse au café ; le lendemain c'est lui qui attend, et qui crie au menteur | Bukhari 33 en carte ; al-Muyassar sur 61:2 | 61:2 (9,4 s) |
+| 4 | « البخيل » · « البخيل عازمنا!! » | il offre le thé : un sachet pour trois verres, un grain de sucre à la pince, un biscuit scié en trois, le portefeuille « oublié » ; dès que « الحاج » paie, il invite toute la rue | Bukhari 1442 en carte ; al-Muyassar sur 17:29 | 17:29 (12,6 s) |
+| 5 | « المنفوخ » · « منفوخ على الفاضي!! » | à chaque vantardise il gonfle d'un cran, jusqu'à monter au-dessus des toits ; un moineau, un coup de bec ; « الحاج » lui garde sa place | Muslim 91a en carte (extrait) ; as-Sa'di et al-Muyassar sur 17:37 | 17:37 (13,6 s) |
 | piste | « أبو وشّين » | un visage pour chaque groupe, qu'il finit par mélanger | Bukhari 6058 (« ذَا الْوَجْهَيْنِ »…) | à chercher |
-| piste | « الفضولي » | il se mêle de tout, et tout lui retombe dessus | Tirmidhi 2317 (« مِنْ حُسْنِ إِسْلاَمِ الْمَرْءِ تَرْكُهُ مَا لاَ يَعْنِيهِ », « Al-Albani: Sahih ») | à chercher |
 | piste | « المتشائم » | il voit un présage partout (née de la mise en garde du pilote) | 7:131, 27:47 ou 36:18 (le « تطيّر » dit de gens) ; Tirmidhi 1614 (« Al-Albani: Sahih ») | à choisir |
 
 Les pistes : numéros trouvés dans hadith-api le 2026-12-04, **rien n'est encore lu dans les tafsirs** ; à relire avant
@@ -1641,18 +1643,43 @@ son choix du même jour : « فيه ناس كده »** · *Some People* (la sess
 change pas. Sources au registre, `proposed` : `hadith.muslim.2188` et `hadith.bukhari.5754` (avec leur extrait),
 `hadith.tirmidhi.2058`, `tafsir.saadi.113.5`, `tafsir.muyassar.113.5` ; la sourate 113 y était, ses coupes aussi.
 
-**À faire de neuf** :
-- **l'outil** : plusieurs voix dans un short (une réplique nomme sa voix, une prise par voix ; `prepare.py` n'en lit
-  qu'une aujourd'hui), une bouche qui parle, menée par le niveau de la prise (`Takhayyal.tsx` n'en a pas), la bulle de
-  dialogue ;
-- **les voix** : trois voix de personnages à choisir à son oreille (l'essai est la prise : une requête par voix, sur
-  ses vraies répliques) ; le narrateur reste `Algieba` ;
-- **les dessins** : la rue (un décor qui resservira), « الحسود » (un personnage nouveau : « هاني » reste le héros de
-  « تخيّل لو… », on ne lui colle pas un défaut), « الجار », « الحاج », le vendeur ; des bruitages (rideaux de fer,
-  pneus, verres, la gorgée).
+**Où en est le pilote (2026-12-04 au soir)** : l'outil est fait (plusieurs voix dans un short, `speakers` ; la bouche de
+celui qui parle bouge au niveau de sa prise ; pas de bulle : `docs/model.md`, « Plusieurs voix ») ; la rue et les scènes
+sont dessinées (`video/src/trial/Nas.tsx`) ; deux voix sur quatre sont faites (« الحسود » : `Fenrir`, « الجار » :
+`Algenib`) ; restent « الحاج » (`Charon`) et le narrateur, le 5 décembre (le palier du jour est dépensé). Puis le rendu,
+les textes, sa validation des vidéos, des voix à son oreille et des 10 sources.
 
 **Le budget de voix** : par épisode, quatre requêtes (une par voix de personnage, une pour le narrateur). Dix par
 jour, partagées avec book-vs-science tant que sa clé est la même.
+
+**Les épisodes 2 à 5 (sa demande du 2026-12-04, pendant que le pilote attend ses voix)** : « Je veux en attendant
+preparer un autre vidéo en se concentrer plus sur le sketch donc suggest un sujet comme husd qui peut etre un sketch
+drôle ». La session a proposé quatre sujets et deux formes. **Ses choix (questions à choix, même jour)** : le sujet,
+« On prend les 4 » ; la forme, « Sketch 50 s + 20 s ». Scripts écrits le soir même : `docs/scripts/nas-2-5.md`, les
+fichiers `hishari`, `gayy`, `bakhil`, `manfukh` (lignes 2 à 5 de la galerie), leurs voix de texte 156 à 171, leurs dix
+sources au registre (`proposed`) et les coupes de 61:2, 17:29, 17:36 et 17:37. **À valider par lui, un script à la
+fois ; aucune requête de voix avant son mot.**
+
+Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
+1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus
+   (2,7 s dans le pilote), environ 45 s ;
+2. **la partie sourcée réduite à quatre temps** : une carte de hadith dont le narrateur dit le sens en une phrase, un
+   verset court récité en entier, une phrase de sens, l'appel : environ 30 s (67 s dans le pilote), 3 répliques du
+   narrateur (10 dans le pilote) ;
+3. **« الجار » et « الحاج » reviennent avec leurs voix** ; seul le type est nouveau (voix proposées : `Sadachbia`,
+   `Umbriel`, `Puck`, `Orus`, à son oreille) ; « الحاج » a toujours le mot à plat ;
+4. **la scène calme sous le verset montre le type corrigé** (le curieux dit bonjour, le retardataire est à l'heure,
+   l'avare paie, le vantard s'assoit avec les autres) : la série ne finit pas sur une humiliation ;
+5. durée estimée : 1:13 à 1:17 (le pilote : 1:53 sur le brouillon).
+
+Dit à lui : « 50 s + 20 s » est plutôt 44 s + 32 s (un verset entier dure 9 à 14 s à lui seul) ; « من علامات المنافق »
+est un mot lourd pour un retard (la dernière réplique distingue le retard du mensonge ; l'autre choix : le verset
+seul) ; le lien du curieux avec 17:36 est le nôtre (d'où le festin déduit des tomates : dire ce qu'on ne sait pas) ;
+Muslim 91a remplace le Tirmidhi 1999 annoncé dans la question ; al-Isra' revient trois fois (17:29, 17:36, 17:37) ;
+16 requêtes de voix, deux épisodes par jour au plus ; l'ordre de fabrication proposé : le curieux, l'avare, le
+vantard, le retardataire (trois décors nouveaux). Le narrateur ouvre chaque partie sourcée par « بنهزّر… » : un sketch
+est une scène inventée et donnée pour telle (Tirmidhi 2315, jugé hasan, met en garde celui qui ment pour faire rire ;
+non cité dans les vidéos).
 
 ## Faits (ancien circuit)
 

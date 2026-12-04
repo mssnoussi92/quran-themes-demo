@@ -5,7 +5,7 @@
 id: nas
 files: nas                       # début du nom des vidéos : nas-short-<n>-<id>.mp4
 title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, à valider avec les textes
-shorts: [hasud]
+shorts: [hasud, hishari, gayy, bakhil, manfukh]      # 2 à 5 : scripts écrits le 2026-12-04, pas encore validés (ordre proposé par la session)
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]
 publish:

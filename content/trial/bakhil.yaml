@@ -1,0 +1,155 @@
+# Série « فيه ناس كده », épisode 4 : « البخيل » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
+# (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
+# seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
+# SCRIPT ÉCRIT PAR LA SESSION, PAS ENCORE VALIDÉ PAR LUI : aucune requête de voix avant son « je valide le script ».
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »).
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: bakhil
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", B: "Gemini 3.8 Flash TTS, Puck", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « البخيل » : proposée, à son oreille sur la vidéo
+text: 164-trial-bakhil
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  B: { text: 165-trial-bakhil-bakhil, who: bakhil }
+  J: { text: 166-trial-bakhil-jar, who: jar }
+  G: { text: 167-trial-bakhil-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: bag, title: "البخيل عازمنا!!", tag: "فيه ناس كده · 4", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "البخيل عازمنا!!", en: "The miser's treating us!!" }
+  part: 4
+  hashtags: ["#البخل", "#سورة_الإسراء"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "كيس شاي واحد… لتلات كوبايات! وحبّة سكر بالملقاط! ما تمسكش إيدك… وما تصرفش فوق طاقتك."
+    en: "One tea bag… for three glasses! One grain of sugar, with tweezers! Don't be tight-fisted… and don't overspend."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "البخيل قال «الشاي عليّا»… بكيس شاي واحد لتلات كوبايات! بنهزّر، بس كل يوم ملَكين بيدعوا: واحد للي بينفق بالعوض، والتاني على اللي ماسك بالخسارة (صحيح البخاري 1442). والآية 29 من سورة الإسراء بتقول الوسط: لا بخل ولا إسراف."
+    en: "The miser said “tea's on me”… with one tea bag for three glasses! A joke, but every day two angels pray: one for the giver, to be repaid, the other against the one who holds back, with loss (Sahih al-Bukhari 1442). And verse 29 of Surah al-Isra gives the middle way: neither stinginess nor waste."
+segments:
+  - pause: 0.8
+    scene: ring      # Première image : le titre en gros, « البخيل عازمنا!! ». Le café : « الجار » et « البخيل » assis côte à côte. Le téléphone de « الجار » vibre une fois sur la table, puis s'arrête : c'est « البخيل », à côté de lui, qui raccroche.
+  - narration: j1
+    voice: J
+    scene: ring
+    lines:
+      - ar: "بترن عليّا ليه؟… وإنت قاعد جنبي!"
+        en: "Why are you ringing me?… You're sitting right here!"
+  - narration: b1
+    voice: B
+    scene: ring      # Il range son téléphone, content de lui.
+    lines:
+      - ar: "رنّة… عشان تكلمني إنت."
+        en: "One ring… so you call me back."
+  - narration: b2
+    voice: B
+    scene: treat      # Il se lève, les bras ouverts.
+    lines:
+      - ar: "المهم… الشاي عليّا النهارده!"
+        en: "Anyway… tea's on me today!"
+  - narration: j2
+    voice: J
+    scene: treat      # « الجار » lui tâte le front. Aux fenêtres, des têtes se penchent.
+    lines:
+      - ar: "إنت؟!… إنت تعبان؟"
+        en: "You?!… Are you ill?"
+  - pause: 2.4
+    scene: bag      # Il déplie un mouchoir : UN sachet de thé. Il le trempe une seconde dans chacun des trois verres, le remballe, le range dans sa poche.
+  - narration: j3
+    voice: J
+    scene: bag      # « الجار » lève son verre à la lumière : de l'eau à peine teintée.
+    lines:
+      - ar: "ده شاي… ولا مية؟"
+        en: "Is this tea… or water?"
+  - narration: b3
+    voice: B
+    scene: bag
+    lines:
+      - ar: "خفيف… صحي!"
+        en: "Light… it's healthy!"
+  - narration: j4
+    voice: J
+    scene: bag
+    lines:
+      - ar: "طب والسكر؟"
+        en: "And the sugar?"
+  - pause: 2.0
+    scene: grain      # Une petite boîte, une pince à épiler : un grain de sucre, un seul, tombe dans le verre.
+  - narration: b4
+    voice: B
+    scene: grain
+    lines:
+      - ar: "السكر مضر."
+        en: "Sugar's bad for you."
+  - narration: b5
+    voice: B
+    scene: biscuit      # Il sort un biscuit de sa poche de poitrine, triomphant.
+    lines:
+      - ar: "ومعاه بسكوت!"
+        en: "And a biscuit with it!"
+  - pause: 2.0
+    scene: saw      # Une petite scie : le biscuit en trois parts. Une miette tombe : il la rattrape au vol.
+  - narration: b6
+    voice: B
+    scene: saw
+    lines:
+      - ar: "ما تتعودوش!"
+        en: "Don't get used to it!"
+  - pause: 1.2
+    scene: bill      # L'addition se pose sur la table. Il tâte ses poches, l'air navré.
+  - narration: b7
+    voice: B
+    scene: bill
+    lines:
+      - ar: "يا خبر… نسيت المحفظة!"
+        en: "Oh no… I forgot my wallet!"
+  - narration: j5
+    voice: J
+    scene: wallet      # Le doigt de « الجار » sur sa poche : un gros portefeuille, fermé par un cadenas.
+    lines:
+      - ar: "واللي في جيبك دي؟"
+        en: "And that thing in your pocket?"
+  - narration: b8
+    voice: B
+    scene: wallet      # Il le serre contre lui.
+    lines:
+      - ar: "دي… للطوارئ!"
+        en: "That's… for emergencies!"
+  - narration: g1
+    voice: G
+    scene: pay      # « الحاج » pose un billet sur l'addition.
+    lines:
+      - ar: "خلاص… الحساب عندي."
+        en: "Never mind… it's on me."
+  - narration: b9
+    voice: B
+    scene: street      # Il bondit sur sa chaise, les mains en porte-voix.
+    lines:
+      - ar: "بجد؟!… يبقى الشارع كله معزوم!"
+        en: "Really?!… Then the whole street's invited!"
+  - pause: 1.0
+    scene: street      # Toute la rue accourt : les têtes des fenêtres, le vendeur de jus, le chat.
+  - card: hadith.bukhari.1442
+    scene: street
+  - narration: angels
+    scene: street
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.bukhari.1442]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن كل يوم ملَكين بيدعوا… واحد للي بينفق بالعوض… والتاني على اللي ماسك بالخسارة."
+        en: "We're joking… but the Prophet ﷺ said two angels pray daily… one that the giver be repaid… one that the miser lose."
+  - verse: quran.17.29
+    scene: pays      # L'image se calme, sans un bruit : il a ouvert le cadenas et pose lui-même un billet sur la table ; les verres sont pleins, d'un thé bien noir. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: pays
+    sources: [tafsir.muyassar.17.29]
+    lines:
+      - ar: "يعني ما تمسكش إيدك عن الخير… وما تصرفش فوق طاقتك."
+        en: "Meaning: don't hold your hand back from good… and don't spend beyond your means."
+  - narration: close
+    scene: end      # Les trois trinquent, un biscuit entier chacun. Le nom de la page.
+    lines:
+      - ar: "ابعتها لصاحبك… اللي عمره ما دفع."
+        en: "Send it to your friend… the one who has never paid."
