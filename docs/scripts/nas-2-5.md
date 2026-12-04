@@ -288,6 +288,39 @@ Durée estimée : **le sketch ≈ 43 s, la partie sourcée ≈ 35 s, en tout ≈
 - **La carte n'en montre que la fin** (la réponse à l'homme). Le début du hadith parle du paradis ; il reste hors de la carte parce que le sketch porte sur la définition de l'orgueil, pas parce qu'on le cache : la référence écrite y mène.
 - **Deux sujets voisins existent déjà** : 17:37 est écrit parmi les choix du quiz « معاك 5 ثواني » sur la fin de 31:18 (page test), et le short « الرياء » de « وتحسبونه هيّنًا » parle aussi de se montrer. Ce n'est pas un doublon (l'orgueil devant les gens, pas l'ostentation dans l'adoration), mais ces vidéos ne sont pas à publier la même semaine.
 
+## Depuis leur validation : notes de production
+
+Les scripts ci-dessus restent tels qu'il les a validés. Ce qui s'est précisé en les produisant, à lui dire avec chaque
+vidéo.
+
+### Épisode 2 · `hishari` (dessins faits le 2026-12-04, sans voix)
+
+- **Le personnage** (proposé par la session, à son œil sur la vidéo) : chemise verte, jean, casquette rouge, un crayon
+  derrière l'oreille, son carnet. « الجار » et « الحاج » sont ceux du pilote ; le voisin porte un sac en papier d'où
+  dépassent trois tomates.
+- **Les lieux** : la rue du pilote (la fenêtre au-dessus du repasseur, la poubelle, une bouche d'égout devant
+  l'épicerie, le lampadaire, le café) et un décor nouveau, le salon du voisin (`Room`, `Armchair` de
+  `video/src/trial/Nas.tsx`).
+- **La longueur mesurée sur le brouillon muet : 1:18**, contre « ≈ 1:13 » annoncé : le sketch finit à 0:45, la partie
+  sourcée dure 33 s. À redire avec les voix.
+- **L'image, là où elle précise ou s'écarte de la colonne « Image »** :
+  - les coupes sont franches : on ne voit pas « الجار » repartir après chaque réponse, on le retrouve plus loin et
+    « الحشري » y est déjà ;
+  - « طماطم! », puis « وإنت مالك؟! » : il serre le sac, puis le téléphone, contre lui à deux mains ;
+  - au lampadaire, la tête de « الحشري » pend juste au-dessus de l'écran, pas « le nez dessus » : la tête en bas, sa
+    casquette est entre son nez et le téléphone ;
+  - « اطلع برّه! » : « الجار » rouvre la porte et la montre du bras ; « الحشري » sort par là en écrivant, la porte
+    claque derrière lui ;
+  - au café, la bouche d'égout où il plonge est sur la chaussée, devant la table ;
+  - à la fin : sa main se lève, sa bouche s'ouvre… et la main fait seulement bonjour ; « الجار », qui avait reculé,
+    sourit.
+- **Les bruitages** (banque `content/sfx/`, jamais sous le hadith ni sous le verset) : les oiseaux du matin et un
+  « pop » à la fenêtre, le couvercle de la poubelle, la plaque d'égout, le téléphone qui vibre, sa chute du lampadaire,
+  la porte (deux fois), le sursaut du voisin, le plongeon et la plaque qui retombe. À son oreille sur la vidéo.
+- **Ce qui attend les voix** : les gestes tombent sur les phrases (`at(n)`), sauf les entrées de scène, réglées sur le
+  brouillon ; les planches sont à relire une fois les quatre prises alignées.
+- **Couverture** (proposée) : la plaque d'égout soulevée, ses yeux à hauteur du sac, le titre au-dessus.
+
 ## Ses décisions attendues
 
 Les quatre scripts : validés le 2026-12-04. À la vidéo : la voix de chaque personnage à son oreille, les textes (titre,

@@ -7,7 +7,7 @@
 // Everybody here is invented: a street of today and its neighbours. Nobody of the Quran or of a hadith is drawn; under a
 // hadith's card and under the recitation the picture is veiled.
 import React from "react";
-import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS } from "./Takhayyal";
+import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS, Phone } from "./Takhayyal";
 import type { FaceSpec, Frame, Look, Scene } from "./Takhayyal";
 import { keyed, walking } from "./Hooks";
 import type { Pose } from "./Hooks";
@@ -138,12 +138,21 @@ type StreetState = {
   dusk?: number;
   /** The hanging board « مفتوح » of the ironing shop: 0 hanging, 1 on the pavement. */
   board?: number;
-  /** The lid of the bin on the pavement: 0 off (leaning against it), 1 on. On when nothing is said. */
-  lid?: number;
+  /** The lid of the bin on the pavement: 0 off (leaning against it), 1 on. On when nothing is said; `null`: it is
+   * somewhere else (on the head of the one who is in the bin). */
+  lid?: number | null;
   /** A closer shot: `[z, x, y]`, the point (x, y) of the picture at the middle of the frame. */
   zoom?: [number, number, number];
 };
 const zoomed = (zoom?: [number, number, number]) => (zoom ? `translate(${W / 2 - zoom[1] * zoom[0]} ${H / 2 - zoom[2] * zoom[0]}) scale(${zoom[0]})` : undefined);
+
+/** The lid of the bin. */
+const BinLid: React.FC = () => (
+  <g>
+    <ellipse cx={0} cy={0} rx={58} ry={15} fill="#a7b0bf" stroke={INK} strokeWidth={8} />
+    <path d="M -14 -12 q 14 -22 28 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+  </g>
+);
 
 /** The street from `x0` (its own measure at the frame's left edge). */
 const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut = {}, win = 0, lamp = 0, water = 0, dusk = 0, board, lid = 1, zoom }) => (
@@ -212,10 +221,7 @@ const Street: React.FC<StreetState & { x0: number; t: number }> = ({ x0, t, shut
       <path d="M -50 -128 L -44 0 Q 0 12 44 0 L 50 -128 Z" fill="#8d97a8" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
       <path d="M -26 -112 L -22 -14 M 0 -110 L 0 -8 M 26 -112 L 22 -14" stroke="#6f7786" strokeWidth={6} strokeLinecap="round" />
       <ellipse cx={0} cy={-128} rx={50} ry={13} fill="#3d4350" stroke={INK} strokeWidth={8} />
-      <g transform={`translate(${lerp(70, 0, lid)} ${lerp(-56, -134, lid)}) rotate(${lerp(68, 0, lid)})`}>
-        <ellipse cx={0} cy={0} rx={58} ry={15} fill="#a7b0bf" stroke={INK} strokeWidth={8} />
-        <path d="M -14 -12 q 14 -22 28 0" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
-      </g>
+      {lid === null ? null : <g transform={`translate(${lerp(70, 0, lid)} ${lerp(-56, -134, lid)}) rotate(${lerp(68, 0, lid)})`}><BinLid /></g>}
     </g>
     {/* the board, over the pavement it falls on */}
     {board === undefined ? null : (
@@ -694,8 +700,508 @@ const JuiceShop: React.FC<{ u: number; t: number; talk: (who: string) => number;
   );
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES) };
+// ------------------------------------------------------------------------------------------------------------ « الحشري »
+// Episode 2, « رايح فين؟! » (docs/scripts/nas-2-5.md): the one who must know. He comes out of everything the street has
+// (a window, the bin, a manhole, the lamp post, the neighbour's own armchair) with one more question and a notebook.
+
+/** الحشري: a red cap, its peak forward, a pencil behind the ear, a green shirt. */
+const HISHARI: Look = {
+  shirt: "#19a974", shorts: "#4a78c2", shoes: "#fff8ec", hair: "none", long: true,
+  over: (
+    <g>
+      <g transform="translate(-152 -84) rotate(-24)">
+        <rect x={-9} y={-74} width={18} height={104} rx={4} fill={YELLOW} stroke={INK} strokeWidth={6} />
+        <path d="M -9 30 L 0 56 L 9 30 Z" fill="#f4d8a0" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <rect x={-9} y={-74} width={18} height={20} rx={4} fill="#ef7d8c" stroke={INK} strokeWidth={6} />
+      </g>
+      <path d="M -158 -92 Q -170 -214 0 -218 Q 170 -214 158 -92 Q 80 -142 0 -142 Q -80 -142 -158 -92 Z" fill={RED} stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M 30 -142 Q 150 -170 226 -108 Q 140 -96 62 -112 Z" fill="#b81d24" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <circle cx={0} cy={-218} r={13} fill="#fff8ec" stroke={INK} strokeWidth={7} />
+    </g>
+  ),
+};
+
+/** The same, his cap turned the other way: he faces left. */
+const HISHARI_L: Look = { ...HISHARI, over: <g transform="scale(-1 1)">{HISHARI.over}</g> };
+
+const QF = {
+  /** He wants to know. */
+  nosy: { eyes: "bulge", brows: "up", mouth: "smile" },
+  /** He writes it down. */
+  note: { eyes: "half", brows: "one", mouth: "flat" },
+  let: { eyes: "open", brows: "worried", mouth: "frown" },
+  gossip: { eyes: "bulge", brows: "one", mouth: "grin" },
+  outraged: { eyes: "bulge", brows: "angry", mouth: "gasp" },
+  proud: { eyes: "closed", brows: "angry", mouth: "flat" },
+} satisfies Record<string, FaceSpec>;
+/** The neighbour, who would like to be left alone. */
+const JF = {
+  wary: { eyes: "open", brows: "one", mouth: "flat" },
+  fedup: { eyes: "half", brows: "angry", mouth: "flat" },
+  cross: { eyes: "squint", brows: "angry", mouth: "shout" },
+  relief: { eyes: "closed", brows: "none", mouth: "smile" },
+} satisfies Record<string, FaceSpec>;
+
+/** His notebook in a hand: open, with the lines he has written so far; or shut. */
+const Notebook: React.FC<{ lines?: number; shut?: boolean; s?: number }> = ({ lines = 3, shut, s = 1 }) => (
+  <g transform={`rotate(-8) scale(${s})`}>
+    <rect x={-48} y={-70} width={96} height={122} rx={9} fill={shut ? "#2f86e0" : "#fff8ec"} stroke={INK} strokeWidth={7} />
+    {Array.from({ length: 6 }, (_, i) => <circle key={i} cx={-35 + i * 14} cy={-70} r={6.5} fill="#aab2c0" stroke={INK} strokeWidth={4} />)}
+    {shut ? <rect x={-26} y={-26} width={52} height={30} rx={6} fill="#fff8ec" stroke={INK} strokeWidth={5} />
+      : Array.from({ length: Math.min(5, lines) }, (_, i) => <path key={i} d={`M -32 ${-42 + i * 19} L ${10 + rnd(i + 3) * 22} ${-42 + i * 19}`} stroke="#3b6fd1" strokeWidth={6} strokeLinecap="round" />)}
+  </g>
+);
+/** His pencil in a hand, its point down; `write`: it scribbles. */
+const Pencil: React.FC<{ write?: number; t?: number }> = ({ write = 0, t = 0 }) => (
+  <g transform={`translate(${Math.sin(t * 26) * 7 * write} ${Math.cos(t * 19) * 4 * write}) rotate(${-32 + Math.sin(t * 26) * 8 * write})`}>
+    <rect x={-8} y={-78} width={16} height={84} rx={4} fill={YELLOW} stroke={INK} strokeWidth={6} />
+    <path d="M -8 6 L 0 30 L 8 6 Z" fill="#f4d8a0" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+  </g>
+);
+/** The neighbour's shopping, hanging from a hand: a paper bag, three tomatoes showing. */
+const Bag: React.FC = () => (
+  <g transform="translate(0 16)">
+    <path d="M -24 16 Q 0 -40 24 16" stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" />
+    {([[-26, 6], [4, -4], [30, 8]] as Pt[]).map(([x, y], i) => (
+      <g key={i}><circle cx={x} cy={y + 12} r={23} fill={RED} stroke={INK} strokeWidth={6} /><path d={`M ${x - 9} ${y - 9} l 9 7 l 9 -7`} stroke="#2f9e6b" strokeWidth={6} fill="none" strokeLinecap="round" /></g>
+    ))}
+    <path d="M -58 18 L 58 18 L 48 134 L -48 134 Z" fill="#d9b382" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -32 46 L 32 46" stroke="#b8905e" strokeWidth={6} strokeLinecap="round" />
+  </g>
+);
+
+/** The iron cover of a manhole, its middle at (x, y). */
+const HOLE_K = 1.18;
+const IronCover: React.FC<{ x: number; y: number; r?: number }> = ({ x, y, r = 0 }) => (
+  <g transform={`translate(${x} ${y}) rotate(${r}) scale(${HOLE_K})`}>
+    <ellipse cx={0} cy={8} rx={100} ry={23} fill="#3d4350" stroke={INK} strokeWidth={8} />
+    <ellipse cx={0} cy={0} rx={100} ry={23} fill="#8d97a8" stroke={INK} strokeWidth={8} />
+    <path d="M -62 0 L 62 0 M -34 -14 L -34 14 M 0 -18 L 0 18 M 34 -14 L 34 14" stroke="#6f7786" strokeWidth={6} strokeLinecap="round" />
+  </g>
+);
+/** A manhole in the road at (x, y) of the frame. `open`: its hole, and what comes out of it, cut at the hole's near
+ * edge; else its cover on it. */
+const Manhole: React.FC<{ id: string; x: number; y: number; open?: boolean; children?: React.ReactNode }> = ({ id, x, y, open, children }) => (
+  <g>
+    <ellipse cx={x} cy={y} rx={122 * HOLE_K} ry={31 * HOLE_K} fill="#4a4e5b" stroke={INK} strokeWidth={8} />
+    {open ? (
+      <>
+        <ellipse cx={x} cy={y} rx={100 * HOLE_K} ry={23 * HOLE_K} fill="#101116" />
+        <clipPath id={`nas-hole-${id}`}><rect x={x - 700} y={y - 1600} width={1400} height={1600} /><ellipse cx={x} cy={y} rx={100 * HOLE_K} ry={23 * HOLE_K} /></clipPath>
+        <g clipPath={`url(#nas-hole-${id})`}>{children}</g>
+      </>
+    ) : <IronCover x={x} y={y} />}
+  </g>
+);
+
+/** What he pictures: a cloud over his head, small ones down to him. */
+const Thought: React.FC<{ x: number; y: number; k: number; to: Pt; children: React.ReactNode }> = ({ x, y, k, to, children }) => {
+  const puffs: [number, number, number][] = [[-150, 14, 92], [-76, -58, 100], [44, -72, 108], [150, -12, 96], [92, 60, 92], [-36, 72, 100]];
+  return (
+    <Pop x={x} y={y} k={k}>
+      {[0, 1, 2].map((i) => <circle key={i} cx={lerp(x + 40, to[0], 0.42 + i * 0.26)} cy={lerp(y + 130, to[1], 0.2 + i * 0.36)} r={24 - i * 7} fill="#fff" stroke={INK} strokeWidth={7} />)}
+      {puffs.map(([dx, dy, r], i) => <circle key={i} cx={x + dx} cy={y + dy} r={r} fill="#fff" stroke={INK} strokeWidth={9} />)}
+      {puffs.map(([dx, dy, r], i) => <circle key={`f${i}`} cx={x + dx} cy={y + dy} r={r - 5} fill="#fff" />)}
+      {children}
+    </Pop>
+  );
+};
+/** A tomato; and the feast he makes of it: a table, a dish under its cover, a pot that steams, a full plate. */
+const Tomato: React.FC<{ x: number; y: number; s?: number }> = ({ x, y, s = 1 }) => (
+  <g transform={`translate(${x} ${y}) scale(${s})`}>
+    <circle r={62} fill={RED} stroke={INK} strokeWidth={8} /><path d="M -30 -40 Q -44 -10 -30 16" stroke="#ff8a80" strokeWidth={10} fill="none" strokeLinecap="round" />
+    <path d="M -26 -58 L 0 -40 L 26 -58 M 0 -40 L 0 -74" stroke="#2f9e6b" strokeWidth={10} fill="none" strokeLinecap="round" strokeLinejoin="round" />
+  </g>
+);
+const Feast: React.FC<{ x: number; y: number; t: number }> = ({ x, y, t }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M -190 20 L 190 20 L 168 92 L -168 92 Z" fill="#fff8ec" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <path d="M -150 92 L -150 128 M 150 92 L 150 128" stroke={INK} strokeWidth={12} strokeLinecap="round" />
+    <path d="M -70 20 Q -70 -62 0 -66 Q 70 -62 70 20 Z" fill="#c9ced8" stroke={INK} strokeWidth={8} strokeLinejoin="round" /><circle cx={0} cy={-72} r={10} fill={INK} />
+    <path d="M -168 20 L -160 -30 L -96 -30 L -88 20 Z" fill="#ef7d3c" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    {[0, 1].map((i) => <path key={i} d={`M ${-140 + i * 26} -40 q ${8 * Math.sin(t * 3 + i * 2)} -14 0 -28`} stroke={INK} strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.6} />)}
+    <ellipse cx={128} cy={16} rx={56} ry={12} fill="#fff" stroke={INK} strokeWidth={7} />
+    {[104, 130, 154].map((cx, i) => <circle key={cx} cx={cx} cy={-4 - (i % 2) * 6} r={17} fill={RED} stroke={INK} strokeWidth={6} />)}
+  </g>
+);
+
+/** The neighbour's living room: the wall, the floor, his front door (`door`: 0 shut, 1 open on the day outside), a
+ * picture of hills, a lamp. An armchair is put in it by the scene. */
+const [ROOM_FLOOR, DOOR_X, DOOR_W, DOOR_TOP] = [1180, 300, 248, 470];
+const Room: React.FC<{ door?: number; zoom?: [number, number, number] }> = ({ door = 0, zoom }) => {
+  const leaf = lerp(DOOR_W, 56, door);
+  const [x1, top, bottom] = [DOOR_X + leaf, DOOR_TOP - 30 * door, ROOM_FLOOR + 40 * door];
+  return (
+    <g transform={zoomed(zoom)}>
+      <rect x={-400} y={-400} width={W + 800} height={ROOM_FLOOR + 400} fill="#f4e2c2" />
+      <rect x={-400} y={930} width={W + 800} height={ROOM_FLOOR - 930} fill="#ecd0a4" />
+      <path d={`M -400 930 L ${W + 400} 930`} stroke="#d6b07c" strokeWidth={10} />
+      <rect x={-400} y={ROOM_FLOOR} width={W + 800} height={H - ROOM_FLOOR + 400} fill="#c48f5e" />
+      {Array.from({ length: 8 }, (_, i) => <path key={i} d={`M -400 ${ROOM_FLOOR + 64 + i * 96} L ${W + 400} ${ROOM_FLOOR + 64 + i * 96}`} stroke="#a87548" strokeWidth={5} />)}
+      <rect x={-400} y={ROOM_FLOOR - 26} width={W + 800} height={30} fill="#8a5a3c" stroke={INK} strokeWidth={7} />
+      <ellipse cx={690} cy={1372} rx={400} ry={60} fill="#c2495a" stroke={INK} strokeWidth={8} /><ellipse cx={690} cy={1372} rx={330} ry={40} fill="none" stroke="#ffd9a0" strokeWidth={8} />
+      {/* the door, and the day behind it */}
+      <rect x={DOOR_X - 22} y={DOOR_TOP - 22} width={DOOR_W + 44} height={ROOM_FLOOR - DOOR_TOP + 22} fill="#6e4a30" stroke={INK} strokeWidth={9} />
+      <rect x={DOOR_X} y={DOOR_TOP} width={DOOR_W} height={ROOM_FLOOR - DOOR_TOP} fill="#bfe6ff" />
+      <rect x={DOOR_X} y={ROOM_FLOOR - 170} width={DOOR_W} height={170} fill="#e6d9c5" />
+      <path d={`M ${DOOR_X} ${DOOR_TOP} L ${x1} ${top} L ${x1} ${bottom} L ${DOOR_X} ${ROOM_FLOOR} Z`} fill="#a8703f" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      {[0.08, 0.55].map((k) => (
+        <path key={k} d={`M ${DOOR_X + leaf * 0.16} ${lerp(DOOR_TOP, ROOM_FLOOR, k) + 20} L ${DOOR_X + leaf * 0.84} ${lerp(top, bottom, k) + 20} L ${DOOR_X + leaf * 0.84} ${lerp(top, bottom, k + 0.36)} L ${DOOR_X + leaf * 0.16} ${lerp(DOOR_TOP, ROOM_FLOOR, k + 0.36)} Z`}
+          fill="none" stroke="#7d4f2a" strokeWidth={7} strokeLinejoin="round" />
+      ))}
+      <circle cx={DOOR_X + leaf * 0.9} cy={850} r={13} fill={YELLOW} stroke={INK} strokeWidth={6} />
+      {/* a picture of hills, a lamp from the ceiling */}
+      <rect x={650} y={300} width={250} height={170} rx={8} fill="#bfe6ff" stroke={INK} strokeWidth={10} />
+      <path d="M 655 465 L 655 420 Q 720 350 780 410 Q 830 360 895 420 L 895 465 Z" fill="#7ccf7a" stroke={INK} strokeWidth={6} strokeLinejoin="round" /><circle cx={850} cy={345} r={20} fill={YELLOW} />
+      <rect x={650} y={300} width={250} height={170} rx={8} fill="none" stroke="#8a5a3c" strokeWidth={5} />
+      <path d="M 540 -400 L 540 110" stroke={INK} strokeWidth={7} /><path d="M 470 200 Q 474 108 540 104 Q 606 108 610 200 Z" fill="#ffcf3f" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    </g>
+  );
+};
+/** An armchair on the floor at (x, y): what is `under` the one who sits in it, and what is `over` him. */
+const Armchair: React.FC<{ x: number; y: number; part: "under" | "over" }> = ({ x, y, part }) => (
+  <g transform={`translate(${x} ${y})`}>
+    {part === "under" ? (
+      <>
+        <ellipse cx={0} cy={4} rx={236} ry={24} fill="rgba(20,12,30,.22)" />
+        <path d="M -170 -150 L -178 -424 Q -172 -490 -100 -494 L 100 -494 Q 172 -490 178 -424 L 170 -150 Z" fill="#8a5fc7" stroke={INK} strokeWidth={10} strokeLinejoin="round" />
+        <path d="M -112 -436 Q 0 -404 112 -436" stroke="#6a45a3" strokeWidth={7} fill="none" strokeLinecap="round" />
+      </>
+    ) : (
+      <>
+        <rect x={-150} y={-216} width={300} height={92} rx={26} fill="#a67fe0" stroke={INK} strokeWidth={10} />
+        <rect x={-186} y={-136} width={372} height={104} rx={14} fill="#6a45a3" stroke={INK} strokeWidth={10} />
+        {[-216, 148].map((ax) => <rect key={ax} x={ax} y={-320} width={68} height={292} rx={30} fill="#8a5fc7" stroke={INK} strokeWidth={10} />)}
+        {[-178, 152].map((fx) => <rect key={fx} x={fx} y={-34} width={26} height={34} rx={5} fill="#5d4837" stroke={INK} strokeWidth={7} />)}
+      </>
+    )}
+  </g>
+);
+/** The legs of the one who sits in it, from the seat's edge to the floor. */
+const SeatedLegs: React.FC<{ x: number; y: number; look: Look }> = ({ x, y, look: l }) => (
+  <g>
+    {([-1, 1] as const).map((side) => {
+      const [kx, fx] = [x + side * 46, x + side * 54];
+      return (
+        <g key={side}>
+          <path d={`M ${kx} ${y - 198} L ${fx} ${y - 44}`} stroke={INK} strokeWidth={46} strokeLinecap="round" /><path d={`M ${kx} ${y - 198} L ${fx} ${y - 44}`} stroke={l.shorts} strokeWidth={32} strokeLinecap="round" />
+          <path d={`M ${fx - 24} ${y - 38} L ${fx - 24} ${y - 4} L ${fx + 50} ${y - 4} Q ${fx + 62} ${y - 18} ${fx + 40} ${y - 26} Q ${fx + 20} ${y - 32} ${fx + 14} ${y - 38} Z`} fill={l.shoes} stroke={INK} strokeWidth={8} strokeLinejoin="round"
+            transform={side === -1 ? `translate(${2 * fx} 0) scale(-1 1)` : undefined} />
+        </g>
+      );
+    })}
+  </g>
+);
+
+/** The shots of the street for him (its measure at the frame's left edge). */
+const Q_VIEW = { window: -982, bin: -804, hole: -240, lamp: 548, sit: 800 };
+/** The window he leans out of (the street's measure); the manhole at the neighbour's feet, and the one in front of the
+ * café (the frame's). */
+const WINDOW: Pt = [-162, 470];
+const HOLE: Pt = [650, 1386];
+const [DRAIN_AT, ROAD_Y] = [1122, 1386];                                  // the street's measure, and the road's line
+/** Where he sits at the café at the end (the street's measure). */
+const SIT_AT = 1320;
+/** The closer shot, nose to nose. */
+const NOSE: [number, number, number] = [1.25, 520, 1026];
+const ROOM_DOOR: [number, number, number] = [1.32, 424, 990];
+const CHAIR: Pt = [840, 1340];
+
+const LEAN_OUT = (lean: number) => P([-60, 70], [60, -70], [-8, 2], [8, -2], lean, lean * 0.3);
+/** A hand cupped at the mouth; a phone held up, away from his head; writing. */
+const WHISPER = P([-18, 10], [60, 110], [-10, 4], [12, -4], 10, 6);
+const PHONE_UP = P([-18, 10], [95, 10], [-8, 2], [8, -2], 0, -8);
+/** Both hands on what he holds against his chest. */
+const HUG = P([-25, 125], [25, -125], [-8, 2], [8, -2], 0, 0);
+/** An arm that shows the door, on his right. */
+const THE_DOOR: Pose = { ...POSE.finger, armR: [100, -6], lean: 4 };
+/** At the hand that holds a phone: it rings. */
+const Buzz: React.FC<{ t: number }> = ({ t }) => (
+  <g stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round" transform={`translate(0 -60) rotate(${Math.sin(t * 40) * 3})`}>
+    {[0, 1].map((i) => { const q = 78 + i * 34 + (Math.sin(t * 12) + 1) * 5; return <path key={i} d={`M ${q * 0.86} ${-q * 0.5} A ${q} ${q} 0 0 1 ${q * 0.86} ${q * 0.5}`} />; })}
+    <path d="M -30 -104 l -12 -34 M 0 -110 l 0 -38 M 30 -104 l 12 -34" />
+  </g>
+);
+const WRITE = P([-24, 140], [10, -160], [-8, 2], [8, -2], 0, 10);
+
+/** He leans out of his window, to the waist: (x, the sill) of the frame; `k`: 0 not there yet, 1 out. */
+const AtWindow: React.FC<{ x: number; k: number; lean: number; face: FaceSpec; t: number }> = ({ x, k, lean, face, t }) => {
+  const sill = WINDOW[1] + 88;
+  return (
+    <g>
+      <clipPath id="nas-sill"><rect x={x - 500} y={-400} width={1000} height={sill + 400} /></clipPath>
+      <g clipPath="url(#nas-sill)">
+        <Hany x={x} y={sill + 188 * 0.5 + (1 - k) * 330} s={0.5} half shadow={false} pose={LEAN_OUT(lean * k)} face={face} look={HISHARI} t={t} />
+      </g>
+      <rect x={x - 104} y={sill} width={208} height={18} rx={6} fill="#c9a37c" stroke={INK} strokeWidth={6} />
+    </g>
+  );
+};
+
+const HISHARI_SCENES: Record<string, Scene> = {
+  // The street in the morning: the neighbour and his shopping. Over him, a window opens.
+  walk: { set: "street", still: 0.9, back: street(Q_VIEW.window, () => ({ win: 1, board: 0 })), draw: (u, t, _at, cover) => {
+    const wx = WINDOW[0] - Q_VIEW.window;
+    return (
+      <>
+        <UpperWindow x={wx} y={WINDOW[1]} k={1 - ease(u, 0.2, 0.45)} lit={0} />
+        <AtWindow x={wx} k={pop(u, 0.45, 0.35)} lean={-34} face={look(QF.nosy, -0.7, 0.8)} t={t} />
+        <Hany x={lerp(190, 440, Math.min(1, (u + 0.2) / 1.0))} y={F + 50} pose={u < 0.8 ? walking(u * 2 + 0.2) : POSES.stand} face={look(FACES.calm, 0.5, 0)} look={JAR} t={t} right={<Bag />} />
+        {cover ? null : <SketchTitle x={372} y={436} lines={[{ text: "رايح", size: 132 }, { text: "فين؟!", band: true, size: 132 }]} />}
+      </>
+    );
+  } },
+  window: { set: "street", back: street(Q_VIEW.window, () => ({ win: 1, board: 0 })), draw: (_u, t, at, _cover, _film, talk) => {
+    const wx = WINDOW[0] - Q_VIEW.window;
+    const go = at(1) > 0.72;                                                // « مشوار. », and he walks on
+    return (
+      <>
+        <UpperWindow x={wx} y={WINDOW[1]} k={0} lit={0} />
+        <AtWindow x={wx} k={1} lean={-34} face={look(QF.nosy, -0.7, 0.8, talk("hishari"))} t={t} />
+        <Hany x={go ? lerp(440, 1300, (at(1) - 0.72) / 1.1) : 440} y={F + 50} pose={go ? walking(at(1) * 2.2) : POSES.stand}
+          face={go ? look(JF.fedup, 0.6, 0) : look(JF.wary, 0.75, -0.8, talk("jar"))} look={JAR} t={t} right={<Bag />} />
+        {at(0) > 0.05 && at(0) < 0.6 ? <Marks x={440} y={F - 420} r={190} n={4} from={-150} span={70} /> : null}
+      </>
+    );
+  } },
+  // Ten steps further, the lid of the bin goes up: his head is under it.
+  bin: { set: "street", back: street(Q_VIEW.bin, () => ({ win: 1, board: 0, lid: null })), draw: (u, t, at, _cover, _film, talk) => {
+    const [bx, by] = [BIN_AT - Q_VIEW.bin, KERB - 26];
+    const up = pop(u, 0.04, 0.3);
+    const head = by - 128 - 54 * up + 90 * (1 - Math.min(1, up));
+    const go = at(1) > 0.95;                                                // « من البيت! »
+    return (
+      <>
+        <clipPath id="nas-bin"><rect x={bx - 400} y={by - 1128} width={800} height={1000} /><ellipse cx={bx} cy={by - 128} rx={50} ry={13} /></clipPath>
+        <g clipPath="url(#nas-bin)">
+          <g transform={`translate(${bx} ${head}) scale(-0.46 0.46)`}><BigHead face={look(QF.nosy, 0.9, -0.15, talk("hishari"))} hair="none" t={t} over={HISHARI.over} /></g>
+        </g>
+        <g transform={`translate(${bx - 8} ${head - 104}) rotate(-13)`}><BinLid /></g>
+        <Hany x={go ? lerp(330, 1320, (at(1) - 0.95) / 1.0) : lerp(140, 330, ease(u, -0.2, 0.4))} y={F + 50} pose={go ? walking(at(1) * 2.4) : u < 0.4 ? walking(u * 2) : POSES.stand}
+          face={go ? look(JF.fedup, 0.6, 0) : at(1) > -0.1 ? look(JF.cross, 0.85, 0.5, talk("jar")) : look(u < 0.35 ? FACES.calm : JF.wary, 0.85, 0.5)} look={JAR} t={t} right={<Bag />} />
+        {u > 0.3 && u < 0.9 ? <Marks x={330} y={F - 420} r={190} n={4} from={-150} span={70} /> : null}
+      </>
+    );
+  } },
+  // A manhole opens at his feet: two eyes, level with the bag. Then a notebook.
+  manhole: { set: "street", still: 1, back: street(Q_VIEW.hole, () => ({ win: 1 })), draw: (u, t, at, _cover, _film, talk) => {
+    const frozen = at(0) === at(1);                                         // a cover's still: every phrase « begins » at once
+    const out = frozen ? 1 : pop(u, 0.04, 0.32);
+    const mine = !frozen && at(1) > -0.2;                                   // « طماطم! »: the bag, against his chest
+    const price = !frozen && at(2) > -0.1;                                  // « بكام الكيلو؟ »: he writes
+    const [hx, hy] = HOLE;
+    const head = hy - 70 + 170 * (1 - Math.min(1, out));
+    return (
+      <>
+        <Manhole id="feet" x={hx} y={hy} open>
+          <g transform={`translate(${hx} ${head}) scale(-0.72 0.72)`}>
+            <BigHead face={look(price ? QF.note : QF.nosy, price ? -0.5 : 0.95, price ? 0.2 : -0.05, talk("hishari"))} hair="none" t={t} over={HISHARI.over} />
+          </g>
+          {price ? (
+            <g>
+              <path d={`M ${hx + 84} ${hy + 6} L ${hx + 200} ${hy - 56}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+              <g transform={`translate(${hx + 208} ${hy - 92})`}><Notebook lines={2} s={0.95} /></g>
+              <circle cx={hx + 200} cy={hy - 56} r={15} fill="#fff" stroke={INK} strokeWidth={7} />
+              <path d={`M ${hx + 104} ${hy + 14} L ${hx + 238} ${hy - 126}`} stroke={INK} strokeWidth={14} strokeLinecap="round" />
+              <g transform={`translate(${hx + 238} ${hy - 126})`}><Pencil write={1} t={t} /><circle r={15} fill="#fff" stroke={INK} strokeWidth={7} /></g>
+            </g>
+          ) : null}
+        </Manhole>
+        <IronCover x={hx + 12} y={head - 162} r={-11} />
+        <Hany x={316} y={F + 30} pose={mine ? HUG : !frozen && u > 0.3 && u < 0.7 ? { ...POSES.stand, lift: 46 } : POSES.stand}
+          face={price ? look(FACES.tired, 0.8, 0.75) : mine ? look(JF.cross, 0.85, 0.7, talk("jar")) : look(u > 0.3 || frozen ? FACES.shock : FACES.calm, 0.85, 0.8)} look={JAR} t={t}
+          right={mine ? null : <Bag />} front={mine ? <g transform="translate(0 -372)"><Bag /></g> : null} />
+        {frozen ? <SketchTitle x={566} y={398} lines={[{ text: "رايح", size: 132 }, { text: "فين؟!", band: true, size: 132 }]} /> : null}
+      </>
+    );
+  } },
+  // His phone rings. From the lamp post, head down, over the screen.
+  lamp: { set: "street", back: street(Q_VIEW.lamp, () => ({ win: 1 })), draw: (u, t, at, _cover, _film, talk) => {
+    const s = 0.85;
+    const jx = 400;
+    const bar: Pt = [jx + 212, 276];                                         // where his knees hold the lamp's arm: over the phone
+    const down = pop(u, 0.62, 0.45);
+    const swing = Math.sin((u - 0.62) * 5) * 7 * Math.exp(-Math.max(0, u - 0.62) * 1.3);
+    const mine = at(2) > -0.1;                                              // « وإنت مالك؟! »: the phone, against his chest
+    const reads = at(0) > -0.1 && at(1) < -0.05;
+    return (
+      <>
+        <Hany x={jx} y={F + 50} s={s} pose={mine ? HUG : keyed(u, [[0.05, POSES.stand], [0.32, PHONE_UP]])}
+          face={mine ? look(JF.cross, 0.5, -0.8, talk("jar")) : look(u > 0.85 ? FACES.shock : JF.wary, 0.7, -0.6)} look={JAR} t={t} left={<Bag />}
+          right={mine ? null : <g><Phone />{u > 0.05 && u < 1.1 ? <Buzz t={t} /> : null}</g>} front={mine ? <g transform="translate(0 -236)"><Phone /></g> : null} />
+        {u > 0.5 ? (
+          <g transform={`translate(${bar[0]} ${bar[1] - (1 - down) * 900}) rotate(${swing})`}>
+            {([-1, 1] as const).map((side) => (
+              <g key={side}>
+                <path d={`M ${side * 26 * s} ${98 * s} L ${side * 30} 4`} stroke={INK} strokeWidth={34 * s + 14} strokeLinecap="round" /><path d={`M ${side * 26 * s} ${98 * s} L ${side * 30} 4`} stroke={HISHARI.shorts} strokeWidth={34 * s} strokeLinecap="round" />
+              </g>
+            ))}
+            <g transform="scale(1 -1)">
+              <Hany x={0} y={90 * s} s={s} half shadow={false} pose={P([-135, -10], [135, 10], [-8, 2], [8, -2])}
+                face={mine ? look(QF.let, -0.7, -0.7) : look(reads ? QF.nosy : QF.gossip, reads ? -0.1 : -0.8, reads ? -0.95 : -0.6, talk("hishari"))} look={HISHARI} t={t} />
+            </g>
+            {([-1, 1] as const).map((side) => <ellipse key={side} cx={side * 38} cy={-20} rx={24} ry={30} fill={HISHARI.shoes} stroke={INK} strokeWidth={8} />)}
+          </g>
+        ) : null}
+      </>
+    );
+  } },
+  // Nose to nose.
+  face: { set: "street", back: (_frame, _u, t) => <Street x0={Q_VIEW.lamp} t={t} win={1} zoom={NOSE} />, draw: (_u, t, at, _cover, _film, talk) => {
+    const married = at(1) > -0.1 && at(2) < -0.1;                           // « أنا متجوز! »
+    const three = at(3) > -0.1 && at(4) < -0.1;                             // « عندي تلاتة! »
+    const only = at(4) > -0.1;                                              // « بس؟! »
+    const kids = at(2) > -0.1 && at(3) < -0.1;                              // « طب والعيال إمتى؟ »
+    return (
+      <g transform={zoomed(NOSE)}>
+        <Hany x={400} y={F + 50} s={0.85} pose={three ? { ...POSE.ask, lean: -2 } : married ? { ...POSE.finger, lean: -4 } : { ...POSES.stand, lean: -8, head: -4 }}
+          face={three || married ? look(JF.cross, 0.85, 0, talk("jar")) : only ? look(FACES.tired, 0.8, 0) : look(FACES.shock, 0.85, 0)} look={JAR} t={t} left={<Bag />} />
+        <Hany x={748} y={F + 50} s={0.85} flip pose={only ? { ...WRITE, lean: 2 } : { ...WRITE, lean: 12, head: 2 }}
+          face={only ? look(at(4) > 0.6 ? QF.note : QF.let, at(4) > 0.6 ? -0.1 : -0.85, at(4) > 0.6 ? 0.8 : 0, talk("hishari")) : look(kids ? QF.gossip : QF.nosy, -0.9, 0, talk("hishari"))} look={HISHARI_L} t={t}
+          left={<Notebook lines={only ? 4 : kids || three ? 3 : 2} />} right={<Pencil write={only && at(4) > 0.6 ? 1 : 0} t={t} />} />
+      </g>
+    );
+  } },
+  // Home. The door slams, and he leans on it: alone at last.
+  door: { set: "room", back: (_frame, u) => <Room door={1 - slam(u, 0.16)} zoom={ROOM_DOOR} />, draw: (u, t) => {
+    const inside = ease(u, -0.1, 0.2);
+    const sigh = (u - 0.62) / 0.6;
+    return (
+      <g transform={zoomed(ROOM_DOOR)}>
+        <Hany x={lerp(DOOR_X + 250, DOOR_X + 124, inside)} y={F + 36} pose={u < 0.28 ? POSE.recoil : { ...SAG, lean: -2 }} face={u < 0.28 ? FACES.scared : { ...JF.relief, sweat: 1 }} look={JAR} t={t} left={<Bag />} />
+        {u > 0.16 && u < 0.5 ? <Marks x={DOOR_X + 124} y={DOOR_TOP + 60} r={150} n={6} from={-170} span={160} /> : null}
+        {sigh > 0 && sigh < 1 ? <g opacity={1 - sigh}><circle cx={DOOR_X + 250 + sigh * 60} cy={900 - sigh * 80} r={22 + sigh * 22} fill="#fff" stroke={INK} strokeWidth={6} /><circle cx={DOOR_X + 216 + sigh * 30} cy={930 - sigh * 40} r={13 + sigh * 10} fill="#fff" stroke={INK} strokeWidth={6} /></g> : null}
+      </g>
+    );
+  } },
+  // His living room: the armchair is taken. « اطلع برّه! »: the door, open again, and an arm that shows it.
+  inside: { set: "room", back: (_frame, _u, _t, at) => <Room door={slam(at(2), 0)} />, draw: (u, t, at, _cover, _film, talk) => {
+    const seen = u > 0.4;
+    const leave = at(2) > -0.1;                                             // « اطلع برّه! »
+    const rent = at(1) > -0.1 && !leave;                                    // « إيجار ولا تمليك؟ »
+    const [cx, cy] = CHAIR;
+    const jx = lerp(DOOR_X + 124, 165, ease(at(2), -0.1, 0.12));
+    return (
+      <>
+        <Armchair x={cx} y={cy} part="under" />
+        <Hany x={cx} y={cy - 208 + 188 * 0.9} s={0.9} half shadow={false} pose={{ ...WRITE, head: leave ? 0 : -14 }} look={leave ? HISHARI_L : HISHARI} t={t}
+          face={leave ? look(QF.let, -0.9, 0) : look(rent ? QF.note : QF.nosy, rent ? -0.3 : 0.3, rent ? 0.1 : -0.9, talk("hishari"))}
+          left={<Notebook lines={4} />} right={<Pencil write={rent ? 1 : 0} t={t} />} />
+        <Armchair x={cx} y={cy} part="over" />
+        <SeatedLegs x={cx} y={cy} look={HISHARI} />
+        <Hany x={jx} y={F + 36} pose={leave ? THE_DOOR : seen ? POSE.recoil : { ...SAG, lean: -2 }}
+          face={leave ? look(FACES.rage, 0.9, 0, talk("jar")) : seen ? look(FACES.shock, 0.9, 0) : JF.relief} look={JAR} t={t} left={<Bag />} />
+        {seen && u < 1.0 ? <Marks x={DOOR_X + 124} y={F - 440} r={196} n={5} from={-160} span={140} /> : null}
+      </>
+    );
+  } },
+  // He goes, in no hurry, and writes it down. The door, behind him.
+  out: { set: "room", back: (_frame, _u, _t, at) => <Room door={1 - slam(at(1), 1.3)} />, draw: (_u, t, at, _cover, _film, talk) => {
+    const k = ease(at(1), -1.0, 0.75);
+    const gone = ease(at(1), 0.8, 1.25);
+    const shut = at(1) > 1.3;
+    const [cx, cy] = CHAIR;
+    return (
+      <>
+        <Armchair x={cx} y={cy} part="under" /><Armchair x={cx} y={cy} part="over" />
+        {shut ? null : (
+          <Hany x={lerp(lerp(740, 510, k), DOOR_X + 124, gone)} y={lerp(F + 40, ROOM_FLOOR + 24, gone)} s={lerp(0.95, 0.8, gone)} flip pose={{ ...WRITE, legL: walking(at(1) * 1.5).legL, legR: walking(at(1) * 1.5).legR }}
+            face={look(QF.note, -0.1, 0.8, talk("hishari"))} look={HISHARI_L} t={t} left={<Notebook lines={5} shut={gone > 0.2} />} right={<Pencil write={at(1) > 0 && gone < 0.1 ? 1 : 0} t={t} />} />
+        )}
+        <Hany x={165} y={F + 36} pose={shut && at(1) > 1.5 ? { ...SAG, lean: 2 } : THE_DOOR} face={shut && at(1) > 1.5 ? { ...JF.relief, sweat: 1 } : look(JF.fedup, 0.85, 0)} look={JAR} t={t} left={<Bag />} />
+        {at(1) > 1.3 && at(1) < 1.65 ? <Marks x={DOOR_X + 124} y={DOOR_TOP + 60} r={150} n={6} from={-170} span={160} /> : null}
+      </>
+    );
+  } },
+  // At the café: what he has found out, and what he makes of it.
+  report: { set: "street", back: street(VIEW.tea, () => ({ win: 1 })), draw: (_u, t, at, _cover, _film, talk) => {
+    const feast = at(2) > 0;                                                // « يبقى عامل عزومة… »
+    const cross = at(3) > -0.1 && at(4) < -0.1;                             // « وما عزمناش! »
+    const asked = at(4) > -0.1;                                             // « وإنت… مرتبك كام؟ »
+    const [gx, gy] = glassOf(HAGG_AT - VIEW.tea, KERB - 12);
+    return (
+      <>
+        <Manhole id="cafe" x={DRAIN_AT - VIEW.tea} y={ROAD_Y} />
+        <TeaTable t={t} />
+        <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(DEADPAN, asked && at(5) > 0 ? -0.85 : -0.4, asked && at(5) > 0 ? 0.1 : 0.8, talk("hagg"))} t={t} />
+        <path d={`M ${gx + Math.sin(t * 7) * 8} ${gy - 30} L ${gx + 10 + Math.sin(t * 7) * 3} ${gy - 124}`} stroke={INK} strokeWidth={12} strokeLinecap="round" /><path d={`M ${gx + Math.sin(t * 7) * 8} ${gy - 30} L ${gx + 10 + Math.sin(t * 7) * 3} ${gy - 124}`} stroke="#c9ced8" strokeWidth={5} strokeLinecap="round" />
+        <Hany x={340} y={F + 44} s={0.9} pose={asked ? { ...POSES.stand, lean: 6 } : cross ? { ...POSE.ask, lean: 8 } : WHISPER}
+          face={asked ? look(at(5) > 0.3 ? FACES.shock : QF.nosy, 0.9, 0) : look(cross ? QF.outraged : QF.gossip, 0.9, 0, talk("hishari"))} look={HISHARI} t={t} left={<Notebook lines={5} />} />
+        <Thought x={300} y={520} k={pop(at(1), 0.05, 0.35) * (asked ? 1 - ease(at(4), 0, 0.25) : 1)} to={[400, 770]}>
+          {feast ? <Pop x={300} y={520} k={pop(at(2), 0.05, 0.35)}><Feast x={300} y={520} t={t} /></Pop> : <Tomato x={300} y={516} />}
+        </Thought>
+      </>
+    );
+  } },
+  // « دي خصوصيات! »
+  private: { set: "street", back: street(VIEW.tea, () => ({ win: 1 })), draw: (u, t, at, _cover, _film, talk) => (
+    <>
+      <Manhole id="cafe" x={DRAIN_AT - VIEW.tea} y={ROAD_Y} />
+      <TeaTable t={t} />
+      <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(at(1) > 0.3 ? SERENE : DEADPAN, -0.85, 0.1)} t={t} />
+      <Hany x={lerp(340, 300, ease(u, -0.1, 0.2))} y={F + 44} s={0.9} pose={{ ...HUG, lean: -8, head: at(1) > -0.1 ? -10 : 0 }}
+        face={look(at(1) > -0.1 ? QF.proud : QF.outraged, 0.9, 0, talk("hishari"))} look={HISHARI} t={t} front={<g transform="translate(0 -318)"><Notebook shut s={1.25} /></g>} />
+      {u > 0.05 && u < 0.6 ? <Marks x={300} y={F - 440} r={190} n={5} from={-160} span={140} /> : null}
+    </>
+  ) },
+  // Into the manhole; its cover falls back on him. الحاج drinks. The picture stays under the hadith's card.
+  dive: { set: "street", back: street(VIEW.tea, () => ({ win: 1 })), draw: (u, t) => {
+    const [dx, dy] = [DRAIN_AT - VIEW.tea, ROAD_Y];
+    const jump = ease(u, 0.14, 0.5);
+    const sink = ease(u, 0.5, 0.74);
+    const lidUp = u < 0.45 ? ease(u, 0.1, 0.3) : 1 - ease(u, 0.66, 0.84);
+    const open = u > 0.1 && u < 0.84;
+    const off = jump > 0.05;
+    const him = (
+      <Hany x={lerp(300, dx, jump)} y={F + 44 - Math.sin(jump * Math.PI) * 190 + sink * 640} s={lerp(0.9, 0.8, sink)} shadow={false}
+        pose={off ? POSES.cheer : { ...HUG, lean: -8, head: -10 }} face={off ? look(QF.outraged, -0.6, 0.6) : QF.proud} look={HISHARI} t={t}
+        right={off ? <Notebook shut /> : null} front={off ? null : <g transform="translate(0 -318)"><Notebook shut s={1.25} /></g>} />
+    );
+    return (
+      <>
+        <Manhole id="cafe" x={dx} y={dy} open={open}>{jump >= 1 && sink < 1 ? him : null}</Manhole>
+        {jump < 1 ? him : null}
+        {open ? <IronCover x={dx + 150 * Math.sin(lidUp * Math.PI * 0.5) * (u < 0.45 ? 1 : 0.2)} y={dy - 300 * lidUp} r={lidUp * (u < 0.45 ? 200 : 20)} /> : null}
+        <Puff x={dx} y={dy - 10} k={(u - 0.84) / 0.5} />
+        {u > 0.84 && u < 1.25 ? <Marks x={dx} y={dy - 20} r={150} n={6} from={-170} span={160} /> : null}
+        <TeaTable t={t} />
+        <Hagg x={HAGG_AT - VIEW.tea} y={KERB - 12} face={look(SERENE, u < 0.95 ? -0.85 : 0, u < 0.95 ? 0.3 : 0)} t={t} sip={ease(u, 0.95, 1.25)} />
+      </>
+    );
+  } },
+  // The verse, and after it: he sits with them, the notebook shut on the table; the windows of the street are open again.
+  calm: { set: "street", back: street(Q_VIEW.sit, () => ({ win: 0 })), draw: (u, t) => (
+    <>
+      <Manhole id="cafe" x={DRAIN_AT - Q_VIEW.sit} y={ROAD_Y} />
+      <TeaTable t={t} x0={Q_VIEW.sit} />
+      <g transform={`translate(${1490 - Q_VIEW.sit - 62} ${KERB - 8 - 172}) scale(0.8 0.4)`}><Notebook shut /></g>
+      <Hagg x={HAGG_AT - Q_VIEW.sit} y={KERB - 12} face={look(SERENE, -0.4, 0)} t={t} sip={Math.max(0, Math.sin(u * 0.9 - 1)) ** 2} />
+      <Hany x={SIT_AT - Q_VIEW.sit} y={KERB - 44 + 188 * 0.92} s={0.92} sit shadow={false} pose={GLASS} right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={look(FACES.calm, 0.7, 0)} look={HISHARI} t={t} />
+    </>
+  ) },
+  // The neighbour comes by with his bag. A hand goes up, a mouth opens… and only waves: good morning, nothing more.
+  end: { set: "street", back: street(Q_VIEW.sit, () => ({ win: 0 })), draw: (u, t, at) => {
+    const asks = u > 0.7 && at(1) < 0.1;                                    // he is about to
+    const hello = at(1) >= 0.1;
+    return (
+      <>
+        <defs><linearGradient id="nas-call-2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1226" stopOpacity={0} /><stop offset="0.3" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="0.72" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="1" stopColor="#1b1226" stopOpacity={0} /></linearGradient></defs>
+        <rect x={0} y={330} width={W} height={430} fill="url(#nas-call-2)" opacity={ease(at(0), -0.15, 0.25)} />
+        <Manhole id="cafe" x={DRAIN_AT - Q_VIEW.sit} y={ROAD_Y} />
+        <TeaTable t={t} x0={Q_VIEW.sit} />
+        <g transform={`translate(${1490 - Q_VIEW.sit - 62} ${KERB - 8 - 172}) scale(0.8 0.4)`}><Notebook shut /></g>
+        <Hagg x={HAGG_AT - Q_VIEW.sit} y={KERB - 12} face={look(SERENE, -0.5, 0)} t={t} />
+        <Hany x={SIT_AT - Q_VIEW.sit} y={KERB - 44 + 188 * 0.92} s={0.92} sit shadow={false} pose={hello ? { ...GLASS, armL: [-110 + Math.sin(t * 9) * 12, -40] } : asks ? { ...GLASS, armL: [-110, -40] } : GLASS}
+          right={<g transform="translate(0 -24)"><Tea t={t} s={1.5} /></g>} face={hello ? look(FACES.joy, -0.8, 0) : asks ? look(QF.nosy, -0.9, 0, 0.9) : look(FACES.calm, u > 0.3 ? -0.7 : 0.7, 0)} look={HISHARI} t={t} />
+        <Hany x={lerp(-170, 170, ease(u, -0.2, 0.75))} y={F + 56} s={0.9} pose={hello ? POSES.stand : asks ? { ...POSE.recoil, armR: [30, -20] } : walking(u * 2)}
+          face={hello ? look(FACES.joy, 0.8, 0) : asks ? look(FACES.scared, 0.85, 0) : look(FACES.calm, 0.6, 0)} look={JAR} t={t} left={<Bag />} />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"] };

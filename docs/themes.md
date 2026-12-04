@@ -1682,6 +1682,11 @@ vantard, le retardataire (trois décors nouveaux). Le narrateur ouvre chaque par
 est une scène inventée et donnée pour telle (Tirmidhi 2315, jugé hasan, met en garde celui qui ment pour faire rire ;
 non cité dans les vidéos).
 
+**L'épisode 2, « الحشري », est dessiné (2026-12-04)** : le personnage (casquette rouge, crayon derrière l'oreille, carnet),
+ses quatorze scènes dans la rue du pilote et dans un décor nouveau (le salon du voisin), ses bruitages, sa couverture ;
+brouillon muet de 1:18 vérifié sur planches. Ce que l'image précise par rapport au script validé est écrit à la fin de
+`docs/scripts/nas-2-5.md` (« notes de production »). Restent ses quatre voix, le rendu et ses validations.
+
 ## Faits (ancien circuit)
 
 Format `misconceptions` (avant l'exemple de vie ajouté au format le 2026-11-08) :

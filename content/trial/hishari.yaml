@@ -32,6 +32,7 @@ publish:      # proposés par la session, à valider par lui avec la vidéo
 segments:
   - pause: 0.8
     scene: walk      # Première image : le titre en gros, « رايح فين؟! ». La rue, le matin ; « الجار » la descend, un sac de courses à la main. Au-dessus de lui, une fenêtre s'ouvre.
+    sfx: [[birds, -0.4], [cork, 0.45]]      # le matin ; la fenêtre s'ouvre, sa tête en sort
   - narration: q1
     voice: Q
     scene: window      # « الحشري » penché à la fenêtre, jusqu'à la taille.
@@ -47,6 +48,7 @@ segments:
   - narration: q2
     voice: Q
     scene: bin      # Coupe. Dix pas plus loin, le couvercle de la poubelle se soulève : sa tête dessous.
+    sfx: [[clatter, 0.0]]      # le couvercle de la poubelle
     lines:
       - ar: "وجاي منين؟"
         en: "And coming from where?"
@@ -59,6 +61,7 @@ segments:
   - narration: q3
     voice: Q
     scene: manhole      # Coupe. Une plaque d'égout se soulève aux pieds de « الجار » : ses yeux à hauteur du sac.
+    sfx: [[split, 0.0]]      # la plaque d'égout se soulève
     lines:
       - ar: "والكيس ده فيه إيه؟"
         en: "And what's in the bag?"
@@ -76,6 +79,7 @@ segments:
         en: "How much a kilo?"
   - pause: 1.3
     scene: lamp      # Le téléphone de « الجار » vibre. « الحشري » pend du lampadaire, la tête en bas, le nez sur l'écran.
+    sfx: [[phone-vibrate, 0.05], [swish, 0.6]]      # le téléphone ; il tombe du lampadaire, la tête en bas
   - narration: q5
     voice: Q
     scene: lamp
@@ -120,9 +124,11 @@ segments:
         en: "Is that all?!"
   - pause: 1.2
     scene: door      # « الجار » rentre chez lui, claque la porte, s'y adosse et souffle : enfin seul.
+    sfx: [[thud, 0.16]]      # la porte claque
   - narration: q9
     voice: Q
     scene: inside      # Coupe. Son salon : « الحشري » est déjà assis dans le fauteuil, le carnet ouvert, et regarde le plafond.
+    sfx: [[gasp, 0.4]]      # « الجار » le voit dans son fauteuil
     lines:
       - ar: "والشقة دي… إيجار ولا تمليك؟"
         en: "And this flat… rented or owned?"
@@ -135,6 +141,7 @@ segments:
   - narration: q10
     voice: Q
     scene: out      # Il sort sans se presser, le crayon sur le carnet.
+    sfx: [[thud, "phrase 1 +1.3"]]      # la porte, derrière lui
     lines:
       - ar: "عصبي… هكتبها."
         en: "Short-tempered… I'll note that."
@@ -160,6 +167,7 @@ segments:
         en: "What's it to you?!… That's private!"
   - pause: 1.2
     scene: dive      # Il plonge dans la bouche d'égout ; la plaque se referme sur lui. « الحاج » boit une gorgée.
+    sfx: [[swish, 0.14], [thud, 0.84]]      # il plonge ; la plaque retombe
   - card: hadith.tirmidhi.2317
     scene: dive
   - narration: leave
