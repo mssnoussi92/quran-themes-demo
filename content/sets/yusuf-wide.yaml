@@ -1,0 +1,39 @@
+# The same places in 16:9 for the film « قصة سيدنا يوسف في 3 قمصان » (content/sets/yusuf.yaml says the rest, and the
+# owner's choice of the look). Pre-release yusuf-wide-sets-candidate. The film keeps the picture on the left of the wide
+# frame and writes on the right (video/src/trial/Film.tsx, a picture whose `side` is `left`): what the prompt names
+# stands on the left half, the right half stays plain and dark under the texts. The file `<id>-wide-sober.jpg` of
+# video/public/yusuf/ is the set `<id>` here.
+
+engine:
+  # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+
+models:                       # Hugging Face files; sha256 = the file's LFS id (x-linked-etag), checked after download
+  diffusion: { url: "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf", sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973 }
+  t5xxl: { url: "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf", sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4 }
+  clip_l: { url: "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors", sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd }
+  vae: { url: "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors", sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38 }
+
+size: [1024, 576]             # width, height: scaled to 1920x1080 under the shirt
+steps: 4
+
+styles:
+  sober: "dark quiet hand-painted illustration, deep blue and ochre palette, large simple shapes, low contrast, soft painterly texture, still and solemn, background art of an animated film"
+
+# Said after every set: nothing of the story is painted, the subject is on the left, the right is left to the texts.
+always: "wide horizontal composition, the subject in the left half of the picture, the right half plain dark and empty, empty ground along the bottom of the picture, no people, no characters, no animals, no statues, no carvings, no wall paintings, no text, no letters, no signs"
+
+suffix: "-wide"              # its files: <id>-wide-<look>.jpg
+
+sets:
+  - { id: threshold-night, short: damm, seed: 211, prompt: "the doorway of a humble ancient mud-brick house at night, a closed wooden door, a wide worn stone doorstep, a small clay oil lamp glowing on the ground beside the step, a starry dark blue sky above the flat roof" }
+  - { id: well-dusk, short: damm, seed: 223, prompt: "an old round stone well in open dry countryside at dusk, a rope and a wooden bucket on its edge, a dirt path leading away to distant hills, a fading orange sky" }
+  - { id: path-dusk, short: damm, seed: 251, prompt: "an empty dirt path winding away between dry low hills at dusk, a tiny distant mud-brick house at the end of the path, a fading orange horizon under a deep blue sky" }
+  - { id: egypt-hall, short: qudda, seed: 233, prompt: "a large hall inside an ancient Egyptian palace house, tall plain stone columns, a closed heavy wooden door in the far wall, bare sandstone walls, warm light from small clay oil lamps, a polished stone floor" }
+  - { id: granaries, short: qudda, seed: 271, prompt: "the mud-brick granaries of ancient Egypt at dusk, a row of tall rounded grain silos with small outer stairs, a wide empty sand courtyard in front, date palms behind, the last warm light on the domes" }
+  - { id: desert-dusk, short: rih, seed: 241, prompt: "a vast sand desert at sunset, long soft dunes to the horizon, a small humble mud-brick house with one dark window on the left, an orange and purple sky" }
+  - { id: house-wall, short: rih, seed: 257, prompt: "the plain front wall of a humble ancient mud-brick house at dusk seen from close and straight on, one small square window opening in the wall, pitch dark inside, a thick wooden lintel above it and a stone sill below it, sand in front of the wall" }
+  - { id: egypt-gate, short: rih, seed: 263, prompt: "the tall gateway of an ancient Egyptian walled town at dusk seen from the sandy road outside, plain high mud-brick walls, two date palms beside the gate, the road running out into the open desert" }
+  # the sky of the dream (12:4, 12:100): the eleven stars, the sun and the moon are drawn by us; it fills the frame
+  - { id: sky-night, short: damm, seed: 269, prompt: "a vast clear night sky filling the whole picture, deep blue, a faint milky band of tiny stars, a thin line of low dark desert hills along the very bottom edge", always: "wide horizontal composition, no moon, no sun, no clouds, no people, no characters, no animals, no text, no letters, no signs" }

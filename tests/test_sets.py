@@ -31,6 +31,8 @@ def test_sets_are_pinned_and_hold_no_person():
                 assert "prompt" not in s and s["grade"]["of"] in ids and s["grade"]["as"] in cfg["grades"], s["id"]
                 continue
             assert not re.search(r"\b(man|woman|person|people|boy|girl|child|prophet|angel)\b", s["prompt"]), s["id"]
+            # a set that says its own `always` (a sky: no ground to keep free) still says that nobody is in it
+            assert "no people" in s.get("always", cfg["always"]) and "no characters" in s.get("always", cfg["always"]), s["id"]
 
 
 def test_matrix_lists_the_sets():

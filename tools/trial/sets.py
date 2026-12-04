@@ -65,7 +65,9 @@ def fetch(url: str, dest: pathlib.Path, digest: str) -> None:
 
 
 def prompt(cfg: dict, s: dict, style: str) -> str:
-    return f"{cfg['styles'][style]}, {s['prompt']}, {cfg['always']}"
+    """The look, the set, then what is said after every set; a set whose frame is not the others' (a sky, with no
+    ground to keep free) says its own `always`."""
+    return f"{cfg['styles'][style]}, {s['prompt']}, {s.get('always', cfg['always'])}"
 
 
 def painted(cfg: dict) -> list[str]:

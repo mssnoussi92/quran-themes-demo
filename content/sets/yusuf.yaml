@@ -1,8 +1,8 @@
 # The sets of « تلات قمصان » (docs/scripts/yusuf.md; script validated by the owner on 2026-12-03): the story of Yusuf told
 # by three shirts. Nobody is drawn: a set holds no person, no animal, no statue, no carving, no text; the shirt and every
 # other thing that moves are drawn by us over the set (video/src/trial/Yusuf.tsx). Painted by FLUX.1-schnell on a
-# runner's CPU (workflow `sets`, tools/trial/sets.py), into the pre-release yusuf-sets-candidate.
-# First, the sets of the three first frames, in two looks, for the style images he validates before any voice.
+# runner's CPU (workflow `sets`, tools/trial/sets.py), into the pre-release yusuf-sets-candidate. The same places in 16:9
+# for the film: content/sets/yusuf-wide.yaml.
 
 engine:
   # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
@@ -18,10 +18,11 @@ models:                       # Hugging Face files; sha256 = the file's LFS id (
 size: [576, 1024]             # width, height: scaled to 1080x1920 under the figures
 steps: 4
 
-# The two looks he compares: `paint` is the look of « بس ربنا قال » (his choice there, 2026-11-30); `sober` is darker and
-# quieter, so that the one bright thing of the picture is the shirt.
+# One look: `sober`, dark and quiet, so that the one bright thing of the picture is the shirt. Chosen by the owner on
+# 2026-12-03 (question à choix: « B · sober », « I validate look B for the three shorts and the film… All remaining sets
+# get painted in this look ») over `paint`, the look of « بس ربنا قال », after the first frame of each short was shown to
+# him on both (the four first sets were painted in the two looks: run 47191240256).
 styles:
-  paint: "hand-painted storybook illustration, digital painting with visible brush strokes, soft simplified shapes, warm saturated colors, background art of a 2D animated film"
   sober: "dark quiet hand-painted illustration, deep blue and ochre palette, large simple shapes, low contrast, soft painterly texture, still and solemn, background art of an animated film"
 
 # Said after every set: nothing of the story is painted, and the lower half stays free for what we draw.
@@ -32,3 +33,10 @@ sets:
   - { id: well-dusk, short: damm, seed: 223, prompt: "an old round stone well in open dry countryside at dusk, a rope and a wooden bucket on its edge, a dirt path leading away to distant hills, a fading orange sky" }
   - { id: egypt-hall, short: qudda, seed: 233, prompt: "a large hall inside an ancient Egyptian palace house, tall plain stone columns, a closed heavy wooden door in the far wall, bare sandstone walls, warm light from small clay oil lamps, a polished stone floor" }
   - { id: desert-dusk, short: rih, seed: 241, prompt: "a vast sand desert at sunset, long soft dunes to the horizon, a small humble mud-brick house with one dark window in the foreground on the right, an orange and purple sky" }
+  # painted after his choice of the look (2026-12-04)
+  - { id: path-dusk, short: damm, seed: 251, prompt: "an empty dirt path winding away between dry low hills at dusk, a tiny distant mud-brick house at the end of the path, a fading orange horizon under a deep blue sky" }
+  - { id: house-wall, short: rih, seed: 257, prompt: "the plain front wall of a humble ancient mud-brick house at dusk seen from close and straight on, one small square window opening in the middle of the wall, pitch dark inside, a thick wooden lintel above it and a stone sill below it, sand in front of the wall" }
+  - { id: egypt-gate, short: rih, seed: 263, prompt: "the tall gateway of an ancient Egyptian walled town at dusk seen from the sandy road outside, plain high mud-brick walls, two date palms beside the gate, the road running out into the open desert" }
+  - { id: granaries, short: qudda, seed: 271, prompt: "the mud-brick granaries of ancient Egypt at dusk, a row of tall rounded grain silos with small outer stairs, a wide empty sand courtyard in front, date palms behind, the last warm light on the domes" }
+  # the sky of the dream (12:4, 12:100): the eleven stars, the sun and the moon are drawn by us; no ground to keep free
+  - { id: sky-night, short: damm, seed: 269, prompt: "a vast clear night sky filling the whole picture, deep blue, a faint milky band of tiny stars, a thin line of low dark desert hills along the very bottom edge", always: "vertical composition, no moon, no sun, no clouds, no people, no characters, no animals, no text, no letters, no signs" }
