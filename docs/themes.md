@@ -1657,8 +1657,9 @@ preparer un autre vidéo en se concentrer plus sur le sketch donc suggest un suj
 drôle ». La session a proposé quatre sujets et deux formes. **Ses choix (questions à choix, même jour)** : le sujet,
 « On prend les 4 » ; la forme, « Sketch 50 s + 20 s ». Scripts écrits le soir même : `docs/scripts/nas-2-5.md`, les
 fichiers `hishari`, `gayy`, `bakhil`, `manfukh` (lignes 2 à 5 de la galerie), leurs voix de texte 156 à 171, leurs dix
-sources au registre (`proposed`) et les coupes de 61:2, 17:29, 17:36 et 17:37. **À valider par lui, un script à la
-fois ; aucune requête de voix avant son mot.**
+sources au registre (`proposed`) et les coupes de 61:2, 17:29, 17:36 et 17:37. **Les quatre scripts validés par lui le
+2026-12-04** (une question à choix par épisode ; pour « جاي حالًا!! », son choix garde la carte de Bukhari 33 et
+« من علامات المنافق »). Restent, par épisode : quatre voix (16 requêtes en tout), les dessins, le rendu, ses validations.
 
 Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
 1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus

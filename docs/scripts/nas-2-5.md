@@ -9,7 +9,7 @@ drôle ». La session a proposé quatre sujets et deux formes.
 2. la forme : « Sketch 50 s + 20 s » : le sketch d'abord, cinq ou six gags, puis une seule carte de hadith dont le
    narrateur dit le sens en une phrase, un verset court récité en entier, une phrase de sens, l'appel.
 
-**État : quatre scripts écrits par la session, à valider un par un. Aucune requête de voix avant son mot pour chacun.**
+**État : les quatre scripts sont validés par lui le 2026-12-04** (une question à choix par épisode, son choix à chacune : « Je valide « رايح فين؟! » », « Je valide « جاي حالًا!! » » avec la carte de Bukhari 33, « Je valide « البخيل عازمنا!! » », « Je valide « منفوخ على الفاضي!! » »). Restent, par épisode : quatre voix, les dessins, le rendu, ses validations à la vidéo.
 Le pilote : `docs/scripts/hasud.md` ; la fiche de la série : `docs/themes.md`.
 
 ## Ce que ces quatre épisodes changent par rapport au pilote
@@ -290,5 +290,5 @@ Durée estimée : **le sketch ≈ 43 s, la partie sourcée ≈ 35 s, en tout ≈
 
 ## Ses décisions attendues
 
-Une question à choix par script : « Je valide le script de « … » », ou ce qu'il faut changer. Puis, à la vidéo : la
-voix de chaque personnage à son oreille, les textes (titre, accroche, description), les sources.
+Les quatre scripts : validés le 2026-12-04. À la vidéo : la voix de chaque personnage à son oreille, les textes (titre,
+accroche, description), les sources ; puis l'ordre et les dates, à la revue.

@@ -1,12 +1,13 @@
 # Série « فيه ناس كده », épisode 2 : « الحشري » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
 # (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
 # seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
-# SCRIPT ÉCRIT PAR LA SESSION, PAS ENCORE VALIDÉ PAR LUI : aucune requête de voix avant son « je valide le script ».
+# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; voix, dessins et textes restent à faire et à valider.
 # - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
 #   telle dès sa première parole (« بنهزّر… »).
 # - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: hishari
+script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « رايح فين؟! » »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", Q: "Gemini 3.8 Flash TTS, Sadachbia", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « الحشري » : proposée, à son oreille sur la vidéo
 text: 156-trial-hishari

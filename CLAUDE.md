@@ -291,8 +291,9 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   voix dans un short, `speakers`) et les dessins (`video/src/trial/Nas.tsx`) sont faits, deux voix sur quatre aussi ;
   restent « الحاج » et le narrateur (le 5 décembre), puis le rendu (workflow `film`, `only: hasud`) et ses validations.
   **Quatre épisodes de plus, à sa demande du même soir** (« On prend les 4 », forme « Sketch 50 s + 20 s ») : « الحشري »,
-  « جاي حالًا!! », « البخيل », « المنفوخ » (`hishari`, `gayy`, `bakhil`, `manfukh`) : **scripts écrits, à valider par lui
-  un à un** (`docs/scripts/nas-2-5.md`) ; aucune voix avant son mot (fiche : `docs/themes.md`).
+  « جاي حالًا!! », « البخيل », « المنفوخ » (`hishari`, `gayy`, `bakhil`, `manfukh`) : **scripts validés par lui le 2026-12-04**,
+  un à un (`docs/scripts/nas-2-5.md`) ; restent leurs voix (16 requêtes, après celles du pilote), leurs dessins et leurs
+  rendus, un épisode à la fois : le curieux, l'avare, le vantard, le retardataire (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
