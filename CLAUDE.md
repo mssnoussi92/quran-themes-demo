@@ -281,6 +281,14 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (15, 16, 22 et
   23, 25, 26 janvier) : le stock finit le mardi 26 janvier (fiches : `docs/themes.md`) ; sur `main` (PR #120), fichiers
   publics (`page-yusuf`, `page-yusuf-9x16`, `page-amthal`, `page-amthal-9x16`), sur sa page.
+- **Une série de sketches dialogués, « un défaut, un personnage », en préparation** (sa demande, 2026-12-04 : « une série
+  animée funny comme cela, par exemple sur الحسد », d'après un sketch filmé qu'il a envoyé ; `reference/hasad-sketch-analysis.md`).
+  Ses choix du même jour : une galerie de défauts ; pour le pilote « الحسود », le ressort de la référence (le regard qui
+  abîme), **contre l'avis de la session**, en disant que le mauvais œil est vrai, ce qui protège (le Coran d'abord) et en
+  mettant en garde contre le « تطيّر » ; **le hadith en carte, son sens dit par le narrateur** ; des voix de personnages ;
+  un seul pilote. **Script écrit, à valider par lui** (`docs/scripts/hasud.md`, environ 1:30) : aucune voix avant ; ses
+  décisions en attente : le script, le nom de la série, « قول ما شاء الله ». Sources au registre, `proposed`. Outil à
+  faire ensuite : plusieurs voix dans un short, une bouche qui parle (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

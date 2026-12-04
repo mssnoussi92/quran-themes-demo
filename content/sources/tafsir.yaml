@@ -2910,3 +2910,29 @@
   validated_by: mssnoussi92
   notes: "la prosternation, « تحية وتكريمًا، لا عبادة وخضوعًا… وقد حرم في شريعتنا » : la ligne d'avertissement après 12:100, à la fin du film ; « تلات قمصان », l'histoire de Yusuf par ses trois chemises (yusuf, 2026-12-03)"
   text_ar: 'وأجْلَسَ أباه وأمه على سرير ملكه بجانبه; إكرامًا لهما، وحيَّاه أبواه وإخوته الأحد عشر بالسجود له تحية وتكريمًا، لا عبادة وخضوعًا، وكان ذلك جائزًا في شريعتهم، وقد حَرُم في شريعتنا; سدًا لذريعة الشرك بالله. وقال يوسف لأبيه: هذا السجود هو تفسير رؤياي التي قصصتها عليك من قبل في صغري، قد جعلها ربي صدقًا، وقد تفضَّل عليَّ حين أخرجني من السجن، وجاء بكم إليَّ من البادية، من بعد أن أفسد الشيطان رابطة الأخوة بيني وبين إخوتي. إن ربي لطيف التدبير لما يشاء، إنه هو العليم بمصالح عباده، الحكيم في أقواله وأفعاله.'
+- id: tafsir.saadi.113.5
+  type: tafsir
+  ref: {edition: saadi, surah: 113, ayah: 5}
+  url: https://quran.com/113:5/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/113:5
+    edition: السعدي Al-Sa'di
+    verses: ["113:5"]
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "qui est l'envieux ; celui qui donne le mauvais œil est compris dans l'envieux ; la sourate demande refuge contre tous les maux : le sens dit après la sourate 113 ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
+  text_ar: '{ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ } والحاسد، هو الذي يحب زوال النعمة عن المحسود فيسعى في زوالها بما يقدر عليه من الأسباب، فاحتيج إلى الاستعاذة بالله من شره، وإبطال كيده، ويدخل في الحاسد العاين، لأنه لا تصدر العين إلا من حاسد شرير الطبع، خبيث النفس، فهذه السورة، تضمنت الاستعاذة من جميع أنواع الشرور، عمومًا وخصوصًا.ودلت على أن السحر له حقيقة يخشى من ضرره، ويستعاذ بالله منه [ومن أهله].'
+- id: tafsir.muyassar.113.5
+  type: tafsir
+  ref: {edition: muyassar, surah: 113, ayah: 5}
+  url: https://quran.com/113:5/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/113:5
+    edition: Tafsir Muyassar
+    verses: ["113:5"]
+    retrieved: '2026-12-04'
+  status: proposed
+  notes: "le sens de 113:5 ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
+  text_ar: ومن شر حاسد مبغض للناس إذا حسدهم على ما وهبهم الله من نعم، وأراد زوالها عنهم، وإيقاع الأذى بهم.
