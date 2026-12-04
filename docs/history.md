@@ -1757,3 +1757,22 @@ Fait le même jour, sans requête de voix :
   sans la pastille ; un seul changement entre les deux n'est pas isolé (le sujet change aussi) : une direction, pas
   une preuve.
 
+**Yusuf, ses réponses du 2026-12-04** (questions à choix, après l'envoi du film 16:9, run 47309741330, et du film
+vertical, run 47311432936 : 6:28 chacun, -16,1 LUFS, vus sur planches, pas écoutés ; la session lui a dit ce que son
+oreille seule juge : « قميص » dit de deux façons selon les prises, « كل داء دواه في ضده » entendu à 71 %, « إسحاف » pour
+« إسحاق » dans la lecture d'après Whisper) :
+
+- « Je valide les 5 vidéos » : `validated` des quatre fichiers (voix, montage, décors, sons, ambiance, couvertures ; la
+  vignette et le montage vertical dans le fichier du film), sans `publish` : les textes restent à valider.
+- « La lecture et les 28 sources » : Bukhari 3390 (`recording.status: validated`) et tout le registre de la série.
+- « A · les trois chemises » : la vignette du film (`use: three`).
+- « Shorts : la ligne, film inchangé » : son idée des paraboles, proposée ici par la session avec une image A/B. Sur
+  les shorts, « من قصة يوسف عليه السلام » au-dessus du titre de la première image, entre deux filets, le titre à 80 %
+  (`above` de `Title`, `alone` du contexte : le short seulement), parce que le nom de Yusuf n'y était nulle part et
+  que la voix ne le dit qu'à 4 s. Pour le film, l'avis de la session, qu'il a suivi : ne pas échanger ses deux
+  premières répliques, ses trois chemises sont une énigme que le spectateur peut deviner, résolue à 0:09, et son
+  titre comme sa vignette disent déjà Yusuf (dans les paraboles, les trois images ne voulaient rien dire sans le nom
+  du Prophète ﷺ). Les trois shorts sont rendus de nouveau (run 47355865027), à contrôler sur planches et à lui renvoyer.
+
+**Reste à lui** : les textes de Yusuf, les cinq vidéos des paraboles refaites, la date des deux séries.
+

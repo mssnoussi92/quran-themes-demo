@@ -405,6 +405,11 @@ la n-ième phrase de la voix ; `c.recited` : pendant un verset.
 - **Chaque décor peint est regardé agrandi avant d'être employé** (aucune personne, aucun animal, aucun texte) ; ce que
   la session a effacé est noté dans le fichier des décors (une silhouette sur une crête, des oiseaux, deux cadres au
   mur). Le lecteur des films donne à ces images `said` et `recited` (`QUIET` de `Film.tsx`).
+- **Le titre de la première image** (`Title`, dans `over` de la scène `hook`) : deux lignes, hors de la caméra. Depuis
+  son choix du 2026-12-04, une ligne au-dessus (`above`, « من قصة يوسف عليه السلام », entre deux filets), le titre à
+  80 % finissant à la même hauteur ; seulement quand le short se joue lui-même (`alone` du contexte, donné par
+  `Trial.tsx`) : ni le film ni le film vertical ne la portent. La rangée du nom de la série finit vers y = 300 : la
+  ligne s'écrit à 352, le titre commence à 458.
 
 ### Les vignettes dédiées d'un film (`thumbnail.options`, choix du propriétaire, 2026-11-21)
 

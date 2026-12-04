@@ -272,9 +272,10 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   jumeau vertical pour Facebook. **Les paraboles, validé par lui le 2026-12-04** : les trois lectures et les douze
   sources, la vignette (le bateau), les textes, et **l'ouverture** (son idée, son choix « Film dit, shorts écrit » : le
   film dit d'abord « تلات أمثال ضربها النبي ﷺ… », chaque short écrit « مثل ضربه النبي ﷺ » sur sa première image ;
-  `docs/history.md`) ; **pas encore les cinq vidéos**, refaites ainsi, ni la date. **Yusuf :
-  rien n'est validé** (vidéos, lecture de Bukhari 3390, vignette, textes, 28 sources, date : à lui demander ; fiches :
-  `docs/themes.md`).
+  `docs/history.md`) ; **pas encore les cinq vidéos**, refaites ainsi, ni la date. **Yusuf, validé par
+  lui le 2026-12-04** : les cinq vidéos, la lecture de Bukhari 3390, les 28 sources, la vignette (les trois chemises), et
+  « من قصة يوسف عليه السلام » au-dessus du titre de la première image des shorts (son choix : « Shorts : la ligne, film
+  inchangé » ; shorts rendus de nouveau) ; **pas encore ses textes, ni la date** (fiches : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

@@ -1526,8 +1526,17 @@ pour le film), pré-releases `yusuf-sets-candidate` et `yusuf-wide-sets-candidat
 `blood`), les textes (`docs/retention/publication-yusuf.md`, `-9x16.md`), les rendus par le workflow `film`
 (`yusuf-candidate`, `yusuf-9x16-candidate`).
 
-**Ses décisions à venir** : les vidéos (film vertical compris), la lecture de Bukhari 3390 (`recording`, `proposed`),
-la vignette, les textes, les vingt-huit sources, la date.
+**Validé par lui le 2026-12-04** (questions à choix, après l'envoi des deux films) : les cinq vidéos (« Je valide les
+5 vidéos » : voix, décors peints, chemise, exemples de vie, bruitages, ambiance, 3 couvertures), la lecture de Bukhari
+3390 et les vingt-huit sources (« La lecture et les 28 sources »), la vignette du film (« A · les trois chemises »).
+
+**La première image des shorts, son choix du 2026-12-04** (« Shorts : la ligne, film inchangé ») : « من قصة يوسف عليه
+السلام » écrit au-dessus du titre, le titre à 80 % (son idée des paraboles, proposée ici par la session : le nom de
+Yusuf n'était nulle part sur la première image, la voix ne le dit qu'à 4 s) ; le film garde son ouverture sur les trois
+chemises (une énigme résolue à 0:09, et son titre dit déjà Yusuf). Les trois shorts sont rendus de nouveau avec cette
+seule ligne. **À mesurer** : leur accroche à 3 s contre les séries sans cette ligne.
+
+**Ses décisions à venir** : les textes (titres, accroches, descriptions, légende Facebook du film vertical), la date.
 
 ## Faits (ancien circuit)
 
