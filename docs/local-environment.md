@@ -34,11 +34,11 @@ cd quran-themes-demo
 (cd video && npm ci && npx remotion browser ensure)           # dépendances, et le navigateur de Remotion
 ```
 
-- **Windows** : dans WSL 2 (Ubuntu) de préférence : les hooks et les scripts sont en bash, et c'est le système de la
-  CI. En Windows natif, Git for Windows fournit le bash des hooks ; à essayer avant de s'y fier. Dans WSL, lancer
-  `claude` dans le terminal : d'après la documentation de Claude Code (lue le 2026-12-05), les sessions WSL de
-  l'application de bureau n'ont pas encore les connecteurs de claude.ai.
-- **macOS** : `brew install gh uv node ffmpeg`. **Linux** : comme la CI.
+- **Son ordinateur est sous Linux** (sa réponse du 2026-12-05) : le système de la CI, rien de particulier. Sur
+  Debian ou Ubuntu : `sudo apt install git gh ffmpeg`, uv par `curl -LsSf https://astral.sh/uv/install.sh | sh`, Node 22
+  par nvm (`nvm install 22`), Claude Code par `curl -fsSL https://claude.ai/install.sh | bash`.
+- Un autre système un jour : macOS, `brew install gh uv node ffmpeg` ; Windows, dans WSL 2 (les hooks et les scripts
+  sont en bash), en lançant `claude` dans son terminal.
 - Les modèles Whisper (alignement d'une prise) se téléchargent au premier usage, dans `~/.cache/huggingface`.
 - `REMOTION_BROWSER_EXECUTABLE` ne se pose pas : c'est le navigateur d'une session cloud. Sans lui, Remotion prend le
   sien.
@@ -110,7 +110,11 @@ Les outils qui n'existaient que dans les sessions sont dans le dépôt depuis le
 - **Sa parole** s'inscrit là où il l'a donnée, et se pousse aussitôt ; l'autre endroit la lit dans les fichiers, jamais
   dans un résumé.
 
-## 6. Si le dépôt devenait privé (mesuré le 2026-12-05, rien n'est décidé)
+## 6. Si le dépôt devenait privé (mesuré le 2026-12-05)
+
+**Sa décision du 2026-12-05 : pas maintenant, après l'essai sur l'ordinateur** (question à choix : « Not yet: after
+laptop test »). Le dépôt reste public ; une fois un short rendu sur sa machine et sa vitesse connue (point 8 de la
+liste), la question lui est reposée avec ce chiffre. Ne rien préparer avant.
 
 Ce que cela casserait, dans l'ordre du coût. À relire sur la page des tarifs de GitHub au moment de décider.
 

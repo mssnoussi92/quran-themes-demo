@@ -1918,6 +1918,13 @@ un dépôt privé d'un compte gratuit ; quran-reels, qui lit ce dépôt sans jet
 thématiques tant qu'il n'a pas un jeton et un changement de code ; quran-reels lui-même ne peut pas devenir privé
 (GitHub Pages, et Instagram qui va chercher les MP4). Chiffres et liste : `docs/local-environment.md`, §6.
 
-**Ce qui attend sa parole** : privé ou non (et quand) ; la branche de la session vers `main` pour que l'ordinateur
-parte de `main` ; le système de l'ordinateur ; la même préparation dans quran-reels et book-vs-science, dont les
-instructions disent encore qu'il n'a pas de PC.
+**Ses quatre réponses, le même soir** (questions à choix) :
+
+- le dépôt privé : « Not yet: after laptop test » : il reste public, la question revient avec la vitesse de rendu de
+  sa machine ;
+- la branche de la session vers `main` : « Yes, PR and merge now » : l'ordinateur part de `main` et travaille sur sa
+  propre branche (la série « فيه ناس كده » y arrive telle qu'elle est : le pilote et l'épisode 4 validés, les épisodes
+  2, 3 et 5 dits non validés, sans date) ;
+- son ordinateur : « Linux » ;
+- les deux autres dépôts : « quran-reels now, the other later » : quran-reels préparé tout de suite (la ligne « pas de
+  PC », une page pour une session chez lui), book-vs-science quand la chaîne reprendra.
