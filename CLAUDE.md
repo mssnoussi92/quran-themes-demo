@@ -310,7 +310,8 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   les textes, ses trois sources). L'épisode 2 a ses voix, **sauf la prise de الحاج, à refaire** (elle ne dit pas
   « كام؟ » : texte 159). Restent, à partir du 6 décembre : 9 requêtes de voix (épisodes 5 et 3, et cette prise), les
   rendus des épisodes 2, 5 et 3, ses validations un épisode à la fois ; puis une date (la série n'est pas au
-  calendrier), `main` et `page-files` (fiche : `docs/themes.md` ; `docs/history.md`).
+  calendrier) et `page-files`. Ce qui est fait est sur `main` depuis le 2026-12-05 (PR #122, à sa demande) ; la suite
+  y ira par une nouvelle PR (fiche : `docs/themes.md` ; `docs/history.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

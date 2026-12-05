@@ -1928,3 +1928,7 @@ thématiques tant qu'il n'a pas un jeton et un changement de code ; quran-reels 
 - son ordinateur : « Linux » ;
 - les deux autres dépôts : « quran-reels now, the other later » : quran-reels préparé tout de suite (la ligne « pas de
   PC », une page pour une session chez lui), book-vs-science quand la chaîne reprendra.
+
+Fait le même soir : la PR #122 de ce dépôt (checks verts, fusionnée : `main` porte le guide, les outils et la série
+telle qu'elle est) et la PR #151 de quran-reels (`CLAUDE.md`, `docs/ordinateur.md`), fusionnée de même. **À faire à la
+reprise de book-vs-science** : sa ligne « depuis son téléphone (pas de PC) » et sa page pour une session chez lui.
