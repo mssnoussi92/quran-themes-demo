@@ -1,0 +1,192 @@
+# Série « فيه ناس كده », épisode 2 : « الحشري » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
+# (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
+# seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
+# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; voix, dessins et textes restent à faire et à valider.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »).
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: hishari
+script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « رايح فين؟! » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", Q: "Gemini 3.8 Flash TTS, Sadachbia", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « الحشري » : proposée, à son oreille sur la vidéo
+text: 156-trial-hishari
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  Q: { text: 157-trial-hishari-hishari, who: hishari }
+  J: { text: 158-trial-hishari-jar, who: jar }
+  G: { text: 159-trial-hishari-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: manhole, title: "رايح فين؟!", tag: "فيه ناس كده · 2", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "رايح فين؟!", en: "Where are you going?!" }
+  part: 2
+  hashtags: ["#الفضول", "#سورة_الإسراء"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "من الشباك… من الزبالة… من تحت الأرض: «رايح فين؟»! اللي ملكش فيه… سيبه."
+    en: "From the window… from the bin… from under the street: “Where are you going?” What's none of your business… leave it."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "الحشري عايز يعرف كل حاجة: رايح فين، وجاي منين، والكيس فيه إيه، ومرتبك كام! بنهزّر، بس من حُسن إسلامك إنك تسيب اللي ملكش فيه (جامع الترمذي 2317، صحّحه الألباني)، واللي بتسمعه وتبص عليه هتتسأل عنه (سورة الإسراء 36)."
+    en: "The nosy neighbour must know everything: where you're going, where you've been, what's in the bag, what you earn! A joke, but part of the excellence of your Islam is leaving what is none of your business (Jami' at-Tirmidhi 2317, graded sahih by al-Albani), and you will answer for what you listen to and look at (Surah al-Isra 36)."
+segments:
+  - pause: 0.8
+    scene: walk      # Première image : le titre en gros, « رايح فين؟! ». La rue, le matin ; « الجار » la descend, un sac de courses à la main. Au-dessus de lui, une fenêtre s'ouvre.
+    sfx: [[birds, -0.4], [cork, 0.45]]      # le matin ; la fenêtre s'ouvre, sa tête en sort
+  - narration: q1
+    voice: Q
+    scene: window      # « الحشري » penché à la fenêtre, jusqu'à la taille.
+    lines:
+      - ar: "رايح فين؟"
+        en: "Where are you off to?"
+  - narration: j1
+    voice: J
+    scene: window
+    lines:
+      - ar: "مشوار."
+        en: "An errand."
+  - narration: q2
+    voice: Q
+    scene: bin      # Coupe. Dix pas plus loin, le couvercle de la poubelle se soulève : sa tête dessous.
+    sfx: [[clatter, 0.0]]      # le couvercle de la poubelle
+    lines:
+      - ar: "وجاي منين؟"
+        en: "And coming from where?"
+  - narration: j2
+    voice: J
+    scene: bin
+    lines:
+      - ar: "من البيت!"
+        en: "From home!"
+  - narration: q3
+    voice: Q
+    scene: manhole      # Coupe. Une plaque d'égout se soulève aux pieds de « الجار » : ses yeux à hauteur du sac.
+    sfx: [[split, 0.0]]      # la plaque d'égout se soulève
+    lines:
+      - ar: "والكيس ده فيه إيه؟"
+        en: "And what's in the bag?"
+  - narration: j3
+    voice: J
+    scene: manhole
+    lines:
+      - ar: "طماطم!"
+        en: "Tomatoes!"
+  - narration: q4
+    voice: Q
+    scene: manhole      # Il sort son carnet et note.
+    lines:
+      - ar: "بكام الكيلو؟"
+        en: "How much a kilo?"
+  - pause: 1.3
+    scene: lamp      # Le téléphone de « الجار » vibre. « الحشري » pend du lampadaire, la tête en bas, le nez sur l'écran.
+    sfx: [[phone-vibrate, 0.05], [swish, 0.6]]      # le téléphone ; il tombe du lampadaire, la tête en bas
+  - narration: q5
+    voice: Q
+    scene: lamp
+    lines:
+      - ar: "«ماما» بتتصل… ما ترد!"
+        en: "“Mama” is calling… pick up!"
+  - narration: j4
+    voice: J
+    scene: lamp
+    lines:
+      - ar: "وإنت مالك؟!"
+        en: "What's it to you?!"
+  - narration: q6
+    voice: Q
+    scene: face      # Nez à nez, sans gêne.
+    lines:
+      - ar: "طب متجوزتش ليه؟"
+        en: "So why aren't you married?"
+  - narration: j5
+    voice: J
+    scene: face
+    lines:
+      - ar: "أنا متجوز!"
+        en: "I am married!"
+  - narration: q7
+    voice: Q
+    scene: face
+    lines:
+      - ar: "طب والعيال إمتى؟"
+        en: "And the kids, when?"
+  - narration: j6
+    voice: J
+    scene: face
+    lines:
+      - ar: "عندي تلاتة!"
+        en: "I have three!"
+  - narration: q8
+    voice: Q
+    scene: face      # Il note, déçu.
+    lines:
+      - ar: "بس؟!"
+        en: "Is that all?!"
+  - pause: 1.2
+    scene: door      # « الجار » rentre chez lui, claque la porte, s'y adosse et souffle : enfin seul.
+    sfx: [[thud, 0.16]]      # la porte claque
+  - narration: q9
+    voice: Q
+    scene: inside      # Coupe. Son salon : « الحشري » est déjà assis dans le fauteuil, le carnet ouvert, et regarde le plafond.
+    sfx: [[gasp, 0.4]]      # « الجار » le voit dans son fauteuil
+    lines:
+      - ar: "والشقة دي… إيجار ولا تمليك؟"
+        en: "And this flat… rented or owned?"
+  - narration: j7
+    voice: J
+    scene: inside
+    lines:
+      - ar: "اطلع برّه!"
+        en: "Get out!"
+  - narration: q10
+    voice: Q
+    scene: out      # Il sort sans se presser, le crayon sur le carnet.
+    sfx: [[thud, "phrase 1 +1.3"]]      # la porte, derrière lui
+    lines:
+      - ar: "عصبي… هكتبها."
+        en: "Short-tempered… I'll note that."
+  - pause: 0.8
+    scene: out      # Il referme le carnet et file au café, chez « الحاج ».
+  - narration: q11
+    voice: Q
+    scene: report      # La main en cornet, à l'oreille de « الحاج ». Au-dessus de lui, ce qu'il imagine : une tomate, puis une table de fête.
+    lines:
+      - ar: "عرفت يا حاج؟… جارنا شايل طماطم… يبقى عامل عزومة… وما عزمناش!"
+        en: "Heard, Hajj?… Our neighbour's carrying tomatoes… so he's throwing a feast… and didn't invite us!"
+  - narration: g1
+    voice: G
+    scene: report      # « الحاج » tourne son thé, sans lever les yeux.
+    lines:
+      - ar: "وإنت… مرتبك كام؟"
+        en: "And you… what's your salary?"
+  - narration: q12
+    voice: Q
+    scene: private      # Il serre son carnet contre lui, scandalisé.
+    lines:
+      - ar: "وإنت مالك؟!… دي خصوصيات!"
+        en: "What's it to you?!… That's private!"
+  - pause: 1.2
+    scene: dive      # Il plonge dans la bouche d'égout ; la plaque se referme sur lui. « الحاج » boit une gorgée.
+    sfx: [[swish, 0.14], [thud, 0.84]]      # il plonge ; la plaque retombe
+  - card: hadith.tirmidhi.2317
+    scene: dive
+  - narration: leave
+    scene: dive
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.tirmidhi.2317]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن من حُسن إسلامك… إنك تسيب اللي ملكش فيه."
+        en: "We're joking… but the Prophet ﷺ said that part of the excellence of your Islam… is leaving what is none of your business."
+  - verse: quran.17.36
+    scene: calm      # L'image se calme, sans un bruit : « الحشري » assis au café, le carnet fermé sur la table, un verre de thé à la main ; les fenêtres de la rue se rouvrent. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: calm
+    sources: [tafsir.muyassar.17.36]
+    lines:
+      - ar: "يعني اتأكد قبل ما تقول… واللي بتسمعه وتبص عليه… ليك أو عليك."
+        en: "Meaning: make sure before you speak… and what you listen to and look at… counts for you or against you."
+  - narration: close
+    scene: end      # « الجار » passe avec son sac ; « الحشري » lève la main, ouvre la bouche… et dit seulement bonjour. Le nom de la page.
+    lines:
+      - ar: "ابعتها للي هيسألك: بعتّها لمين؟"
+        en: "Send it to the one who'll ask you: who did you send it to?"

@@ -21,7 +21,8 @@ is read by a real reader (skill `find-hadith-recording`).
 - **The text is validated by the owner before the request** (skill `new-theme`, step 4). Work on the
   pictures with a draft (`--draft`, no voice) until then.
 - **A take made is kept** (`content/trial/takes/`, FLAC, committed) and never asked for again.
-- One voice. Never a second Google project or account to get more requests; never a paid tier
+- One voice for the narration; a short with characters who speak has one more voice per character, each its own
+  text and its own request (§8). Never a second Google project or account to get more requests; never a paid tier
   without the owner's word (zero spending).
 
 ## 1. The voice text
@@ -39,30 +40,33 @@ The pauses come from the writing: the voice pauses at each « … » and between
 
 The key is the repository secret `GEMINI_API_KEY`: it is never typed in a conversation, never
 printed, and only the workflow `voice-test` uses it. Push the text first (the workflow reads the
-branch), then dispatch it with the GitHub MCP (`actions_run_trigger`, `run_workflow`,
-`workflow_id: voice-test.yml`, `ref: <branch>`):
+branch), then dispatch the workflow `voice-test` on that branch with `gh` (the same command in a cloud session
+and on the owner's computer; `docs/local-environment.md`, §4):
 
-```json
-{ "voicetut_speakers": "none", "gemini_voices": "D=Algieba",
-  "gemini_texts": "content/voice-test/NN-trial-<id>.txt",
-  "gemini_max_requests": "1" }
+```bash
+R=repos/mssnoussi92/quran-themes-demo
+gh api -X POST $R/actions/workflows/voice-test.yml/dispatches -f ref=<branch> \
+  -f "inputs[voicetut_speakers]=none" -f "inputs[gemini_voices]=D=Algieba" \
+  -f "inputs[gemini_texts]=content/voice-test/NN-trial-<id>.txt" -f "inputs[gemini_max_requests]=1"
 ```
 
 - `voicetut_speakers: "none"`: an empty value starts five VoiceTut jobs nobody asked for.
 - `gemini_texts` takes several files, space-separated: one request each. Set `gemini_max_requests` to
   the number you mean to spend; the run refuses to start above it.
-- Count before you dispatch: what was already asked today (`actions_list` on `voice-test.yml`).
+- Count before you dispatch: what was already asked today, from wherever it was asked (a cloud session, the
+  owner's computer, book-vs-science while it shares the key): the day starts at 08:00 UTC.
+  `gh api "$R/actions/workflows/voice-test.yml/runs?per_page=16" --jq '.workflow_runs[] | [.id, .created_at, .status, .conclusion] | @tsv'`
 
-Wait in the background, not with sleep in the foreground (the repository is public):
+Wait in the background, not with sleep in the foreground:
 
 ```bash
-for i in $(seq 1 40); do s=$(curl -sS https://api.github.com/repos/mssnoussi92/quran-themes-demo/actions/runs/<id> \
-  | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['status'],d.get('conclusion'))"); \
+for i in $(seq 1 40); do s=$(gh api $R/actions/runs/<id> --jq '.status + " " + (.conclusion // "")'); \
   case "$s" in completed*) echo "$s"; exit 0;; esac; sleep 30; done; echo timeout
 ```
 
 A request refused (429) leaves the takes already made in the release; read the job's log
-(`get_job_logs`), wait, and dispatch **that text only** once more. Tell the owner what was spent.
+(`gh api $R/actions/runs/<id>/jobs --jq '.jobs[] | [.id, .name, .conclusion] | @tsv'`, then
+`gh api $R/actions/jobs/<job>/logs`), wait, and dispatch **that text only** once more. Tell the owner what was spent.
 
 ## 3. Keep the take
 
@@ -70,8 +74,7 @@ The run attaches `D-trial-<id>.flac` (the label, then the text's name without it
 pre-release `voice-test-latest`:
 
 ```bash
-curl -sSfL -o content/trial/takes/D-trial-<id>.flac \
-  https://github.com/mssnoussi92/quran-themes-demo/releases/download/voice-test-latest/D-trial-<id>.flac
+python3 tools/trial/release.py voice-test-latest --out content/trial/takes 'D-trial-<id>.flac'    # no pattern: its files
 ffprobe -v error -show_entries format=duration -of csv=p=0 content/trial/takes/D-trial-<id>.flac
 ```
 
@@ -137,3 +140,26 @@ content/trial/takes`).
 
 The voice heard on the whole videos (`validated`, `what: [voice, …]`), never a take on its own, and
 never by you. Until then a take can be replaced.
+
+## 8. Several voices in one short (« فيه ناس كده », 2026-12-04)
+
+A sketch with dialogue: each character has a voice of his own, the narrator keeps `D`. `docs/model.md`, « Plusieurs
+voix dans un short ».
+
+- **The file**: `speakers: { H: { text: 153-trial-hasud-hasud, who: hasud }, … }`, each label in `voices` with the
+  voice's name; a narration a character says carries `voice: H`. One voice text per voice
+  (`content/voice-test/NNN-trial-<id>-<who>.txt`): its style line says it is ONE character (who he is, how he speaks),
+  that each line is a separate reply with a clear silence after it, and that only the written lines are said, never a
+  verse nor a hadith. `rules.py` checks each text against the lines of its voice.
+- **The budget**: one request per voice, so a short with three characters and a narrator costs four. Count the day's
+  requests of both repositories before dispatching (book-vs-science shares the key while its own is not made).
+- **One run per voice**: `gemini_voices: "H=Fenrir"`, `gemini_texts: content/voice-test/153-trial-hasud-hasud.txt`,
+  `gemini_max_requests: "1"`. The take is `H-trial-hasud-hasud.flac` in the release `voice-test-latest`: download it
+  into `content/trial/takes/`, commit, align (`tools/audio/align.py <take> <text>`).
+- **Choosing a voice** is the owner's ear: send him each character's take as an MP3 as soon as it is made, with the
+  voice's name; a voice he dislikes is asked again with another name, the next day if the quota is spent. The voices
+  are validated on the whole video like the narrator's.
+- **A short line said alone** (two words) is where a voice drifts: check the alignment of every phrase, and listen
+  for words outside the text (`!! … said, and in no line of the text`).
+- `prepare.py` takes each line from the take of its voice; `--draft --takes content/trial/takes` plays the voices
+  already recorded and keeps the others silent, to time the pictures before the last takes are made.

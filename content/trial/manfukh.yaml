@@ -1,0 +1,175 @@
+# Série « فيه ناس كده », épisode 5 : « المنفوخ » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
+# (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
+# seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
+# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; voix, dessins et textes restent à faire et à valider.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »).
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: manfukh
+script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « منفوخ على الفاضي!! » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", M: "Gemini 3.8 Flash TTS, Orus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المنفوخ » : proposée, à son oreille sur la vidéo
+text: 168-trial-manfukh
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  M: { text: 169-trial-manfukh-manfukh, who: manfukh }
+  J: { text: 170-trial-manfukh-jar, who: jar }
+  G: { text: 171-trial-manfukh-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: rise, title: "منفوخ على الفاضي!!", tag: "فيه ناس كده · 5", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "منفوخ على الفاضي!!", en: "Puffed up over nothing!!" }
+  part: 5
+  hashtags: ["#التواضع", "#سورة_الإسراء"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "«إنتو عارفين أنا مين؟»… وكل كلمة ينفخ أكتر… لحد ما طار! اللبس الحلو مش كِبر… الكِبر إنك تستصغر الناس."
+    en: "“Do you know who I am?”… and with every word he swells… until he floats away! Dressing well is not arrogance… arrogance is looking down on people."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "«إنتو عارفين أنا مين؟» وكل كلمة ينفخ أكتر… لحد ما طار فوق الشارع! بنهزّر، بس اللبس الحلو مش كِبر: الكِبر إنك ترفض الحق وتستصغر الناس (صحيح مسلم 91). والآية 37 من سورة الإسراء بتنهى عن مشية المتكبّر."
+    en: "“Do you know who I am?” and with every word he swells… until he floats over the street! A joke, but dressing well is not arrogance: arrogance is rejecting the truth and looking down on people (Sahih Muslim 91). And verse 37 of Surah al-Isra forbids walking the earth with pride."
+segments:
+  - pause: 1.0
+    scene: strut      # Première image : le titre en gros, « منفوخ على الفاضي!! ». Il entre dans la rue : lunettes noires, torse bombé, nez en l'air, un pas de défilé.
+    sfx: [[heels, 0.12], [heels, 0.45], [heels, 0.78]]      # son pas de défilé, trois talons
+  - narration: m1
+    voice: M
+    scene: strut
+    lines:
+      - ar: "إنتو عارفين أنا مين؟"
+        en: "Do you know who I am?"
+  - narration: j1
+    voice: J
+    scene: strut      # « الجار », son chiffon à la main, sans s'arrêter de lustrer sa voiture.
+    lines:
+      - ar: "لأ."
+        en: "No."
+  - pause: 1.0
+    scene: puff      # Il gonfle d'un cran.
+    sfx: [[stretch, 0.28]]      # la veste gonfle d'un cran
+  - narration: m2
+    voice: M
+    scene: call      # Il lève un doigt et porte un appareil à son oreille.
+    lines:
+      - ar: "استنوا… مكالمة مهمة!"
+        en: "Hold on… an important call!"
+  - narration: j2
+    voice: J
+    scene: call      # L'appareil, en gros : des touches, un écran à chiffres.
+    sfx: [[click, 0.0]]      # le gros plan sur la calculette
+    lines:
+      - ar: "دي آلة حاسبة."
+        en: "That's a calculator."
+  - narration: m3
+    voice: M
+    scene: call      # Il gonfle.
+    sfx: [[stretch, "phrase 0 +0.45"]]
+    lines:
+      - ar: "أحدث موديل!"
+        en: "The latest model!"
+  - narration: m4
+    voice: M
+    scene: car      # Il montre la voiture du menton.
+    sfx: [[pop, "phrase 1 +0.05"]]      # « ×3 »
+    lines:
+      - ar: "العربية دي؟… عندي منها تلاتة!"
+        en: "This car?… I've got three of them!"
+  - narration: j3
+    voice: J
+    scene: bike      # Contre le mur, son vrai véhicule : un vélo rouillé, un pneu à plat.
+    sfx: [[wheel, 0.0]]      # sa roue arrière tourne encore
+    lines:
+      - ar: "أمال جاي بعجلة ليه؟"
+        en: "Then why did you come by bike?"
+  - narration: m5
+    voice: M
+    scene: bike      # Il gonfle encore.
+    sfx: [[stretch, "phrase 1 +0.3"]]
+    lines:
+      - ar: "دي… رياضة!"
+        en: "That's… exercise!"
+  - narration: j4
+    voice: J
+    scene: shoes      # Le doigt de « الجار » vers ses pieds.
+    sfx: [[pop, "phrase 1 +0.25"]]      # la flèche d'une chaussure à l'autre
+    lines:
+      - ar: "على فكرة… الجزمة شمال في يمين."
+        en: "By the way… your shoes are on the wrong feet."
+  - narration: m6
+    voice: M
+    scene: shoes      # Il gonfle : ses pieds quittent le sol.
+    sfx: [[stretch, "phrase 1 +0.3"]]
+    lines:
+      - ar: "أنا عمري ما بغلط!… دي الموضة!"
+        en: "I am never wrong!… It's the fashion!"
+  - narration: g1
+    voice: G
+    scene: invite      # « الحاج », de sa chaise, lui montre le verre de thé et la chaise vide.
+    sfx: [[shimmer, "phrase 1 +0.1"]]      # le verre qui l'attend
+    lines:
+      - ar: "طب اتفضل… اشرب شاي معانا."
+        en: "Come on then… have tea with us."
+  - narration: m7
+    voice: M
+    scene: invite
+    sfx: [[stretch, "phrase 1 +0.5"]]
+    lines:
+      - ar: "أنا؟!… أنا ما بقعدش مع أي حد!"
+        en: "Me?!… I don't sit with just anyone!"
+  - pause: 2.2
+    scene: rise      # Il gonfle d'un coup, rond comme un ballon, et monte : l'auvent, les fenêtres, les toits.
+    sfx: [[stretch, 0.08], [stretch, 0.36], [whoosh, 0.6], [gasp, 0.75]]      # il gonfle d'un coup et monte ; « الجار », bouche bée
+  - narration: m8
+    voice: M
+    scene: above      # Tout petit dans le ciel, au-dessus de la rue.
+    sfx: [[birds, 0.0]]      # le ciel, ses oiseaux
+    lines:
+      - ar: "أنا فوق الكل!"
+        en: "I'm above everyone!"
+  - narration: g2
+    voice: G
+    scene: below      # En bas, « الحاج » le suit des yeux en tournant son thé.
+    sfx: [[stir, 0.1]]      # la cuillère dans le verre
+    lines:
+      - ar: "اللي يطلع بالنفخ… ينزل بشكّة."
+        en: "What goes up on hot air… comes down with a pinprick."
+  - pause: 2.6
+    scene: sparrow      # Un moineau se pose sur sa tête. Un coup de bec : il se vide en sifflant, zigzague dans tout le ciel et tombe dans la poubelle, dont le couvercle retombe.
+    sfx: [[flap, 0.0], [pop, 0.66], [hiss, 0.7], [clatter, 2.17], [lid, 2.36]]      # le moineau se pose ; le coup de bec ; il se vide ; la poubelle, son couvercle
+  - narration: m9
+    voice: M
+    scene: bin      # Le couvercle se soulève : il est tout petit, les lunettes de travers.
+    sfx: [[cork, 0.2]]      # sa tête sort de la poubelle
+    lines:
+      - ar: "…هو الشاي لسه موجود؟"
+        en: "…Is that tea still on offer?"
+  - narration: g3
+    voice: G
+    scene: bin      # « الحاج » tire la chaise vide.
+    lines:
+      - ar: "اتفضل."
+        en: "Come and sit."
+  - card: hadith.muslim.91a
+    scene: bin
+  - narration: pride
+    scene: bin
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.muslim.91a]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن اللبس الحلو مش كِبر… الكِبر إنك ترفض الحق… وتستصغر الناس."
+        en: "We're joking… but the Prophet ﷺ said dressing well is not arrogance… it is rejecting the truth… and looking down on people."
+  - verse: quran.17.37
+    scene: sits      # L'image se calme, sans un bruit : il est assis avec les deux autres, à sa taille, les lunettes posées sur la table, le verre à la main. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: sits
+    sources: [tafsir.saadi.17.37, tafsir.muyassar.17.37]
+    lines:
+      - ar: "يعني اللي بيتكبّر على الحق وعلى الناس… بيصغر عند ربنا وعند الناس."
+        en: "Meaning: whoever is arrogant toward the truth and toward people… becomes small before Allah and before people."
+  - narration: close
+    scene: end      # Le moineau se pose sur la table ; il lui tend une miette. Le nom de la page.
+    sfx: [[flap, 0.05], [pop, 1.62], [pop, 2.67]]      # le moineau se pose, et picore la miette
+    lines:
+      - ar: "ابعتها لصاحبك المنفوخ… وقوله: الشاي هنا."
+        en: "Send it to your puffed-up friend… and tell him: the tea is down here."

@@ -60,8 +60,8 @@ reader's extract alone, the hadith's words on screen between « », its referenc
   the film names in `verses:`; `python3 tools/audio/build.py --episode <episode>` cuts the extract into
   `build/audio/<episode>/readings/<id>.level.wav`.
 - A new recording is `proposed`: send the owner the extract itself (an MP3, in the conversation) with
-  what Whisper hears differently; on their word write `status: validated` and `validated_by` with a
-  ruamel round trip. Never on your own judgement.
+  what Whisper hears differently; on their word, `python3 tools/sources/approve.py --by <owner> --what recording
+  <id>` writes `status: validated` and `validated_by` (two lines, the texts untouched). Never on your own judgement.
 - A short plays a reading the same way (`reading:` in its segments). Files that read the registry
   (`tools/trial/sources.py`, every film but the first) play a recording still `proposed` and list it:
   the owner hears it in the videos; with no recording at all, only a draft is prepared.

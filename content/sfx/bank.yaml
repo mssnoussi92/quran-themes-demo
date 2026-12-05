@@ -48,3 +48,26 @@ sounds:
   curtain: { design: curtain/draw, says: "a curtain drawn along its rail", lufs: -24, take: [1.5, 2.7], fade: 0.15, for: "a curtain opened" }
   rooster: { design: rooster/crow, says: "a rooster crowing", lufs: -22, for: "the morning comes back" }
   birds: { design: chirp/robin, says: "a bird chirping", lufs: -26, for: "the morning, after the rooster" }
+  saw: { design: saw/wood, seed: 1, says: "a saw cutting wood", lufs: -20, take: [0.0, 0.52], fade: 0.06, for: "a small saw through a dry biscuit: one stroke and its way back (« البخيل »)" }
+  plop: { design: water/plop, seed: 1, says: "a small thing dropped into water", lufs: -22, take: [0.05, 0.5], fade: 0.08, for: "a tea bag dipped in a glass" }
+  cheer: { design: crowd/cheer, seed: 1, says: "a crowd cheering", lufs: -22, take: [2.85, 3.8], fade: 0.4, for: "a street that comes running: it is invited (under a second, it ends before the hadith's card)" }
+  clink:
+    design: glass/cheers
+    seed: 1
+    says: "two glasses clinking in a toast"
+    lufs: -20
+    take: [0.0, 0.4]
+    fade: 0.1
+    rings: "two glasses that touch: the ring of glass, the thing the picture shows, not a note of music"
+    for: "they drink to it, at the end"
+  heels: { design: step/heels, says: "a hard shoe stepping on a hard floor", lufs: -22, for: "a man who walks in as on parade: one step (« المنفوخ »)" }
+  stretch: { design: swing/creak, says: "a rubber balloon stretching as it is blown up", lufs: -20, take: [0.1, 0.65], fade: 0.06, for: "a jacket that swells one notch: a short creak, heard as rubber that stretches (« المنفوخ »)" }
+  hiss: { design: fall/air, seed: 1, says: "air hissing out of a balloon", lufs: -20, take: [0.0, 1.3], fade: 0.25, for: "he empties, all over the sky" }
+  flap: { design: wings/flap, seed: 1, says: "a bird flapping its wings", lufs: -24, take: [0.0, 1.2], fade: 0.2, for: "a sparrow that lands" }
+  stir: { design: spoon/stir, seed: 1, says: "a spoon stirring in a glass of tea", lufs: -24, take: [0.0, 1.6], fade: 0.2, for: "« الحاج » stirs his tea and watches" }
+  lid: { design: bin/lid, seed: 1, says: "the lid of a bin slammed", lufs: -20, for: "the bin's lid falls back over him" }
+  wheel: { design: bicycle/freewheel, seed: 1, says: "a bicycle wheel freewheeling", lufs: -24, take: [0.0, 1.4], fade: 0.2, for: "the bike he really came on, its back wheel still turning" }
+  shower: { design: shower/run, seed: 1, says: "a shower running", lufs: -24, take: [0.0, 2.4], fade: 0.3, for: "he answers the phone from under his shower (« جاي حالًا!! »)" }
+  fly: { design: fly/buzz, seed: 1, says: "a fly buzzing", lufs: -24, take: [0.0, 1.0], fade: 0.2, for: "a fly comes down on the tea that waits" }
+  shutter: { design: camera/shutter, says: "a camera shutter click", lufs: -18, for: "the photo taken on his sofa: the flash" }
+  dryer: { design: vacuum/cleaner, seed: 1, says: "a hair dryer blowing", lufs: -24, take: [0.0, 1.5], fade: 0.12, for: "the hair dryer on the sofa's back: the wind of the road, for the photo" }

@@ -149,6 +149,34 @@ silent, **one or two lines of voice for the meaning**; no request to comment, a 
 about 40 s. Two verses recited whole (« الاتنين ») make about 1:20: say it before writing. Encoding: `quiz:` of the short
 and its segments (`docs/model.md`, « معاك 5 ثواني »).
 
+## A dialogue sketch (« فيه ناس كده »)
+
+A street, a type and its fault per episode, played as a dialogue between drawn characters, each with its own voice;
+then what the texts say (the owner's idea, 2026-12-04; sheet in `docs/themes.md`). Two forms exist, both validated on
+their videos on 2026-12-05, so that the statistics compare them: the pilot « الحسود » (`docs/scripts/hasud.md`: 47 s of
+sketch, 72 s of sources, 1:59) and the episodes 2 to 5 (`docs/scripts/nas-2-5.md`: « Sketch 50 s + 20 s », his choice;
+measured 41 s + 35 s, 1:16, on « البخيل »). Write a new episode in the second form unless he asks otherwise:
+
+- **The sketch first, about 45 s**: the title on the first frame and a first line within a second; 15 to 20 short
+  lines, four to six moments with no word (`pause`) where the gag is seen; the fault pushed to the absurd, never a real
+  person. « الجار » suffers it, « الحاج » has the flat word: they come back in every episode with their voices
+  (`Algenib`, `Charon`); only the type is new, with a new voice. A character's line is its own phrase on screen, the
+  speaker's mouth moves (`voice:` of the segment, `speakers` of the file).
+- **Then four beats, about 30 s**: one hadith on its card, its meaning told by the narrator in indirect speech (his
+  choice: never the Prophet's ﷺ words in a synthetic voice, never a card left silent); one short verse recited whole;
+  one sentence of meaning, the tafsir written under it; the call to send it to someone.
+- **The narrator's first word is « بنهزّر… »**: a sketch is an invented scene and says so (Tirmidhi 2315 warns the one
+  who lies to make people laugh; not quoted in the videos).
+- **Nobody is left humiliated**: under the verse the calm scene shows the type corrected (the curious greets, the
+  latecomer is on time, the miser pays, the show-off sits with the others).
+- **Say the real length before he validates.** The estimate of `script.py` was short twice: by 29 s on the pilot (two
+  cards held on screen and a whole surah were not counted), by 15 % on a dialogue. A card costs 8 to 11 s, a verse 9 to
+  21 s. « 50 s + 20 s » is 45 s + 30 s.
+- **Voices: four requests an episode** (one per character, one for the narrator), each text its own take; a
+  character's voice is his to judge by ear on the video, and stays for the series once validated.
+- A subject where the gag itself could teach something false (the evil eye in the pilot: his choice, against the
+  session's advice) needs its guards written in the script, and they cost time: say so when proposing it.
+
 ## The film's own lines
 
 The film says the shorts' lines again and adds few (twelve in the first film, one voice request):

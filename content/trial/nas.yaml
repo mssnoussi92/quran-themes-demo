@@ -1,0 +1,19 @@
+# « فيه ناس كده » (docs/scripts/hasud.md, fiche : docs/themes.md ; demande du propriétaire, 2026-12-04) : des sketches
+# dialogués, une rue, un personnage-type et son défaut par épisode ; puis le hadith en carte, son sens dit par le
+# narrateur, et le Coran d'abord pour ce qu'il faut retenir. Le nom : son choix du 2026-12-04 (la session recommandait
+# « ناس شارعنا »). Un seul épisode pilote (son choix) : « الحسود ».
+id: nas
+validated: { by: mssnoussi92, on: 2026-12-05, what: [title, publish] }      # « Je valide les textes et « Some People » » (question à choix du 2026-12-05) : le nom anglais, et ce que les textes de la série ont en commun (sa ligne, ses hashtags, la ligne des voix IA), validé avec ceux du pilote ; chaque épisode porte sa propre validation, une vidéo à la fois
+files: nas                       # début du nom des vidéos : nas-short-<n>-<id>.mp4
+title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, validé par lui avec les textes du pilote le 2026-12-05
+shorts: [hasud, hishari, gayy, bakhil, manfukh]      # 2 à 5 : scripts validés par lui le 2026-12-04 (ordre proposé par la session)
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-nas.md
+  series: { en: "Some People", ar: "فيه ناس كده" }
+  hashtags: ["#فيه_ناس_كده", "#آية_لقلبك"]
+  narration: { D: "Voices: AI-generated (Gemini TTS, Egyptian Arabic): the characters and the narrator · أصوات الشخصيات والراوي مولَّدة بالذكاء الاصطناعي", X: "No voice yet: draft · مسودة بدون صوت" }
+  lines:
+    ai_voice: "🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices"
+    ai_voice_facebook: "🎙️ أصوات بالذكاء الاصطناعي · AI voices"

@@ -1166,6 +1166,690 @@
     "first": "birds singing in the morning",
     "real": 0.95
    }
+  },
+  "saw": {
+   "says": "a saw cutting wood",
+   "design": "saw/wood",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "saw",
+    "tool",
+    "wood",
+    "real"
+   ],
+   "seconds": 0.52,
+   "peak_dbfs": -7.0,
+   "lufs": -20,
+   "sha256": "7262cfb62285389c826670df75dda9446874b8cb09e7e5ff3fdd426286b5ffd8",
+   "recordings": [
+    {
+     "design": "saw/wood",
+     "played": "recording 2 of 2",
+     "from": [
+      {
+       "title": "Saw Wood",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/saw-wood-s0559.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Saw Wood",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/saw-wood-s0559.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a saw cutting wood",
+    "verdict": "strong",
+    "z": 3.1,
+    "first": "a saw cutting wood",
+    "real": 0.99
+   }
+  },
+  "plop": {
+   "says": "a small thing dropped into water",
+   "design": "water/plop",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "water",
+    "wet",
+    "real"
+   ],
+   "seconds": 0.45,
+   "peak_dbfs": -9.4,
+   "lufs": -22,
+   "sha256": "6ac6a13f45987abf80bc8eb847d551cfbcc9bb312168ff92d02ccd17cdf337a0",
+   "recordings": [
+    {
+     "design": "water/plop",
+     "played": "recording 1 of 3",
+     "from": [
+      {
+       "title": "Water Blop #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-1-s3427.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Water Blop #2",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-2-s3428.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Water Blop #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/water-blop-3-s3429.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a small thing dropped into water",
+    "verdict": "plausible",
+    "z": 2.9,
+    "first": "bubbles underwater",
+    "real": 0.92
+   }
+  },
+  "cheer": {
+   "says": "a crowd cheering",
+   "design": "crowd/cheer",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "crowd",
+    "people",
+    "cheer",
+    "real"
+   ],
+   "seconds": 0.95,
+   "peak_dbfs": -11.5,
+   "lufs": -22,
+   "sha256": "bd3c7a02d042430b2a6e73186532356261b5dfdc697c2802e46e28d24b370fad",
+   "recordings": [
+    {
+     "design": "crowd/cheer",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Crowd Cheering",
+       "author": "SoundsExciting",
+       "page": "https://freesound.org/people/SoundsExciting/sounds/365132/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Medium crowd cheering 02",
+       "author": "misjoc",
+       "page": "https://freesound.org/people/misjoc/sounds/400586/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Short Crowd Cheer 2.flac",
+       "author": "qubodup",
+       "page": "https://freesound.org/people/qubodup/sounds/182572/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a crowd cheering",
+    "verdict": "strong",
+    "z": 4.0,
+    "first": "a crowd cheering",
+    "real": 0.86
+   }
+  },
+  "clink": {
+   "says": "two glasses clinking in a toast",
+   "design": "glass/cheers",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "glass",
+    "real"
+   ],
+   "seconds": 0.4,
+   "peak_dbfs": -5.9,
+   "lufs": -20,
+   "sha256": "cc937fe9d596ea340e72a3167530b8a18f086ed86f6710e47a2dec0a2e4811c1",
+   "recordings": [
+    {
+     "design": "glass/cheers",
+     "played": "recording 3 of 5",
+     "from": [
+      {
+       "title": "Cheers, Champagne Flute #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-champagne-flute-1-s1335.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cheers, red wine glass #2",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-red-wine-glass-2-s1329.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Cheers, red wine glass #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/cheers-red-wine-glass-3-s1330.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Clink of glass, Toast #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/clink-of-glass-toast-1-s2886.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Clink of glass, Toast #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/clink-of-glass-toast-3-s2888.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "two glasses clinking in a toast",
+    "verdict": "strong",
+    "z": 3.5,
+    "first": "ice cubes in a glass",
+    "real": 0.96
+   }
+  },
+  "heels": {
+   "says": "a hard shoe stepping on a hard floor",
+   "design": "step/heels",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "heels",
+    "shoe",
+    "real"
+   ],
+   "seconds": 0.52,
+   "peak_dbfs": -1.1,
+   "lufs": -22,
+   "sha256": "7e28070664a28f93ef05f411a028354e37a7891a05ec59b84ce5cf6b58176d35",
+   "recordings": [
+    {
+     "design": "step/heels",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Heels #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/heels-s0166.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Heels #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/heels-s0166.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Heels #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/heels-s0166.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a hard shoe stepping on a hard floor",
+    "verdict": "strong",
+    "z": 3.8,
+    "first": "high heels walking",
+    "real": 0.99
+   }
+  },
+  "stretch": {
+   "says": "a rubber balloon stretching as it is blown up",
+   "design": "swing/creak",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "swing",
+    "creak",
+    "playground",
+    "wood",
+    "real"
+   ],
+   "seconds": 0.55,
+   "peak_dbfs": -9.2,
+   "lufs": -20,
+   "sha256": "428293a0e8d33f2c48d50d111ba6133de6f01e9ad403f4ee905472f922a54e67",
+   "recordings": [
+    {
+     "design": "swing/creak",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Swing, very loaded",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/swing-very-loaded-s1093.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a rubber balloon stretching as it is blown up",
+    "verdict": "plausible",
+    "z": 2.7,
+    "first": "a record scratch",
+    "real": 0.96
+   }
+  },
+  "hiss": {
+   "says": "air hissing out of a balloon",
+   "design": "fall/air",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "real"
+   ],
+   "seconds": 1.3,
+   "peak_dbfs": -13.4,
+   "lufs": -20,
+   "sha256": "ed6aac6f09ced0bf3048ef759dcd5f756db4cf009a591b594783680b5ff7d291",
+   "recordings": [
+    {
+     "design": "fall/air",
+     "played": "recording 4 of 5",
+     "from": []
+    }
+   ],
+   "heard": {
+    "as": "air hissing out of a balloon",
+    "verdict": "strong",
+    "z": 4.6,
+    "first": "a spray can hissing",
+    "real": 0.71
+   }
+  },
+  "flap": {
+   "says": "a bird flapping its wings",
+   "design": "wings/flap",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "bird",
+    "feathers",
+    "real"
+   ],
+   "seconds": 1.2,
+   "peak_dbfs": -7.5,
+   "lufs": -24,
+   "sha256": "0666f520de060fbde1225354cae9343dda45576a3d3a3a621f0a952c47e581a4",
+   "recordings": [
+    {
+     "design": "wings/flap",
+     "played": "recording 1 of 2",
+     "from": [
+      {
+       "title": "Flight of a pigeon",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/flight-of-a-pigeon-s0476.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Flight of a pigeon",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/flight-of-a-pigeon-s0476.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a bird flapping its wings",
+    "verdict": "strong",
+    "z": 3.2,
+    "first": "a bird flapping its wings",
+    "real": 1.0
+   }
+  },
+  "stir": {
+   "says": "a spoon stirring in a glass of tea",
+   "design": "spoon/stir",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "kitchen",
+    "spoon",
+    "cup",
+    "ceramic",
+    "real"
+   ],
+   "seconds": 1.6,
+   "peak_dbfs": -4.9,
+   "lufs": -24,
+   "sha256": "8af1b6ac91009904da97b9aff9f0d5b668b7c5b8578c635e65ab7405385d7b15",
+   "recordings": [
+    {
+     "design": "spoon/stir",
+     "played": "recording 1 of 2",
+     "from": [
+      {
+       "title": "Spoon into a Mug of Coffee",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/spoon-into-a-mug-of-coffee-s0410.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Spoon into a Mug of Coffee",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/spoon-into-a-mug-of-coffee-s0410.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a spoon stirring in a glass of tea",
+    "verdict": "strong",
+    "z": 5.1,
+    "first": "ice cubes in a glass",
+    "real": 0.99
+   }
+  },
+  "lid": {
+   "says": "the lid of a bin slammed",
+   "design": "bin/lid",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "plastic",
+    "real"
+   ],
+   "seconds": 1.29,
+   "peak_dbfs": -1.4,
+   "lufs": -20,
+   "sha256": "8529365dffef2cf97a62b1dcc8ab0927ba80d8b26eba1576f2a7fe3962a81f81",
+   "recordings": [
+    {
+     "design": "bin/lid",
+     "played": "recording 3 of 3",
+     "from": [
+      {
+       "title": "Plastic cover #6",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/plastic-cover-6-s2900.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Plastic cover #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/plastic-cover-3-s2897.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Plastic cover #4",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/plastic-cover-4-s2898.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "the lid of a bin slammed",
+    "verdict": "strong",
+    "z": 3.6,
+    "first": "a door slam",
+    "real": 0.93
+   }
+  },
+  "wheel": {
+   "says": "a bicycle wheel freewheeling",
+   "design": "bicycle/freewheel",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "bicycle",
+    "wheel",
+    "tick",
+    "real"
+   ],
+   "seconds": 1.4,
+   "peak_dbfs": -12.9,
+   "lufs": -24,
+   "sha256": "1f2f3b38daaa49b8738b2dbc696dfb2e4710a17a49bbb39355c3bdbfb75bcb26",
+   "recordings": [
+    {
+     "design": "bicycle/freewheel",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Bicycle Rear Wheel",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/bicycle-rear-wheel-s0140.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a bicycle wheel freewheeling",
+    "verdict": "strong",
+    "z": 4.2,
+    "first": "a ratchet clicking",
+    "real": 0.91
+   }
+  },
+  "shower": {
+   "says": "a shower running",
+   "design": "shower/run",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "nature",
+    "ambience",
+    "learned",
+    "real"
+   ],
+   "seconds": 2.4,
+   "peak_dbfs": -13.6,
+   "lufs": -24,
+   "sha256": "18a190975ed6689d28d34ba663715c01c8eb1f8523d3b06a22e62007044c4174",
+   "recordings": [
+    {
+     "design": "shower/run",
+     "from": []
+    }
+   ],
+   "heard": {
+    "as": "a shower running",
+    "verdict": "strong",
+    "z": 4.2,
+    "first": "water splashing",
+    "real": 0.98
+   }
+  },
+  "fly": {
+   "says": "a fly buzzing",
+   "design": "fly/buzz",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "insect",
+    "buzz",
+    "animal",
+    "real"
+   ],
+   "seconds": 1.0,
+   "peak_dbfs": -9.8,
+   "lufs": -24,
+   "sha256": "9be6530ea1d08ff33db87c8236328c07a58f700f340559a5188004bed3715ea5",
+   "recordings": [
+    {
+     "design": "fly/buzz",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Fly and Glass",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/fly-and-glass-s0759.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a fly buzzing",
+    "verdict": "strong",
+    "z": 4.6,
+    "first": "a bee flying by",
+    "real": 0.98
+   }
+  },
+  "shutter": {
+   "says": "a camera shutter click",
+   "design": "camera/shutter",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "mechanical",
+    "camera",
+    "real"
+   ],
+   "seconds": 0.39,
+   "peak_dbfs": -2.2,
+   "lufs": -18,
+   "sha256": "340bf2ec6ece94ccbc751e5652fac5172bdda203cbae4496b811bb563e729800",
+   "recordings": [
+    {
+     "design": "camera/shutter",
+     "played": "recording 3 of 5",
+     "from": [
+      {
+       "title": "Camera shutter analogue film SLR 1/4 01 (by cabled_mess)",
+       "author": "cabled_mess",
+       "page": "https://freesound.org/people/cabled_mess/sounds/338220",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/camera-s0011.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera Shutter",
+       "author": "roachpowder",
+       "page": "https://freesound.org/people/roachpowder/sounds/170229",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera Shutter Click (by Kodack)",
+       "author": "Kodack",
+       "page": "https://freesound.org/people/Kodack/sounds/271010",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Analog Camera Shutter (by Kinoton)",
+       "author": "Kinoton",
+       "page": "https://freesound.org/people/Kinoton/sounds/515652",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a camera shutter click",
+    "verdict": "strong",
+    "z": 4.3,
+    "first": "a camera shutter click",
+    "real": 0.96
+   }
+  },
+  "dryer": {
+   "says": "a hair dryer blowing",
+   "design": "vacuum/cleaner",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "vacuum",
+    "motor",
+    "house",
+    "real"
+   ],
+   "seconds": 1.5,
+   "peak_dbfs": -21.8,
+   "lufs": -24,
+   "sha256": "fda257bcadfbd446c038f6e31c849b12753ea40e0aa10240d7f29f138bf55128",
+   "recordings": [
+    {
+     "design": "vacuum/cleaner",
+     "played": "recording 1 of 2",
+     "from": [
+      {
+       "title": "Vacuum cleaner Bomann 1600 Watt",
+       "author": "ohrpilot",
+       "page": "https://freesound.org/people/ohrpilot/sounds/182007/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Vacuum Cleaner",
+       "author": "AO-SoundPawz",
+       "page": "https://freesound.org/people/AO-SoundPawz/sounds/542149/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a hair dryer blowing",
+    "verdict": "strong",
+    "z": 3.5,
+    "first": "a spray can hissing",
+    "real": 0.84
+   }
   }
  }
 }

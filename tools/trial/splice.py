@@ -122,8 +122,9 @@ def main() -> int:
           + ", ".join(f"{a}-{b - 1} ({b - a} frames)" for a, b in todo), flush=True)
 
     env = dict(os.environ)
-    env.setdefault("REMOTION_BROWSER_EXECUTABLE",
-                   "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell")
+    cloud = "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell"
+    if Path(cloud).is_file():           # a cloud session's browser; on the owner's computer Remotion uses its own
+        env.setdefault("REMOTION_BROWSER_EXECUTABLE", cloud)
     pieces, at = [], 0
     for n, (a, b) in enumerate(todo):
         if a > at:

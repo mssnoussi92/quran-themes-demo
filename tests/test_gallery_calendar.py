@@ -148,3 +148,25 @@ def test_a_witness_takes_each_video_s_length_from_its_file_line(tmp_path):
                     "`x-short-1-a.mp4` (TikTok : `x-short-1-a-tiktok.mp4`, signée `@quran.words.daily`) · 1:07 · 9:16\n\n"
                     "**Facebook · Titre**\n```\ny\n```\n", encoding="utf-8")
     assert witness.lengths(path) == {"x-film-16x9": 418, "x-short-1-a": 67, "x-short-1-a-tiktok": 67}
+
+
+def test_a_series_delivered_out_of_order_keeps_the_shorts_that_are_there():
+    """« فيه ناس كده », 2026-12-05: episodes 1 and 4 delivered and validated before 2, 3 and 5; the page stopped on
+    « a short is missing before one that is there »."""
+    assert gallery.delivered_shorts([True, False, False, True, False], 1) == [True, False, False, True, False]
+    # a series drawn twice: a short is there when both of its drawings are, never with one alone
+    assert gallery.delivered_shorts([True, True, False, False], 2) == [True, False]
+    assert gallery.delivered_shorts([True, False, False, False], 2) is None
+
+
+def test_the_texts_of_a_series_are_matched_by_the_number_they_are_published_under():
+    one, four = {"heading": "Short 1 · The envier is here!! · الحسود وصل!!"}, {"heading": "Short 4 · The miser's treating us!! · البخيل عازمنا!!"}
+    assert gallery.sections_of([one, four], [1, 4], [0, 3]) == [one, four]
+    # a short that is in the folder and not in the texts: nothing to show under it
+    assert gallery.sections_of([one], [1, 4], [0, 3]) is None
+    # texts with every short of the series, the first two delivered: by number too
+    two = {"heading": "Short 2 · …"}
+    assert gallery.sections_of([one, two, four], [1, 2], [0, 1]) == [one, two]
+    # headings that carry no number: by their place in the file, as before
+    a, b = {"heading": "Le premier"}, {"heading": "Le second"}
+    assert gallery.sections_of([a, b], [1, 2], [0, 1]) == [a, b]

@@ -886,3 +886,62 @@ def test_an_english_version_cuts_its_subtitle_where_the_voice_cuts_its_line(copy
     seg["lines"][0]["fr"] = "Pas seulement lui, tout croyant… qui appelle comme lui."
     copy.dump("content/trial/written-en.yaml", spec)
     refused(copy.rules("--film", "tiktok"), "says 2 phrases and its subtitle")
+
+
+def test_a_short_with_several_voices_checks_each_voice_text(copy):
+    """The sketches « فيه ناس كده » (2026-12-04): each character has its own voice, one take per voice (`speakers`). A
+    line said by a character is in that voice's text and in no other; a character carries no source and says no
+    card; a hadith's own words are refused in a character's mouth as in the narrator's."""
+    assert copy.rules("--film", "nas").returncode == 0, copy.rules("--film", "nas").stdout[-2000:]
+    spec = copy.load("content/trial/hasud.yaml")
+    hasud = spec["speakers"]["H"]["text"]
+
+    # a character's line changed in the file only: its own text no longer says it
+    seg = next(s for s in spec["segments"] if s.get("narration") == "asleep")
+    old = seg["lines"][0]["ar"]
+    seg["lines"][0]["ar"] = old + " والله!"
+    copy.dump("content/trial/hasud.yaml", spec)
+    refused(copy.rules("--film", "nas"), f"voice text {hasud}.txt differs from the lines of the file")
+    seg["lines"][0]["ar"] = old
+
+    # a line moved to another voice: both texts differ
+    seg["voice"] = "G"
+    copy.dump("content/trial/hasud.yaml", spec)
+    refused(copy.rules("--film", "nas"), f"voice text {spec['speakers']['G']['text']}.txt differs from the lines of the file")
+
+    seg["voice"] = "Z"
+    copy.dump("content/trial/hasud.yaml", spec)
+    refused(copy.rules("--film", "nas"), "`voice: Z` is not a voice of `speakers`")
+    seg["voice"] = "H"
+
+    # a character carries no source and says no card
+    seg["sources"] = ["hadith.muslim.2188"]
+    copy.dump("content/trial/hasud.yaml", spec)
+    refused(copy.rules("--film", "nas"), "`sources` is the narrator's, not a character's")
+    del seg["sources"]
+
+    # the narrator's label, a voice not described, a text or a character shared
+    spec["speakers"]["D"] = {"text": "153-trial-hasud-hasud", "who": "hasud"}
+    copy.dump("content/trial/hasud.yaml", spec)
+    done = copy.rules("--film", "nas")
+    refused(done, "`speakers.D`: D is the narrator's label")
+    assert "`speakers.D.text` is `speakers.H.text` too" in done.stdout and "`speakers.D.who` is `speakers.H.who` too" in done.stdout
+    del spec["speakers"]["D"]
+
+    del spec["voices"]["J"]
+    copy.dump("content/trial/hasud.yaml", spec)
+    refused(copy.rules("--film", "nas"), "`speakers.J` is not in `voices`")
+
+
+def test_a_character_never_says_the_words_of_a_hadith(copy):
+    """The synthetic voice says no four words in a row of a hadith the short shows, whoever speaks: a character's
+    line is checked like the narrator's (the card of Muslim 2188 is in the short)."""
+    words = copy.source("hadith.muslim.2188")["excerpt_ar"].split()[2:7]      # taken from the registry, never typed
+    spec = copy.load("content/trial/hasud.yaml")
+    seg = next(s for s in spec["segments"] if s.get("narration") == "asleep")
+    old = seg["lines"][0]["ar"]
+    seg["lines"][0]["ar"] = " ".join(words)
+    copy.dump("content/trial/hasud.yaml", spec)
+    text = copy.root / "content" / "voice-test" / f"{spec['speakers']['H']['text']}.txt"
+    text.write_text(text.read_text(encoding="utf-8").replace(old, seg["lines"][0]["ar"]), encoding="utf-8")
+    refused(copy.rules("--film", "nas"), "the synthetic voice says 5 words of hadith.muslim.2188")

@@ -1,0 +1,171 @@
+# Série « فيه ناس كده », épisode 3 : « اللي «في السكة» » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
+# (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
+# seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
+# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; voix, dessins et textes restent à faire et à valider.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »).
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: gayy
+script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « جاي حالًا!! » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", T: "Gemini 3.8 Flash TTS, Umbriel", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « اللي «في السكة» » : proposée, à son oreille sur la vidéo
+text: 160-trial-gayy
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  T: { text: 161-trial-gayy-gayy, who: gayy }
+  J: { text: 162-trial-gayy-jar, who: jar }
+  G: { text: 163-trial-gayy-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: bed, title: "جاي حالًا!!", tag: "فيه ناس كده · 3", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "جاي حالًا!!", en: "On my way!!" }
+  part: 3
+  hashtags: ["#الصدق", "#سورة_الصف"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "«في السكة… خمس دقايق!»… وهو لسه تحت البطانية! التأخير بيحصل… الكدب لأ."
+    en: "“On my way… five minutes!”… from under the blanket! Being late happens… lying, no."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "«أنا في السكة… خمس دقايق!» وهو لسه في السرير. بنهزّر، بس الكدب في الكلام وخُلف الوعد من علامات المنافق (صحيح البخاري 33)، والآية 2 من سورة الصف بتعاتب اللي يقول وما يعملش. اتأخرت؟ قول الحقيقة."
+    en: "“On my way… five minutes!” and he's still in bed. A joke, but lying when you speak and breaking a promise are among the signs of the hypocrite (Sahih al-Bukhari 33), and verse 2 of Surah as-Saff blames those who say what they do not do. Running late? Say the truth."
+segments:
+  - pause: 0.8
+    scene: wait      # Première image : le titre en gros, « جاي حالًا!! ». Le café : « الجار » à une table, deux verres de thé, l'œil sur sa montre, le téléphone à l'oreille.
+    sfx: [[clock, -0.4]]      # une horloge : il attend, depuis la première image
+  - narration: j1
+    voice: J
+    scene: wait
+    lines:
+      - ar: "إنت فين يا عم؟!"
+        en: "Where are you, man?!"
+  - narration: t1
+    voice: T
+    scene: bed      # Coupe. Sa chambre : sous la couverture, les yeux fermés, le téléphone posé sur l'oreiller.
+    sfx: [[pop, "phrase 1 +0.05"]]      # sa main sort de la couverture : cinq doigts
+    lines:
+      - ar: "في السكة… خمس دقايق!"
+        en: "On my way… five minutes!"
+  - pause: 1.6
+    scene: snore      # Le téléphone glisse de l'oreiller. Il ronfle.
+    sfx: [[snore, 0.2], [clatter, 1.0]]      # il ronfle ; le téléphone tombe de l'oreiller
+  - narration: j2
+    voice: J
+    scene: hour      # Coupe. Le café : le thé a refroidi, une mouche se pose sur le verre.
+    sfx: [[fly, -0.15]]      # la mouche, qui se pose sur le verre
+    lines:
+      - ar: "عدّت ساعة!"
+        en: "It's been an hour!"
+  - narration: t2
+    voice: T
+    scene: shower      # Coupe. Derrière le rideau de douche, de la mousse plein la tête, le téléphone tenu à bout de bras, au sec.
+    sfx: [[shower, -0.05], [lock, "phrase 1 +0.15"]]      # la douche ; la brosse tournée comme une clé
+    lines:
+      - ar: "نازل أهو… بقفل الباب!"
+        en: "Coming down now… just locking the door!"
+  - narration: j3
+    voice: J
+    scene: hour
+    lines:
+      - ar: "طب ابعت صورة!"
+        en: "Then send me a photo!"
+  - pause: 2.2
+    scene: selfie      # En pyjama sur son canapé, il tient un couvercle de casserole comme un volant ; un sèche-cheveux lui fait du vent dans les cheveux. Le flash.
+    sfx: [[dryer, 0.68], [shutter, 1.72]]      # le sèche-cheveux démarre ; la photo
+  - narration: j4
+    voice: J
+    scene: photo      # L'écran du téléphone de « الجار », en gros : la photo.
+    sfx: [[pop, "phrase 0 +0.2"]]      # le cercle rouge sur le couvercle
+    lines:
+      - ar: "ده غطا حلّة!"
+        en: "That's a pot lid!"
+  - narration: t3
+    voice: T
+    scene: sofa      # Allongé sur le canapé, les pieds sur l'accoudoir, la télécommande à la main.
+    lines:
+      - ar: "الزحمة وحشة أوي!… بيب بيب!"
+        en: "The traffic's awful!… Beep beep!"
+  - narration: j5
+    voice: J
+    scene: behind      # Coupe. Le café, vu de haut : sa fenêtre est juste derrière, à vingt pas.
+    sfx: [[pop, "phrase 1 +0.05"]]      # sa fenêtre, montrée du doigt
+    lines:
+      - ar: "زحمة إيه؟!… إنت ساكن في الشارع اللي ورايا!"
+        en: "What traffic?!… You live on the street behind me!"
+  - narration: t4
+    voice: T
+    scene: sofa
+    sfx: [[switch, "phrase 1 -0.12"]]      # la télécommande : un feu rouge à la télé
+    lines:
+      - ar: "ما هو… فيه إشارة!"
+        en: "Well… there's a traffic light!"
+  - pause: 2.6
+    scene: seasons      # Le café. Les feuilles tombent, puis la neige ; une toile d'araignée se tend entre « الجار » et son verre ; sa barbe pousse.
+    sfx: [[clock, -0.2], [whoosh, 1.1]]      # le temps passe ; la neige après les feuilles
+  - narration: j6
+    voice: J
+    scene: beard
+    lines:
+      - ar: "قال خمس دقايق!"
+        en: "Five minutes, he said!"
+  - narration: g1
+    voice: G
+    scene: beard      # « الحاج », à la table d'à côté, sans lever les yeux.
+    lines:
+      - ar: "ده لسه في خمسة إمبارح."
+        en: "He's still on yesterday's five."
+  - pause: 1.0
+    scene: here      # Il arrive enfin : frais, peigné, la main levée.
+    sfx: [[shimmer, 0.85]]      # il s'arrête : frais, il brille
+  - narration: t5
+    voice: T
+    scene: here
+    lines:
+      - ar: "أهو جيت!… ما اتأخرتش، صح؟"
+        en: "Here I am!… Not late, am I?"
+  - pause: 1.4
+    scene: swap      # « تاني يوم » écrit sur l'image. La même table : cette fois c'est lui qui attend, l'œil sur sa montre.
+    sfx: [[pop, 0.08]]      # « تاني يوم »
+  - narration: t6
+    voice: T
+    scene: swap
+    lines:
+      - ar: "إنت فين؟!… أنا مستني من بدري!"
+        en: "Where are you?!… I've been waiting for ages!"
+  - narration: j7
+    voice: J
+    scene: swapbed      # Coupe. « الجار » sous sa couverture, le téléphone sur l'oreiller, un sourire.
+    sfx: [[pop, "phrase 1 +0.05"]]      # la main, cinq doigts, à son tour
+    lines:
+      - ar: "في السكة… خمس دقايق!"
+        en: "On my way… five minutes!"
+  - narration: t7
+    voice: T
+    scene: liar      # Debout, le doigt pointé sur son téléphone.
+    sfx: [[swish, -0.12]]      # il bondit de sa chaise
+    lines:
+      - ar: "كدّاب!… دي حركتي أنا!"
+        en: "Liar!… That's my trick!"
+  - card: hadith.bukhari.33
+    scene: liar
+  - narration: signs
+    scene: liar
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.bukhari.33]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن الكدب في الكلام… وإنك توعد وما توفيش… من علامات المنافق."
+        en: "We're joking… but the Prophet ﷺ said that lying in speech… and breaking a promise… are among the hypocrite's signs."
+  - verse: quran.61.2
+    scene: ontime      # L'image se calme, sans un bruit : l'horloge du café marque l'heure du rendez-vous, et il est déjà assis à la table, devant les deux verres. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: ontime
+    sources: [tafsir.muyassar.61.2]
+    lines:
+      - ar: "يعني بتوعد ليه… بحاجة مش هتعملها؟"
+        en: "Meaning: why promise… what you won't do?"
+  - narration: close
+    scene: end      # Les deux boivent leur thé ; « الحاج » lève son verre. Le nom de la page.
+    sfx: [[clink, 0.35]]      # ils trinquent
+    lines:
+      - ar: "اتأخرت؟ قول «لسه في البيت»… وابعتها للي دايمًا «في السكة»."
+        en: "Running late? Say “I'm still at home”… and send this to the one who's always “on his way”."

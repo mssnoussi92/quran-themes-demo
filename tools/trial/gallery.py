@@ -128,6 +128,28 @@ def frame(src: Path, dest: Path, at: float, width: int) -> None:
              "-vf", f"scale={width}:-2", "-q:v", "4", str(dest)])
 
 
+def delivered_shorts(there: list[bool], per: int) -> list[bool] | None:
+    """Which shorts of a series are delivered, from whether each of their videos is in the folder (`per` videos a
+    short: one per drawing). None when a short has one of its drawings and not the other."""
+    groups = [there[k:k + per] for k in range(0, len(there), per)]
+    return None if any(any(g) and not all(g) for g in groups) else [all(g) for g in groups]
+
+
+def sections_of(sections: list[dict], parts: list, kept: list[int]) -> list[dict] | None:
+    """The texts of the delivered shorts of a series, in their order. publish.py names each by the number it is
+    published under (« ## Short 4 · … »): a series delivered out of order, whose texts hold only the videos that exist,
+    is matched by that number. Texts written before that heading are matched by their place in the file, as before.
+    None when a delivered short has no texts."""
+    numbered = {}
+    for s in sections:
+        m = re.match(r"Short (\d+)\b", s["heading"])
+        if m:
+            numbered.setdefault(int(m.group(1)), s)
+    if len(numbered) == len(sections) and all(p in numbered for p in parts):
+        return [numbered[p] for p in parts]
+    return [sections[k] for k in kept] if all(k < len(sections) for k in kept) else None
+
+
 def covers(what: list[dict], key: str) -> bool:
     return all(key in ((s.get("validated") or {}).get("what") or []) for s in what)
 
@@ -153,25 +175,28 @@ def film_data(film_id: str, folder: Path, out: Path, release: str | None, tall: 
         casts = [film["published_cast"]]
     per = len(casts)
     if series:
-        # A series grows at its end: a short written but not delivered yet (no video in DIR) is left off the page,
-        # with its cover, its TikTok twin and its texts, until it is delivered.
-        delivered = [(folder / f"{v['name']}.mp4").is_file() for v in listed if v["kind"] == "short"]
-        kept = sum(delivered)
-        if delivered != [True] * kept + [False] * (len(delivered) - kept) or kept % per:
-            sys.exit(f"error: {film_id}: a short is missing from {folder} before one that is there")
-        kept //= per
-        if kept < len(shorts):
-            print(f"  {film_id}: {', '.join(s['id'] for s in shorts[kept:])} not delivered yet, left off the page", flush=True)
-        names = {f"{film.get('files', film_id)}-short-{s['publish']['part']}-{s['id']}" for s in shorts[kept:]}
+        # A series grows one video at a time, and not always in order (« فيه ناس كده », 2026-12-05: 1 and 4 delivered
+        # before 2, 3 and 5): a short written but not delivered yet (no video in DIR) is left off the page, with its
+        # cover, its TikTok twin and its texts, until it is delivered.
+        here = delivered_shorts([(folder / f"{v['name']}.mp4").is_file() for v in listed if v["kind"] == "short"], per)
+        if here is None:
+            sys.exit(f"error: {film_id}: a short of {folder} has one of its drawings and not the other")
+        late = [s for s, there in zip(shorts, here) if not there]
+        if late:
+            print(f"  {film_id}: {', '.join(s['id'] for s in late)} not delivered yet, left off the page", flush=True)
+        names = {f"{film.get('files', film_id)}-short-{s['publish']['part']}-{s['id']}" for s in late}
         listed = [v for v in listed if not any(v["name"].startswith(n) for n in names)]
         stills = [s for s in stills if not any(s["name"].startswith(n) for n in names)]
-        shorts = shorts[:kept]
+        kept = [k for k, there in enumerate(here) if there]
+        shorts = [shorts[k] for k in kept]
     written = ROOT / film["publish"].get("out", "")
     if not film["publish"].get("out") or not written.is_file():
         sys.exit(f"error: {film_id}: no publication texts (`publish.out` of content/trial/{film_id}.yaml, tools/trial/publish.py)")
     sections = texts(written)
     if series:
-        sections = sections[:len(shorts)]
+        sections = sections_of(sections, [s["publish"].get("part") for s in shorts], kept)
+        if sections is None:
+            sys.exit(f"error: {film_id}: {written.name} has no texts for a short that is in {folder} (tools/trial/publish.py)")
     media = out / "media"
     media.mkdir(parents=True, exist_ok=True)
     cards = []

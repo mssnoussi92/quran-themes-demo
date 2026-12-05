@@ -1816,3 +1816,115 @@ Les deux séries sont entièrement validées. **La suite, le même jour** :
   lundi, les trois shorts et leur part de recherche sur YouTube avec « قصة يوسف: »), les paraboles à partir du 18 (les
   shorts contre ceux de « تخيّل لو… », même moteur, sans la ligne de première image).
 
+## « فيه ناس كده », des sketches dialogués : le pilote et l'épisode 4 validés (2026-12-04 et 05)
+
+**Sa demande (2026-12-04)** : « une série animée funny comme cela, par exemple sur الحسد », d'après un sketch filmé qu'il
+a envoyé (analysé en texte seulement : `reference/hasad-sketch-analysis.md` ; il a précisé ensuite que la vidéo entière
+est plus longue que l'extrait). **Ses choix, par questions à choix, le même jour** : une galerie de défauts, une rue et
+un personnage-type par épisode ; pour le pilote, « الحسود », le ressort de la référence (le regard qui abîme), **contre
+l'avis de la session**, à condition de dire que le mauvais œil est vrai (Muslim 2188), que tout malheur n'est pas
+l'œil (le « تطيّر », Bukhari 5754) et ce qui protège, le Coran d'abord (la sourate 113) ; le hadith en carte, son sens
+dit par le narrateur ; une voix par personnage ; un seul pilote ; le nom « فيه ناس كده » (la session recommandait « ناس
+شارعنا ») ; « قول ما شاء الله » en réplique de personnage, sans carte d'Ibn Majah 3509 (la politique des hadiths ne
+change pas). **Script du pilote validé le 2026-12-04** (`docs/scripts/hasud.md`).
+
+**Ce qui a été fait pour le pilote** :
+
+- **Plusieurs voix dans un short** (`speakers` du fichier : une prise par voix, une requête chacune ; la bouche de celui
+  qui parle bouge au niveau de sa prise ; `rules.py`, `prepare.py`, leurs tests ; `docs/model.md`, « Plusieurs voix » ;
+  skill `narration-takes`). Pas de bulle : la réplique s'écrit en bas comme les autres.
+- **Les dessins** (`video/src/trial/Nas.tsx`, sur le moteur des sketches de « تخيّل لو… ») : la rue, ses boutiques,
+  « الحسود », « الجار », « الحاج ».
+- **Les voix** : le narrateur `Algieba`, « الحسود » `Fenrir`, « الجار » `Algenib`, « الحاج » `Charon` (quatre requêtes,
+  les 4 et 5 décembre) ; chaque phrase retrouvée, aucun verset ni parole du Prophète ﷺ dits par la synthèse.
+- **Le rendu** (workflow `film`, run 47498541566, release brouillon `nas-candidate`) : **1:59, contre « ≈ 1:30 »
+  annoncé au script**. L'estimation de la session ne comptait ni les deux cartes tenues à l'écran, ni la sourate
+  entière (21 s) : le sketch finit à 0:47, la partie sourcée dure 72 s.
+
+**Les épisodes 2 à 5 (sa demande du 2026-12-04 au soir)** : « Je veux en attendant preparer un autre vidéo en se
+concentrer plus sur le sketch ». Ses choix : « On prend les 4 » sujets proposés (« الحشري », « جاي حالًا!! »,
+« البخيل », « المنفوخ ») et la forme « Sketch 50 s + 20 s » : le sketch d'abord et plus dense, puis une seule carte de
+hadith, un verset court entier, une phrase de sens, l'appel. **Quatre scripts validés un à un le 2026-12-04**
+(`docs/scripts/nas-2-5.md`, qui garde aussi les notes de production de chaque épisode). Les quatre sont dessinés
+(brouillons muets : 1:18, 1:17, 1:19, 1:21) ; les voix des épisodes 2 et 4 sont faites le 5 décembre (le palier du
+jour entier, avec celles du pilote) ; **l'épisode 4 est rendu** (run 47501229714 : **1:16**, le sketch finit à 0:41).
+La banque de bruitages enregistrés passe à 36 sons (`content/sfx/`).
+
+**Ses validations du 2026-12-05 (questions à choix)**, la session lui ayant dit la longueur du pilote, son avis (la
+garder : ces trois choses rendent le gag honnête, et les quatre autres épisodes mesureront la forme courte) et les
+deux coupes possibles sans nouvelle voix (≈ 1:51 sans la ligne de sens après la sourate ; ≈ 1:44 sans le passage sur
+le « تطيّر », déconseillé) :
+
+- « Je valide la vidéo et les 4 voix » : le pilote tel qu'envoyé (1:59 : montage, dessins, bruitages, couverture) et
+  ses quatre voix ;
+- « Je valide les textes et « Some People » » : titre « الحسود وصل!! · The envier is here!! », accroche, description
+  YouTube, hashtags, et le nom anglais de la série ;
+- « Je valide les 10 sources » : Muslim 2188, Bukhari 5754, Tirmidhi 2058, 113:1-5, al-Muyassar et as-Sa'di sur 113:5 ;
+- « Je valide tout pour l'épisode 4 » : la vidéo de 1:16, le personnage du radin, sa voix `Puck`, les bruitages, la
+  couverture, les textes (« البخيل عازمنا!! · The miser's treating us!! ») et ses trois sources (Bukhari 1442, 17:29,
+  al-Muyassar sur 17:29).
+
+Inscrit sur sa parole : `validated` de `hasud.yaml` et de `bakhil.yaml`, `hook.validated`, le nom et les textes
+communs dans `nas.yaml`, les 13 sources au registre, `docs/retention/publication-nas.md`.
+
+**Un outil corrigé en passant** (`tools/trial/publish.py`) : une série se valide une vidéo à la fois. Les épisodes
+sans voix n'ont pas de section et sont nommés en tête (`not_voiced_yet`) ; la tête ne parle que des vidéos validées,
+et une vidéo rendue mais pas encore validée le dit dans sa propre section (`one_by_one`). Sans cela, « pas encore
+validé » écrit en tête aurait retenu les deux épisodes validés dans quran-reels (`themepub/texts.py` : relu avec son
+lecteur, les deux sont « prêts »).
+
+**Sa page** « Films et shorts à publier » : la série en tête, avec ses deux épisodes validés (aperçu, couverture,
+textes à copier) ; les 147 autres fichiers et les 19 autres sections sont ceux du 4 décembre. `tools/trial/gallery.py`
+supposait qu'une série se livre dans l'ordre et s'arrêtait sur « a short is missing before one that is there » : il
+garde maintenant les shorts dont la vidéo est là, où qu'ils soient dans la série, et retrouve leurs textes par leur
+numéro de publication (« ## Short 4 »), plus par leur place dans le fichier (`delivered_shorts`, `sections_of`, leurs
+tests). **La page pèse ≈ 248 Mio sur 256** : les aperçus de ces sketches sont lourds (5,8 et 4,3 Mo) ; les trois
+épisodes suivants n'y tiendront que si des vidéos publiées en sont sorties d'ici là, à recompter avant l'envoi.
+
+**Ce qui reste** : la prise de « الحاج » de l'épisode 2 à refaire (elle ne dit pas « كام؟ »), les voix des épisodes 5
+et 3 (9 requêtes le 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations une à une ; puis une date, `main`,
+`page-files`. La série n'est pas au calendrier.
+
+## Un ordinateur : une session peut tourner chez lui (2026-12-05)
+
+**Ce qu'il a dit** (en anglais) : « now i have a laptop how can i continue working or repo from my laptop ? », puis :
+travailler sur l'ordinateur en parallèle du cloud « for some time and then stop option 1 when evrything is fine », et
+« make sure that evrything in the repo skills and command ... so the session from my laptop continue with our best
+practice », « i think i will make the repo private ? ».
+
+**Ce que l'audit a trouvé.** Les règles et les dix skills étaient dans le dépôt. Manquaient : quatre outils qui ne
+vivaient que dans le dossier de travail de la session (les images en série d'un seul paquet et leurs planches,
+l'inscription d'une validation de sources, la relecture d'un texte par le lecteur de quran-reels) ; un moyen de prendre
+un fichier d'une release brouillon autrement qu'à la main ; un hook de démarrage muet hors du cloud ; des skills qui
+nommaient des outils GitHub que les sessions n'ont plus, et des adresses publiques lues sans jeton ; aucune page sur
+une machine à lui.
+
+**Fait** (sans décision de sa part : outils et documentation) :
+
+- `tools/trial/stills.cjs`, `tools/trial/sheet.py`, `tools/trial/release.py`, `tools/trial/reels_reads.py`,
+  `tools/sources/approve.py` (ses tests : `tests/test_sources_approve.py`), essayés pour de bon dans la session ;
+- `scripts/session-start.sh` : hors du cloud, il dit ce qui manque sur la machine (outils, `gh` connecté,
+  `PIXABAY_API_KEY`, la branche) ; `tools/trial/splice.py` ne suppose plus le navigateur du cloud ;
+- `docs/local-environment.md` : installer, la liste de huit points qui dit « tout va bien », ce qui change pour une
+  session, les gestes GitHub par `gh` (les mêmes aux deux endroits), deux endroits en même temps, et ce que coûterait
+  un dépôt privé ;
+- les skills `narration-takes`, `release-render`, `new-scene`, `find-hadith-recording` et `CLAUDE.md` renvoient à ces
+  outils.
+
+**Dit franchement** : « arrêter l'option 1 » ne peut vouloir dire qu'arrêter d'y *travailler* : les workflows, les
+secrets et les tâches planifiées (ce qui publie à 10 h et à 16 h) restent dans le cloud, un portable dort. Et le
+dépôt privé coûte les rendus gratuits : environ 7 000 minutes d'Actions en 30 jours ici, contre 2 000 par mois pour
+un dépôt privé d'un compte gratuit ; quran-reels, qui lit ce dépôt sans jeton, cesserait de publier les vidéos
+thématiques tant qu'il n'a pas un jeton et un changement de code ; quran-reels lui-même ne peut pas devenir privé
+(GitHub Pages, et Instagram qui va chercher les MP4). Chiffres et liste : `docs/local-environment.md`, §6.
+
+**Ses quatre réponses, le même soir** (questions à choix) :
+
+- le dépôt privé : « Not yet: after laptop test » : il reste public, la question revient avec la vitesse de rendu de
+  sa machine ;
+- la branche de la session vers `main` : « Yes, PR and merge now » : l'ordinateur part de `main` et travaille sur sa
+  propre branche (la série « فيه ناس كده » y arrive telle qu'elle est : le pilote et l'épisode 4 validés, les épisodes
+  2, 3 et 5 dits non validés, sans date) ;
+- son ordinateur : « Linux » ;
+- les deux autres dépôts : « quran-reels now, the other later » : quran-reels préparé tout de suite (la ligne « pas de
+  PC », une page pour une session chez lui), book-vs-science quand la chaîne reprendra.
