@@ -40,30 +40,33 @@ The pauses come from the writing: the voice pauses at each « … » and between
 
 The key is the repository secret `GEMINI_API_KEY`: it is never typed in a conversation, never
 printed, and only the workflow `voice-test` uses it. Push the text first (the workflow reads the
-branch), then dispatch it with the GitHub MCP (`actions_run_trigger`, `run_workflow`,
-`workflow_id: voice-test.yml`, `ref: <branch>`):
+branch), then dispatch the workflow `voice-test` on that branch with `gh` (the same command in a cloud session
+and on the owner's computer; `docs/local-environment.md`, §4):
 
-```json
-{ "voicetut_speakers": "none", "gemini_voices": "D=Algieba",
-  "gemini_texts": "content/voice-test/NN-trial-<id>.txt",
-  "gemini_max_requests": "1" }
+```bash
+R=repos/mssnoussi92/quran-themes-demo
+gh api -X POST $R/actions/workflows/voice-test.yml/dispatches -f ref=<branch> \
+  -f "inputs[voicetut_speakers]=none" -f "inputs[gemini_voices]=D=Algieba" \
+  -f "inputs[gemini_texts]=content/voice-test/NN-trial-<id>.txt" -f "inputs[gemini_max_requests]=1"
 ```
 
 - `voicetut_speakers: "none"`: an empty value starts five VoiceTut jobs nobody asked for.
 - `gemini_texts` takes several files, space-separated: one request each. Set `gemini_max_requests` to
   the number you mean to spend; the run refuses to start above it.
-- Count before you dispatch: what was already asked today (`actions_list` on `voice-test.yml`).
+- Count before you dispatch: what was already asked today, from wherever it was asked (a cloud session, the
+  owner's computer, book-vs-science while it shares the key): the day starts at 08:00 UTC.
+  `gh api "$R/actions/workflows/voice-test.yml/runs?per_page=16" --jq '.workflow_runs[] | [.id, .created_at, .status, .conclusion] | @tsv'`
 
-Wait in the background, not with sleep in the foreground (the repository is public):
+Wait in the background, not with sleep in the foreground:
 
 ```bash
-for i in $(seq 1 40); do s=$(curl -sS https://api.github.com/repos/mssnoussi92/quran-themes-demo/actions/runs/<id> \
-  | python3 -c "import json,sys;d=json.load(sys.stdin);print(d['status'],d.get('conclusion'))"); \
+for i in $(seq 1 40); do s=$(gh api $R/actions/runs/<id> --jq '.status + " " + (.conclusion // "")'); \
   case "$s" in completed*) echo "$s"; exit 0;; esac; sleep 30; done; echo timeout
 ```
 
 A request refused (429) leaves the takes already made in the release; read the job's log
-(`get_job_logs`), wait, and dispatch **that text only** once more. Tell the owner what was spent.
+(`gh api $R/actions/runs/<id>/jobs --jq '.jobs[] | [.id, .name, .conclusion] | @tsv'`, then
+`gh api $R/actions/jobs/<job>/logs`), wait, and dispatch **that text only** once more. Tell the owner what was spent.
 
 ## 3. Keep the take
 
@@ -71,8 +74,7 @@ The run attaches `D-trial-<id>.flac` (the label, then the text's name without it
 pre-release `voice-test-latest`:
 
 ```bash
-curl -sSfL -o content/trial/takes/D-trial-<id>.flac \
-  https://github.com/mssnoussi92/quran-themes-demo/releases/download/voice-test-latest/D-trial-<id>.flac
+python3 tools/trial/release.py voice-test-latest --out content/trial/takes 'D-trial-<id>.flac'    # no pattern: its files
 ffprobe -v error -show_entries format=duration -of csv=p=0 content/trial/takes/D-trial-<id>.flac
 ```
 

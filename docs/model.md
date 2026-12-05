@@ -58,6 +58,10 @@ tools/trial/publish.py         les textes à coller
 tools/trial/check.py           contrôle d'un rendu : format, durée, volume, planches d'images
 tools/trial/splice.py          quelques secondes d'une vidéo re-rendues et raccordées, le reste copié tel quel, prouvé image par image
 tools/trial/gallery.py         la page du propriétaire : le calendrier de publication en tête (lu dans docs/retention/calendar.md), aperçus allégés, couvertures, textes à coller avec un bouton Copier (dossier build/gallery, publié en artefact privé)
+tools/trial/stills.cjs         beaucoup d'images d'un seul paquet (depuis video/) : `<id>:<image>,…` d'un short ou d'un film, ou `<nom>=<props>` ; tools/trial/sheet.py : leurs planches
+tools/trial/release.py         les fichiers d'une release de ce dépôt, brouillons compris : les lister, les prendre (par `gh`)
+tools/trial/reels_reads.py     ce que quran-reels lira d'un publication-<doc>.md : chaque vidéo prête ou en attente (son lecteur, d'un clone à côté)
+tools/sources/approve.py       sa validation de sources, sur sa parole : deux lignes par source (`--what recording` : une lecture), ou rien
 tools/trial/rules.py           les règles sur les fichiers d'un film ; tools/trial/videos.py : ses vidéos et images, pour le workflow film
 tools/audio/align.py           chaque phrase d'un texte retrouvée dans une longue prise
 tools/tts/gemini.py            la voix (dans le workflow voice-test : la clé est un secret du dépôt)

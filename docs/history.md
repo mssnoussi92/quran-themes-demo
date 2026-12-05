@@ -1884,3 +1884,40 @@ tests). **La page pèse ≈ 248 Mio sur 256** : les aperçus de ces sketches son
 **Ce qui reste** : la prise de « الحاج » de l'épisode 2 à refaire (elle ne dit pas « كام؟ »), les voix des épisodes 5
 et 3 (9 requêtes le 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations une à une ; puis une date, `main`,
 `page-files`. La série n'est pas au calendrier.
+
+## Un ordinateur : une session peut tourner chez lui (2026-12-05)
+
+**Ce qu'il a dit** (en anglais) : « now i have a laptop how can i continue working or repo from my laptop ? », puis :
+travailler sur l'ordinateur en parallèle du cloud « for some time and then stop option 1 when evrything is fine », et
+« make sure that evrything in the repo skills and command ... so the session from my laptop continue with our best
+practice », « i think i will make the repo private ? ».
+
+**Ce que l'audit a trouvé.** Les règles et les dix skills étaient dans le dépôt. Manquaient : quatre outils qui ne
+vivaient que dans le dossier de travail de la session (les images en série d'un seul paquet et leurs planches,
+l'inscription d'une validation de sources, la relecture d'un texte par le lecteur de quran-reels) ; un moyen de prendre
+un fichier d'une release brouillon autrement qu'à la main ; un hook de démarrage muet hors du cloud ; des skills qui
+nommaient des outils GitHub que les sessions n'ont plus, et des adresses publiques lues sans jeton ; aucune page sur
+une machine à lui.
+
+**Fait** (sans décision de sa part : outils et documentation) :
+
+- `tools/trial/stills.cjs`, `tools/trial/sheet.py`, `tools/trial/release.py`, `tools/trial/reels_reads.py`,
+  `tools/sources/approve.py` (ses tests : `tests/test_sources_approve.py`), essayés pour de bon dans la session ;
+- `scripts/session-start.sh` : hors du cloud, il dit ce qui manque sur la machine (outils, `gh` connecté,
+  `PIXABAY_API_KEY`, la branche) ; `tools/trial/splice.py` ne suppose plus le navigateur du cloud ;
+- `docs/local-environment.md` : installer, la liste de huit points qui dit « tout va bien », ce qui change pour une
+  session, les gestes GitHub par `gh` (les mêmes aux deux endroits), deux endroits en même temps, et ce que coûterait
+  un dépôt privé ;
+- les skills `narration-takes`, `release-render`, `new-scene`, `find-hadith-recording` et `CLAUDE.md` renvoient à ces
+  outils.
+
+**Dit franchement** : « arrêter l'option 1 » ne peut vouloir dire qu'arrêter d'y *travailler* : les workflows, les
+secrets et les tâches planifiées (ce qui publie à 10 h et à 16 h) restent dans le cloud, un portable dort. Et le
+dépôt privé coûte les rendus gratuits : environ 7 000 minutes d'Actions en 30 jours ici, contre 2 000 par mois pour
+un dépôt privé d'un compte gratuit ; quran-reels, qui lit ce dépôt sans jeton, cesserait de publier les vidéos
+thématiques tant qu'il n'a pas un jeton et un changement de code ; quran-reels lui-même ne peut pas devenir privé
+(GitHub Pages, et Instagram qui va chercher les MP4). Chiffres et liste : `docs/local-environment.md`, §6.
+
+**Ce qui attend sa parole** : privé ou non (et quand) ; la branche de la session vers `main` pour que l'ordinateur
+parte de `main` ; le système de l'ordinateur ; la même préparation dans quran-reels et book-vs-science, dont les
+instructions disent encore qu'il n'a pas de PC.

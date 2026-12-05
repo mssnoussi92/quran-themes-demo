@@ -12,8 +12,9 @@ jobs (a video per job) and puts them in a **draft** release `<files>-candidate` 
 service since 2026-11-11: the du'a (seven videos) took 70 minutes, the film alone 65. The first film, which
 reads an old episode in `verses`, is refused: it is rendered in the session (below).
 
-- **Dispatch** with the GitHub MCP (`actions_run_trigger`, `run_workflow`, `workflow_id: film.yml`, `ref: <branch>`,
-  inputs as strings), or from the Actions tab once the file is on the default branch. A push that changes
+- **Dispatch** with `gh` (`gh api -X POST repos/mssnoussi92/quran-themes-demo/actions/workflows/film.yml/dispatches
+  -f ref=<branch> -f "inputs[film]=<film>" -f "inputs[voice]=D" -f "inputs[only]=<id>"`: the same in a cloud session and
+  on the owner's computer, `docs/local-environment.md`, §4), or from the Actions tab once the file is on the default branch. A push that changes
   the workflow file itself tries it on one short of the du'a (no inputs on a push; its draft is
   `<files>-workflow-test`).
   Inputs: `film` (required: the film's id, `qadar`, whose file is `content/trial/<film>.yaml`; a path is refused), `voice` (D), `only` (`all`, `shorts`, `film`,
@@ -34,9 +35,9 @@ reads an old episode in `verses`, is refused: it is rendered in the session (bel
   A new short of a series is rendered alone (`only: <id>`) without touching the shorts validated before it.
   Before 2026-11-15 every run replaced the draft: `only: forgive` emptied `ayah-candidate` of its three validated
   shorts, put back from their run with `from_run` and `add: true`.
-- **Check before the owner sees anything.** Download each video's artifact into the scratchpad
-  (`actions_list` `list_workflow_run_artifacts`, then `actions_get` `download_workflow_run_artifact`: a
-  temporary link, `curl -L -o`), read its `-check.txt`, open its sheets, and **look at a few frames at full
+- **Check before the owner sees anything.** Download each video and its check files from the draft
+  (`python3 tools/trial/release.py <files>-candidate --out video/out/<files>/ci-<n> '<files>-short-<n>-*'`; with no
+  pattern it lists the draft's files), read its `-check.txt`, open its sheets, and **look at a few frames at full
   size**: a sheet shows a frame at 500 px, where a wrong glyph is invisible (« ﷺ » was an empty box in a
   whole film, 2026-11-11, and nothing on the sheets said so). A render machine has none of the session's
   fonts: `rules.py` refuses a sign the project's fonts lack, and a new kind of text on screen is still looked
@@ -69,8 +70,8 @@ of eight minutes, and the shorts once more for TikTok. Count two hours and a hal
 three shorts.
 
 ```bash
-cd video && export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell
-npx remotion bundle src/index.ts --out-dir <scratchpad>/bundle          # once; again after any change to video/src or to the data
+cd video && export REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell   # a cloud session only; on the owner's computer leave it unset
+npx remotion bundle src/index.ts --out-dir <scratchpad>/bundle          # once; again after any change to video/src or to the data (on his computer: ../build/bundle)
 npx remotion render <bundle> Trial916 out/<files>-short-<n>-<id>.mp4 --concurrency=4 --crf=21 --props='{"trial":"<id>","voice":"D","data":null}'
 npx remotion render <bundle> TrialFilm169 out/<files>-film-16x9.mp4 --concurrency=4 --crf=21 --props='{"film":"<film>","voice":"D","data":null}'
 npx remotion render <bundle> Trial916 out/<files>-short-<n>-<id>-tiktok.mp4 --concurrency=4 --crf=21 --props='{"trial":"<id>","voice":"D","platform":"tiktok","data":null}'
@@ -171,7 +172,8 @@ then the texts say so and quran-reels publishes nothing of them. Give the covers
 ## 7. Hand over
 
 Send each video as soon as it is checked (`SendUserFile`, with its length and its loudness in the
-caption), then the covers and the file of texts. The message the owner reads:
+caption), then the covers and the file of texts. In a session on the owner's computer nothing is sent: the
+videos are on his disk, give him their paths. The message the owner reads:
 
 - what is delivered, with the lengths and the film's chapters;
 - what you decided alone since their last word, and why;
@@ -227,8 +229,10 @@ uv run --with pyyaml python3 tools/trial/gallery.py --film film=<dir> --film dua
 - **« je valide »**: write in each file `validated: { by: <owner>, on: <date>, what: [...] }` with
   exactly what they saw and heard (`voice`, `montage`, `cover` or `thumbnail`, `subscribe`, `publish`,
   `ambience`). Something added after it (an ambience, a new line) is not covered: it waits for their
-  next word. Run `publish.py` again (it says whether the texts are validated and names the final
-  files), commit, push. Never on your own judgement.
+  next word. The sources he validated: `python3 tools/sources/approve.py --by <owner> <id> …` (`--what recording`
+  for a reading he heard). Run `publish.py` again (it says whether the texts are validated and names the final
+  files), then `tools/trial/reels_reads.py docs/retention/publication-<doc>.md`: what quran-reels' own reader sees,
+  each video ready or pending. Commit, push. Never on your own judgement.
 - The owner publishes by hand. On YouTube: the end screen on the last twelve seconds of the film, and
   the film as the « related video » of each short. Shorts that promise a sequel go out close together.
 - **The public files of the Page** (owner's decision, 2026-11-15): once the videos and their texts are

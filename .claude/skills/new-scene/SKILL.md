@@ -141,6 +141,16 @@ npx remotion still Trial916 out/<id>-<n>.png --frame=<start*30+45> --props='{"tr
 npx remotion still TrialCover916 out/<id>-cover.png --frame=45 --props='{"trial":"<id>","voice":"X","data":null}'
 ```
 
+More than two or three stills: one bundle for all of them, then their sheet (each `remotion still` above
+bundles the project again, two minutes an image):
+
+```bash
+VOICE=X node ../tools/trial/stills.cjs <bundle-dir> <out-dir> Trial916 <id>:0,45,<frame>,…      # from video/; <id>-<frame>.jpg at half size
+cd .. && uv run --with pillow python3 tools/trial/sheet.py <out-dir> <out-prefix> --per-row 5 --rows 2
+```
+
+`REMOTION_BROWSER_EXECUTABLE` is a cloud session's; on the owner's computer leave it unset (`docs/local-environment.md`).
+
 One still per scene (the starts are in `video/public/trial/<id>-X.json`), frame 0 on its own, and the
 cover. Open each one, full size and as on a phone: does the drawing say the line without the sound;
 does any text cross it; is the first frame a reason to stay? For the film: `prepare.py --film <film>

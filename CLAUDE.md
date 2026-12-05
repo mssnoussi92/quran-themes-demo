@@ -22,6 +22,7 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 | d'où vient le modèle : mesures, essais, comparaisons | `docs/retention.md` |
 | l'ancien circuit (épisodes en reels, personnages, styles, workflow `render`) : seulement pour corriger une vidéo publiée avant le modèle | `docs/history.md`, `docs/design.md`, `docs/legacy/` |
 | l'environnement cloud | `docs/cloud-environment.md` |
+| une session sur son ordinateur (il en a un depuis le 2026-12-05) : installer, la liste « tout va bien », ce qui change, deux endroits en même temps, ce que coûterait un dépôt privé | `docs/local-environment.md` |
 | TikTok, une chaîne à part (2026-11-29) : son public, sa langue, son format, le pilote | `docs/tiktok.md` |
 
 ## Le modèle : un film et ses shorts
@@ -83,10 +84,13 @@ tools/trial/             script.py (le script en une page, à valider), rules.py
                          --film : le film, film.py), ambience.py (la nappe ; --mix sous une vidéo rendue), check.py (contrôle
                          d'un rendu sur ses planches d'images), splice.py (quelques secondes re-rendues et raccordées, le
                          reste copié), videos.py (les vidéos d'un film, pour le workflow), publish.py (textes à coller),
-                         gallery.py (la page où le propriétaire revoit tout et copie les textes)
+                         gallery.py (la page où le propriétaire revoit tout et copie les textes), stills.cjs et sheet.py
+                         (beaucoup d'images d'un seul paquet, leurs planches), release.py (les fichiers d'une release,
+                         brouillons compris), reels_reads.py (ce que quran-reels lira d'un texte de publication)
 tools/audio/             align.py (chaque phrase retrouvée dans une prise), recitation.py (coupes des versets), build.py et
                          listen.py (nivelage, coupes, Whisper : partagés avec l'ancien circuit)
-tools/tts/gemini.py      la voix (workflow voice-test) ; tools/sources/fetch.py : textes du registre depuis les API
+tools/tts/gemini.py      la voix (workflow voice-test) ; tools/sources/fetch.py : textes du registre depuis les API ;
+                         tools/sources/approve.py : sa validation de sources, sur sa parole
 video/src/trial/         Trial.tsx (short), Film.tsx (film), Cover.tsx (couverture, vignette), un fichier de dessins par histoire
                          (Ayah.tsx : ceux de la série)
 scripts/validate.py, tests/     le registre et l'ancien circuit ; tests/test_trial_rules.py : les règles du modèle
@@ -116,13 +120,19 @@ cd video && npm run typecheck
 
 ## Environnement cloud
 
+Ces points sont ceux d'une session cloud. Sur son ordinateur : `docs/local-environment.md` (rien n'y est envoyé, les
+fichiers sont sur son disque ; les workflows, les secrets et les tâches planifiées restent dans le cloud).
+
+- **GitHub se fait par `gh`** (lancer un workflow, attendre un run, une PR, ses checks, sa fusion) : les commandes sont
+  dans `docs/local-environment.md`, §4, les mêmes aux deux endroits ; les noms d'outils GitHub encore écrits ici ou dans
+  un skill (`pull_request_read`, `merge_pull_request`, `actions_list`…) désignent ces gestes.
 - Navigateur pour Remotion : `REMOTION_BROWSER_EXECUTABLE=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell`.
 - Un paquet de rendu (`npx remotion bundle`) copie `video/public` (1,7 Go) : n'en garder qu'un dans le scratchpad, le disque de la session s'est déjà rempli ainsi (2026-11-12).
 - Un rendu fait environ 4 images par seconde sur 4 cœurs : une vidéo à la fois, en arrière-plan, et **rien de lourd à côté** (Whisper, un autre rendu, plusieurs décodages vidéo) : un rendu a déjà été tué faute de mémoire.
 - Modèles Whisper : cache Hugging Face, `~/.cache/huggingface`. Venvs de l'ancien circuit : `/opt/venvs/silma`, `/opt/venvs/voicetut` (le message « /opt/venvs/READY missing » au démarrage ne gêne pas le modèle).
 - Un téléchargement refusé par le proxy (403) : le domaine n'est pas autorisé ; dis au propriétaire lequel ajouter (`docs/cloud-environment.md`), ne contourne pas.
 - Pour que le propriétaire **écoute** un son seul, passe par le workflow `voice-test` (release `voice-test-latest`) ; une vidéo se lui envoie dans la conversation.
-- Les vidéos d'un run GitHub se téléchargent dans la session : `actions_list` (`list_workflow_run_artifacts`), puis `actions_get` (`download_workflow_run_artifact`) donne un lien temporaire que `curl` suit ; à contrôler sur leurs planches avant tout envoi.
+- Les vidéos d'un run GitHub se téléchargent depuis sa release brouillon : `python3 tools/trial/release.py <files>-candidate --out video/out/<files>/ci-<n> '<motif>'` ; à contrôler sur leurs planches avant tout envoi.
 
 ## Skills (`.claude/skills/`)
 
