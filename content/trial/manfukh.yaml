@@ -32,6 +32,7 @@ publish:      # proposés par la session, à valider par lui avec la vidéo
 segments:
   - pause: 1.0
     scene: strut      # Première image : le titre en gros, « منفوخ على الفاضي!! ». Il entre dans la rue : lunettes noires, torse bombé, nez en l'air, un pas de défilé.
+    sfx: [[heels, 0.12], [heels, 0.45], [heels, 0.78]]      # son pas de défilé, trois talons
   - narration: m1
     voice: M
     scene: strut
@@ -46,6 +47,7 @@ segments:
         en: "No."
   - pause: 1.0
     scene: puff      # Il gonfle d'un cran.
+    sfx: [[stretch, 0.28]]      # la veste gonfle d'un cran
   - narration: m2
     voice: M
     scene: call      # Il lève un doigt et porte un appareil à son oreille.
@@ -55,76 +57,90 @@ segments:
   - narration: j2
     voice: J
     scene: call      # L'appareil, en gros : des touches, un écran à chiffres.
+    sfx: [[click, 0.0]]      # le gros plan sur la calculette
     lines:
       - ar: "دي آلة حاسبة."
         en: "That's a calculator."
   - narration: m3
     voice: M
     scene: call      # Il gonfle.
+    sfx: [[stretch, "phrase 0 +0.45"]]
     lines:
       - ar: "أحدث موديل!"
         en: "The latest model!"
   - narration: m4
     voice: M
     scene: car      # Il montre la voiture du menton.
+    sfx: [[pop, "phrase 1 +0.05"]]      # « ×3 »
     lines:
       - ar: "العربية دي؟… عندي منها تلاتة!"
         en: "This car?… I've got three of them!"
   - narration: j3
     voice: J
     scene: bike      # Contre le mur, son vrai véhicule : un vélo rouillé, un pneu à plat.
+    sfx: [[wheel, 0.0]]      # sa roue arrière tourne encore
     lines:
       - ar: "أمال جاي بعجلة ليه؟"
         en: "Then why did you come by bike?"
   - narration: m5
     voice: M
     scene: bike      # Il gonfle encore.
+    sfx: [[stretch, "phrase 1 +0.3"]]
     lines:
       - ar: "دي… رياضة!"
         en: "That's… exercise!"
   - narration: j4
     voice: J
     scene: shoes      # Le doigt de « الجار » vers ses pieds.
+    sfx: [[pop, "phrase 1 +0.25"]]      # la flèche d'une chaussure à l'autre
     lines:
       - ar: "على فكرة… الجزمة شمال في يمين."
         en: "By the way… your shoes are on the wrong feet."
   - narration: m6
     voice: M
     scene: shoes      # Il gonfle : ses pieds quittent le sol.
+    sfx: [[stretch, "phrase 1 +0.3"]]
     lines:
       - ar: "أنا عمري ما بغلط!… دي الموضة!"
         en: "I am never wrong!… It's the fashion!"
   - narration: g1
     voice: G
     scene: invite      # « الحاج », de sa chaise, lui montre le verre de thé et la chaise vide.
+    sfx: [[shimmer, "phrase 1 +0.1"]]      # le verre qui l'attend
     lines:
       - ar: "طب اتفضل… اشرب شاي معانا."
         en: "Come on then… have tea with us."
   - narration: m7
     voice: M
     scene: invite
+    sfx: [[stretch, "phrase 1 +0.5"]]
     lines:
       - ar: "أنا؟!… أنا ما بقعدش مع أي حد!"
         en: "Me?!… I don't sit with just anyone!"
   - pause: 2.2
     scene: rise      # Il gonfle d'un coup, rond comme un ballon, et monte : l'auvent, les fenêtres, les toits.
+    sfx: [[stretch, 0.08], [stretch, 0.36], [whoosh, 0.6], [gasp, 0.75]]      # il gonfle d'un coup et monte ; « الجار », bouche bée
   - narration: m8
     voice: M
     scene: above      # Tout petit dans le ciel, au-dessus de la rue.
+    sfx: [[birds, 0.0]]      # le ciel, ses oiseaux
     lines:
       - ar: "أنا فوق الكل!"
         en: "I'm above everyone!"
   - narration: g2
     voice: G
     scene: below      # En bas, « الحاج » le suit des yeux en tournant son thé.
+    sfx: [[stir, 0.1]]      # la cuillère dans le verre
     lines:
       - ar: "اللي يطلع بالنفخ… ينزل بشكّة."
         en: "What goes up on hot air… comes down with a pinprick."
   - pause: 2.6
     scene: sparrow      # Un moineau se pose sur sa tête. Un coup de bec : il se vide en sifflant, zigzague dans tout le ciel et tombe dans la poubelle, dont le couvercle retombe.
+    sfx: [[flap, 0.0], [pop, 0.66], [hiss, 0.7], [clatter, 2.17], [lid, 2.36]]      # le moineau se pose ; le coup de bec ; il se vide ; la poubelle, son couvercle
   - narration: m9
     voice: M
     scene: bin      # Le couvercle se soulève : il est tout petit, les lunettes de travers.
+    sfx: [[cork, 0.2]]      # sa tête sort de la poubelle
     lines:
       - ar: "…هو الشاي لسه موجود؟"
         en: "…Is that tea still on offer?"
@@ -153,6 +169,7 @@ segments:
         en: "Meaning: whoever is arrogant toward the truth and toward people… becomes small before Allah and before people."
   - narration: close
     scene: end      # Le moineau se pose sur la table ; il lui tend une miette. Le nom de la page.
+    sfx: [[flap, 0.05], [pop, 1.62], [pop, 2.67]]      # le moineau se pose, et picore la miette
     lines:
       - ar: "ابعتها لصاحبك المنفوخ… وقوله: الشاي هنا."
         en: "Send it to your puffed-up friend… and tell him: the tea is down here."

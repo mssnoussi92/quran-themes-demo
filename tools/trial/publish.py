@@ -319,6 +319,16 @@ def english_credits(data: dict) -> list[str]:
     return [x for x in (" · ".join([quran, *credit]).strip(" ·"), " · ".join(rests)) if x]
 
 
+def not_voiced_yet(shorts: list[dict], prepared: set[str], before: dict) -> list[dict]:
+    """The shorts of a series that have no video yet: no timeline with the voice (`prepared`: the ids that have one),
+    and no duration in the texts written before. A series grows one video at a time (« فيه ناس كده », 2026-12-05: its
+    pilot was rendered before the four other episodes had a voice, and no text could be written for it): they are left
+    out of the texts and named in their head, instead of stopping everything. When none has a video, nothing is left
+    out: the error that names the missing timeline is the right answer."""
+    late = [s for s in shorts if s["id"] not in prepared and f"short-{s['publish']['part']}" not in before]
+    return late if len(late) < len(shorts) else []
+
+
 def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, status: str, target: Path) -> list[str]:
     """The texts of a series in English (the TikTok channel, 2026-11-29: docs/tiktok.md): one caption per short, three
     cards: its title in English then in French, the credits (as on its last screen) and the line of the AI voice, the
@@ -453,6 +463,10 @@ def main() -> None:
         target.write_text("\n".join(out), encoding="utf-8")
         print(f"{target.relative_to(ROOT) if target.is_relative_to(ROOT) else target}: a series in English, {len(shorts)} videos")
         return
+    # A series in production: the episodes with no voice yet are named, and have no section (see `not_voiced_yet`).
+    late = ([] if args.draft or not series_only else
+            not_voiced_yet(shorts, {s["id"] for s in shorts if (PUBLIC / "trial" / f"{s['id']}-{timeline}.json").is_file()}, before))
+    shorts = [s for s in shorts if s not in late]
     short_captions = any((s.get("publish") or {}).get("hook") for s in shorts)
     out = [
         f"# {pub['series']['en']} · {pub['series']['ar']} : textes de publication",
@@ -472,7 +486,9 @@ def main() -> None:
             " ; avec l'ambiance sonore sous la narration, pas encore validée, les mêmes noms terminés par `-ambience.mp4`.")
            if film.get("ambience_after") else
            " et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise"
-           + (", validée elle aussi." if heard else ", pas encore validée.")),
+           + (", validée elle aussi." if heard else ", pas encore validée."))
+        + (" **Pas encore dans ce fichier, faute de voix** : " + " ; ".join(f"l'épisode {s['publish']['part']} ({s['publish']['title']['ar']})" for s in late) + "."
+           if late else ""),
         "",
     ]
 

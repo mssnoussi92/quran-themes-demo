@@ -288,13 +288,16 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   œil est vrai, ce qui protège (le Coran d'abord) et en mettant en garde contre le « تطيّر » ; **le hadith en carte, son
   sens dit par le narrateur** ; des voix de personnages ; un seul pilote ; le nom de la série ; « قول ما شاء الله » en
   réplique de personnage. **Script du pilote validé par lui le 2026-12-04** (`docs/scripts/hasud.md`) ; l'outil (plusieurs
-  voix dans un short, `speakers`) et les dessins (`video/src/trial/Nas.tsx`) sont faits, deux voix sur quatre aussi ;
-  restent « الحاج » et le narrateur (le 5 décembre), puis le rendu (workflow `film`, `only: hasud`) et ses validations.
+  voix dans un short, `speakers`) et les dessins (`video/src/trial/Nas.tsx`) sont faits ; **ses quatre voix aussi, et il est
+  rendu** (2026-12-05 : release brouillon `nas-candidate`, `video/out/nas/ci-1/` de la session, **1:59** contre « ≈ 1:30 »
+  annoncé ; textes : `docs/retention/publication-nas.md`) : **il attend ses validations** (la vidéo, les quatre voix à son
+  oreille, les textes, le nom anglais « Some People », ses dix sources).
   **Quatre épisodes de plus, à sa demande du même soir** (« On prend les 4 », forme « Sketch 50 s + 20 s ») : « الحشري »,
   « جاي حالًا!! », « البخيل », « المنفوخ » (`hishari`, `gayy`, `bakhil`, `manfukh`) : **scripts validés par lui le 2026-12-04**,
-  un à un (`docs/scripts/nas-2-5.md`) ; **les épisodes 2 et 4 sont dessinés** (brouillons muets de 1:18 et 1:19, vérifiés sur planches) ; restent
-  les dessins des deux autres (le vantard, puis le retardataire), les voix (16 requêtes, après celles du pilote) et les
-  rendus, un épisode à la fois (fiche : `docs/themes.md`).
+  un à un (`docs/scripts/nas-2-5.md`) ; **les épisodes 2, 4 et 5 sont dessinés** (brouillons muets de 1:18, 1:19 et 1:21, vérifiés
+  sur planches) et **les épisodes 2 et 4 ont leurs voix** (2026-12-05, huit prises dans `content/trial/takes/`) ; restent le
+  dessin du retardataire, les voix des épisodes 5 et 3 (8 requêtes, à partir du 6 décembre), les rendus et ses validations,
+  un épisode à la fois (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

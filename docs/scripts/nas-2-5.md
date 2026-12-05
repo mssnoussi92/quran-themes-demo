@@ -364,6 +364,49 @@ vidéo.
 - **Couverture** (proposée) : lui en gros plan sous le titre, le sachet de thé au bout des doigts au-dessus des trois
   verres d'eau.
 
+### Épisode 5 · `manfukh` (dessins faits le 2026-12-05, sans voix)
+
+- **Le personnage** (proposé par la session, à son œil sur la vidéo) : un costume framboise, chemise blanche, cravate
+  jaune, pochette, lunettes noires, une banane gominée ; ses chaussures bicolores sont à l'envers, les pointes tournées
+  l'une vers l'autre. C'est la veste qui gonfle : six tailles (`SWELL` de `video/src/trial/Nas.tsx`), d'un homme à un
+  ballon ; la tête, les bras et les jambes restent ceux des autres personnages. On ne voit ses yeux qu'à partir du coup
+  de bec, quand les lunettes glissent.
+- **Les lieux** : la rue du pilote (« الجار » lustre la voiture du pilote, son ruban dessus), le rideau baissé du four
+  pour le vélo, la poubelle devant le repasseur, la table du café de l'épisode 4 pour « الحاج » ; et un plan nouveau, le
+  ciel au-dessus des toits (`HighSky`), où l'image monte avec lui.
+- **La longueur mesurée sur le brouillon muet : 1:21**, contre « ≈ 1:17 » annoncé : le sketch finit à 0:45, la partie
+  sourcée dure 35 s. À redire avec les voix.
+- **L'image, là où elle précise ou s'écarte de la colonne « Image »** :
+  - « لأ. » : son sourire tombe ; puis il gonfle d'un cran, les poings sur les hanches ;
+  - l'appareil à son oreille est une calculette de poche (son écran : « 123 ») ; le gros plan dure le temps de « دي آلة
+    حاسبة. » ;
+  - « عندي منها تلاتة! » : un « ×3 » jaune s'écrit entre eux ;
+  - le vélo est montré seul, contre le rideau du four : rouille, toile d'araignée, chaîne qui pend, pneu avant à plat,
+    une mouche, et sa roue arrière qui tourne encore (il vient d'en descendre) ;
+  - « دي… رياضة! » : il montre ses biceps ;
+  - les chaussures en gros plan sous l'ourlet de la veste : le doigt de « الجار » entre par la droite, une flèche jaune
+    va d'une chaussure à l'autre ;
+  - « الحاج » n'est pas dans la rue : on coupe vers la table du café, où un verre attend devant une chaise vide ; il le
+    montre de la main ;
+  - la montée : l'image le suit (l'auvent, les fenêtres, les toits), « الجار » en bas, bouche bée ;
+  - le moineau : sur sa tête, un saut sur son épaule, et le coup de bec là ;
+  - il tombe dans la poubelle par le haut de l'image, le couvercle retombe ; puis sa tête en sort, le couvercle en
+    chapeau ;
+  - « اتفضل. » : la main de « الحاج » tire la chaise vide ; la carte du hadith se pose sur cette image ;
+  - sous le verset : les trois à table, ses lunettes noires posées sur la nappe ; il boit une gorgée pendant le sens ;
+  - la fin : le moineau se pose sur la table et picore la miette qu'il lui tend ; l'image descend un peu pour laisser
+    les trois lignes de l'appel au-dessus des têtes.
+- **Les bruitages** (jamais sous le hadith ni sous le verset ; à son oreille sur la vidéo) : trois talons à son entrée,
+  la veste qui gonfle à chaque cran (un court grincement, reconnu comme du caoutchouc qui se tend), la calculette, le
+  « ×3 », la roue du vélo, la flèche des chaussures, le verre qui l'attend, la montée et le sursaut de « الجار », des
+  oiseaux dans le ciel, la cuillère de « الحاج », les ailes du moineau, le coup de bec, l'air qui s'échappe, la chute
+  dans la poubelle et son couvercle, sa tête qui en sort, puis le moineau sur la table. Sept sons nouveaux dans la
+  banque `content/sfx/` (`heels`, `stretch`, `hiss`, `flap`, `stir`, `lid`, `wheel`), chacun reconnu par le modèle
+  d'écoute ; un souffle (« blow »), reconnu trop faiblement, n'y est pas entré.
+- **Ce qui attend les voix** : les gestes et les crans tombent sur les phrases (`at(n)`) ; les trois silences (l'entrée,
+  la montée, le moineau) sont réglés sur le brouillon ; les planches sont à relire une fois les quatre prises alignées.
+- **Couverture** (proposée) : lui en ballon au-dessus des toits, un moineau qui arrive, le titre au-dessus.
+
 ## Ses décisions attendues
 
 Les quatre scripts : validés le 2026-12-04. À la vidéo : la voix de chaque personnage à son oreille, les textes (titre,

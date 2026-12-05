@@ -1261,12 +1261,10 @@ const along = (u: number, keys: [number, number, number][]): Pt => {
   }
   return [keys[keys.length - 1][1], keys[keys.length - 1][2]];
 };
-/** An arm of the figure (`Hany`) whose hand is on a point of the figure's own measure (from its feet): its two angles,
- * its shoulder, its elbow and its hand. The elbow goes outwards, unless that would lift it over the shoulder (a hand in
- * front of the chest, or raised): then it stays down, at his side. A point out of reach: the arm is straight towards it. */
-const reach = (side: -1 | 1, [tx, ty]: Pt, lean = 0, lift = 0) => {
-  const l = (lean * Math.PI) / 180;
-  const shoulder: Pt = [Math.sin(l) * 186 + side * 50 * Math.cos(l), -188 - lift - Math.cos(l) * 186 + side * 50 * Math.sin(l)];
+/** An arm (104, then 100) from a shoulder to a point, in a figure's own measure: its two angles, its elbow and its hand.
+ * The elbow goes outwards, unless that would lift it over the shoulder (a hand in front of the chest, or raised): then
+ * it stays down, at his side. A point out of reach: the arm is straight towards it. */
+const armTo = (shoulder: Pt, side: -1 | 1, [tx, ty]: Pt) => {
   const phi = Math.atan2(tx - shoulder[0], ty - shoulder[1]);
   const dist = Math.max(10, Math.min(203, Math.hypot(tx - shoulder[0], ty - shoulder[1])));
   const bend = Math.acos((104 * 104 + dist * dist - 100 * 100) / (2 * 104 * dist));
@@ -1274,7 +1272,13 @@ const reach = (side: -1 | 1, [tx, ty]: Pt, lean = 0, lift = 0) => {
   const elbow: Pt = [shoulder[0] + Math.sin(a) * 104, shoulder[1] + Math.cos(a) * 104];
   const hand: Pt = [shoulder[0] + Math.sin(phi) * dist, shoulder[1] + Math.cos(phi) * dist];
   const angles: [number, number] = [(a * 180) / Math.PI, ((Math.atan2(hand[0] - elbow[0], hand[1] - elbow[1]) - a) * 180) / Math.PI];
-  return { angles, shoulder, elbow, hand };
+  return { angles, elbow, hand };
+};
+/** An arm of the figure (`Hany`) whose hand is on a point of the figure's own measure (from its feet), and its shoulder. */
+const reach = (side: -1 | 1, to: Pt, lean = 0, lift = 0) => {
+  const l = (lean * Math.PI) / 180;
+  const shoulder: Pt = [Math.sin(l) * 186 + side * 50 * Math.cos(l), -188 - lift - Math.cos(l) * 186 + side * 50 * Math.sin(l)];
+  return { shoulder, ...armTo(shoulder, side, to) };
 };
 /** A pose whose hands are on two points of the figure's own measure. */
 const holds = (l: Pt, r: Pt, more: Partial<Pose> = {}): Pose =>
@@ -1466,11 +1470,12 @@ const AtWindows: React.FC<{ k: number; t: number; face: FaceSpec }> = ({ k, t, f
   <>{B_WINDOWS.map((x, i) => <Peeker key={x} id={`b${i}`} box={[x - 62, 382, 124, 176]} s={0.42} k={k} face={look(face, Math.max(-1, Math.min(1, (BX - x) / 300)), 0.8)} t={t} />)}</>
 );
 /** The table and those who sit behind it: `behind` them, the three of them (البخيل over his neighbours), the table, and
- * what is `on` it. `zoom`: a closer shot (`B_ZOOM`: him alone; `J_ZOOM`: the two of them, الحاج out of the frame). */
-const AtTable: React.FC<{ j?: React.ReactNode; b: React.ReactNode; g?: React.ReactNode; on?: React.ReactNode; behind?: React.ReactNode; zoom?: [number, number, number] }> = ({ j, b, g, on, behind, zoom }) => (
+ * what is `on` it. `zoom`: a closer shot (`B_ZOOM`: him alone; `J_ZOOM`: the two of them, الحاج out of the frame);
+ * `seat`: where the middle chair is (episode 5: الحاج pulls it out). */
+const AtTable: React.FC<{ j?: React.ReactNode; b: React.ReactNode; g?: React.ReactNode; on?: React.ReactNode; behind?: React.ReactNode; zoom?: [number, number, number]; seat?: number }> = ({ j, b, g, on, behind, zoom, seat = BX }) => (
   <g transform={zoomed(zoom)}>
     {behind}
-    {j ? <ChairBack x={JX} /> : null}<ChairBack x={BX} />
+    {j ? <ChairBack x={JX} /> : null}<ChairBack x={seat} />
     {j}{g}{b}
     <LongTable />
     {on}
@@ -1809,8 +1814,592 @@ const BAKHIL_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES) };
+// ------------------------------------------------------------------------------------------------------------ « المنفوخ »
+// Episode 5, « منفوخ على الفاضي!! » (docs/scripts/nas-2-5.md): every boast swells him one notch, until he is a balloon
+// over the roofs. A sparrow's peck brings him down, into the bin, and to the tea he had refused. The street is the
+// pilot's (the neighbour polishes his car); the table is the café's, as in episode 4.
+
+const M_SUIT = "#d9345f";
+/** The street's shot (the pilot's car), the wall his bike leans on, the bin he lands in. */
+const M_VIEW = { street: VIEW.car, bike: -1040, bin: BIN_AT - 540 };
+const [M_AT, M_FEET, MJ_AT] = [270, F + 62, 925];                          // where he stops; the road they stand on; الجار
+/** His size after each boast (0: a man; 1: a ball). */
+const SWELL = [0, 0.16, 0.32, 0.48, 0.64, 0.72];
+const EAR: [number, number, number] = [2.3, 400, 800];                     // the thing at his ear
+const FEET_ZOOM: [number, number, number] = [3.6, M_AT, M_FEET + 17];      // his shoes, the hem of his jacket at the top
+const BIKE_ZOOM: [number, number, number] = [1.9, 140, 1150];              // what leans on the oven's shutter
+const SEAT_ZOOM: [number, number, number] = [1.4, 690, 1040];              // الحاج, the empty chair, the glass that waits
+const G_ZOOM: [number, number, number] = [1.7, 800, 1010];                 // الحاج alone
+const BIN_ZOOM: [number, number, number] = [2.0, 540, 1090];               // the bin
+const SKY_SHOT: [number, number, number] = [0.8, 540, -730];               // the sky over the street: the roofs at its foot
+const G_CUP: Pt = [752, GLASS_Y];                                          // الحاج's glass on the table
+
+/** His hair: a quiff, combed high (the head's measure). */
+const M_QUIFF = (
+  <g>
+    <path d="M -156 -70 Q -186 -196 -70 -216 Q 30 -276 138 -214 Q 204 -166 158 -76 Q 112 -150 6 -140 Q -92 -136 -156 -70 Z" fill="#22232c" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -84 -186 Q 0 -232 96 -196" stroke="#5b6072" strokeWidth={8} fill="none" strokeLinecap="round" />
+  </g>
+);
+/** His dark glasses, their bridge at (0, 0), in the head's measure: off his nose (askew, or on the table). */
+const Shades: React.FC = () => (
+  <g>
+    <path d="M -30 -6 L 30 -6" stroke={INK} strokeWidth={10} strokeLinecap="round" />
+    {[-1, 1].map((s) => (
+      <g key={s}>
+        <path d={`M ${s * 64 - 58} -30 L ${s * 64 + 58} -30 Q ${s * 64 + 60} 44 ${s * 64} 46 Q ${s * 64 - 60} 44 ${s * 64 - 58} -30 Z`} fill="#20222b" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        <path d={`M ${s * 64 - 34} -14 L ${s * 64 - 10} 22`} stroke="#8fd3ff" strokeWidth={9} strokeLinecap="round" />
+      </g>
+    ))}
+  </g>
+);
+/** His head, its centre at (0, 0). `askew`: the glasses have slipped: his eyes are seen over them. */
+const MHead: React.FC<{ face: FaceSpec; t: number; askew?: boolean }> = ({ face, t, askew }) => (
+  <BigHead face={face} hair="none" t={t} over={<>{M_QUIFF}{askew ? <g transform="translate(18 66) rotate(24)"><Shades /></g> : null}</>} />
+);
+const MF = {
+  grand: { eyes: "shades", brows: "up", mouth: "smile" },
+  smug: { eyes: "shades", brows: "one", mouth: "smile" },
+  /** His smile has fallen. */
+  fell: { eyes: "shades", brows: "worried", mouth: "flat" },
+  hurt: { eyes: "shades", brows: "angry", mouth: "frown" },
+  loud: { eyes: "shades", brows: "angry", mouth: "shout" },
+  caught: { eyes: "shades", brows: "worried", mouth: "wobble", sweat: 2 },
+  grin: { eyes: "shades", brows: "up", mouth: "grin" },
+  strain: { eyes: "shades", brows: "angry", mouth: "grit" },
+  /** The glasses are off his nose. */
+  burst: { eyes: "bulge", brows: "worried", mouth: "gasp" },
+  panic: { eyes: "bulge", brows: "worried", mouth: "scream", sweat: 3 },
+  small: { eyes: "open", brows: "worried", mouth: "wobble" },
+  plain: { eyes: "open", brows: "none", mouth: "smile" },
+} satisfies Record<string, FaceSpec>;
+
+/** The jacket that swells, in the figure's measure from his feet: `k` 0 (a man's) to 1 (a ball), `lift` off the ground.
+ * Its half width at a height, its top edge at a distance from the middle, the shoulders the arms hang from, the head. */
+const jacket = (k: number, lift = 0) => {
+  const [w, h, r] = [lerp(64, 236, k), lerp(226, 472, k), lerp(34, 236, k)];
+  const bottom = -174 - lift;
+  const top = bottom - h;
+  const halfAt = (y: number) => w - r + Math.sqrt(Math.max(0, r * r - Math.max(0, top + r - y, y - (bottom - r)) ** 2));
+  const topAt = (x: number) => top + r - Math.sqrt(Math.max(0, r * r - Math.max(0, Math.abs(x) - (w - r)) ** 2));
+  const high = top + lerp(26, h * 0.36, k);
+  const shoulder = (side: -1 | 1): Pt => [side * (halfAt(high) - 14), high];
+  return { w, h, r, top, bottom, halfAt, topAt, shoulder, head: [0, top - 134 + 40 * k] as Pt, mid: (top + bottom) / 2 };
+};
+/** His pose: the hands on two points of his own measure (null: the arm hangs, pushed out by the jacket). */
+const puffed = (k: number, l: Pt | null, r: Pt | null, more: Partial<Pose> = {}): Pose => {
+  const j = jacket(k, more.lift ?? 0);
+  const hang = (side: -1 | 1): [number, number] => [side * lerp(14, 62, k), side * lerp(-8, -20, k)];
+  return { ...P(l ? armTo(j.shoulder(-1), -1, l).angles : hang(-1), r ? armTo(j.shoulder(1), 1, r).angles : hang(1), [-8, 2], [8, -2]), ...more };
+};
+/** His hands on his sides. */
+const akimbo = (k: number, more: Partial<Pose> = {}): Pose => {
+  const j = jacket(k, more.lift ?? 0);
+  const y = j.mid + lerp(30, 70, k);
+  return puffed(k, [-(j.halfAt(y) - 8), y], [j.halfAt(y) - 8, y], more);
+};
+
+/** المنفوخ, his feet at (x, y): the figure of the others (`Hany`: the same limbs, the same head, the same angles), in a
+ * suit whose jacket swells (`k`: `jacket`). His arms hang from its sides, his legs under it; his shoes are on the wrong
+ * feet, their points turned in. `spin`: he turns about his middle; `on`: what stands on his head (its centre at 0, 0). */
+const Manfukh: React.FC<{ x: number; y: number; s?: number; k?: number; pose: Pose; face: FaceSpec; t: number; left?: React.ReactNode; right?: React.ReactNode;
+  half?: boolean; shadow?: boolean; askew?: boolean; on?: React.ReactNode; spin?: number }> = ({ x, y, s = 1, k = 0, pose: p, face, t, left, right, half, shadow = true, askew, on, spin = 0 }) => {
+  const j = jacket(k, p.lift);
+  const turn = (a: number) => (a * Math.PI) / 180;
+  const limb = (o: Pt, [a, b]: [number, number], l1: number, l2: number): [Pt, Pt] => {
+    const e: Pt = [o[0] + Math.sin(turn(a)) * l1, o[1] + Math.cos(turn(a)) * l1];
+    return [e, [e[0] + Math.sin(turn(a + b)) * l2, e[1] + Math.cos(turn(a + b)) * l2]];
+  };
+  const hip = (side: -1 | 1): Pt => [side * lerp(26, 84, k), j.bottom - 14];
+  const [eL, hL] = limb(j.shoulder(-1), p.armL, 104, 100);
+  const [eR, hR] = limb(j.shoulder(1), p.armR, 104, 100);
+  const [kL, fL] = limb(hip(-1), p.legL, 98, 96);
+  const [kR, fR] = limb(hip(1), p.legR, 98, 96);
+  const ink = (pts: Pt[]) => <path d={d(pts)} stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" strokeLinejoin="round" />;
+  const cloth = (a: Pt, b: Pt, part: number, wide: number, colour: string) => {
+    const e: Pt = [lerp(a[0], b[0], part), lerp(a[1], b[1], part)];
+    return <><path d={d([a, e])} stroke={INK} strokeWidth={wide + 14} strokeLinecap="round" /><path d={d([a, e])} stroke={colour} strokeWidth={wide} strokeLinecap="round" /></>;
+  };
+  // each shoe is the other foot's: its point, and its dark cap, turn in
+  const shoe = (f: Pt, side: -1 | 1) => (
+    <g transform={side === -1 ? `translate(${2 * f[0]} 0) scale(-1 1)` : undefined}>
+      <path d={`M ${f[0] - 22} ${f[1] - 18} L ${f[0] - 22} ${f[1] + 8} L ${f[0] + 50} ${f[1] + 8} Q ${f[0] + 62} ${f[1] - 6} ${f[0] + 40} ${f[1] - 14} Q ${f[0] + 20} ${f[1] - 20} ${f[0] + 14} ${f[1] - 24} Z`} fill="#fff8ec" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+      <path d={`M ${f[0] + 32} ${f[1] + 8} L ${f[0] + 50} ${f[1] + 8} Q ${f[0] + 62} ${f[1] - 6} ${f[0] + 40} ${f[1] - 14} Z`} fill="#c2542d" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    </g>
+  );
+  const [open, deep] = [lerp(30, j.w * 0.4, k), j.top + lerp(104, j.h * 0.4, k)];                 // the shirt in the jacket's opening
+  const collar = j.topAt(open);
+  const [gx, gy] = [j.w - 44, j.h / 2 - 44];                                                      // a gleam on the ball
+  const trousers = "#2b2f4a";
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {shadow && !half ? <ellipse cx={0} cy={6} rx={lerp(150, 230, k)} ry={22} fill="rgba(20,12,30,.28)" opacity={Math.max(0.14, 1 - p.lift / 200)} /> : null}
+      <g transform={spin ? `rotate(${spin} 0 ${j.mid})` : undefined}>
+        {half ? null : (
+          <>
+            {ink([hip(-1), kL, fL])}{ink([hip(1), kR, fR])}
+            {cloth(hip(-1), kL, 1, 34, trousers)}{cloth(hip(1), kR, 1, 34, trousers)}{cloth(kL, fL, 0.9, 30, trousers)}{cloth(kR, fR, 0.9, 30, trousers)}
+            {shoe(fL, 1)}{shoe(fR, -1)}
+          </>
+        )}
+        <rect x={-j.w} y={j.top} width={2 * j.w} height={j.h} rx={j.r} fill={M_SUIT} stroke={INK} strokeWidth={11} />
+        {k > 0.5 ? <path d={`M ${-gx * 0.87} ${j.mid - gy * 0.5} A ${gx} ${gy} 0 0 1 ${-gx * 0.42} ${j.mid - gy * 0.9}`} stroke="#fff" strokeWidth={16} fill="none" strokeLinecap="round" opacity={Math.min(0.85, (k - 0.5) * 1.8)} /> : null}
+        <path d={`M ${-open} ${collar} L 0 ${deep} L ${open} ${collar} Q 0 ${j.top + 24} ${-open} ${collar} Z`} fill="#fff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+        <path d={`M -13 ${j.top + 18} L 13 ${j.top + 18} L 8 ${j.top + 38} L 17 ${deep - 26} L 0 ${deep - 2} L -17 ${deep - 26} L -8 ${j.top + 38} Z`} fill={YELLOW} stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <path d={`M 0 ${deep} L 0 ${j.bottom - 6}`} stroke={INK} strokeWidth={7} strokeLinecap="round" />
+        {[0.66, 0.82].map((f) => <circle key={f} cx={lerp(15, 24, k)} cy={j.top + j.h * f} r={lerp(8, 13, k)} fill={YELLOW} stroke={INK} strokeWidth={5} />)}
+        <g transform={`translate(${-j.w * 0.74} ${j.top + j.h * 0.44}) scale(${lerp(0.5, 1, k)})`}><path d="M 0 0 l 14 -24 l 12 14 l 12 -18 l 10 28 Z" fill="#fff" stroke={INK} strokeWidth={6} strokeLinejoin="round" /></g>
+        {ink([j.shoulder(-1), eL, hL])}{ink([j.shoulder(1), eR, hR])}
+        {cloth(j.shoulder(-1), eL, 0.5, 30, M_SUIT)}{cloth(j.shoulder(1), eR, 0.5, 30, M_SUIT)}
+        <g transform={`translate(${hL[0]} ${hL[1]})`}>{left}<circle r={17} fill="#fff" stroke={INK} strokeWidth={8} /></g>
+        <g transform={`translate(${hR[0]} ${hR[1]})`}>{right}<circle r={17} fill="#fff" stroke={INK} strokeWidth={8} /></g>
+        <g transform={`translate(${j.head[0]} ${j.head[1] + Math.sin(t * 2.2) * 3}) rotate(${p.head})`}>
+          <g transform="scale(0.88)"><MHead face={face} t={t} askew={askew} /></g>
+          {on}
+        </g>
+      </g>
+    </g>
+  );
+};
+
+/** A pocket calculator in a hand, its foot in the hand: a screen of digits, four rows of keys. */
+const Calc: React.FC = () => (
+  <g>
+    <rect x={-36} y={-124} width={72} height={134} rx={10} fill="#cfd4dc" stroke={INK} strokeWidth={7} />
+    <rect x={-26} y={-113} width={52} height={28} rx={4} fill="#bcd9a9" stroke={INK} strokeWidth={4} />
+    <text x={21} y={-91} textAnchor="end" fontFamily={SKETCH} fontWeight={900} fontSize={23} fill={INK}>123</text>
+    {Array.from({ length: 12 }, (_, i) => <rect key={i} x={-26 + (i % 3) * 19.5} y={-74 + Math.floor(i / 3) * 19} width={13} height={12} rx={3} fill={i % 3 === 2 ? "#ef7d3c" : "#5d6675"} />)}
+  </g>
+);
+
+/** What he really came on, from the side, its wheels on (x, y): rust, a cobweb, a chain that hangs, a flat front tyre.
+ * `turn`: its back wheel still turns (degrees). */
+const Bike: React.FC<{ x: number; y: number; s?: number; turn?: number }> = ({ x, y, s = 1, turn = 0 }) => {
+  const rust = "#a8552b";
+  const tube = (path: string, wide = 13) => <><path d={path} stroke={INK} strokeWidth={wide + 12} strokeLinecap="round" strokeLinejoin="round" fill="none" /><path d={path} stroke={rust} strokeWidth={wide} strokeLinecap="round" strokeLinejoin="round" fill="none" /></>;
+  const wheel = (cx: number, flat: boolean) => {
+    const ry = flat ? 54 : 74;
+    return (
+      <g transform={`translate(${cx} ${-ry})`}>
+        {flat ? <ellipse cx={0} cy={ry - 7} rx={84} ry={15} fill="#3a3d49" stroke={INK} strokeWidth={7} /> : null}
+        <ellipse rx={74} ry={ry} fill="none" stroke={INK} strokeWidth={24} /><ellipse rx={74} ry={ry} fill="none" stroke="#3a3d49" strokeWidth={12} />
+        {[0, 30, 60, 90, 120, 150].map((a) => {
+          const [c, n] = [Math.cos(((a + (flat ? 0 : turn)) * Math.PI) / 180) * 62, Math.sin(((a + (flat ? 0 : turn)) * Math.PI) / 180) * (ry - 12)];
+          return <path key={a} d={`M ${-c} ${-n} L ${c} ${n}`} stroke="#9aa6b5" strokeWidth={3} />;
+        })}
+        <circle r={11} fill="#9aa6b5" stroke={INK} strokeWidth={5} />
+      </g>
+    );
+  };
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s}) rotate(-3)`}>
+      <ellipse cx={0} cy={4} rx={230} ry={16} fill="rgba(20,12,30,.26)" />
+      {wheel(-128, false)}{wheel(128, true)}
+      <path d="M -128 -66 Q -70 -18 -18 -62" stroke={INK} strokeWidth={6} fill="none" strokeLinecap="round" />
+      {tube("M -128 -74 L -44 -196 L 84 -204 L -14 -78 Z")}{tube("M -44 -196 L -14 -78")}{tube("M 84 -204 L 128 -62")}
+      {tube("M 84 -204 L 76 -248 L 110 -264", 10)}{tube("M -44 -196 L -52 -228", 9)}
+      <path d="M 104 -264 L 134 -264" stroke={INK} strokeWidth={22} strokeLinecap="round" />
+      <path d="M -94 -234 Q -52 -254 -12 -232 Q -52 -216 -94 -234 Z" fill="#33261c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <circle cx={-14} cy={-78} r={20} fill="#9aa6b5" stroke={INK} strokeWidth={6} />
+      <path d="M -14 -78 L 14 -44" stroke={INK} strokeWidth={10} strokeLinecap="round" /><rect x={2} y={-49} width={32} height={11} rx={4} fill={INK} />
+      {([[-84, -138], [28, -201], [14, -124], [104, -140], [-30, -160]] as Pt[]).map(([cx, cy], i) => <circle key={i} cx={cx} cy={cy} r={6.5} fill="#6e3414" />)}
+      <path d="M -38 -190 L 62 -197 M -32 -170 Q 12 -160 50 -184 M -26 -150 Q 6 -140 34 -166 M 12 -198 L -22 -118 M 42 -198 L -6 -98" stroke="#fff" strokeWidth={2.5} fill="none" opacity={0.85} />
+    </g>
+  );
+};
+
+/** A sparrow, its feet at (0, 0), looking right: `peck` 0 to 1, its beak down; `flap`: it flies. */
+const Sparrow: React.FC<{ t: number; peck?: number; flap?: boolean }> = ({ t, peck = 0, flap }) => {
+  const beat = Math.sin(t * 38);
+  return (
+    <g>
+      {flap ? null : <path d="M -6 0 L -6 -14 M 8 0 L 8 -14" stroke={INK} strokeWidth={5} strokeLinecap="round" />}
+      <g transform={`translate(0 -14) rotate(${peck * 42})`}>
+        <path d="M -28 -24 L -64 -38 L -58 -12 Z" fill="#8a5a3c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+        <ellipse cx={0} cy={-22} rx={36} ry={25} fill="#b9865a" stroke={INK} strokeWidth={7} />
+        <ellipse cx={5} cy={-13} rx={22} ry={12} fill="#f1e2c6" />
+        {flap ? <path d={`M -14 -32 Q -30 ${-78 + beat * 34} 8 ${-70 + beat * 40} Q 14 -46 12 -30 Z`} fill="#8a5a3c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+          : <path d="M -20 -32 Q 0 -46 20 -26 Q 2 -10 -20 -32 Z" fill="#8a5a3c" stroke={INK} strokeWidth={5} strokeLinejoin="round" />}
+        <g transform="translate(30 -42)">
+          <circle r={21} fill="#b9865a" stroke={INK} strokeWidth={7} />
+          <path d="M -15 -12 Q 0 -27 15 -12 Q 0 -17 -15 -12 Z" fill="#8a5a3c" />
+          <path d="M 18 -5 L 40 3 L 18 10 Z" fill={YELLOW} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+          <circle cx={6} cy={-3} r={4.5} fill={INK} />
+        </g>
+      </g>
+    </g>
+  );
+};
+
+/** The sky a shot climbs into over the street: its blue, and clouds that go by (`pan`: how far the shot has climbed). */
+const HighSky: React.FC<{ pan: number; t: number }> = ({ pan, t }) => (
+  <g>
+    <rect x={-200} y={-200} width={W + 400} height={H + 400} fill="#6fc3f7" />
+    {([[180, -420, 1.1], [860, -760, 0.9], [400, -1180, 1.25], [900, -1500, 1], [140, -1820, 0.9]] as [number, number, number][]).map(([x, y, s], i) => (
+      <g key={i} transform={`translate(${x + Math.sin(t * 0.3 + i) * 14} ${y + pan}) scale(${s})`} fill="#fff" opacity={0.92}>
+        <ellipse cx={0} cy={0} rx={150} ry={40} /><ellipse cx={-50} cy={-30} rx={74} ry={40} /><ellipse cx={46} cy={-24} rx={62} ry={34} />
+      </g>
+    ))}
+  </g>
+);
+
+/** الجار and his car, in the street's shot: he polishes it (`rub`), or stops, the cloth in his hand. */
+const Polisher: React.FC<{ t: number; face: FaceSpec; pose?: Pose; rub?: boolean; cloth?: boolean }> = ({ t, face, pose, rub, cloth = true }) => (
+  <>
+    <Car x={CAR_AT - M_VIEW.street} y={F + 24} t={t} shine={1} />
+    <Hany x={MJ_AT} y={M_FEET} flip pose={pose ?? (rub ? P([-20, 14], [78 + Math.sin(t * 11) * 9, 16], [-10, 4], [12, -4], 6, 2) : POSES.stand)} face={face} look={JAR} t={t}
+      right={cloth ? <rect x={-24} y={-18} width={50} height={40} rx={10} fill={YELLOW} stroke={INK} strokeWidth={7} transform="rotate(14)" /> : null} />
+  </>
+);
+/** One more notch: his size from the second `a` of `u` (it overshoots, and settles). */
+const notch = (u: number, a: number, n: number) => lerp(SWELL[n - 1], SWELL[n], pop(u, a, 0.45));
+/** The strokes at his two sides while he swells. */
+const Swells: React.FC<{ x: number; y: number; k: number; lift?: number; s?: number }> = ({ x, y, k, lift = 0, s = 1 }) => {
+  const j = jacket(k, lift);
+  return <>{[-28, 152].map((from) => <Marks key={from} x={x} y={y + j.mid * s} r={(j.w + 34) * s} n={3} from={from} span={56} />)}</>;
+};
+const M_TITLE = <SketchTitle x={580} y={420} lines={[{ text: "منفوخ", size: 126 }, { text: "على الفاضي!!", band: true, size: 112 }]} />;
+/** The glass that waits in front of the empty chair, and الحاج's own. */
+const TeaFor: React.FC<{ t: number; seat?: boolean }> = ({ t, seat = true }) => (
+  <>
+    {seat ? <g transform={`translate(${BX} ${GLASS_Y})`}><Cup t={t} tint={1} /></g> : null}
+    <g transform={`translate(${G_CUP[0]} ${G_CUP[1]})`}><Cup t={t + 1} tint={1} /></g>
+  </>
+);
+/** The last shot settles 130 lower in its first half second, so that the three lines of the call clear their heads. */
+const lower = (u: number): [number, number, number] => [1, 540, 960 - 130 * ease(u, 0, 0.5)];
+/** Where الحاج's hand is, in his own measure, for a point of the picture. */
+const gHand = ([px, py]: Pt): Pt => [(px - GX) / 0.95, (py - STANDS) / 0.95];
+
+const MANFUKH_SCENES: Record<string, Scene> = {
+  // He walks into the street as on parade. Its one inhabitant goes on polishing his car.
+  strut: { set: "street", back: street(M_VIEW.street), draw: (u, t, at, _cover, _film, talk) => {
+    const k = Math.max(0, Math.min(1, u / 0.9));
+    const asks = at(0) > -0.1;                                              // « إنتو عارفين أنا مين؟ »
+    const no = at(1) > -0.1;                                                // « لأ. »
+    const j = jacket(0);
+    const pose: Pose = k < 1 ? { ...walking(u * 1.3, 44), armL: akimbo(0).armL, armR: akimbo(0).armR, head: -10 }
+      : no ? puffed(0, null, null) : asks ? puffed(0, [-56, j.mid + 30], [30, -322], { head: -12 }) : akimbo(0, { head: -10 });
+    return (
+      <>
+        <Polisher t={t} rub face={no ? look(DEADPAN, at(1) < 0.6 ? -0.9 : -0.2, 0.1, talk("jar")) : look(FACES.joy, -0.4, 0.3)} />
+        <Manfukh x={lerp(176, M_AT, k)} y={M_FEET} pose={pose} face={no ? MF.fell : look(asks ? MF.grand : MF.smug, 0, 0, talk("manfukh"))} t={t} />
+        {at(0) < -0.12 ? M_TITLE : null}
+      </>
+    );
+  } },
+  // He takes it badly: one notch.
+  puff: { set: "street", back: street(M_VIEW.street), draw: (u, t) => {
+    const k = notch(u, 0.3, 1);
+    return (
+      <>
+        <Polisher t={t} rub face={look(FACES.joy, -0.4, 0.3)} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} pose={u < 0.3 ? puffed(0, null, null) : akimbo(k, { head: -6 })} face={u < 0.3 ? MF.fell : MF.hurt} t={t} />
+        {u > 0.3 && u < 0.8 ? <Swells x={M_AT} y={M_FEET} k={k} /> : null}
+      </>
+    );
+  } },
+  // An important call: on a pocket calculator, the latest model.
+  call: { set: "street", back: street(M_VIEW.street, (_u, _t, at) => ({ zoom: at(2) > -0.12 && at(3) < -0.12 ? EAR : undefined })), draw: (_u, t, at, _cover, _film, talk) => {
+    const close = at(2) > -0.12 && at(3) < -0.12;                           // « دي آلة حاسبة. »: the thing at his ear
+    const model = at(3) > -0.12;                                            // « أحدث موديل! »
+    const k = model ? notch(at(3), 0.45, 2) : SWELL[1];
+    const j = jacket(k);
+    const up = ease(at(1), -0.25, 0.05);                                    // « مكالمة مهمة! »: to his ear
+    const hand: Pt = [lerp(j.halfAt(j.mid + 30) - 8, 178, up), lerp(j.mid + 30, j.head[1] + 30, up)];
+    const wait = at(1) < 0.45;                                              // a finger up: wait
+    const side = j.mid + lerp(30, 70, k);
+    return (
+      <g transform={zoomed(close ? EAR : undefined)}>
+        <Polisher t={t} rub={at(2) < -0.12} face={at(2) < -0.12 ? look(FACES.joy, -0.4, 0.3) : look(model ? JF.fedup : DEADPAN, -0.9, 0, talk("jar"))} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} pose={puffed(k, wait ? [-(j.w + 130), j.head[1] - 10] : [-(j.halfAt(side) - 8), side], hand, { head: model ? -12 : close ? 0 : -4 })} t={t}
+          face={model ? look(MF.grin, 0, 0, talk("manfukh")) : close ? MF.smug : look(MF.grand, 0, 0, talk("manfukh"))} left={wait ? FINGER : null} right={<g transform="rotate(6)"><Calc /></g>} />
+        {model && at(3) > 0.45 && at(3) < 0.95 ? <Swells x={M_AT} y={M_FEET} k={k} /> : null}
+      </g>
+    );
+  } },
+  // The car? He has three of them.
+  car: { set: "street", back: street(M_VIEW.street), draw: (_u, t, at, _cover, _film, talk) => {
+    const k = SWELL[2];
+    const j = jacket(k);
+    const three = at(1) > -0.05;                                            // « عندي منها تلاتة! »
+    const side = j.mid + lerp(30, 70, k);
+    return (
+      <>
+        <Polisher t={t} face={look(three && at(1) > 0.35 ? RAISED : JF.wary, -0.85, 0)} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} pose={puffed(k, [-(j.halfAt(side) - 8), side], three ? [j.w + 130, j.head[1] + 60] : [j.halfAt(side) - 8, side], { head: three ? -6 : -18 })}
+          face={look(three ? MF.grin : MF.smug, 0, 0, talk("manfukh"))} t={t} />
+        {three ? null : <Marks x={M_AT + 150} y={M_FEET + j.head[1] + 40} r={60} n={3} from={-30} span={50} />}
+        {three ? (
+          <Pop x={580} y={830} k={pop(at(1), 0.05, 0.3)}>
+            <text x={580} y={900} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={210} fill={YELLOW} stroke={INK} strokeWidth={30} strokeLinejoin="round" paintOrder="stroke">×3</text>
+          </Pop>
+        ) : null}
+      </>
+    );
+  } },
+  // What he came on leans against the oven's shutter. He calls it sport, and swells.
+  bike: { set: "street", back: (_frame, _u, t, at) => (at(1) < -0.12 ? <Street x0={M_VIEW.bike} t={t} shut={{ y: 1 }} zoom={BIKE_ZOOM} /> : <Street x0={M_VIEW.street} t={t} />), draw: (u, t, at, _cover, _film, talk) => {
+    if (at(1) < -0.12) {                                                    // « أمال جاي بعجلة ليه؟ »: the bike alone
+      return (
+        <g transform={zoomed(BIKE_ZOOM)}>
+          <Bike x={BIKE_ZOOM[1]} y={KERB - 12} turn={-300 * (1 - Math.exp(-Math.max(0, u) * 1.2))} />
+          <g transform={`translate(${BIKE_ZOOM[1] + 150 + Math.sin(t * 5) * 22} ${930 + Math.cos(t * 7) * 16})`}>
+            <ellipse cx={0} cy={0} rx={9} ry={7} fill={INK} /><ellipse cx={-7} cy={-9} rx={9} ry={5} fill="#fff" opacity={0.85} /><ellipse cx={7} cy={-9} rx={9} ry={5} fill="#fff" opacity={0.85} />
+          </g>
+        </g>
+      );
+    }
+    const sport = at(2) > -0.08;                                            // « رياضة! »
+    const k = sport ? notch(at(2), 0.3, 3) : SWELL[2];
+    const j = jacket(k);
+    const flex = ease(at(2), -0.08, 0.2);
+    const side = j.mid + lerp(30, 70, k);
+    const fist = (s: -1 | 1): Pt => [lerp(s * (j.halfAt(side) - 8), s * (j.w + 96), flex), lerp(side, j.head[1] + 20, flex)];
+    return (
+      <>
+        <Polisher t={t} pose={sport ? undefined : P([-20, 14], [104, -6], [-10, 4], [12, -4], 8, 2)} face={look(sport ? DEADPAN : JF.wary, -0.85, sport ? 0 : -0.1)} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} pose={puffed(k, fist(-1), fist(1), { head: sport ? -10 : 6 })} face={sport ? look(MF.grin, 0, 0, talk("manfukh")) : look(MF.caught, 0, 0, talk("manfukh"))} t={t} />
+        {sport && at(2) > 0.3 && at(2) < 0.8 ? <Swells x={M_AT} y={M_FEET} k={k} /> : null}
+      </>
+    );
+  } },
+  // His shoes are on the wrong feet. He is never wrong: it is the fashion. His feet leave the ground.
+  shoes: { set: "street", back: street(M_VIEW.street, (_u, _t, at) => ({ zoom: at(1) > -0.1 && at(2) < -0.15 ? FEET_ZOOM : undefined })), draw: (_u, t, at, _cover, _film, talk) => {
+    const close = at(1) > -0.1 && at(2) < -0.15;                            // « الجزمة شمال في يمين. »
+    const never = at(2) > -0.15;                                            // « أنا عمري ما بغلط! »
+    const fashion = at(3) > -0.08;                                          // « دي الموضة! »
+    const k = fashion ? notch(at(3), 0.3, 4) : SWELL[3];
+    const lift = fashion ? 70 * ease(at(3), 0.35, 0.8) + (at(3) > 0.8 ? Math.sin(t * 3) * 6 : 0) : 0;
+    const j = jacket(k, lift);
+    const side = j.mid + lerp(30, 70, k);
+    const dangle = Math.sin(t * 6) * 6 * Math.min(1, lift / 60);
+    return (
+      <g transform={zoomed(close ? FEET_ZOOM : undefined)}>
+        <Polisher t={t} cloth={!close} pose={never ? undefined : P([-20, 14], [58, 0], [-10, 4], [12, -4], 10, 8)} face={never ? look(fashion && at(3) > 0.5 ? RAISED : DEADPAN, -0.85, fashion ? -0.3 : 0) : look(JF.wary, -0.7, 0.8, talk("jar"))} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} t={t}
+          pose={{ ...puffed(k, [-(j.halfAt(side) - 8), side], never && !fashion ? [j.w + 120, j.head[1] - 10] : fashion ? null : [j.halfAt(side) - 8, side], { lift, head: never ? -10 : 10 }), legL: [-8 - dangle, 2 + lift * 0.1], legR: [8 + dangle, -2 - lift * 0.1] }}
+          face={never ? look(fashion ? MF.grin : MF.loud, 0, 0, talk("manfukh")) : MF.fell} right={never && !fashion ? FINGER : null} />
+        {close ? (
+          <>
+            <LongArm from={[M_AT + 196, M_FEET - 124]} to={[M_AT + 122, M_FEET - 66]} sleeve={JAR.shirt} />
+            <g transform={`translate(${M_AT + 122} ${M_FEET - 66}) rotate(-128) scale(${B_S})`}>{FINGER}</g>
+            <Pop x={M_AT} y={M_FEET - 80} k={pop(at(1), 0.25, 0.3)}>
+              <g transform={`translate(${M_AT} ${M_FEET})`}>
+                {[INK, YELLOW].map((colour, i) => (                           // one for the other: an arrow from shoe to shoe
+                  <g key={colour} stroke={colour} fill={colour} strokeWidth={i ? 8 : 17} strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M -66 -52 Q 0 -128 66 -52" fill="none" />
+                    <path d="M -79 -37 L -76 -61 L -56 -43 Z" /><path d="M 79 -37 L 76 -61 L 56 -43 Z" />
+                  </g>
+                ))}
+              </g>
+            </Pop>
+          </>
+        ) : null}
+        {fashion && at(3) > 0.3 && at(3) < 0.8 ? <Swells x={M_AT} y={M_FEET} k={k} lift={lift} /> : null}
+      </g>
+    );
+  } },
+  // الحاج, from his chair: a glass of tea waits, in front of an empty chair. He does not sit with just anyone.
+  invite: { set: "street", back: (_frame, _u, t, at) => (at(2) < -0.12 ? <Street x0={B_VIEW} t={t} zoom={SEAT_ZOOM} /> : <Street x0={M_VIEW.street} t={t} />), draw: (_u, t, at, _cover, _film, talk) => {
+    if (at(2) < -0.12) {
+      const show = ease(at(1), -0.2, 0.15);                                 // « اشرب شاي معانا. »
+      return (
+        <AtTable zoom={SEAT_ZOOM} b={null}
+          g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.7, 0, talk("hagg"))} t={t} offer={1} to={gHand([lerp(G_CUP[0], BX + 130, show), lerp(T_FAR - 6, T_FAR - 60, show)])} holding={null} />}
+          on={<>
+            <TeaFor t={t} />
+            {at(1) > 0.1 && at(1) < 0.7 ? <Marks x={BX} y={GLASS_Y - 70} r={70} n={5} from={-160} span={140} /> : null}
+          </>}
+        />
+      );
+    }
+    const never = at(3) > -0.08;                                            // « أنا ما بقعدش مع أي حد! »
+    const k = never ? lerp(SWELL[4], SWELL[5], pop(at(3), 0.5, 0.45)) : SWELL[4];
+    const lift = lerp(70, 90, never ? ease(at(3), 0.5, 0.9) : 0) + Math.sin(t * 3) * 6;
+    const j = jacket(k, lift);
+    const dangle = Math.sin(t * 6) * 6;
+    return (
+      <>
+        <Polisher t={t} face={look(never ? RAISED : JF.wary, -0.85, -0.35)} />
+        <Manfukh x={M_AT} y={M_FEET} k={k} t={t}
+          pose={{ ...puffed(k, null, never ? null : [j.w * 0.3, j.top + j.h * 0.36], { lift, head: never ? -16 : 0 }), legL: [-8 - dangle, 9], legR: [8 + dangle, -9] }}
+          face={look(never ? MF.loud : MF.grand, 0, 0, talk("manfukh"))} />
+        {never && at(3) > 0.5 && at(3) < 1.0 ? <Swells x={M_AT} y={M_FEET} k={k} lift={lift} /> : null}
+      </>
+    );
+  } },
+  // All at once he is round as a balloon, and he rises: the awning, the windows, the roofs. (The cover: over the roofs.)
+  rise: { set: "street", back: (_frame, u, t, at) => {
+    const pan = at(0) === at(1) ? 1570 : 1000 * ease(u, 0.6, 2.2);
+    return <><HighSky pan={pan} t={t} /><Street x0={M_VIEW.street} t={t} zoom={[1, 540, 960 - pan]} /></>;
+  }, draw: (u, t, at) => {
+    const frozen = at(0) === at(1);                                         // the cover's still
+    const up = frozen ? 1 : ease(u, 0.6, 2.2);
+    const pan = frozen ? 1570 : 1000 * up;
+    const big = frozen ? 1 : pop(u, 0.08, 0.5);
+    const k = lerp(SWELL[5], 1, big);
+    const s = frozen ? 0.9 : lerp(1, 0.84, ease(u, 0.08, 0.6));
+    const cx = frozen ? 540 : lerp(M_AT, 340, up) + Math.sin(u * 2.4) * 10 * up;
+    const cy = frozen ? 1136 : lerp(lerp(M_FEET + jacket(SWELL[5], 90).mid, 900, ease(u, 0.08, 0.6)), 820, up);
+    const j = jacket(k);
+    const wig = Math.sin(t * 9) * 8;
+    return (
+      <>
+        <g transform={`translate(0 ${pan})`}>
+          <Polisher t={t} pose={{ ...POSES.stand, head: -14 }} face={look({ eyes: "bulge", brows: "up", mouth: "gasp" }, -0.6, -0.9)} />
+        </g>
+        <Manfukh x={cx} y={cy - s * j.mid} s={s} k={k} shadow={false} t={t} pose={P([-96 + wig, -10], [96 - wig, 10], [-16 - wig * 0.6, 8], [16 + wig * 0.6, -8], 0, -6)}
+          face={!frozen && u < 0.55 ? MF.strain : MF.grin} />
+        {!frozen && u > 0.08 && u < 0.6 ? <Swells x={cx} y={cy - s * j.mid} k={k} s={s} /> : null}
+        {frozen ? (
+          <>
+            <g transform="translate(906 850) scale(-1.5 1.5)"><Sparrow t={t} flap /></g>
+            <SketchTitle x={560} y={428} lines={[{ text: "منفوخ", size: 132 }, { text: "على الفاضي!!", band: true, size: 116 }]} />
+          </>
+        ) : null}
+      </>
+    );
+  } },
+  // Small in the sky, over the whole street.
+  above: { set: "street", back: (_frame, _u, t) => <><HighSky pan={1620} t={t} /><Street x0={M_VIEW.street} t={t} zoom={SKY_SHOT} /></>, draw: (u, t, at, _cover, _film, talk) => {
+    const j = jacket(1);
+    const [cx, cy] = [560 + Math.sin(u * 1.7) * 16, 820 + Math.sin(u * 2.3) * 10];
+    return (
+      <>
+        <Manfukh x={cx} y={cy - 0.42 * j.mid} s={0.42} k={1} shadow={false} t={t} pose={P([-150, -16], [150, 16], [-16, 8], [16, -8], 0, -8)} face={look(MF.grin, 0, 0, talk("manfukh"))} />
+        {at(0) > 0 && at(0) < 0.7 ? <Marks x={cx} y={cy - 150} r={150} n={5} from={-150} span={120} /> : null}
+      </>
+    );
+  } },
+  // Down there, الحاج watches him go, and stirs his tea.
+  below: { set: "street", back: street(B_VIEW, () => ({ zoom: G_ZOOM })), draw: (_u, t, _at, _cover, _film, talk) => (
+    <AtTable zoom={G_ZOOM} b={null}
+      g={<Hagg x={GX} y={STANDS} face={look({ eyes: "open", brows: "up", mouth: "smile" }, -0.5, -0.9, talk("hagg"))} t={t} offer={1} to={gHand([G_CUP[0] + Math.cos(t * 7) * 8, GLASS_Y - 142 + Math.sin(t * 7) * 3])}
+        holding={<g><path d="M 0 0 L 3 72" stroke={INK} strokeWidth={10} strokeLinecap="round" /><path d="M 0 0 L 3 72" stroke="#c9ced8" strokeWidth={4.5} strokeLinecap="round" /></g>} />}
+      on={<TeaFor t={t} />}
+    />
+  ) },
+  // A sparrow on his head, then on his shoulder: one peck. He empties, all over the sky, and comes down into the bin.
+  sparrow: { set: "street", back: (_frame, u, t) => (u < 0.8 ? <HighSky pan={1900} t={t} />
+    : u < 1.95 ? <><HighSky pan={1620} t={t} /><Street x0={M_VIEW.street} t={t} zoom={SKY_SHOT} /></>
+      : <Street x0={M_VIEW.bin} t={t} zoom={BIN_ZOOM} lid={u < 2.3 ? 0 : ease(u, 2.3, 2.38)} />), draw: (u, t) => {
+    const j = jacket(1);
+    if (u < 0.8) {                                                          // close: the sparrow lands, hops, pecks
+      const s = 0.78;
+      const [cx, cy] = [540, 1010 + Math.sin(u * 2.3) * 8];
+      const crown: Pt = [cx + 14, cy + s * (j.head[1] - j.mid) - s * 0.88 * 262];
+      const perch: Pt = [cx + s * 196, cy - s * 158];
+      const land = Math.max(0, Math.min(1, (u - 0.02) / 0.3));
+      const hop = ease(u, 0.44, 0.56);
+      const from: Pt = [lerp(1150, crown[0], land), lerp(380, crown[1], land) - Math.sin(land * Math.PI) * 60];
+      const bird: Pt = [lerp(from[0], perch[0], hop), lerp(from[1], perch[1], hop) - Math.sin(hop * Math.PI) * 50];
+      const peck = Math.sin(Math.max(0, Math.min(1, (u - 0.6) / 0.16)) * Math.PI);
+      const burst = u > 0.68;
+      return (
+        <>
+          <Manfukh x={cx} y={cy - s * j.mid} s={s} k={burst ? 1 - 0.12 * ease(u, 0.68, 0.8) : 1} shadow={false} t={t} askew={burst} pose={P([-96, -10], [96, 10], [-16, 8], [16, -8], 0, burst ? 6 : u > 0.32 ? -4 : -8)}
+            face={burst ? MF.burst : u > 0.32 ? MF.hurt : MF.grin} />
+          <g transform={`translate(${bird[0]} ${bird[1]}) scale(-1.5 1.5)`}><Sparrow t={t} flap={land < 1 || (hop > 0 && hop < 1)} peck={peck} /></g>
+          {burst ? <Marks x={perch[0] - 46} y={perch[1] + 34} r={44} n={7} from={-200} span={280} /> : null}
+        </>
+      );
+    }
+    if (u < 1.95) {                                                         // wide: he empties, here and there
+      const way: [number, number, number][] = [[0.8, 560, 820], [1.0, 930, 440], [1.22, 150, 640], [1.45, 900, 1000], [1.68, 220, 1200], [1.95, 640, 2040]];
+      const [x, y] = along(u, way);
+      const [px, py] = along(u - 0.03, way);
+      const k = lerp(0.88, 0.1, ease(u, 0.8, 1.85));
+      const jj = jacket(k);
+      return (
+        <>
+          {Array.from({ length: 7 }, (_, i) => {
+            const [qx, qy] = along(u - 0.05 * (i + 1), way);
+            return u - 0.05 * (i + 1) < 0.8 ? null : <circle key={i} cx={qx} cy={qy} r={12 + i * 5} fill="#fff" stroke={INK} strokeWidth={4} opacity={0.85 - i * 0.11} />;
+          })}
+          <Manfukh x={x} y={y - 0.42 * jj.mid} s={0.42} k={k} shadow={false} t={t} askew spin={(Math.atan2(y - py, x - px) * 180) / Math.PI + 90} pose={P([-150, -16], [150, 16], [-24, 14], [24, -14])} face={MF.panic} />
+          <g transform={`translate(${along(u, [[0.8, 650, 770], [1.02, 540, 350]])[0] + Math.sin(t * 3) * 8} ${along(u, [[0.8, 650, 770], [1.02, 540, 350]])[1] + Math.sin(t * 5) * 10}) scale(1.3)`}><Sparrow t={t} flap /></g>
+        </>
+      );
+    }
+    const [bx, rim] = [BIN_AT - M_VIEW.bin, KERB - 26 - 128];                // the bin: he drops in, the lid falls back on
+    const fall = Math.max(0, Math.min(1, (u - 1.95) / 0.24));
+    return (
+      <g transform={zoomed(BIN_ZOOM)}>
+        <clipPath id="nas-drop"><rect x={bx - 500} y={rim - 1200} width={1000} height={1200} /><ellipse cx={bx} cy={rim} rx={50} ry={13} /></clipPath>
+        {fall < 1 ? <g clipPath="url(#nas-drop)"><Manfukh x={bx} y={lerp(rim - 560, rim + 110, fall * fall)} s={0.3} k={0.08} shadow={false} t={t} askew spin={u * 1100} pose={POSES.cheer} face={MF.panic} /></g> : null}
+        {u > 2.19 && u < 2.5 ? <Marks x={bx} y={rim - 20} r={84} n={5} from={-150} span={120} /> : null}
+      </g>
+    );
+  } },
+  // The lid goes up: he is small, his glasses askew. And الحاج pulls out the chair.
+  bin: { set: "street", back: (_frame, _u, t, at) => (at(1) < -0.12 ? <Street x0={M_VIEW.bin} t={t} zoom={BIN_ZOOM} lid={null} /> : <Street x0={B_VIEW} t={t} zoom={SEAT_ZOOM} />), draw: (u, t, at, _cover, _film, talk) => {
+    if (at(1) < -0.12) {
+      const [bx, rim] = [BIN_AT - M_VIEW.bin, KERB - 26 - 128];
+      const up = pop(u, 0.2, 0.35);
+      const head = rim - 40 * Math.min(1.15, up) + 90 * (1 - Math.min(1, up));
+      return (
+        <g transform={zoomed(BIN_ZOOM)}>
+          <clipPath id="nas-in"><rect x={bx - 400} y={rim - 1000} width={800} height={1000} /><ellipse cx={bx} cy={rim} rx={50} ry={13} /></clipPath>
+          <g clipPath="url(#nas-in)"><g transform={`translate(${bx} ${head}) scale(0.36)`}><MHead face={look(MF.small, 0.7, -0.2, talk("manfukh"))} t={t} askew /></g></g>
+          <g transform={`translate(${bx + 6} ${head - 96}) rotate(9)`}><BinLid /></g>
+        </g>
+      );
+    }
+    const seat = BX + 60 * ease(at(1), 0.0, 0.45);                          // « اتفضل. »
+    return (
+      <AtTable zoom={SEAT_ZOOM} b={null} seat={seat}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.7, 0, talk("hagg"))} t={t} offer={1} to={gHand([seat + 100, T_FAR - 270])} holding={null} />}
+        on={<TeaFor t={t} />}
+      />
+    );
+  } },
+  // The verse, and after it: he sits with them, at his own size, his dark glasses on the table.
+  sits: { set: "street", back: street(B_VIEW), draw: (u, t, at) => {
+    const sip = Math.sin(Math.max(0, Math.min(1, (at(0) - 0.5) / 1.6)) * Math.PI);          // « اللي بيتكبّر على الحق وعلى الناس… »
+    const cup: Pt = [lerp(612, 588, sip), lerp(1104, 1010, sip)];
+    return (
+      <AtTable
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(SERENE, 0.8, 0.2)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.2)} t={t} sip={Math.max(0, Math.sin(u * 0.8 - 1)) ** 2 * 0.9} />}
+        b={<Manfukh x={BX} y={SITS} s={B_S} half t={t} pose={holds([-70, -200], bSat(cup))} face={sip > 0.6 ? { eyes: "closed", brows: "none", mouth: "smile" } : look(MF.plain, at(1) > 0 ? 0.7 : 0, 0.1)}
+          right={<g transform={`translate(0 -6) rotate(${-26 * sip})`}><Cup t={t} tint={1} s={2.1} steam={sip < 0.3} /></g>} />}
+        on={<>
+          <g transform={`translate(${J_CUP[0] - 60} ${J_CUP[1]})`}><Cup t={t} tint={1} /></g>
+          <g transform="translate(446 1256) scale(0.6 0.34)"><Shades /></g>
+        </>}
+      />
+    );
+  } },
+  // The sparrow comes down on the table. He holds out a crumb to it. (The shot settles lower: the call has three lines.)
+  end: { set: "street", back: street(B_VIEW, (u) => ({ zoom: lower(u) })), draw: (u, t, at) => {
+    const land = Math.max(0, Math.min(1, (u - 0.1) / 0.5));
+    const bird: Pt = [lerp(1170, 722, land), lerp(1110, 1240, land) - Math.sin(land * Math.PI) * 50];      // its beak at his hand
+    const give = ease(u, 0.7, 1.15);
+    const hand: Pt = [lerp(560, 604, give), lerp(1110, 1200, give)];
+    const peck = u > 1.4 ? Math.max(0, Math.sin((u - 1.4) * 6)) ** 4 : 0;
+    return (
+      <>
+        <defs><linearGradient id="nas-call-5" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#1b1226" stopOpacity={0} /><stop offset="0.3" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="0.72" stopColor="#1b1226" stopOpacity={0.62} /><stop offset="1" stopColor="#1b1226" stopOpacity={0} /></linearGradient></defs>
+        <rect x={0} y={330} width={W} height={430} fill="url(#nas-call-5)" opacity={ease(at(0), -0.15, 0.25)} />
+        <AtTable zoom={lower(u)}
+          j={<Hany x={JX} y={SITS} s={B_S} half pose={holds([-60, -200], jSat([322, 1096]))} look={JAR} t={t} face={look(FACES.joy, 0.8, 0.3)} right={<g transform="translate(0 -6)"><Cup t={t} tint={1} s={2.1} /></g>} />}
+          g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.3)} t={t} sip={0.25} />}
+          b={<Manfukh x={BX} y={SITS} s={B_S} half t={t} pose={holds([-70, -200], bSat(hand))} face={look(land < 1 ? MF.plain : FACES.joy, 0.6, land < 1 ? -0.5 : 0.7)} />}
+          on={<>
+            <g transform="translate(446 1256) scale(0.6 0.34)"><Shades /></g>
+            <g transform="translate(404 1226)"><Cup t={t} tint={1} /></g>
+            <HandOver feet={[BX, SITS]} side={1} to={hand}><circle cx={20} cy={-4} r={7} fill="#e8c58a" stroke={INK} strokeWidth={4} /></HandOver>
+            <g transform={`translate(${bird[0]} ${bird[1]}) scale(-1.5 1.5)`}><Sparrow t={t} flap={land < 1} peck={peck} /></g>
+          </>}
+        />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"] };

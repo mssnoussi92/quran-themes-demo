@@ -1662,7 +1662,13 @@ sources au registre (`proposed`) et les coupes de 61:2, 17:29, 17:36 et 17:37. *
 « من علامات المنافق »). Restent, par épisode : quatre voix (16 requêtes en tout), les dessins, le rendu, ses validations.
 **Dessinés sans voix le 2026-12-04** (notes de production à la fin de `docs/scripts/nas-2-5.md`) : l'épisode 2
 (brouillon muet de 1:18) et l'épisode 4 (1:19 ; les trois assis derrière une table face à nous, un gros plan sur lui
-pour chaque gag muet, un plan à deux pour les échanges).
+pour chaque gag muet, un plan à deux pour les échanges). **Le 2026-12-05** : l'épisode 5 dessiné (brouillon muet de
+1:21 ; sa veste gonfle en six tailles, l'image monte avec lui au-dessus des toits ; sept sons nouveaux dans la banque) ;
+**les voix du pilote finies** (« الحاج » et le narrateur ; les quatre prises alignées, aucun verset ni parole du
+Prophète ﷺ dits par la synthèse) et **le pilote rendu** (workflow `film`, run 47498541566, release brouillon
+`nas-candidate` : **1:59**, contre « ≈ 1:30 » annoncé au script : le sketch finit à 0:47, la partie sourcée dure 72 s) ;
+**les huit voix des épisodes 2 et 4 faites** le même jour (les dix requêtes du jour). Restent : l'épisode 3 à dessiner,
+les voix des épisodes 5 et 3 (8 requêtes), les rendus, ses validations.
 
 Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
 1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus
