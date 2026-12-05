@@ -12,6 +12,7 @@
 # - Laissés de côté pour la durée : la sourate 114, 68:51, le du'a de Bukhari 3371 (docs/themes.md).
 id: hasud
 script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide le script du pilote « الحسود » »
+validated: { by: mssnoussi92, on: 2026-12-05, what: [voice, montage, sets, sound, ambience, cover, publish] }      # questions à choix du 2026-12-05 : « Je valide la vidéo et les 4 voix » (la vidéo de 1:59 telle qu'envoyée, donc avec son ambiance : montage, dessins, bruitages, couverture ; les voix Algieba, Fenrir, Algenib, Charon), « Je valide les textes et « Some People » », « Je valide les 10 sources »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", H: "Gemini 3.8 Flash TTS, Fenrir", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }
 text: 152-trial-hasud
@@ -23,13 +24,14 @@ pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # une rue calme, le matin ; rien sous la sourate
 cover: { scene: arrive, title: "الحسود وصل!!", tag: "فيه ناس كده · 1", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-05 (« Je valide les textes et « Some People » » : titre, accroche, description YouTube, hashtags)
   title: { ar: "الحسود وصل!!", en: "The envier is here!!" }
   part: 1
   hashtags: ["#الحسد", "#سورة_الفلق"]
   hook:      # légende courte de Facebook et Instagram
     ar: "كل ما يبص على حاجة… تبوظ! العين حق… بس مش كل مصيبة عين."
     en: "Everything he looks at breaks! The evil eye is real… but not every misfortune is the eye."
+    validated: 2026-12-05
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "الحسود وصل الشارع… وكل ما يبص على حاجة تبوظ! بنهزّر، بس العين حق (صحيح مسلم 2188)، ومفيش حاجة بتسبق القدر. ومش كل مصيبة عين، ولا حد «وشّه نحس» (صحيح البخاري 5754). والحماية في سورة الفلق (113)."
     en: "The envier walks into the street… and everything he looks at breaks! A joke, but the evil eye is real (Sahih Muslim 2188), and nothing outruns the decree. Not every misfortune is the eye, and nobody is “a jinx” (Sahih al-Bukhari 5754). The protection is in Surah al-Falaq (113)."

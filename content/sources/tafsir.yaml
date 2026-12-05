@@ -2920,7 +2920,8 @@
     edition: السعدي Al-Sa'di
     verses: ["113:5"]
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "qui est l'envieux ; celui qui donne le mauvais œil est compris dans l'envieux ; la sourate demande refuge contre tous les maux : le sens dit après la sourate 113 ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: '{ وَمِنْ شَرِّ حَاسِدٍ إِذَا حَسَدَ } والحاسد، هو الذي يحب زوال النعمة عن المحسود فيسعى في زوالها بما يقدر عليه من الأسباب، فاحتيج إلى الاستعاذة بالله من شره، وإبطال كيده، ويدخل في الحاسد العاين، لأنه لا تصدر العين إلا من حاسد شرير الطبع، خبيث النفس، فهذه السورة، تضمنت الاستعاذة من جميع أنواع الشرور، عمومًا وخصوصًا.ودلت على أن السحر له حقيقة يخشى من ضرره، ويستعاذ بالله منه [ومن أهله].'
 - id: tafsir.muyassar.113.5
@@ -2933,7 +2934,8 @@
     edition: Tafsir Muyassar
     verses: ["113:5"]
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "le sens de 113:5 ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: ومن شر حاسد مبغض للناس إذا حسدهم على ما وهبهم الله من نعم، وأراد زوالها عنهم، وإيقاع الأذى بهم.
 - id: tafsir.muyassar.61.2
@@ -2959,7 +2961,8 @@
     edition: Tafsir Muyassar
     verses: ["17:29"]
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "le sens de 17:29 (ni retenir sa main du bien, ni dépenser au-delà de ses moyens) ; sketch « البخيل », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: ولا تمسك يدك عن الإنفاق في سبيل الخير، مضيِّقًا على نفسك وأهلك والمحتاجين، ولا تسرف في الإنفاق، فتعطي فوق طاقتك، فتقعد ملومًا يلومك الناس ويذمونك، نادمًا على تبذيرك وضياع مالك.
 - id: tafsir.muyassar.17.36

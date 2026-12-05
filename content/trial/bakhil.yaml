@@ -1,15 +1,16 @@
 # Série « فيه ناس كده », épisode 4 : « البخيل » (docs/scripts/nas-2-5.md ; fiche : docs/themes.md). Ses choix du 2026-12-04
 # (questions à choix) : « On prend les 4 » sujets proposés, et la forme « Sketch 50 s + 20 s » : le sketch d'abord, puis une
 # seule carte de hadith dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
-# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; voix, dessins et textes restent à faire et à valider.
+# Script validé par lui le 2026-12-04 (question à choix, une par épisode) ; vidéo, voix, textes et sources validés le 2026-12-05.
 # - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
 #   telle dès sa première parole (« بنهزّر… »).
 # - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: bakhil
 script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « البخيل عازمنا!! » »
+validated: { by: mssnoussi92, on: 2026-12-05, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-05 : « Je valide tout pour l'épisode 4 » (la vidéo de 1:16 telle qu'envoyée, donc avec son ambiance ; le personnage, la voix Puck, les bruitages, la couverture, les textes à coller, les trois sources)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", B: "Gemini 3.8 Flash TTS, Puck", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « البخيل » : proposée, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", B: "Gemini 3.8 Flash TTS, Puck", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « البخيل » : validée par lui sur la vidéo le 2026-12-05
 text: 164-trial-bakhil
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   B: { text: 165-trial-bakhil-bakhil, who: bakhil }
@@ -19,13 +20,14 @@ pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
 cover: { scene: bag, title: "البخيل عازمنا!!", tag: "فيه ناس كده · 4", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-05 (« Je valide tout pour l'épisode 4 »)
   title: { ar: "البخيل عازمنا!!", en: "The miser's treating us!!" }
   part: 4
   hashtags: ["#البخل", "#سورة_الإسراء"]
   hook:      # légende courte de Facebook et Instagram
     ar: "كيس شاي واحد… لتلات كوبايات! وحبّة سكر بالملقاط! ما تمسكش إيدك… وما تصرفش فوق طاقتك."
     en: "One tea bag… for three glasses! One grain of sugar, with tweezers! Don't be tight-fisted… and don't overspend."
+    validated: 2026-12-05
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "البخيل قال «الشاي عليّا»… بكيس شاي واحد لتلات كوبايات! بنهزّر، بس كل يوم ملَكين بيدعوا: واحد للي بينفق بالعوض، والتاني على اللي ماسك بالخسارة (صحيح البخاري 1442). والآية 29 من سورة الإسراء بتقول الوسط: لا بخل ولا إسراف."
     en: "The miser said “tea's on me”… with one tea bag for three glasses! A joke, but every day two angels pray: one for the giver, to be repaid, the other against the one who holds back, with loss (Sahih al-Bukhari 1442). And verse 29 of Surah al-Isra gives the middle way: neither stinginess nor waste."

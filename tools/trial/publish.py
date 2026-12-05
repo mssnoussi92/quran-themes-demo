@@ -329,6 +329,18 @@ def not_voiced_yet(shorts: list[dict], prepared: set[str], before: dict) -> list
     return late if len(late) < len(shorts) else []
 
 
+def one_by_one(film: dict, shorts: list[dict]) -> tuple[list[dict], list[dict]]:
+    """A series in production, validated one video at a time (« فيه ناس كده », 2026-12-05: the pilot and episode 4
+    validated while three episodes were still to render): the shorts whose texts the owner has validated, and those
+    that wait. ([], []) while the series' own texts (its name, its line, its hashtags) or all its shorts wait: the head
+    then says that everything is proposed, as before."""
+    def covered(spec: dict) -> bool:
+        return "publish" in ((spec.get("validated") or {}).get("what") or [])
+
+    done = [s for s in shorts if covered(s)]
+    return (done, [s for s in shorts if not covered(s)]) if covered(film) and done else ([], [])
+
+
 def english_series(film: dict, shorts: list[dict], conf: dict, timeline_of, status: str, target: Path) -> list[str]:
     """The texts of a series in English (the TikTok channel, 2026-11-29: docs/tiktok.md): one caption per short, three
     cards: its title in English then in French, the credits (as on its last screen) and the line of the AI voice, the
@@ -467,6 +479,16 @@ def main() -> None:
     late = ([] if args.draft or not series_only else
             not_voiced_yet(shorts, {s["id"] for s in shorts if (PUBLIC / "trial" / f"{s['id']}-{timeline}.json").is_file()}, before))
     shorts = [s for s in shorts if s not in late]
+    # One video at a time: the head speaks of the videos the owner has validated, and one that waits says so in its own
+    # section. quran-reels reads it that way (themepub/texts.py): « pas encore validé » in the head holds back every
+    # video of the file, in a section that video alone.
+    done, waiting = one_by_one(film, shorts) if series_only and not page else ([], [])
+    if done:
+        days = sorted({str(v.get("on", v.get(True))) for v in [film["validated"], *(s["validated"] for s in done)]})
+        status = (f"Titres et descriptions **validés par le propriétaire le {' et le '.join(days)}**"
+                  + (" ; une vidéo qui ne l'est pas encore le dit dans sa section" if waiting else ""))
+        heard = all("ambience" in (s["validated"].get("what") or []) for s in done)
+        bed = "-ambience" if film.get("ambience_after") and heard else ""
     short_captions = any((s.get("publish") or {}).get("hook") for s in shorts)
     out = [
         f"# {pub['series']['en']} · {pub['series']['ar']} : textes de publication",
@@ -481,7 +503,7 @@ def main() -> None:
          f"les crédits (les sources citées, le clip, l'ambiance) et les hashtags ; là où la plateforme n'a pas de champ de titre, il ouvre la légende, "
          f"et les quatre se collent dans la même légende, la ligne de la voix IA restant dans la description. {status} ; ")
         + "les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés "
-        "(`tools/trial/publish.py`, à relancer après tout changement)." + hooks_state(shorts, socials) + " Fichiers : ceux envoyés dans la conversation"
+        "(`tools/trial/publish.py`, à relancer après tout changement)." + hooks_state(done or shorts, socials) + " Fichiers : ceux envoyés dans la conversation"
         + ((", avec l'ambiance sonore sous la narration, validée elle aussi (`…-ambience.mp4`)." if bed else
             " ; avec l'ambiance sonore sous la narration, pas encore validée, les mêmes noms terminés par `-ambience.mp4`.")
            if film.get("ambience_after") else
@@ -639,6 +661,8 @@ def main() -> None:
             seconds = json.loads(cut_path.read_text(encoding="utf-8"))["seconds"] if cut_path.is_file() else None
             files_line += f" · version courte pour Facebook et Instagram : `{name}-cut{bed}.mp4`" + (f", {stamp(seconds)}" if seconds else "")
         out += [f"## Short {n} · {sp['title']['en']} · {sp['title']['ar']}", "", files_line, "",
+                *(["Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.", ""]
+                  if spec in waiting else []),
                 *social(handle, "facebook"),
                 *social(handle, "instagram"),
                 *([(f"Sur TikTok : la vidéo " + " ou ".join(f"`{name}-{c}-tiktok{bed}.mp4`" for c in casts) + f", signée `{conf['handles']['tiktok']}`." if casts else

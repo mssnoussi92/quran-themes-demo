@@ -177,3 +177,12 @@ vidéo :
   - 1:03 : sous la sourate, l'image voilée est celle du thé au soleil couchant, les trois ensemble et les rideaux
     relevés ; le pneu regonflé à deux n'est pas dessiné. La réconciliation se joue avant, quand l'électricien et le
     plombier ont réparé : « الجار » s'excuse, les deux se serrent la main.
+
+## Validé par lui (2026-12-05)
+
+La vidéo rendue avec ses quatre voix dure **1:59** (le sketch finit à 0:47, la partie sourcée dure 72 s), contre
+« ≈ 1:30 » annoncé plus haut : dit à lui avec les deux coupes possibles sans nouvelle voix, et l'avis de la garder
+entière. Ses réponses (questions à choix) : « Je valide la vidéo et les 4 voix » (montage, dessins, bruitages,
+couverture ; `Algieba`, `Fenrir`, `Algenib`, `Charon`), « Je valide les textes et « Some People » », « Je valide les 10
+sources ». Inscrit dans `content/trial/hasud.yaml`, `nas.yaml` et le registre.
+

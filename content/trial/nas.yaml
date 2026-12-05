@@ -3,8 +3,9 @@
 # narrateur, et le Coran d'abord pour ce qu'il faut retenir. Le nom : son choix du 2026-12-04 (la session recommandait
 # « ناس شارعنا »). Un seul épisode pilote (son choix) : « الحسود ».
 id: nas
+validated: { by: mssnoussi92, on: 2026-12-05, what: [title, publish] }      # « Je valide les textes et « Some People » » (question à choix du 2026-12-05) : le nom anglais, et ce que les textes de la série ont en commun (sa ligne, ses hashtags, la ligne des voix IA), validé avec ceux du pilote ; chaque épisode porte sa propre validation, une vidéo à la fois
 files: nas                       # début du nom des vidéos : nas-short-<n>-<id>.mp4
-title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, à valider avec les textes
+title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, validé par lui avec les textes du pilote le 2026-12-05
 shorts: [hasud, hishari, gayy, bakhil, manfukh]      # 2 à 5 : scripts validés par lui le 2026-12-04 (ordre proposé par la session)
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]

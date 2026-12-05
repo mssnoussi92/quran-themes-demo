@@ -373,7 +373,10 @@ vidéo.
   47501229714, release brouillon `nas-candidate`, `video/out/nas/ci-2/` de la session) : **1:16** (75,8 s), contre
   « ≈ 1:15 » annoncé : le sketch finit à 0:41, la partie sourcée dure 35 s ; −16,5 LUFS ; chaque réplique entendue dans
   l'ordre, le verset 17:29 par le récitateur seul. Envoyé à lui avec sa couverture ; ses textes sont dans
-  `docs/retention/publication-nas.md`. Il attend ses validations.
+  `docs/retention/publication-nas.md`.
+- **Validé par lui le 2026-12-05** (question à choix : « Je valide tout pour l'épisode 4 ») : la vidéo telle
+  qu'envoyée, le personnage du radin, sa voix `Puck`, les bruitages, la couverture, les textes à coller et ses trois
+  sources (Bukhari 1442, 17:29, al-Muyassar sur 17:29).
 
 ### Épisode 5 · `manfukh` (dessins faits le 2026-12-05, sans voix)
 

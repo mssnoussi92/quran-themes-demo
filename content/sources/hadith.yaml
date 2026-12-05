@@ -2482,7 +2482,8 @@
     book: 39
     hadith_in_book: 56
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "le mauvais œil est vrai, et rien ne devance le décret : la carte montrée après le sketch, son sens dit par le narrateur (extrait : avant la phrase sur le lavage) ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: وَحَدَّثَنَا عَبْدُ اللَّهِ بْنُ عَبْدِ الرَّحْمَنِ الدَّارِمِيُّ، وَحَجَّاجُ بْنُ الشَّاعِرِ، وَأَحْمَدُ بْنُ خِرَاشٍ، قَالَ عَبْدُ اللَّهِ أَخْبَرَنَا وَقَالَ الآخَرَانِ، حَدَّثَنَا مُسْلِمُ بْنُ إِبْرَاهِيمَ، قَالَ حَدَّثَنَا وُهَيْبٌ، عَنِ ابْنِ، طَاوُسٍ عَنْ أَبِيهِ، عَنِ ابْنِ عَبَّاسٍ، عَنِ النَّبِيِّ صلى الله عليه وسلم قَالَ ‏ "‏ الْعَيْنُ حَقٌّ وَلَوْ كَانَ شَىْءٌ سَابَقَ الْقَدَرَ سَبَقَتْهُ الْعَيْنُ وَإِذَا اسْتُغْسِلْتُمْ فَاغْسِلُوا ‏"‏ ‏.‏
   text_en: Ibn 'Abbas reported Allah's Messenger (ﷺ) as saying:The influence of an evil eye is a fact; if anything would precede the destiny it would be the influence of an evil eye, and when you are asked to take bath (as a cure) from the influence of an evil eye, you should take bath
@@ -2502,7 +2503,8 @@
     book: 76
     hadith_in_book: 69
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "pas de mauvais présage : la carte de la mise en garde contre le tatayyur, son sens dit par le narrateur (extrait : la première parole, sans la question des Compagnons) ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: حَدَّثَنَا أَبُو الْيَمَانِ، أَخْبَرَنَا شُعَيْبٌ، عَنِ الزُّهْرِيِّ، قَالَ أَخْبَرَنِي عُبَيْدُ اللَّهِ بْنُ عَبْدِ اللَّهِ بْنِ عُتْبَةَ، أَنَّ أَبَا هُرَيْرَةَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏"‏ لاَ طِيَرَةَ، وَخَيْرُهَا الْفَأْلُ ‏"‏‏.‏ قَالُوا وَمَا الْفَأْلُ قَالَ ‏"‏ الْكَلِمَةُ الصَّالِحَةُ يَسْمَعُهَا أَحَدُكُمْ ‏"‏‏.‏
   text_en: Narrated Abu Huraira:I heard Allah's Messenger (ﷺ) saying, "There is no Tiyara, and the best omen is the Fal." They asked, "What is the Fal?" He said, "A good word that one of you hears (and takes as a good omen)
@@ -2526,7 +2528,8 @@
     - {name: Al-Albani, grade: Sahih}
     - {name: Zubair Ali Zai, grade: Daif}
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "récit d'Abu Sa'id : le Prophète ﷺ cherchait refuge contre les djinns et l'œil de l'homme jusqu'à la révélation des deux sourates protectrices, puis s'en est tenu à elles : ce qui amène la sourate 113, écrit sous la réplique, jamais lu ; sketch « الحسود », pilote de la série des sketches dialogués (2026-12-04)"
   text_ar: حَدَّثَنَا هِشَامُ بْنُ يُونُسَ الْكُوفِيُّ، قَالَ حَدَّثَنَا الْقَاسِمُ بْنُ مَالِكٍ الْمُزَنِيُّ، عَنِ الْجُرَيْرِيِّ، عَنْ أَبِي نَضْرَةَ، عَنْ أَبِي سَعِيدٍ، قَالَ كَانَ رَسُولُ اللَّهِ صلى الله عليه وسلم يَتَعَوَّذُ مِنَ الْجَانِّ وَعَيْنِ الإِنْسَانِ حَتَّى نَزَلَتِ الْمُعَوِّذَتَانِ فَلَمَّا نَزَلَتَا أَخَذَ بِهِمَا وَتَرَكَ مَا سِوَاهُمَا ‏.‏ قَالَ أَبُو عِيسَى وَفِي الْبَابِ عَنْ أَنَسٍ ‏.‏ وَهَذَا حَدِيثٌ حَسَنٌ غَرِيبٌ ‏.‏
   text_en: Abu Sa'eed narrated:"The Messenger of Allah(S.A.W) would seek refuge from the jinn and the (evil) eye of humans, until Al-Mu'awwidhatain were revealed. So when they were revealed he used them and left other than them
@@ -2564,7 +2567,8 @@
     book: 24
     hadith_in_book: 45
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "chaque matin deux anges invoquent, l'un pour celui qui dépense, l'autre contre celui qui retient : la carte montrée après le sketch « البخيل », son sens dit par le narrateur (les anges sont nommés par le texte, jamais dessinés) ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: حَدَّثَنَا إِسْمَاعِيلُ، قَالَ حَدَّثَنِي أَخِي، عَنْ سُلَيْمَانَ، عَنْ مُعَاوِيَةَ بْنِ أَبِي مُزَرِّدٍ، عَنْ أَبِي الْحُبَابِ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ أَنَّ النَّبِيَّ صلى الله عليه وسلم قَالَ ‏ "‏ مَا مِنْ يَوْمٍ يُصْبِحُ الْعِبَادُ فِيهِ إِلاَّ مَلَكَانِ يَنْزِلاَنِ فَيَقُولُ أَحَدُهُمَا اللَّهُمَّ أَعْطِ مُنْفِقًا خَلَفًا، وَيَقُولُ الآخَرُ اللَّهُمَّ أَعْطِ مُمْسِكًا تَلَفًا ‏"‏‏.‏
   text_en: Narrated Abu Huraira:The Prophet (ﷺ) said, "Every day two angels come down from Heaven and one of them says, 'O Allah! Compensate every person who spends in Your Cause,' and the other (angel) says, 'O Allah! Destroy every miser

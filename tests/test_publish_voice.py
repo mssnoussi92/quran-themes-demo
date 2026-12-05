@@ -70,3 +70,16 @@ def test_a_series_with_no_video_at_all_leaves_nothing_out():
     """Nothing prepared: the tool must still stop and name the missing timeline, not write an empty page."""
     shorts = [{"id": "hasud", "publish": {"part": 1}}, {"id": "hishari", "publish": {"part": 2}}]
     assert publish.not_voiced_yet(shorts, set(), {}) == []
+
+
+def test_a_series_is_validated_one_video_at_a_time():
+    """« فيه ناس كده », 2026-12-05: the owner validated the pilot and episode 4 while three episodes waited. The head of
+    the texts must speak of those two only: « pas encore validé » in the head holds back the whole file in quran-reels."""
+    said = {"validated": {"by": "owner", "on": "2026-12-05", "what": ["voice", "montage", "publish"]}}
+    series = {"validated": {"by": "owner", "on": "2026-12-05", "what": ["title", "publish"]}}
+    shorts = [{"id": "hasud", **said}, {"id": "hishari"}, {"id": "bakhil", **said}]
+    done, waiting = publish.one_by_one(series, shorts)
+    assert [s["id"] for s in done] == ["hasud", "bakhil"] and [s["id"] for s in waiting] == ["hishari"]
+    # the series' own texts not validated, or no short validated: everything is proposed, nothing is split
+    assert publish.one_by_one({}, shorts) == ([], [])
+    assert publish.one_by_one(series, [{"id": "hishari"}, {"id": "gayy", "validated": {"what": ["voice"]}}]) == ([], [])

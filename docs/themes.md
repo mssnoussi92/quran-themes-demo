@@ -1672,8 +1672,15 @@ voix** (run 47501229714 : **1:16**, le sketch finit à 0:41 ; envoyé à lui ave
 `docs/retention/publication-nas.md`) ; **l'épisode 3 dessiné** (brouillon muet de 1:17 ; trois décors nouveaux : la
 chambre, la salle de bains, le salon ; quatre sons nouveaux dans la banque). **Une prise à refaire** : celle de « الحاج »
 dans l'épisode 2 ne dit pas le dernier mot de « وإنت… مرتبك كام؟ ». Restent : les voix des épisodes 5 et 3 et cette
-prise (9 requêtes, à partir du 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations (le pilote et l'épisode 4
-les attendent).
+prise (9 requêtes, à partir du 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations une à une.
+
+**Validés par lui le 2026-12-05 (questions à choix)** : **le pilote** (« Je valide la vidéo et les 4 voix » : 1:59 tel
+qu'envoyé, `Algieba`, `Fenrir`, `Algenib`, `Charon` ; « Je valide les textes et « Some People » » ; « Je valide les 10
+sources ») et **l'épisode 4** (« Je valide tout pour l'épisode 4 » : la vidéo de 1:16, le radin et sa voix `Puck`,
+bruitages, couverture, textes, trois sources). La session lui avait dit que le pilote dépasse de 29 s la durée
+annoncée, et recommandé de le garder entier (deux coupes possibles sans nouvelle voix, non retenues). « الجار » et
+« الحاج » gardent donc leurs voix dans toute la série. **Pas encore de date** : la série se place quand ses cinq
+épisodes sont validés, ou à la revue.
 
 Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
 1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus
