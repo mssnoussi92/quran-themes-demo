@@ -1667,8 +1667,13 @@ pour chaque gag muet, un plan à deux pour les échanges). **Le 2026-12-05** : l
 **les voix du pilote finies** (« الحاج » et le narrateur ; les quatre prises alignées, aucun verset ni parole du
 Prophète ﷺ dits par la synthèse) et **le pilote rendu** (workflow `film`, run 47498541566, release brouillon
 `nas-candidate` : **1:59**, contre « ≈ 1:30 » annoncé au script : le sketch finit à 0:47, la partie sourcée dure 72 s) ;
-**les huit voix des épisodes 2 et 4 faites** le même jour (les dix requêtes du jour). Restent : l'épisode 3 à dessiner,
-les voix des épisodes 5 et 3 (8 requêtes), les rendus, ses validations.
+**les huit voix des épisodes 2 et 4 faites** le même jour (les dix requêtes du jour) ; **l'épisode 4 rendu avec ses
+voix** (run 47501229714 : **1:16**, le sketch finit à 0:41 ; envoyé à lui avec sa couverture, textes dans
+`docs/retention/publication-nas.md`) ; **l'épisode 3 dessiné** (brouillon muet de 1:17 ; trois décors nouveaux : la
+chambre, la salle de bains, le salon ; quatre sons nouveaux dans la banque). **Une prise à refaire** : celle de « الحاج »
+dans l'épisode 2 ne dit pas le dernier mot de « وإنت… مرتبك كام؟ ». Restent : les voix des épisodes 5 et 3 et cette
+prise (9 requêtes, à partir du 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations (le pilote et l'épisode 4
+les attendent).
 
 Ce que ces épisodes changent par rapport au pilote, pour que les mesures comparent :
 1. **le sketch d'abord et plus dense** : 15 à 20 répliques (12 dans le pilote), la première à une seconde au plus

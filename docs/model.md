@@ -134,7 +134,7 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   qui vibre sur une table, une voiture qui ne démarre pas, un verre qui casse, un coq) ne se fait pas avec du bruit
   filtré. `content/sfx/bank.yaml` nomme chaque son, `tools/trial/foley.py` le rend avec earshot
   (github.com/Leonxlnx/earshot, MIT, que le propriétaire a indiqué ; épinglé par son commit dans la banque), le coupe
-  et l'écrit en `content/sfx/<nom>.wav` (16 bits, mono, 48 kHz ; 32 sons, 3,2 Mo) ; `sfx.py` joue le fichier tel quel,
+  et l'écrit en `content/sfx/<nom>.wav` (16 bits, mono, 48 kHz ; 36 sons, 3,7 Mo) ; `sfx.py` joue le fichier tel quel,
   sous le même nom qu'un son fait (`sfx: [[glass, 1.6]]`) : préparer une vidéo ne demande ni earshot ni réseau.
   `bank.lock.json` dit d'où vient chaque son (le modèle d'earshot, les enregistrements du domaine public dont il est
   appris, tous CC0 : rien à créditer), l'empreinte du fichier, et **ce qu'un modèle d'écoute a entendu** (`--hear`) :

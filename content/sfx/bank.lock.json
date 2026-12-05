@@ -1673,6 +1673,183 @@
     "first": "a ratchet clicking",
     "real": 0.91
    }
+  },
+  "shower": {
+   "says": "a shower running",
+   "design": "shower/run",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "nature",
+    "ambience",
+    "learned",
+    "real"
+   ],
+   "seconds": 2.4,
+   "peak_dbfs": -13.6,
+   "lufs": -24,
+   "sha256": "18a190975ed6689d28d34ba663715c01c8eb1f8523d3b06a22e62007044c4174",
+   "recordings": [
+    {
+     "design": "shower/run",
+     "from": []
+    }
+   ],
+   "heard": {
+    "as": "a shower running",
+    "verdict": "strong",
+    "z": 4.2,
+    "first": "water splashing",
+    "real": 0.98
+   }
+  },
+  "fly": {
+   "says": "a fly buzzing",
+   "design": "fly/buzz",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "insect",
+    "buzz",
+    "animal",
+    "real"
+   ],
+   "seconds": 1.0,
+   "peak_dbfs": -9.8,
+   "lufs": -24,
+   "sha256": "9be6530ea1d08ff33db87c8236328c07a58f700f340559a5188004bed3715ea5",
+   "recordings": [
+    {
+     "design": "fly/buzz",
+     "played": "recording 1 of 1",
+     "from": [
+      {
+       "title": "Fly and Glass",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/fly-and-glass-s0759.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a fly buzzing",
+    "verdict": "strong",
+    "z": 4.6,
+    "first": "a bee flying by",
+    "real": 0.98
+   }
+  },
+  "shutter": {
+   "says": "a camera shutter click",
+   "design": "camera/shutter",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "mechanical",
+    "camera",
+    "real"
+   ],
+   "seconds": 0.39,
+   "peak_dbfs": -2.2,
+   "lufs": -18,
+   "sha256": "340bf2ec6ece94ccbc751e5652fac5172bdda203cbae4496b811bb563e729800",
+   "recordings": [
+    {
+     "design": "camera/shutter",
+     "played": "recording 3 of 5",
+     "from": [
+      {
+       "title": "Camera shutter analogue film SLR 1/4 01 (by cabled_mess)",
+       "author": "cabled_mess",
+       "page": "https://freesound.org/people/cabled_mess/sounds/338220",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/camera-s0011.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera Shutter",
+       "author": "roachpowder",
+       "page": "https://freesound.org/people/roachpowder/sounds/170229",
+       "licence": "CC0 1.0 (public domain dedication)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Camera Shutter Click (by Kodack)",
+       "author": "Kodack",
+       "page": "https://freesound.org/people/Kodack/sounds/271010",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Analog Camera Shutter (by Kinoton)",
+       "author": "Kinoton",
+       "page": "https://freesound.org/people/Kinoton/sounds/515652",
+       "licence": "CC0 1.0 (Openverse API license field \"cc0\" 1.0 for the Freesound page; preview MP3)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a camera shutter click",
+    "verdict": "strong",
+    "z": 4.3,
+    "first": "a camera shutter click",
+    "real": 0.96
+   }
+  },
+  "dryer": {
+   "says": "a hair dryer blowing",
+   "design": "vacuum/cleaner",
+   "seed": 1,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "vacuum",
+    "motor",
+    "house",
+    "real"
+   ],
+   "seconds": 1.5,
+   "peak_dbfs": -21.8,
+   "lufs": -24,
+   "sha256": "fda257bcadfbd446c038f6e31c849b12753ea40e0aa10240d7f29f138bf55128",
+   "recordings": [
+    {
+     "design": "vacuum/cleaner",
+     "played": "recording 1 of 2",
+     "from": [
+      {
+       "title": "Vacuum cleaner Bomann 1600 Watt",
+       "author": "ohrpilot",
+       "page": "https://freesound.org/people/ohrpilot/sounds/182007/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Vacuum Cleaner",
+       "author": "AO-SoundPawz",
+       "page": "https://freesound.org/people/AO-SoundPawz/sounds/542149/",
+       "licence": "CC0 1.0 (Freesound page: \"Creative Commons 0\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a hair dryer blowing",
+    "verdict": "strong",
+    "z": 3.5,
+    "first": "a spray can hissing",
+    "real": 0.84
+   }
   }
  }
 }

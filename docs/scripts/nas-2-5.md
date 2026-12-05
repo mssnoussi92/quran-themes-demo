@@ -320,6 +320,10 @@ vidéo.
 - **Ce qui attend les voix** : les gestes tombent sur les phrases (`at(n)`), sauf les entrées de scène, réglées sur le
   brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : la plaque d'égout soulevée, ses yeux à hauteur du sac, le titre au-dessus.
+- **Les voix (2026-12-05)** : les quatre prises sont faites et alignées. Celles du narrateur, de « الحشري » (`Sadachbia`)
+  et de « الجار » disent chaque phrase, rien hors du texte. **Celle de « الحاج » est à refaire** : dans « وإنت… مرتبك
+  كام؟ », le dernier mot, « كام؟ », n'est pas dit (la prise s'arrête sur « مرتبك »). Le texte 159 se redemande en une
+  requête dès que le quota revient (le 6 décembre) ; l'épisode n'est ni préparé ni rendu avant.
 
 ### Épisode 4 · `bakhil` (dessins faits le 2026-12-04, sans voix)
 
@@ -363,6 +367,13 @@ vidéo.
   du brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : lui en gros plan sous le titre, le sachet de thé au bout des doigts au-dessus des trois
   verres d'eau.
+- **Les voix et le rendu (2026-12-05)** : les quatre prises alignées (narrateur, « البخيل » = `Puck`, « الجار »,
+  « الحاج ») : chaque phrase retrouvée, rien hors du texte ; « المهم… الشاي عليّا النهارده! » est dit d'un souffle. Les
+  planches relues sur le minutage des voix : chaque geste tombe sur sa phrase. Rendu par le workflow `film` (run
+  47501229714, release brouillon `nas-candidate`, `video/out/nas/ci-2/` de la session) : **1:16** (75,8 s), contre
+  « ≈ 1:15 » annoncé : le sketch finit à 0:41, la partie sourcée dure 35 s ; −16,5 LUFS ; chaque réplique entendue dans
+  l'ordre, le verset 17:29 par le récitateur seul. Envoyé à lui avec sa couverture ; ses textes sont dans
+  `docs/retention/publication-nas.md`. Il attend ses validations.
 
 ### Épisode 5 · `manfukh` (dessins faits le 2026-12-05, sans voix)
 
@@ -406,6 +417,57 @@ vidéo.
 - **Ce qui attend les voix** : les gestes et les crans tombent sur les phrases (`at(n)`) ; les trois silences (l'entrée,
   la montée, le moineau) sont réglés sur le brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : lui en ballon au-dessus des toits, un moineau qui arrive, le titre au-dessus.
+
+### Épisode 3 · `gayy` (dessins faits le 2026-12-05, sans voix)
+
+- **Le personnage** (proposé par la session, à son œil sur la vidéo) : chez lui, un pyjama bleu à rayures et les cheveux
+  en bataille ; quand il arrive enfin, la raie sur le côté, une chemise bleue, un pantalon beige. « الجار » porte une
+  montre ; sa barbe pousse pendant qu'il attend.
+- **Les lieux** : la table du café de l'épisode 4 (deux verres de thé, « الجار » et une chaise vide), et trois décors
+  nouveaux (`video/src/trial/Nas.tsx`) : la chambre, un lit vu de son pied (`InBed`), la salle de bains (`Bathroom`), le
+  salon (`Lounge`, `Sofa`). Le lit sert aussi à « الجار » le lendemain, sous une autre couverture.
+- **La longueur mesurée sur le brouillon muet : 1:17**, contre « ≈ 1:14 » annoncé : le sketch finit à 0:47, la partie
+  sourcée dure 30 s. À redire avec les voix.
+- **L'image, là où elle précise ou s'écarte de la colonne « Image »** :
+  - « خمس دقايق! » : une main sort de la couverture, cinq doigts écartés ; le lendemain « الجار » fait le même geste ;
+  - le téléphone glisse de l'oreiller et tombe hors de l'image ;
+  - la mouche tourne, puis se pose sur le verre de la chaise vide ; elle y est encore l'hiver venu ;
+  - sous la douche, sa tête dépasse du rideau, la mousse en casque ; « بقفل الباب! » : il lève une brosse à dos et la
+    tourne comme une clé ;
+  - « طب ابعت صورة! » : « الجار » crie dans son téléphone, tenu devant lui ;
+  - la photo : **le téléphone qui la prend est à notre place.** Il tient le couvercle à deux mains, comme un volant, et
+    le tourne ; le sèche-cheveux est posé sur le dossier du canapé. Le flash blanchit l'image, et c'est cette image
+    qu'on retrouve sur l'écran de « الجار », le couvercle cerclé de rouge ;
+  - sur le canapé : la télé, au bord droit de l'image, montre des voitures, puis un feu rouge à « فيه إشارة! », qu'il
+    désigne de la télécommande ;
+  - **« le café, vu de haut » n'est pas dessiné vu de haut** : le café reste de face, et sa fenêtre est juste au-dessus,
+    ouverte : lui sur son canapé, les pieds sur l'accoudoir. « الجار » la montre du doigt, un pointillé va du doigt à la
+    fenêtre ; « vingt pas » n'est pas écrit. Raison : une vue de haut demandait un décor de plus pour quatre secondes,
+    et la fenêtre au-dessus de sa tête se lit d'un coup. À lui dire avec la vidéo ;
+  - les saisons, dans les 2,6 s du silence : le soir tombe et revient, les feuilles, puis la neige ; une toile
+    d'araignée, et son araignée, du menton de « الجار » à son verre ; un bonnet de neige sur sa tête et sur les verres ;
+    sa barbe descend jusqu'à la table ;
+  - « الحاج » n'est pas « à la table d'à côté » : il est au bout de la même table, comme dans l'épisode 4 ;
+  - il arrive par la droite et s'arrête derrière la chaise vide, la main levée, des étoiles autour de lui ; « الجار »,
+    rouge, les dents serrées, la barbe encore là ;
+  - « تاني يوم » sur un bandeau ; cette fois la montre est à son poignet à lui ;
+  - « كدّاب! » : il bondit de sa chaise, le doigt sur son téléphone, puis sur lui-même (« دي حركتي أنا! ») ; « الحاج »
+    lève un sourcil ;
+  - sous le verset : une horloge sur le poteau devant le café ; il est assis devant deux verres fumants. Pendant le
+    sens, « الجار » arrive et le trouve là ;
+  - la fin : les deux trinquent, « الحاج » boit ; l'horloge s'efface sous l'appel écrit en haut.
+- **Les bruitages** (jamais sous le hadith ni sous le verset ; à son oreille sur la vidéo) : une horloge dès la première
+  image, la main qui sort de la couverture, le ronflement, le téléphone qui tombe, la mouche, la douche, la « clé », le
+  sèche-cheveux puis l'appareil photo, le cercle rouge, sa fenêtre montrée du doigt, la télécommande, l'horloge des
+  saisons et un souffle quand la neige vient, son arrivée, « تاني يوم », le bond de sa chaise, les verres qui trinquent.
+  Quatre sons nouveaux dans la banque `content/sfx/` (`shower`, `fly`, `shutter`, `dryer`), chacun reconnu par le modèle
+  d'écoute ; le sèche-cheveux est le démarrage d'un aspirateur, entendu comme « un sèche-cheveux qui souffle ». « بيب
+  بيب! » n'a pas de klaxon : il le fait à la bouche.
+- **Ce qui attend les voix** : les gestes tombent sur les phrases (`at(n)`) ; les cinq silences (le ronflement, la photo,
+  les saisons, son arrivée, « تاني يوم ») sont réglés sur le brouillon ; les planches sont à relire une fois les quatre
+  prises alignées.
+- **Couverture** (proposée) : lui endormi, le téléphone sur l'oreiller, la main aux cinq doigts, le titre au-dessus du
+  lit.
 
 ## Ses décisions attendues
 

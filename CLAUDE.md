@@ -294,10 +294,12 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   oreille, les textes, le nom anglais « Some People », ses dix sources).
   **Quatre épisodes de plus, à sa demande du même soir** (« On prend les 4 », forme « Sketch 50 s + 20 s ») : « الحشري »,
   « جاي حالًا!! », « البخيل », « المنفوخ » (`hishari`, `gayy`, `bakhil`, `manfukh`) : **scripts validés par lui le 2026-12-04**,
-  un à un (`docs/scripts/nas-2-5.md`) ; **les épisodes 2, 4 et 5 sont dessinés** (brouillons muets de 1:18, 1:19 et 1:21, vérifiés
-  sur planches) et **les épisodes 2 et 4 ont leurs voix** (2026-12-05, huit prises dans `content/trial/takes/`) ; restent le
-  dessin du retardataire, les voix des épisodes 5 et 3 (8 requêtes, à partir du 6 décembre), les rendus et ses validations,
-  un épisode à la fois (fiche : `docs/themes.md`).
+  un à un (`docs/scripts/nas-2-5.md`) ; **les quatre sont dessinés** (brouillons muets : 1:18, 1:17, 1:19 et 1:21, vérifiés
+  sur planches). **L'épisode 4, « البخيل », est rendu avec ses voix et envoyé** (2026-12-05 : 1:16, `video/out/nas/ci-2/` de la
+  session, release `nas-candidate`, textes dans `publication-nas.md`) : **il attend ses validations** (la vidéo, le
+  personnage et sa voix Puck, les textes, ses trois sources). L'épisode 2 a ses voix, **sauf la prise de الحاج, à refaire**
+  (elle ne dit pas « كام؟ » : texte 159). Restent, à partir du 6 décembre : 9 requêtes de voix (épisodes 5 et 3, et cette
+  prise), les rendus des épisodes 2, 5 et 3, et ses validations, un épisode à la fois (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

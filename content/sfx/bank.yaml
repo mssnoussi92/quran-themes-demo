@@ -67,3 +67,7 @@ sounds:
   stir: { design: spoon/stir, seed: 1, says: "a spoon stirring in a glass of tea", lufs: -24, take: [0.0, 1.6], fade: 0.2, for: "« الحاج » stirs his tea and watches" }
   lid: { design: bin/lid, seed: 1, says: "the lid of a bin slammed", lufs: -20, for: "the bin's lid falls back over him" }
   wheel: { design: bicycle/freewheel, seed: 1, says: "a bicycle wheel freewheeling", lufs: -24, take: [0.0, 1.4], fade: 0.2, for: "the bike he really came on, its back wheel still turning" }
+  shower: { design: shower/run, seed: 1, says: "a shower running", lufs: -24, take: [0.0, 2.4], fade: 0.3, for: "he answers the phone from under his shower (« جاي حالًا!! »)" }
+  fly: { design: fly/buzz, seed: 1, says: "a fly buzzing", lufs: -24, take: [0.0, 1.0], fade: 0.2, for: "a fly comes down on the tea that waits" }
+  shutter: { design: camera/shutter, says: "a camera shutter click", lufs: -18, for: "the photo taken on his sofa: the flash" }
+  dryer: { design: vacuum/cleaner, seed: 1, says: "a hair dryer blowing", lufs: -24, take: [0.0, 1.5], fade: 0.12, for: "the hair dryer on the sofa's back: the wind of the road, for the photo" }
