@@ -1873,6 +1873,14 @@ et une vidéo rendue mais pas encore validée le dit dans sa propre section (`on
 validé » écrit en tête aurait retenu les deux épisodes validés dans quran-reels (`themepub/texts.py` : relu avec son
 lecteur, les deux sont « prêts »).
 
+**Sa page** « Films et shorts à publier » : la série en tête, avec ses deux épisodes validés (aperçu, couverture,
+textes à copier) ; les 147 autres fichiers et les 19 autres sections sont ceux du 4 décembre. `tools/trial/gallery.py`
+supposait qu'une série se livre dans l'ordre et s'arrêtait sur « a short is missing before one that is there » : il
+garde maintenant les shorts dont la vidéo est là, où qu'ils soient dans la série, et retrouve leurs textes par leur
+numéro de publication (« ## Short 4 »), plus par leur place dans le fichier (`delivered_shorts`, `sections_of`, leurs
+tests). **La page pèse ≈ 248 Mio sur 256** : les aperçus de ces sketches sont lourds (5,8 et 4,3 Mo) ; les trois
+épisodes suivants n'y tiendront que si des vidéos publiées en sont sorties d'ici là, à recompter avant l'envoi.
+
 **Ce qui reste** : la prise de « الحاج » de l'épisode 2 à refaire (elle ne dit pas « كام؟ »), les voix des épisodes 5
 et 3 (9 requêtes le 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations une à une ; puis une date, `main`,
 `page-files`. La série n'est pas au calendrier.
