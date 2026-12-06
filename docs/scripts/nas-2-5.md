@@ -321,9 +321,18 @@ vidéo.
   brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : la plaque d'égout soulevée, ses yeux à hauteur du sac, le titre au-dessus.
 - **Les voix (2026-12-05)** : les quatre prises sont faites et alignées. Celles du narrateur, de « الحشري » (`Sadachbia`)
-  et de « الجار » disent chaque phrase, rien hors du texte. **Celle de « الحاج » est à refaire** : dans « وإنت… مرتبك
-  كام؟ », le dernier mot, « كام؟ », n'est pas dit (la prise s'arrête sur « مرتبك »). Le texte 159 se redemande en une
-  requête dès que le quota revient (le 6 décembre) ; l'épisode n'est ni préparé ni rendu avant.
+  et de « الجار » disent chaque phrase, rien hors du texte. Celle de « الحاج » : Whisper écrit « وإنت… مرتبك » sans
+  « كام؟ » ; la session l'a crue incomplète et a redemandé le texte 159.
+- **La réplique de « الحاج », refaite le 2026-12-06** (une requête ; une autre, avec une direction sur le dernier mot,
+  a été refusée : le quota du jour était pris, rien n'a été dépensé). Whisper écrit encore « مرتبك » sans « كام », sur
+  les deux prises. Mesuré cette fois : la prise coupée juste avant sa dernière syllabe (2,34 s) donne toujours
+  « وإنت مرتبك » en entier ; la dernière syllabe (0,3 s, une voyelle « a » puis une nasale) est donc un mot de plus, un
+  « كام » court, que Whisper n'écrit pas ; avec elle, son décodeur préfère « كام » à un point après « مرتبك ». La
+  prise du 5 avait la même forme, plus faible (son dernier mot 4 dB sous le reste) : celle du 6 est gardée. **À son
+  oreille sur la vidéo, à 0:37** : s'il n'entend pas « كام؟ », le texte se redemande (une requête, puis un rendu).
+- **Une pause posée à la main** (`pauses` du fichier, `docs/model.md`) : « الحاج » étire « وإنت… » une seconde,
+  Whisper le compte court et plaçait « مرتبك كام؟ » à 0,39 s de la réplique, 1,3 s avant qu'il le dise ; la pause lue
+  sur l'enveloppe (1,17 à 1,69 s de la prise) la remet à 1,67 s.
 
 ### Épisode 4 · `bakhil` (dessins faits le 2026-12-04, sans voix)
 
