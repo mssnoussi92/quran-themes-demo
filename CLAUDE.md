@@ -337,3 +337,4 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   calendrier ne la fait pas refaire. Sur sa demande seulement : le temps des séries (`series` du fichier), puis le
   workflow `trailer`, et sa validation.
 - **Rendu dans GitHub Actions** : en service depuis le 2026-11-11 (workflow `film`, skill `release-render` §0) : sept vidéos en 70 minutes, release brouillon `<files>-candidate`, `from_run` pour republier sans re-rendre. Le premier film (qui lit un ancien épisode) se rend encore dans la session.
+- **Son ordinateur passe les huit points** (2026-12-06, `docs/local-environment.md` §3 ; installé par la session elle-même, §2) : une session y travaille comme dans le cloud. Un rendu y fait 1,84 image par seconde, contre environ 4 sur GitHub (§6).

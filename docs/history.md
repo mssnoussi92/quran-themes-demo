@@ -2004,3 +2004,46 @@ l'outil, pas dans une liste à la main : un short qu'une série donne à une aut
 même : **les cinq épisodes sont sur sa page**, qui pèse 249,66 Mio (149 fichiers) ; le réveil prévu à 16 h 40 pour
 l'épisode 5 est annulé. Le point de la revue du 13 est mis à jour dans quran-reels (la question des quiz n'est plus à
 poser). « بس ربنا قال » 1, prévu le 6 à 16 h, sera à barrer au calendrier, une fois publié, à la prochaine mise à jour de la page.
+
+## L'ordinateur passe les huit points (2026-12-06)
+
+**Ce qu'il a demandé** (en anglais) : la première session sur sa machine, lancée dans un dossier vide, installe tout
+elle-même (« i prefer that claude do all things, i will only create a folder and start claude code and give him a
+prompt »), clone les deux dépôts, puis passe les huit points de `docs/local-environment.md` (§3) ; aucune requête de
+voix (le quota du jour était dépensé : six runs de `voice-test` le matin), rien de publié ni de lancé, rien de validé
+touché ; le rendu, un test.
+
+**Ce qu'on a trouvé.** git, gh (connecté) et curl y étaient ; **ffmpeg n'était pas installé et la clé Pixabay n'était
+pas dans `~/.bashrc`**, bien que donnés pour faits ; un Node 26 était dans `~/.local/bin` (son `homelab`). Sa réponse
+quand la session lui a donné la commande root à taper : « le prompt est faux, je veux que tu lances tout, et moi je
+peux mettre le mot de passe ». La session l'a lancée par `pkexec` (une fenêtre de mot de passe sur son écran), et a
+demandé la clé par une fenêtre `zenity` qui l'écrit dans `~/.bashrc` sans passer par la conversation.
+
+**Installé** : ffmpeg 6.1.1, uv 0.13.13, nvm 0.41.0 et Node 22.23.5, l'identité git depuis `gh api user` (son login
+et son adresse noreply GitHub), les deux clones, la branche `work/laptop-setup`, les dépendances de `video/` et le
+navigateur de Remotion. Ce qui a marché, dans l'ordre, et les pièges (une connexion lente : `npm ci` en `ETIMEDOUT`
+une fois, le modèle Whisper qui échoue par xet et passe en HTTPS en 30 minutes ; le premier hook qui efface le
+navigateur de Remotion) : `docs/local-environment.md`, §2.
+
+**Les huit points** (§3, chacun avec ce qu'on y a vu) : 1, le hook ne signale rien ; 2, 186 tests passés et 1 sauté
+(`test_sfx.py`, numpy absent de la commande, ici comme dans `validate.yml`), en 12 minutes ; 3, 0 erreur (611
+sources ; 28 films et séries) ; 4, `typecheck` en 52 s ; 5, le brouillon de `ghafur` (clip en 14 minutes, dix images,
+leur planche) ; 6, **en échec d'abord** : `release.py <tag> --out <dossier> '<motif>'`, la forme écrite dans l'outil,
+`CLAUDE.md` et le skill `release-render`, répondait « unrecognized arguments » (argparse : un positionnel `nargs="*"`
+est rempli, vide, avec le tag). La session s'est arrêtée dessus ; **son choix** (question à choix) : « Corriger
+l'outil » : `parse_intermixed_args()`, `tests/test_release_args.py` ; puis la prise `D-trial-ghafur.flac` téléchargée,
+identique octet par octet ; 7, le connecteur de sa page est là (lue par `get_artifact`, rien publié) ; 8, **en échec
+d'abord** (le modèle Whisper, 1,6 Go, pas téléchargé : 112 erreurs DNS) ; son choix : « Télécharger seul, puis
+rendre » ; puis le rendu.
+
+**La mesure** : `ghafur`, 1 663 images en 15 min 04 s, **1,84 image par seconde** contre environ 4 dans le cloud
+(Celeron N5100, 4 cœurs, 16 Go ; `--concurrency=4 --crf=21` ; Chrome ouvert à côté) ; `check.py` juste (55,45 s,
+−16,2 LUFS). Ce que cela fait aux rendus : `docs/local-environment.md`, §6.
+
+**La veille**, sa question en cours de route : sous Xfce, sur secteur, sa machine ne se met déjà pas en veille par
+défaut ; son choix « Jamais sur secteur » est posé explicitement (§2), et les longs travaux de la session tournent
+sous `systemd-inhibit`.
+
+**Vu, à proposer** : le hook pourrait relancer `npx remotion browser ensure` après son `npm ci` ; `stills.cjs`
+pourrait résoudre ses chemins (`path.resolve`) ; la commande des tests (le guide, `validate.yml`) pourrait apporter
+numpy, pour que `test_sfx.py` tourne.
