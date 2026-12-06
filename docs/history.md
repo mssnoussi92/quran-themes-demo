@@ -2020,3 +2020,54 @@ de Business Suite pris pour la portée des reels Facebook. Quatre données manqu
 regarder » par Short YouTube, l'accroche TikTok par vidéo, les avis « Qualité du contenu » de Meta, la légende TikTok
 exacte) : il les ajoute lui-même dans sa session du dépôt stats (son choix). Ici : `CLAUDE.md` et les renvois
 `record-stats` et `weekly-review`.
+
+## L'ordinateur passe les huit points (2026-12-06)
+
+**Ce qu'il a demandé** (en anglais) : la première session sur sa machine, lancée dans un dossier vide, installe tout
+elle-même (« i prefer that claude do all things, i will only create a folder and start claude code and give him a
+prompt »), clone les deux dépôts, puis passe les huit points de `docs/local-environment.md` (§3) ; aucune requête de
+voix (le quota du jour était dépensé : six runs de `voice-test` le matin), rien de publié ni de lancé, rien de validé
+touché ; le rendu, un test.
+
+**Ce qu'on a trouvé.** git, gh (connecté) et curl y étaient ; **ffmpeg n'était pas installé et la clé Pixabay n'était
+pas dans `~/.bashrc`**, bien que donnés pour faits ; un Node 26 était dans `~/.local/bin` (son `homelab`). Sa réponse
+quand la session lui a donné la commande root à taper : « le prompt est faux, je veux que tu lances tout, et moi je
+peux mettre le mot de passe ». La session l'a lancée par `pkexec` (une fenêtre de mot de passe sur son écran), et a
+demandé la clé par une fenêtre `zenity` qui l'écrit dans `~/.bashrc` sans passer par la conversation.
+
+**Installé** : ffmpeg 6.1.1, uv 0.13.13, nvm 0.41.0 et Node 22.23.5, l'identité git depuis `gh api user` (son login
+et son adresse noreply GitHub), les deux clones, la branche `work/laptop-setup`, les dépendances de `video/` et le
+navigateur de Remotion. Ce qui a marché, dans l'ordre, et les pièges (une connexion lente : `npm ci` en `ETIMEDOUT`
+une fois, le modèle Whisper qui échoue par xet et passe en HTTPS en 30 minutes ; le premier hook qui efface le
+navigateur de Remotion) : `docs/local-environment.md`, §2.
+
+**Les huit points** (§3, chacun avec ce qu'on y a vu) : 1, le hook ne signale rien ; 2, 186 tests passés et 1 sauté
+(`test_sfx.py`, numpy absent de la commande, ici comme dans `validate.yml`), en 12 minutes ; 3, 0 erreur (611
+sources ; 28 films et séries) ; 4, `typecheck` en 52 s ; 5, le brouillon de `ghafur` (clip en 14 minutes, dix images,
+leur planche) ; 6, **en échec d'abord** : `release.py <tag> --out <dossier> '<motif>'`, la forme écrite dans l'outil,
+`CLAUDE.md` et le skill `release-render`, répondait « unrecognized arguments » (argparse : un positionnel `nargs="*"`
+est rempli, vide, avec le tag). La session s'est arrêtée dessus ; **son choix** (question à choix) : « Corriger
+l'outil » : `parse_intermixed_args()`, `tests/test_release_args.py` ; puis la prise `D-trial-ghafur.flac` téléchargée,
+identique octet par octet ; 7, le connecteur de sa page est là (lue par `get_artifact`, rien publié) ; 8, **en échec
+d'abord** (le modèle Whisper, 1,6 Go, pas téléchargé : 112 erreurs DNS) ; son choix : « Télécharger seul, puis
+rendre » ; puis le rendu.
+
+**La mesure** : `ghafur`, 1 663 images en 15 min 04 s, **1,84 image par seconde** contre environ 4 dans le cloud
+(Celeron N5100, 4 cœurs, 16 Go ; `--concurrency=4 --crf=21` ; Chrome ouvert à côté) ; `check.py` juste (55,45 s,
+−16,2 LUFS). Ce que cela fait aux rendus : `docs/local-environment.md`, §6.
+
+**La veille**, sa question en cours de route : sous Xfce, sur secteur, sa machine ne se met déjà pas en veille par
+défaut ; son choix « Jamais sur secteur » est posé explicitement (§2), et les longs travaux de la session tournent
+sous `systemd-inhibit`.
+
+**Ses trois réponses, le même jour** (questions à choix) :
+
+- le dépôt privé, reposé avec la vitesse mesurée (4 h 40 chez lui pour un film, ses trois shorts et leurs jumeaux
+  TikTok, contre 70 minutes sur GitHub ; la règle « zéro dépense » exclut des minutes payées) : « Rester public »,
+  la recommandation de la session (`docs/local-environment.md`, §6) ;
+- la branche : « Oui, PR et fusion » ;
+- trois améliorations vues dans la journée : « Les trois, sur cette branche ». Faites et essayées : le hook remet le
+  navigateur de Remotion après son `npm ci` sur l'ordinateur (réinstallation forcée : « Remotion's browser: ok ») ;
+  `stills.cjs` résout ses chemins (`../build/bundle` passe) ; numpy dans la commande des tests (`CLAUDE.md`, le guide,
+  `validate.yml`) : `test_sfx.py` tourne enfin, dans la CI aussi (PR #126 : 198 passés et 1 sauté, contre 185 et 2 sur
+  `main` ; le sauté, sans doute `test_sets.py`, qui saute sans ffmpeg, absent du job `validate`).

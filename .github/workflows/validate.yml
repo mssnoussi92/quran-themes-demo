@@ -33,7 +33,7 @@ jobs:
       # a final render without the owner's validation), and promote must refuse a candidate whose
       # content changed. Tried on a copy of the real content with one thing broken (tests/).
       - name: The rules still refuse what they must
-        run: uv run --with pytest --with jsonschema --with pyyaml pytest -q tests
+        run: uv run --with pytest --with jsonschema --with pyyaml --with numpy pytest -q tests
 
       # The files of the film-and-shorts model (content/trial/) against the rules: quotes by id and in the policy,
       # no quotation said by the synthetic voice, voice texts equal to the lines, reuse and fields.

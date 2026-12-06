@@ -55,13 +55,19 @@ def wanted(assets: list[dict], patterns: list[str]) -> tuple[list[dict], list[st
     return chosen, unmatched
 
 
-def main() -> None:
+def parse(argv: list[str] | None = None) -> argparse.Namespace:
+    """The patterns may follow --out, as every example writes them: parse_args() would take them for unknown
+    arguments (a positional with nargs="*" is filled, empty, with the release), parse_intermixed_args() does not."""
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     p.add_argument("release", help="the release's tag: voice-test-latest, page-<doc>, <files>-candidate")
     p.add_argument("patterns", nargs="*", help="names to download (fnmatch: 'D-trial-*.flac'); none: list the files")
     p.add_argument("--out", type=Path, default=Path("."))
     p.add_argument("--repo", help="owner/name (default: this repository's origin)")
-    args = p.parse_args()
+    return p.parse_intermixed_args(argv)
+
+
+def main() -> None:
+    args = parse()
 
     repo = args.repo or repo_of(Path(__file__).resolve().parents[2])
     release = find(repo, args.release)
