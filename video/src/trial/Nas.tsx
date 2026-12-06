@@ -7,7 +7,7 @@
 // Everybody here is invented: a street of today and its neighbours. Nobody of the Quran or of a hadith is drawn; under a
 // hadith's card and under the recitation the picture is veiled.
 import React from "react";
-import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS, Phone, Zzz, Window } from "./Takhayyal";
+import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS, Phone, Zzz, Window, Say } from "./Takhayyal";
 import type { FaceSpec, Frame, Look, Scene } from "./Takhayyal";
 import { keyed, walking } from "./Hooks";
 import type { Pose } from "./Hooks";
@@ -410,20 +410,25 @@ const Peeker: React.FC<{ id: string; box: [number, number, number, number]; s: n
 );
 
 /** A street cat seen from the side, its paws on (x, y). */
-const Cat: React.FC<{ x: number; y: number; t: number; scared?: boolean; turn?: number }> = ({ x, y, t, scared, turn = 0 }) => (
+const Cat: React.FC<{ x: number; y: number; t: number; scared?: boolean; turn?: number; black?: boolean }> = ({ x, y, t, scared, turn = 0, black }) => {
+  const fur = black ? "#2a2a33" : "#ef9a3c";
+  return (
   <g transform={`translate(${x} ${y}) rotate(${-turn})`}>
-    <path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={INK} strokeWidth={19} fill="none" strokeLinecap="round" /><path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke="#ef9a3c" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={INK} strokeWidth={19} fill="none" strokeLinecap="round" /><path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={fur} strokeWidth={9} fill="none" strokeLinecap="round" />
     <path d="M -34 0 L -34 -24 M -10 0 L -10 -24 M 22 0 L 22 -24 M 42 0 L 42 -24" stroke={INK} strokeWidth={13} strokeLinecap="round" />
-    <ellipse cx={0} cy={-44} rx={56} ry={30} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
+    <ellipse cx={0} cy={-44} rx={56} ry={30} fill={fur} stroke={INK} strokeWidth={8} />
     <g transform="translate(50 -78)">
-      <path d="M -30 -18 L -24 -52 L -4 -30 Z M 30 -18 L 24 -52 L 4 -30 Z" fill="#ef9a3c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      <circle r={34} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
-      {[-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={scared ? 10 : 6} fill={scared ? "#fff" : INK} stroke={INK} strokeWidth={scared ? 4 : 0} />)}
+      <path d="M -30 -18 L -24 -52 L -4 -30 Z M 30 -18 L 24 -52 L 4 -30 Z" fill={fur} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <circle r={34} fill={fur} stroke={INK} strokeWidth={8} />
+      {[-13, 13].map((dx) => black
+        ? <g key={dx}><circle cx={dx} cy={-4} r={9} fill="#ffd81f" stroke={INK} strokeWidth={3} /><ellipse cx={dx + 2} cy={-4} rx={2.5} ry={7} fill={INK} /></g>
+        : <circle key={dx} cx={dx} cy={-4} r={scared ? 10 : 6} fill={scared ? "#fff" : INK} stroke={INK} strokeWidth={scared ? 4 : 0} />)}
       {scared ? [-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={3.5} fill={INK} />) : null}
       <path d="M -5 10 L 5 10 L 0 16 Z" fill="#c2495a" />
     </g>
   </g>
-);
+  );
+};
 
 // ------------------------------------------------------------------------------------------------------------- the poses
 
@@ -3538,7 +3543,7 @@ const WISHSHEN_SCENES: Record<string, Scene> = {
   chair: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
     const pull = ease(at(0), -0.6, -0.1);                                    // the click of the chair, before « اقعد… »
     const reachK = ease(at(0), -1.1, -0.6) * (1 - ease(at(0), 0.05, 0.4));
-    const cx = lerp(420, 320, pull);
+    const cx = lerp(420, 296, pull);
     const one = at(1) > -0.1;                                                // « بس بوشّ واحد. »
     const sits = ease(at(1), 0.9, 1.3);                                      // in the beat after the line, before the card
     const shoulder: Pt = [WG - 62 * 0.95, STANDS - 322 * 0.95];
@@ -3596,8 +3601,430 @@ const WISHSHEN_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES) };
+// ------------------------------------------------------------------------------------------------ « يوم نحس!! » (7)
+
+/** المتشائم: a navy suit, his hair combed flat with a parting; the collar and the red tie are on his chest (`SuitFront`). */
+const NAHS: Look = {
+  shirt: "#2b3a67", shorts: "#2b3a67", shoes: "#1d1d22", hair: "none", long: true,
+  over: (
+    <g>
+      <path d="M -160 -58 Q -172 -206 0 -210 Q 172 -206 160 -58 Q 132 -146 -36 -150 L -58 -136 Q -118 -132 -160 -58 Z" fill="#1f1a17" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M -58 -138 L -66 -200" stroke="#5b5048" strokeWidth={6} strokeLinecap="round" />
+      <path d="M 10 -186 Q 70 -184 112 -150" stroke="#5b5048" strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+};
+/** His white collar, his red tie and the lapels of his jacket, on his chest (the figure's measure, from his feet). */
+const SuitFront: React.FC = () => (
+  <g strokeLinejoin="round">
+    <path d="M -44 -402 L 44 -402 L 0 -300 Z" fill="#fff" stroke={INK} strokeWidth={7} />
+    <path d="M -12 -396 L 12 -396 L 9 -372 L -9 -372 Z" fill={RED} stroke={INK} strokeWidth={6} />
+    <path d="M -9 -372 L 9 -372 L 19 -268 L 0 -244 L -19 -268 Z" fill={RED} stroke={INK} strokeWidth={6} />
+    <path d="M -46 -400 L -6 -296 M 46 -400 L 6 -296" stroke="#1b2647" strokeWidth={8} strokeLinecap="round" />
+  </g>
+);
+/** His folder, « CV » on it, its middle at the hand. */
+const Folder: React.FC<{ s?: number }> = ({ s = 1 }) => (
+  <g transform={`rotate(-8) scale(${s})`}>
+    <rect x={-44} y={-58} width={88} height={112} rx={8} fill="#f2b632" stroke={INK} strokeWidth={7} />
+    <text y={16} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={40} fill={INK}>CV</text>
+  </g>
+);
+const NF = {
+  calm: { eyes: "open", brows: "none", mouth: "flat" },
+  dread: { eyes: "open", brows: "worried", mouth: "frown" },
+  sure: { eyes: "half", brows: "worried", mouth: "flat" },
+  omen: { eyes: "bulge", brows: "worried", mouth: "gasp", sweat: 2 },
+  shut: { eyes: "closed", brows: "worried", mouth: "wobble", sweat: 1 },
+  told: { eyes: "half", brows: "one", mouth: "grin" },
+} satisfies Record<string, FaceSpec>;
+/** A twitch at his left eye (our right), in the figure's measure: three short strokes beside it. */
+const Twitch: React.FC<{ k: number }> = ({ k }) => k <= 0 ? null : (
+  <g transform="translate(130 -600)" opacity={k}>
+    {[[-6, -36, 20, -66], [26, -8, 64, -18], [22, 26, 58, 44]].map(([a, b, c, e], i) => <path key={i} d={`M ${a} ${b} L ${c} ${e}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />)}
+  </g>
+);
+
+const N_DOOR = -420;                                                         // his door (the street's measure)
+const N_WINDOWS = [-438, -162];                                              // his two windows upstairs
+const N_VIEW = { door: -980, car: VIEW.car, stop: 548 };
+const N_IN: Pt = [N_DOOR - N_VIEW.door, BASE + 8];                           // in his doorway (the door shot)
+const N_OUT: Pt = [N_DOOR - N_VIEW.door, BASE + 66];                         // one step out, on the pavement
+const N_S = 0.72;                                                             // his size on the pavement, further than the road
+const N_LAMP: Pt = [LAMP[0] - N_VIEW.stop, LAMP[1] - 26];                    // the top of the lamp's hood (the stop shot)
+const N_POLE = POLE - N_VIEW.stop;
+const N_AT = 220;                                                            // where he waits for the microbus
+const N_BUS = 660;                                                           // where the microbus stops
+const N_STOPS = 400;                                                         // where it stops the next morning, at his door: its last window clear of the neighbour
+
+/** His house, over the ironing shop of the street (the frame's left edge at the street's x0): his two windows upstairs
+ * (`win`: their leaves shut), his door (`door`: 0 shut, 1 open), its step, his number. */
+const HisHouse: React.FC<{ x0: number; door?: number; win?: number }> = ({ x0, door = 0, win = 0 }) => {
+  const [dx, dw, top] = [N_DOOR - 100, 200, 690];
+  const leaf = dw * (1 - 0.82 * door);
+  return (
+    <g transform={`translate(${-x0} 0)`}>
+      <rect x={-600} y={340} width={600} height={BASE - 340} fill="#e9d3c0" stroke={INK} strokeWidth={9} />
+      <rect x={-612} y={316} width={624} height={36} rx={6} fill="#c79b7b" stroke={INK} strokeWidth={8} />
+      <rect x={-595} y={608} width={590} height={12} fill="#c79b7b" />
+      {N_WINDOWS.map((x) => <UpperWindow key={x} x={x} y={470} k={win} lit={0} />)}
+      <rect x={-232} y={872} width={144} height={168} rx={8} fill="#44506a" stroke={INK} strokeWidth={8} />
+      <path d="M -160 872 L -160 1040 M -232 956 L -88 956" stroke={INK} strokeWidth={6} />
+      <rect x={-246} y={1040} width={172} height={18} rx={6} fill="#c79b7b" stroke={INK} strokeWidth={6} />
+      <path d="M -186 1040 L -192 1006 Q -160 990 -128 1006 L -134 1040 Z" fill="#c2603c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[[-176, 990], [-160, 976], [-142, 990]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={16} fill="#3fae52" stroke={INK} strokeWidth={5} />)}
+      <rect x={dx - 18} y={top - 18} width={dw + 36} height={BASE - top + 18} rx={10} fill="#c79b7b" stroke={INK} strokeWidth={8} />
+      <rect x={dx} y={top} width={dw} height={BASE - top} fill="#1d1712" stroke={INK} strokeWidth={8} />
+      <rect x={dx} y={top} width={leaf} height={BASE - top} fill="#6b4a33" stroke={INK} strokeWidth={8} />
+      {door < 0.5 ? <><rect x={dx + 18} y={top + 30} width={dw - 36} height={170} rx={6} fill="none" stroke="#4e3524" strokeWidth={6} /><circle cx={dx + dw - 24} cy={1060} r={9} fill="#f2b632" stroke={INK} strokeWidth={4} /></> : null}
+      <rect x={N_DOOR + 122} y={760} width={60} height={44} rx={8} fill="#2f86e0" stroke={INK} strokeWidth={6} />
+      <text x={N_DOOR + 152} y={795} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={34} fill="#fff">7</text>
+      <rect x={dx - 34} y={BASE - 8} width={dw + 68} height={22} rx={5} fill="#cdbfa8" stroke={INK} strokeWidth={6} />
+    </g>
+  );
+};
+/** The black cat of the street: the street cat (`Cat`), in black, yellow eyes. Curled up in a lap: `CatCurl`. */
+const CatCurl: React.FC<{ x: number; y: number; t: number; purr?: boolean }> = ({ x, y, t, purr }) => {
+  const k = purr ? 1 + Math.sin(t * 26) * 0.025 : 1 + Math.sin(t * 2.4) * 0.02;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <path d="M 66 -6 Q 104 -10 92 -40 Q 80 -62 52 -52" stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" /><path d="M 66 -6 Q 104 -10 92 -40 Q 80 -62 52 -52" stroke="#2a2a33" strokeWidth={10} fill="none" strokeLinecap="round" />
+      <ellipse cx={10} cy={-34} rx={78} ry={36} fill="#2a2a33" stroke={INK} strokeWidth={8} />
+      <g transform="translate(-58 -46)">
+        <path d="M -30 -16 L -26 -52 L -4 -30 Z M 28 -18 L 24 -52 L 4 -30 Z" fill="#2a2a33" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <circle r={32} fill="#2a2a33" stroke={INK} strokeWidth={8} />
+        {[-12, 12].map((dx) => <path key={dx} d={`M ${dx - 8} -2 Q ${dx} 6 ${dx + 8} -2`} stroke="#ffd81f" strokeWidth={5} fill="none" strokeLinecap="round" />)}
+        <path d="M -5 10 L 5 10 L 0 16 Z" fill="#c2495a" />
+      </g>
+      {purr ? [0, 1, 2].map((i) => <path key={i} d={`M ${-104 - i * 16} ${-70 - i * 18} q -10 8 0 16 q 10 8 0 16`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(t * 20 + i)} />) : null}
+    </g>
+  );
+};
+/** The neighbour's side mirror, on his car's door (the car of the car shot), and what it shows: a little face. */
+const SideMirror: React.FC<{ face?: FaceSpec; t: number }> = ({ face, t }) => {
+  const [x, y] = [CAR_AT - VIEW.car + 150 * 1.3, F + 24 - 176 * 1.3];
+  return (
+    <g>
+      <path d={`M ${x - 10} ${y + 30} L ${x + 4} ${y + 8}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+      <ellipse cx={x + 10} cy={y - 8} rx={30} ry={22} fill="#2f86e0" stroke={INK} strokeWidth={7} />
+      <ellipse cx={x + 10} cy={y - 8} rx={22} ry={15} fill="#cdeaff" />
+      {face ? <g transform={`translate(${x + 10} ${y - 6}) scale(0.085)`}><BigHead face={face} hair="none" t={t} over={JAR.over} /></g> : null}
+    </g>
+  );
+};
+/** A white microbus seen from its side, its front to the left, its wheels on y: the number on a card in its first window
+ * (`n`), and a head at its last window (`rider`). */
+const Microbus: React.FC<{ x: number; y: number; t: number; n?: string; rider?: React.ReactNode; shake?: number }> = ({ x, y, t, n = "13", rider, shake = 0 }) => (
+  <g transform={`translate(${x} ${y + Math.sin(t * 34) * 3 * shake})`}>
+    <ellipse cx={0} cy={4} rx={390} ry={20} fill="rgba(20,12,30,.28)" />
+    <path d="M -372 -40 L -372 -224 Q -368 -292 -324 -334 L -284 -376 Q -266 -396 -236 -396 L 352 -396 Q 374 -396 374 -372 L 374 -40 Z" fill="#f4f4f4" stroke={INK} strokeWidth={11} strokeLinejoin="round" />
+    <path d="M -370 -164 L 372 -164" stroke="#2f86e0" strokeWidth={26} />
+    <path d="M -370 -122 L 372 -122" stroke={RED} strokeWidth={10} />
+    <path d="M -358 -232 Q -352 -294 -314 -330 L -280 -364 L -280 -232 Z" fill="#cdeaff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <clipPath id="nahs-bus-last"><rect x={228} y={-360} width={128} height={118} rx={12} /></clipPath>
+    {[-256, -96, 66, 228].map((wx) => <rect key={wx} x={wx} y={-360} width={128} height={118} rx={12} fill="#cdeaff" stroke={INK} strokeWidth={8} />)}
+    {rider ? <g clipPath="url(#nahs-bus-last)">{rider}</g> : null}
+    {rider ? <rect x={228} y={-360} width={128} height={118} rx={12} fill="none" stroke={INK} strokeWidth={8} /> : null}
+    <rect x={-246} y={-350} width={108} height={86} rx={6} fill="#fff8ec" stroke={INK} strokeWidth={6} />
+    <text x={-192} y={-282} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={68} fill={RED}>{n}</text>
+    <path d="M -110 -232 L -110 -46 M 52 -232 L 52 -46" stroke={INK} strokeWidth={6} />
+    <path d="M 34 -150 l 0 26" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+    <ellipse cx={-364} cy={-92} rx={12} ry={18} fill="#ffe36b" stroke={INK} strokeWidth={6} />
+    <circle cx={-236} cy={-40} r={72} fill="#1b1d25" /><circle cx={244} cy={-40} r={72} fill="#1b1d25" />
+    {[-236, 244].map((wx) => <g key={wx}><circle cx={wx} cy={-50} r={56} fill="#2a2c35" stroke={INK} strokeWidth={8} /><circle cx={wx} cy={-50} r={22} fill="#d9dde5" stroke={INK} strokeWidth={6} /></g>)}
+  </g>
+);
+/** The clock on the lamp post, its middle at (x, y): `m` minutes past eight. */
+const StreetClock: React.FC<{ x: number; y: number; m: number }> = ({ x, y, m }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M 0 -60 L 0 -86" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+    <circle r={60} fill="#fff8ec" stroke={INK} strokeWidth={10} />
+    {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <path key={i} d={`M ${Math.sin(a) * 40} ${-Math.cos(a) * 40} L ${Math.sin(a) * 48} ${-Math.cos(a) * 48}`} stroke={INK} strokeWidth={i % 3 ? 4 : 7} strokeLinecap="round" />; })}
+    <path d="M 0 0 L 0 -40" stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`rotate(${m * 6})`} />
+    <path d="M 0 0 L 0 -26" stroke={INK} strokeWidth={10} strokeLinecap="round" transform={`rotate(${240 + m * 0.5})`} />
+    <circle r={6} fill={RED} stroke={INK} strokeWidth={4} />
+  </g>
+);
+/** An owl, its feet at (x, y); `flap`: its wings beat; `hoo`: its beak open. */
+const Owl: React.FC<{ x: number; y: number; t: number; flap?: number; hoo?: boolean; blink?: boolean }> = ({ x, y, t, flap = 0, hoo, blink }) => {
+  const w = flap > 0 ? 20 + Math.sin(t * 38) * 50 * flap : 0;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[-1, 1].map((side) => (
+        <path key={side} transform={`translate(${side * 44} -70) rotate(${side * -w})`} d={`M 0 -30 Q ${side * 60} -10 ${side * 26} 46 Q ${side * 6} 20 0 -30 Z`} fill="#6e5038" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      ))}
+      <ellipse cx={0} cy={-66} rx={52} ry={64} fill="#8a6a4a" stroke={INK} strokeWidth={8} />
+      <ellipse cx={0} cy={-48} rx={32} ry={38} fill="#e2cda8" />
+      {[[-12, -54], [12, -54], [0, -40], [-12, -28], [12, -28]].map(([a, b], i) => <path key={i} d={`M ${a - 6} ${b} q 6 6 12 0`} stroke="#a4855e" strokeWidth={4} fill="none" />)}
+      <path d="M -46 -112 L -40 -148 L -18 -120 Z M 46 -112 L 40 -148 L 18 -120 Z" fill="#6e5038" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[-21, 21].map((ex) => (
+        <g key={ex}>
+          <circle cx={ex} cy={-96} r={22} fill="#ffd81f" stroke={INK} strokeWidth={6} />
+          {blink ? <path d={`M ${ex - 18} -96 L ${ex + 18} -96`} stroke={INK} strokeWidth={6} strokeLinecap="round" /> : <circle cx={ex} cy={-96} r={10} fill={INK} />}
+        </g>
+      ))}
+      {hoo ? <path d="M -9 -80 L 9 -80 L 6 -64 L -6 -64 Z" fill="#3a2010" stroke="#e08a2a" strokeWidth={5} strokeLinejoin="round" /> : <path d="M -8 -80 L 8 -80 L 0 -66 Z" fill="#e08a2a" stroke={INK} strokeWidth={4} strokeLinejoin="round" />}
+      <path d="M -16 -2 l -8 6 M -16 -2 l 0 8 M 16 -2 l 8 6 M 16 -2 l 0 8" stroke="#e08a2a" strokeWidth={6} strokeLinecap="round" />
+    </g>
+  );
+};
+/** The message on his phone, filling the frame (`k`: it comes up from the blanket): written, with its English line. */
+const Message: React.FC<{ k: number }> = ({ k }) => k <= 0 ? null : (
+  <g transform={`translate(540 ${lerp(1500, 930, k)}) scale(${lerp(0.25, 1, k)})`}>
+    <rect x={-330} y={-560} width={660} height={1120} rx={70} fill="#22242c" stroke={INK} strokeWidth={12} />
+    <rect x={-296} y={-500} width={592} height={1000} rx={34} fill="#eef3f8" />
+    <rect x={-70} y={-534} width={140} height={14} rx={7} fill="#3a3d48" />
+    <g transform="translate(-200 -400)">
+      <rect x={-40} y={-30} width={80} height={60} rx={8} fill="#fff" stroke={INK} strokeWidth={6} />
+      <path d="M -40 -26 L 0 6 L 40 -26" stroke={INK} strokeWidth={6} fill="none" strokeLinejoin="round" />
+    </g>
+    <rect x={-262} y={-300} width={524} height={520} rx={40} fill="#fff" stroke={INK} strokeWidth={8} />
+    <text x={232} y={-196} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={INK} style={{ direction: "rtl" }}>المقابلة خلصت…</text>
+    <text x={232} y={-110} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={INK} style={{ direction: "rtl" }}>والوظيفة راحت</text>
+    <text x={232} y={-24} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={RED} style={{ direction: "rtl" }}>لغيرك.</text>
+    {["The interview is over…", "the job went to", "someone else."].map((line, i) => (
+      <text key={i} x={-232} y={64 + i * 46} fontFamily={SKETCH} fontWeight={700} fontSize={36} fill="#5a6272">{line}</text>
+    ))}
+  </g>
+);
+/** His bedroom: the bed, the shut window; his head on the pillow (`up`: 0 under the blanket to the eyes, 1 out of it). */
+const NahsBed: React.FC<{ face: FaceSpec; t: number; up: number; shake?: number; fists?: number[]; on?: React.ReactNode }> = ({ face, t, up, shake = 0, fists = [], on }) => (
+  <InBed paint={N_ROOM} blanket="#3b6fd1" fists={fists}
+    wall={<g transform="translate(840 480) scale(1.3)"><UpperWindow x={0} y={0} k={1} lit={0} /></g>} on={on}>
+    <g transform={`translate(${540 + Math.sin(t * 32) * 5 * shake} ${lerp(1138, 990, up) + Math.sin(t * 1.6) * 3}) rotate(${lerp(0, -4, up)}) scale(1.12)`}>
+      <BigHead face={face} hair="none" t={t} over={NAHS.over} />
+    </g>
+  </InBed>
+);
+const N_ROOM = "#cfe0ea";
+const N_TITLE = <SketchTitle x={540} y={430} lines={[{ text: "يوم", size: 150 }, { text: "نحس!!", band: true, size: 150 }]} />;
+const nahs = (x: number, y: number, s: number, pose: Pose, face: FaceSpec, t: number, more: { flip?: boolean; folder?: boolean } = {}) => (
+  <Hany x={x} y={y} s={s} pose={pose} look={NAHS} t={t} face={face} flip={more.flip} front={<SuitFront />} left={more.folder === false ? null : <Folder />} />
+);
+/** One hand over his eyes (he will not see it), the folder in the other. */
+const BLIND = (lift = 0) => holds([-40, -190], [-24, -560], { lift });
+const doorShot = (state: (u: number, t: number, at: (n: number) => number) => StreetState = () => ({})) => street(N_VIEW.door, state);
+const carShot = (zoom?: (u: number, at: (n: number) => number) => [number, number, number] | undefined) =>
+  street(N_VIEW.car, (u, _t, at) => ({ ...SHUT_BEHIND, shut: { y: 1, z: 0, a: 0 }, win: 0, board: undefined, zoom: zoom?.(u, at) }));
+const carParked = (t: number, mirror?: FaceSpec) => <><HisHouse x0={N_VIEW.car} /><Car x={CAR_AT - N_VIEW.car} y={F + 24} t={t} shine={1} /><SideMirror face={mirror} t={t} /></>;
+const polishing = (t: number, face: FaceSpec, rub = true) => (
+  <Hany x={925} y={F + 62} flip pose={rub ? P([-20, 14], [78 + Math.sin(t * 11) * 9, 16], [-10, 4], [12, -4], 6, 2) : POSES.stand} face={face} look={JAR} t={t}
+    right={rub ? <rect x={-24} y={-18} width={50} height={40} rx={10} fill={YELLOW} stroke={INK} strokeWidth={7} transform="rotate(14)" /> : null} />
+);
+/** The stop shot, a little wider than the others: the owl on the lamp stays under the band the apps cover at the top. */
+const N_STOP_Z: [number, number, number] = [0.88, 540, 900];
+const stopShot = (state: (u: number) => StreetState = () => ({})) => street(N_VIEW.stop, (u) => ({ shut: { a: 0, b: 0 }, win: 0, zoom: N_STOP_Z, ...state(u) }));
+const AtStop: React.FC<{ children: React.ReactNode }> = ({ children }) => <g transform={zoomed(N_STOP_Z)}>{children}</g>;
+
+const NAHS_SCENES: Record<string, Scene> = {
+  // His door opens on the morning, his suit, his folder; a black cat crosses in front of him: « قطة سودا!… يوم نحس! »
+  cat: { set: "street", still: 0.95, back: doorShot(), draw: (u, t, at) => {
+    const frozen = at(0) === at(1);
+    const title = frozen || at(0) < -0.15;
+    const step = ease(u, 0.05, 0.6);
+    const seen = u > 0.75;
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={1} />
+        {nahs(N_IN[0] + 10 * step, lerp(N_IN[1], N_OUT[1], step), N_S, seen ? POSES.dread : keyed(u, [[0, POSES.stand], [0.4, walking(0.6)]]), look(seen ? NF.omen : NF.calm, seen ? 0.6 : 0, seen ? 0.7 : 0), t, { folder: !seen })}
+        <Cat x={lerp(250, 1100, u / 2.6)} y={KERB - 14} t={t} black scared={false} />
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {seen && u < 1.4 ? <Marks x={N_OUT[0]} y={N_OUT[1] - 534 * N_S} r={150} n={5} from={-160} span={140} /> : null}
+        {title ? N_TITLE : null}
+      </>
+    );
+  } },
+  // Back in, the door slammed. A beat. It opens again: he comes out with a hand over his eyes.
+  back: { set: "street", back: doorShot(), draw: (u, t) => {
+    const door = u < 0.15 ? 1 - u / 0.15 : ease(u, 1.1, 1.24);
+    const out = ease(u, 1.2, 1.6);
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={door} />
+        {u < 0.12 ? nahs(N_IN[0], N_IN[1] - 6, N_S, POSE.recoil, look(NF.omen, 0, 0), t) : null}
+        {u > 1.18 ? nahs(N_IN[0] + 20 * out, lerp(N_IN[1], N_OUT[1], out), N_S, BLIND(), look(NF.shut, 0, 0), t) : null}
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {u > 0.15 && u < 0.4 ? <Marks x={N_IN[0]} y={980} r={110} n={5} from={-160} span={140} /> : null}
+      </>
+    );
+  } },
+  // The neighbour polishes his car: « على فين يا عريس؟ » « مقابلة شغل… بس شكلها مش هتمشي. »
+  groom: { set: "street", back: carShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const hand = ease(u, 0.1, 0.5);
+    return (
+      <>
+        {carParked(t)}
+        {polishing(t, look(at(1) > -0.1 ? { eyes: "open", brows: "up", mouth: "flat" } : FACES.joy, -0.8, 0, talk("jar")), at(1) < -0.1)}
+        {nahs(180, F + 62, 1, hand < 1 ? holds([-40, -190], [lerp(-24, 60, hand), lerp(-560, -200, hand)]) : POSES.stand, look(at(1) > -0.1 ? NF.sure : NF.dread, 0.85, 0, talk("nahs")), t)}
+      </>
+    );
+  } },
+  // The neighbour stops rubbing: « ليه بس؟ » He lays a finger on his left eyelid, which jumps: « عيني الشمال بترفّ! »
+  eye: { set: "street", back: carShot((_u, at) => {
+    const k = ease(at(1), -0.3, 0.1);
+    return k > 0 ? [lerp(1, 1.7, k), lerp(540, 330, k), lerp(960, 900, k)] : undefined;
+  }), draw: (_u, t, at, _cover, _film, talk) => {
+    const k = ease(at(1), -0.3, 0.1);
+    const jump = [0.2, 0.45].reduce((m, a) => Math.max(m, 1 - Math.abs(at(1) - a) / 0.12), 0);
+    const z = k > 0 ? [lerp(1, 1.7, k), lerp(540, 330, k), lerp(960, 900, k)] as [number, number, number] : undefined;
+    return (
+      <g transform={z ? `translate(${540 - z[1] * z[0]} ${960 - z[2] * z[0]}) scale(${z[0]})` : undefined}>
+        {carParked(t)}
+        {polishing(t, look({ eyes: "open", brows: "up", mouth: "flat" }, -0.8, 0.1, talk("jar")), false)}
+        {nahs(180, F + 62, 1, at(1) > -0.2 ? holds([-40, -190], [70, -592]) : POSES.stand, look(at(1) > -0.2 ? NF.omen : NF.sure, 0.7, -0.3, talk("nahs")), t)}
+        <g transform={`translate(180 ${F + 62})`}><Twitch k={jump} /></g>
+      </g>
+    );
+  } },
+  // « طب صباح الفل! » « صباح إيه؟… ده إنت أول وش شفته! »: a red cross by the neighbour's face.
+  face: { set: "street", back: carShot(), draw: (_u, t, at, _cover, _film, talk) => {
+    const blamed = at(2) > 0.2;
+    return (
+      <>
+        {carParked(t)}
+        <Hany x={925} y={F + 62} flip pose={at(1) > -0.1 ? POSES.stand : P([-20, 14], [150, -20], [-10, 4], [12, -4], 0, -6)} face={look(blamed ? HF.hurt : FACES.joy, -0.8, 0, talk("jar"))} look={JAR} t={t} />
+        {nahs(180, F + 62, 1, at(2) > -0.1 ? AIM : POSES.stand, look(at(2) > -0.1 ? NF.omen : NF.sure, 0.85, 0, talk("nahs")), t)}
+        <Cross x={760} y={760} k={pop(at(2), 0.35, 0.3)} s={0.9} />
+      </>
+    );
+  } },
+  // The neighbour looks at himself in his side mirror: « ماله وشّي؟! »
+  mirror: { set: "street", back: carShot(() => [1.9, 820, 1030]), draw: (u, t, _at, _cover, _film, talk) => (
+    <g transform={`translate(${540 - 820 * 1.9} ${960 - 1030 * 1.9}) scale(1.9)`}>
+      {carParked(t, look(HF.hurt, 0.4, 0))}
+      <Hany x={925} y={F + 62} flip pose={{ ...POSES.stand, lean: 16 * ease(u, 0, 0.3) }} face={look(HF.hurt, -0.9, 0.5, talk("jar"))} look={JAR} t={t} />
+    </g>
+  ) },
+  // At the stop: a microbus pulls up, « 13 » on a card in its window. « تلاتاشر؟!… لأ… أستنى اللي بعده. »
+  bus: { set: "street", back: stopShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const x = lerp(1600, N_BUS, ease(u, 0, 0.9) ** 0.6);
+    const no = at(1) > -0.1;
+    const folds = at(2) > -0.1;
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={0} />
+        <Microbus x={x} y={F + 20} t={t} shake={u < 0.9 ? 1 : 0} />
+        {nahs(N_AT, F + 62, 1, folds ? holds([30, -300], [-30, -300]) : no ? P([-20, 14], [100, -30 + Math.sin(t * 20) * 26], [-10, 4], [12, -4], 0, 0) : at(0) > -0.1 ? POSE.recoil : POSES.stand,
+          look(at(0) > -0.1 && !no ? NF.omen : NF.sure, 0.9, -0.1, talk("nahs")), t, { folder: !folds })}
+        {at(0) > 0 && at(0) < 0.8 ? <Marks x={N_BUS - 192} y={F + 20 - 306} r={90} n={5} from={-160} span={140} /> : null}
+      </AtStop>
+    );
+  } },
+  // The microbus goes. He waits; the clock turns; nobody. An owl flies down onto the lamp, in broad day: « هوو! »
+  wait: { set: "street", back: stopShot(), draw: (u, t) => {
+    const fly = ease(u, 1.25, 1.85);
+    const jump = Math.sin(Math.min(1, Math.max(0, (u - 2.15) / 0.35)) * Math.PI);
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={90 * ease(u, 0.45, 1.3)} />
+        {fly > 0 ? <Owl x={lerp(1150, N_LAMP[0], fly)} y={lerp(-120, N_LAMP[1], fly) - Math.sin(fly * Math.PI) * 40} t={t} flap={fly < 1 ? 1 : 1 - ease(u, 1.85, 2.0)} hoo={u > 1.95 && u < 2.5} /> : null}
+        {u > 1.95 && u < 2.6 ? <Say x={760} y={420} text="هوو!" to={[N_LAMP[0] + 30, N_LAMP[1] - 80]} size={64} /> : null}
+        <Microbus x={lerp(N_BUS, -560, ease(u, 0, 0.75))} y={F + 20} t={t} shake={u < 0.75 ? 1 : 0} />
+        {nahs(N_AT, F + 62, 1, u > 2.1 ? { ...POSES.cheer, lift: 70 * jump } : keyed(u, [[0, POSES.stand], [0.5, P([-14, 8], [14, -8], [-8, 2], [8 + 10 * Math.sin(t * 14), -2], 0, 0)]]),
+          look(u > 2.1 ? FACES.shock : NF.sure, u > 1.2 ? 0.6 : 0.8, u > 0.4 && u < 1.4 ? -0.8 : -0.2), t, { folder: u < 2.1 })}
+      </AtStop>
+    );
+  } },
+  // « بومة؟!… الصبح؟!… خلاص… مش رايح! », and he runs.
+  owl: { set: "street", back: stopShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const run = ease(at(3), 0.1, 0.9);
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={90} />
+        <Owl x={N_LAMP[0]} y={N_LAMP[1]} t={t} blink={Math.sin(u * 2.6) > 0.96} />
+        {nahs(lerp(N_AT, -200, run), F + 62, 1, run > 0 ? walking(u * 3) : at(2) > -0.1 ? POSES.dread : AIM_UP,
+          look(at(2) > -0.1 ? FACES.panic : NF.omen, 0.6, -0.9, talk("nahs")), t, { folder: false, flip: run > 0 })}
+      </AtStop>
+    );
+  } },
+  // Home at a run: the door, the bolt, the shutters; his bed, under the blanket.
+  hide: { set: "street", back: (frame, u, t, at) => (u < 1.05 ? doorShot()(frame, u, t, at) : plain(N_ROOM)()), draw: (u, t) => u < 1.05 ? (
+    <>
+      <HisHouse x0={N_VIEW.door} door={u < 0.12 ? 1 : 1 - slam(u, 0.12)} win={ease(u, 0.75, 1.0)} />
+      {u < 0.14 ? nahs(lerp(N_IN[0] + 160, N_IN[0], u / 0.14), N_IN[1], N_S, walking(u * 4), look(FACES.panic, -0.6, 0), t, { folder: false, flip: true }) : null}
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+      {u > 0.5 && u < 0.75 ? <Marks x={N_IN[0] + 52} y={1050} r={50} n={4} from={-150} span={120} /> : null}
+    </>
+  ) : <NahsBed face={look(NF.shut, 0, 0)} t={t} up={0} shake={1} /> },
+  // His phone shakes on the blanket. The message: « المقابلة خلصت… والوظيفة راحت لغيرك. »
+  message: { set: "room", back: plain(N_ROOM), draw: (u, t) => {
+    const k = ease(u, 0.45, 0.8);
+    return (
+      <>
+        <NahsBed face={look(k > 0 ? NF.omen : NF.shut, 0, 0.6)} t={t} up={0.2 * k} shake={1 - k}
+          on={k < 0.5 ? <g transform={`translate(${720 + Math.sin(t * 47) * 5} 1420) rotate(${-12 + Math.sin(t * 60) * 4})`}><FlatPhone ring t={t} /></g> : null} />
+        <Message k={k} />
+      </>
+    );
+  } },
+  // His head out of the blanket, triumphant: « شفتوا؟!… مش قلتلكم يوم نحس؟! »
+  told: { set: "room", back: plain(N_ROOM), draw: (u, t, at, _cover, _film, talk) => (
+    <NahsBed face={look(NF.told, at(1) > -0.1 ? 0 : -0.5, 0, talk("nahs"))} t={t} up={ease(u, 0, 0.3)} fists={at(1) > -0.1 ? [] : [350, 730]}
+      on={at(1) > -0.1 ? <>{[-1, 1].map((side) => <g key={side} transform={`translate(${540 + side * 250} ${1060 - 30 * Math.abs(Math.sin(t * 6))})`}><circle r={30} fill="#fff" stroke={INK} strokeWidth={8} /></g>)}</> : null} />
+  ) },
+  // Under his window, الحاج on his chair, the black cat in his lap, stirring his tea: « النحس مش في القطة… النحس إنك ما رحتش. »
+  hagg: { set: "street", back: doorShot(), draw: (_u, t, _at, _cover, _film, talk) => (
+    <>
+      <HisHouse x0={N_VIEW.door} win={0.6} />
+      <Peeker id="nahs-up" box={[N_WINDOWS[0] - N_VIEW.door - 25, 382, 50, 176]} s={0.32} k={1} face={look(NF.sure, -0.3, 0.6)} t={t} />
+      <Hagg x={300} y={STANDS} face={look(SERENE, 0.2, -0.7, talk("hagg"))} t={t} holding={held(t, false, true)} />
+      <CatCurl x={300} y={STANDS - 132} t={t} />
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+    </>
+  ) },
+  // The cat purrs. The shutter closes, slowly. (The picture stays under the hadith's card.)
+  purr: { set: "street", back: doorShot(), draw: (u, t) => (
+    <>
+      <HisHouse x0={N_VIEW.door} win={lerp(0.6, 1, ease(u, 0.1, 1.0))} />
+      <Peeker id="nahs-up" box={[N_WINDOWS[0] - N_VIEW.door - 25, 382, 50, 176]} s={0.32} k={1 - ease(u, 0, 0.5)} face={look(NF.sure, -0.3, 0.6)} t={t} />
+      <Hagg x={300} y={STANDS} face={look({ ...SERENE, eyes: "closed" }, 0, 0)} t={t} sip={Math.max(0, Math.sin(t * 0.8)) ** 2 * 0.6} />
+      <CatCurl x={300} y={STANDS - 132} t={t} purr />
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+    </>
+  ) },
+  // Under the verse, without a sound: the next morning. He opens his door, lets the black cat pass with a smile, the
+  // neighbour raises a hand, the microbus « 13 » stops; he gets on.
+  next: { set: "street", back: doorShot(), draw: (u, t) => {
+    const out = ease(u, 0.6, 1.8);
+    const cat = ease(u, 2.4, 6.4);
+    const bow = ease(u, 3.4, 4.0) * (1 - ease(u, 6.2, 6.8));
+    const wave = ease(u, 6.8, 7.3) * (1 - ease(u, 9.4, 9.9));
+    const bus = ease(u, 10, 12.4);
+    const board = ease(u, 13.4, 14.2);
+    const x = lerp(N_IN[0], N_IN[0] + 60 * board, out);
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={ease(u, 0, 0.6) * (1 - ease(u, 14.4, 15))} />
+        {board < 1 ? nahs(x, lerp(N_IN[1], N_OUT[1], out), N_S, bow > 0.02 ? P([-20, 14], [lerp(14, 70, bow), lerp(-8, 30, bow)], [-8, 2], [8, -2], 8 * bow, 0) : POSES.stand,
+          look(SERENE, cat > 0 && cat < 1 ? lerp(-0.8, 0.8, cat) : 0.3, 0.6 * bow), t) : null}
+        {cat < 1 ? <Cat x={lerp(-80, 1100, cat)} y={KERB - 14} t={t} black /> : null}
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {bus > 0 ? <Microbus x={lerp(1700, N_STOPS, bus ** 0.7)} y={F + 20} t={t} shake={bus < 1 ? 1 : 0}
+          rider={board > 0.5 ? <g transform={`translate(${292 + 0} ${-300 + 60 * (1 - board)}) scale(0.36)`}><BigHead face={look(SERENE, 0.4, 0)} hair="none" t={t} over={NAHS.over} /></g> : null} /> : null}
+        <Hany x={912} y={F + 62} flip pose={wave > 0.02 ? P([-20, 14], [lerp(14, 160, wave) + Math.sin(t * 9) * 14 * wave, -20], [-10, 4], [12, -4], 0, 0) : POSES.stand} face={look(FACES.joy, -0.8, 0)} look={JAR} t={t} />
+      </>
+    );
+  } },
+  // The microbus drives off; at its last window he waves to the cat, sitting at his door.
+  end: { set: "street", back: doorShot(), draw: (u, t, at) => {
+    const go = ease(u, 0.3, 3.2);
+    return (
+      <>
+        <CallBand id="nas-call-7" k={ease(at(0), -0.15, 0.25)} />
+        <HisHouse x0={N_VIEW.door} />
+        <Cat x={N_IN[0] - 40} y={KERB - 14} t={t} black />
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        <Microbus x={lerp(N_STOPS, -700, go ** 1.4)} y={F + 20} t={t} shake={go > 0 && go < 1 ? 1 : 0}
+          rider={<g transform="translate(292 -300) scale(0.36)"><BigHead face={look(FACES.joy, -0.6, 0.3)} hair="none" t={t} over={NAHS.over} /></g>} />
+        {go > 0.02 && go < 0.9 ? <g transform={`translate(${lerp(N_STOPS, -700, go ** 1.4) + 340} ${F + 20 - 330 + Math.sin(t * 9) * 10})`}><circle r={18} fill="#fff" stroke={INK} strokeWidth={6} /></g> : null}
+        <Hany x={912} y={F + 62} flip pose={POSES.stand} face={look(FACES.joy, -0.8, 0)} look={JAR} t={t} />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"], wishshen: ["فيه ناس كده", "6"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa, nahs: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"], wishshen: ["فيه ناس كده", "6"], nahs: ["فيه ناس كده", "7"] };

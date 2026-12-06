@@ -68,7 +68,7 @@ segments:
   - narration: n3
     voice: N
     scene: eye
-    sfx: [[pop, "phrase 1 +0.2"], [pop, "phrase 1 +0.45"]]      # la paupière qui saute
+    sfx: [[pop, "phrase 0 +0.2"], [pop, "phrase 0 +0.45"]]      # la paupière qui saute
     lines:
       - ar: "عيني الشمال بترفّ!"
         en: "My left eye's twitching!"
@@ -90,20 +90,21 @@ segments:
     lines:
       - ar: "ماله وشّي؟!"
         en: "What's wrong with my face?!"
+  - pause: 1.0
+    scene: bus      # Un microbus s'arrête devant lui ; sur sa vitre, le numéro « 13 » (un temps sans un mot, pour qu'il arrive avant la réplique).
+    sfx: [[whoosh, 0.0]]      # le microbus arrive
   - narration: n5
     voice: N
-    scene: bus      # Un microbus s'arrête devant lui ; sur sa vitre, le numéro « 13 ».
-    sfx: [[whoosh, "phrase 1 -0.8"]]      # le microbus arrive
+    scene: bus
     lines:
       - ar: "تلاتاشر؟!… لأ… أستنى اللي بعده."
         en: "Thirteen?!… No… I'll wait for the next one."
-  - pause: 2.0
-    scene: wait      # Le microbus repart. Il attend ; l'horloge de la rue tourne d'un coup ; personne.
-    sfx: [[whoosh, 0.0], [ticks, 0.4]]      # le microbus repart ; l'heure qui passe
+  - pause: 2.6
+    scene: wait      # Le microbus repart. Il attend ; l'horloge de la rue tourne d'un coup ; personne. Une chouette se pose sur le lampadaire, en plein jour : « هوو! ». Il sursaute.
+    sfx: [[whoosh, 0.0], [ticks, 0.4], [flap, 1.25], [gasp, 2.15]]      # le microbus repart ; l'heure qui passe ; la chouette se pose ; il sursaute
   - narration: n6
     voice: N
-    scene: owl      # Une chouette se pose sur le lampadaire, en plein jour : « هوو! ». Il sursaute.
-    sfx: [[flap, "phrase 1 -1.0"], [gasp, "phrase 1 -0.3"]]      # la chouette se pose ; il sursaute
+    scene: owl      # La chouette sur le lampadaire ; il la montre, puis il part en courant.
     lines:
       - ar: "بومة؟!… الصبح؟!… خلاص… مش رايح!"
         en: "An owl?!… In the morning?!… That's it… I'm not going!"
@@ -122,7 +123,7 @@ segments:
   - narration: g1
     voice: G
     scene: hagg      # Dans la rue, sous sa fenêtre : « الحاج » sur sa chaise, le chat noir sur les genoux, tourne son thé.
-    sfx: [[stir, "phrase 1 -0.8"]]
+    sfx: [[stir, "phrase 0 -0.6"]]      # sa cuillère, avant qu'il parle
     lines:
       - ar: "النحس مش في القطة… النحس إنك ما رحتش."
         en: "The bad luck isn't the cat… it's that you didn't go."
