@@ -1686,7 +1686,7 @@ choix du 2026-12-06, question à choix : « Decide at the review of 13 December 
 libres à partir du 3 janvier, un sketch par semaine ; l'autre option était la fin du stock, du 27 au 31 janvier) : elle
 s'y place avec « فاهمينها غلط » et « الصاحب ساحب », d'après les premiers chiffres de « بس ربنا قال » et du pilote des
 accroches (noté pour cette revue dans `docs/insights.md` de quran-reels). Sur `main` à sa demande du même jour (« Yes,
-PR and merge now » : PR #123), fichiers publics `page-nas`.
+PR and merge now » : PR #123), fichiers publics `page-nas` ; les cinq épisodes sont sur sa page depuis le 6.
 
 **Validés par lui le 2026-12-05 (questions à choix)** : **le pilote** (« Je valide la vidéo et les 4 voix » : 1:59 tel
 qu'envoyé, `Algieba`, `Fenrir`, `Algenib`, `Charon` ; « Je valide les textes et « Some People » » ; « Je valide les 10

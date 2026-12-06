@@ -159,6 +159,29 @@ def test_a_series_delivered_out_of_order_keeps_the_shorts_that_are_there():
     assert gallery.delivered_shorts([True, False, False, False], 2) is None
 
 
+def test_a_short_given_to_another_page_only_is_left_off_the_owner_s_page(tmp_path, monkeypatch):
+    """The quizzes 4 to 6 went to the test page on Meta (`elsewhere` of quiz.yaml) and never go to the Page: they
+    stayed on the owner's page of videos to publish until he had them taken off (2026-12-06), with their media."""
+    import videos
+    assert gallery.other_page({"elsewhere": {"ma3ak": ["d", "e"]}}, ["a", "d", "e"], [True, True, False]) == [1]
+    assert gallery.other_page({}, ["a", "d"], [True, True]) == []
+    monkeypatch.setattr(gallery, "preview", lambda src, dest, *a, **k: dest.write_bytes(b""))
+    monkeypatch.setattr(gallery, "still", lambda *a, **k: None)
+    monkeypatch.setattr(gallery, "seconds", lambda path: 50.0)
+    listed, stills = videos.listing("quiz", "D", "all")
+    for item in [*listed, *stills]:
+        name = item["name"] if item["name"].endswith(".jpg") else f"{item['name']}.mp4"
+        (tmp_path / name).write_bytes(b"")
+    media = tmp_path / "out" / "media"
+    media.mkdir(parents=True)
+    for stale in ("quiz-short-4.mp4", "quiz-short-4.jpg", "quiz-short-3.mp4"):        # from an earlier build of the page
+        (media / stale).write_bytes(b"")
+    film = gallery.film_data("quiz", tmp_path, tmp_path / "out", None)
+    assert [c["slug"] for c in film["cards"]] == ["quiz-short-1", "quiz-short-2", "quiz-short-3"]
+    assert [c["file"] for c in film["cards"]] == ["quiz-short-1-sayyara.mp4", "quiz-short-2-khatima.mp4", "quiz-short-3-qalaha.mp4"]
+    assert sorted(f.name for f in media.iterdir()) == ["quiz-short-1.mp4", "quiz-short-2.mp4", "quiz-short-3.mp4"]
+
+
 def test_the_texts_of_a_series_are_matched_by_the_number_they_are_published_under():
     one, four = {"heading": "Short 1 · The envier is here!! · الحسود وصل!!"}, {"heading": "Short 4 · The miser's treating us!! · البخيل عازمنا!!"}
     assert gallery.sections_of([one, four], [1, 4], [0, 3]) == [one, four]

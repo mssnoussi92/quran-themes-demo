@@ -1995,3 +1995,12 @@ le 6 (la page : 251,84 Mio) ; l'épisode 5 quand la vidéo suivante est publiée
 film du 7, 12,5 Mio avec le quiz 3). Les quiz 4 à 6, publiés sur la page test en novembre, y sont toujours (6,45 Mio) :
 le calendrier de la page test n'est pas lu par `gallery.py` ; laissés, ce qu'ils deviennent est sa décision (point
 noté pour la revue).
+
+**Sa réponse, le même jour** : « u can delete the quiz from the page ». Lu par la session comme les quiz 4 à 6, ceux
+de la question (le quiz 3 sort le 7 sur Instagram et quitte la page de lui-même) ; dit à lui. La règle est dans
+l'outil, pas dans une liste à la main : un short qu'une série donne à une autre page seulement (`elsewhere` de
+`quiz.yaml`) n'est plus sur sa page, ni sa carte ni ses médias (`other_page` de `gallery.py`,
+`tests/test_gallery_calendar.py`). La place libérée (6,45 Mio) a laissé entrer l'épisode 5 de « فيه ناس كده » le jour
+même : **les cinq épisodes sont sur sa page**, qui pèse 249,66 Mio (149 fichiers) ; le réveil prévu à 16 h 40 pour
+l'épisode 5 est annulé. Le point de la revue du 13 est mis à jour dans quran-reels (la question des quiz n'est plus à
+poser). « بس ربنا قال » 1, prévu le 6 à 16 h, sera à barrer au calendrier, une fois publié, à la prochaine mise à jour de la page.
