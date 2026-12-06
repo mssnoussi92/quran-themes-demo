@@ -1681,7 +1681,12 @@ main dans une prise (`pauses`), un son baissé là où il tombe sur un mot fort 
 validés par lui le même jour** (questions à choix, une par épisode : « Validate all of episode 5 », « … 3 », « … 2 ») :
 chaque vidéo telle qu'envoyée, le personnage et sa voix (`Orus`, `Umbriel`, `Sadachbia`), les bruitages, la couverture,
 les textes, et leurs dix sources ; l'épisode 5 gardé entier (l'option de le raccourcir lui était offerte), le « كام؟ »
-gardé tel quel. **Les cinq épisodes de la série sont donc validés** ; la série n'a pas encore de date.
+gardé tel quel. **Les cinq épisodes de la série sont donc validés.** **Sa date : à la revue du 13 décembre** (son
+choix du 2026-12-06, question à choix : « Decide at the review of 13 December » ; la session recommandait les dimanches
+libres à partir du 3 janvier, un sketch par semaine ; l'autre option était la fin du stock, du 27 au 31 janvier) : elle
+s'y place avec « فاهمينها غلط » et « الصاحب ساحب », d'après les premiers chiffres de « بس ربنا قال » et du pilote des
+accroches (noté pour cette revue dans `docs/insights.md` de quran-reels). Sur `main` à sa demande du même jour (« Yes,
+PR and merge now » : PR #123), fichiers publics `page-nas`.
 
 **Validés par lui le 2026-12-05 (questions à choix)** : **le pilote** (« Je valide la vidéo et les 4 voix » : 1:59 tel
 qu'envoyé, `Algieba`, `Fenrir`, `Algenib`, `Charon` ; « Je valide les textes et « Some People » » ; « Je valide les 10

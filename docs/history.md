@@ -1981,5 +1981,17 @@ couverture, les textes, et ses sources (dix en tout, passées à `validated` par
 l'épisode 2 : il garde la prise. Inscrit dans les trois fichiers (`validated`, `hook.validated`), dans le registre et
 dans les textes (quran-reels lit les cinq vidéos « ready »). **Les cinq épisodes de la série sont validés.**
 
-**Ce qui reste** : une date (sa décision ; la série n'est pas au calendrier), sa page (≈ 248 Mio sur 256, à
-recompter), `main` par une PR à sa demande, `page-files`.
+**La date et `main`, ses deux réponses du même jour** (questions à choix). La date : « Decide at the review of
+13 December » (la session recommandait les dimanches libres à partir du 3 janvier, un sketch par semaine, avec ses
+mesures propres ; l'autre option : du 27 au 31 janvier, après le stock) ; la série se place donc à la revue, avec
+« فاهمينها غلط » et « الصاحب ساحب », et le point est noté pour elle dans `docs/insights.md` de quran-reels. `main` :
+« Yes, PR and merge now » : PR #123 (les trois épisodes, leurs prises, leurs textes, leurs sources, les deux outils),
+puis `page-files` pour `nas` (la pré-release publique `page-nas`).
+
+**Sa page** : comptée sur la liste des fichiers de l'artefact, elle pesait 248,25 Mio sur 256. « سنريهم آياتنا » 3,
+publié le 5 par quran-reels (`themes.json`), est barré au calendrier et en sort (3,87 Mio) ; les aperçus des épisodes
+2, 3 et 5 pèsent 3,65, 3,66 et 4,21 Mio : les trois ensemble dépassent de 170 Ko. Les épisodes 2 et 3 y sont ajoutés
+le 6 (la page : 251,84 Mio) ; l'épisode 5 quand la vidéo suivante est publiée et sort (« بس ربنا قال » 1, le 6 à 16 h, libère 1,9 Mio ; le
+film du 7, 12,5 Mio avec le quiz 3). Les quiz 4 à 6, publiés sur la page test en novembre, y sont toujours (6,45 Mio) :
+le calendrier de la page test n'est pas lu par `gallery.py` ; laissés, ce qu'ils deviennent est sa décision (point
+noté pour la revue).

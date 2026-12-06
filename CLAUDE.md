@@ -311,9 +311,12 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   `video/out/nas/ci-3/`, `ci-4/`, `ci-5/` de la session, release `nas-candidate`) et **validés par lui le même jour**,
   un par un (« Validate all of episode 5 », « … 3 », « … 2 ») : la vidéo, le personnage et sa voix (`Orus`, `Umbriel`,
   `Sadachbia`), les textes, leurs dix sources ; l'épisode 5 gardé entier, le « كام؟ » court de « الحاج » (épisode 2,
-  0:38) gardé tel quel. **Les cinq épisodes sont donc validés.** Restent : une date (la série n'est pas au
-  calendrier), sa page (≈ 248 Mio sur 256 : à recompter) et `page-files`. Ce qui était fait le 5 est sur `main` (PR
-  #122, à sa demande) ; la suite y ira par une nouvelle PR, à sa demande (fiche : `docs/themes.md` ; `docs/history.md`).
+  0:38) gardé tel quel. **Les cinq épisodes sont donc validés.** **Sa date se choisit à la revue du
+  13 décembre** (son choix du 2026-12-06 : « Decide at the review of 13 December » ; la session recommandait les
+  dimanches à partir du 3 janvier ; noté pour cette revue dans `docs/insights.md` de quran-reels). Sur `main` (PR #122
+  puis #123, à sa demande), fichiers publics (`page-nas`, par `page-files` après la fusion) ; sur sa page : les épisodes
+  1 à 4, **l'épisode 5 dès qu'une vidéo publiée en sort** (il manquait 170 Ko le 6 : la page est à 256 Mio)
+  (fiche : `docs/themes.md` ; `docs/history.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
