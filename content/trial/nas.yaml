@@ -6,7 +6,7 @@ id: nas
 validated: { by: mssnoussi92, on: 2026-12-05, what: [title, publish] }      # « Je valide les textes et « Some People » » (question à choix du 2026-12-05) : le nom anglais, et ce que les textes de la série ont en commun (sa ligne, ses hashtags, la ligne des voix IA), validé avec ceux du pilote ; chaque épisode porte sa propre validation, une vidéo à la fois
 files: nas                       # début du nom des vidéos : nas-short-<n>-<id>.mp4
 title: { ar: "فيه ناس كده", en: "Some People" }      # le nom anglais : proposé par la session avec le nom arabe, validé par lui avec les textes du pilote le 2026-12-05
-shorts: [hasud, hishari, gayy, bakhil, manfukh]      # 2 à 5 : scripts validés par lui le 2026-12-04 (ordre proposé par la session)
+shorts: [hasud, hishari, gayy, bakhil, manfukh, wishshen, nahs]      # 2 à 5 : scripts validés par lui le 2026-12-04 (ordre proposé par la session) ; 6 et 7 : le 2026-12-06 (docs/scripts/nas-6-7.md)
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]
 publish:

@@ -1,0 +1,161 @@
+# Série « فيه ناس كده », épisode 6 : « أبو وشّين » (docs/scripts/nas-6-7.md ; fiche : docs/themes.md). Sa demande du
+# 2026-12-06 (« on crée 2 autres avant samedi ») et ses choix du même soir (questions à choix) : les deux pistes de la
+# galerie, « أبو وشّين » et « المتشائم ». La forme des épisodes 2 à 5 : le sketch d'abord, puis une seule carte de hadith
+# dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
+# Script validé par lui le 2026-12-06 (question à choix : « Je valide « أبو وشّين!! » », avec 9:119) ; voix, dessins et
+# textes restent à faire et à valider.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »).
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: wishshen
+script_validated: { by: mssnoussi92, on: 2026-12-06 }      # question à choix du 2026-12-06 : « Je valide « أبو وشّين!! » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", W: "Gemini 3.8 Flash TTS, Achird", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « أبو وشّين » : proposée par la session, à son oreille sur la vidéo
+text: 172-trial-wishshen
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  W: { text: 173-trial-wishshen-wishshen, who: wishshen }
+  J: { text: 174-trial-wishshen-jar, who: jar }
+  G: { text: 175-trial-wishshen-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: spin, title: "أبو وشّين!!", tag: "فيه ناس كده · 6", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "أبو وشّين!!", en: "Two-Faced!!" }
+  part: 6
+  hashtags: ["#الصدق", "#سورة_التوبة"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "«عندك حق يا باشا!»… «عندك حق يا حاج!»… لحد ما اتسأل: إنت مع مين؟ خلّي كلامك واحد… مع الكل."
+    en: "“You're so right, boss!”… “You're so right, Hajj!”… until someone asked: who are you with? Keep one word… for everyone."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "أبو وشّين مع النعناع عند الجار… ومع السادة عند الحاج، وكل وش بكوباية شاي! بنهزّر، بس النبي ﷺ قال إن من شرّ الناس يوم القيامة اللي ليه وشّين (صحيح البخاري 6058). والآية 119 من سورة التوبة بتقول: كونوا مع الصادقين."
+    en: "Two-Faced is all for mint with the neighbour… and all for plain tea with the Hajj, and each face earns him a glass! A joke, but the Prophet ﷺ said that among the worst people on the Day of Resurrection is the two-faced (Sahih al-Bukhari 6058). And verse 119 of Surah at-Tawbah says: be with those who are true."
+segments:
+  - pause: 0.8
+    scene: debate      # Première image : le titre en gros, « أبو وشّين!! ». Le café, deux tables : à gauche « الجار », une botte de menthe dans son verre ; à droite « الحاج », un thé noir. Entre les deux, un trait de craie par terre.
+    sfx: [[stir, -0.3]]      # la cuillère du « الحاج », dès la première image
+  - narration: j1
+    voice: J
+    scene: debate
+    lines:
+      - ar: "الشاي من غير نعناع… مالوش طعم!"
+        en: "Tea without mint… has no taste!"
+  - narration: g1
+    voice: G
+    scene: debate      # « الحاج », sans lever les yeux.
+    lines:
+      - ar: "والنعناع… بيغطّي على الشاي."
+        en: "And mint… drowns the tea."
+  - narration: w1
+    voice: W
+    scene: mint      # « أبو وشّين » entre, glisse jusqu'à la table de « الجار » : visage vert, clin d'œil.
+    sfx: [[whoosh, "phrase 1 -0.5"]]      # il glisse jusqu'à la table
+    lines:
+      - ar: "عندك حق يا باشا!… الشاي من غير نعناع… ميّة سخنة!"
+        en: "You're so right, boss!… Tea without mint… is just hot water!"
+  - pause: 1.0
+    scene: mint      # « الجار », ravi, lui sert un verre à la menthe.
+    sfx: [[clink, 0.4]]      # le verre posé devant lui
+  - narration: w2
+    voice: W
+    scene: plain      # Il enjambe le trait de craie : sa tête tourne d'un coup, fwip : visage blanc, l'air grave. Chez « الحاج ».
+    sfx: [[swish, "phrase 1 -0.6"]]      # la tête qui tourne
+    lines:
+      - ar: "يا حاج… اللي بيحط نعناع… ما يفهمش في الشاي!"
+        en: "Hajj… whoever puts mint in… knows nothing about tea!"
+  - pause: 1.0
+    scene: plain      # « الحاج » lui pousse un verre de thé noir. Un verre dans chaque main.
+    sfx: [[clink, 0.4]]
+  - narration: w3
+    voice: W
+    scene: flipmint      # À gauche, fwip.
+    sfx: [[swish, "phrase 1 -0.3"]]
+    lines:
+      - ar: "النعناع صحة!"
+        en: "Mint is health!"
+  - narration: w4
+    voice: W
+    scene: flipplain      # À droite, fwip.
+    sfx: [[swish, "phrase 1 -0.3"]]
+    lines:
+      - ar: "والسادة أصل!"
+        en: "And plain is the real thing!"
+  - pause: 2.4
+    scene: fast      # Gauche, droite, gauche, de plus en plus vite : fwip, fwip, fwip ; les verres s'empilent dans ses bras.
+    sfx: [[swish, 0.2], [swish, 0.75], [swish, 1.2], [swish, 1.55], [swish, 1.85], [clink, 2.1]]      # la tête, de plus en plus vite ; les verres qui s'empilent
+  - narration: w5
+    voice: W
+    scene: mixed      # Il arrive à gauche, la tête en retard : le visage blanc devant « الجار ».
+    lines:
+      - ar: "سادة!… قصدي… نعناع!"
+        en: "Plain!… I mean… mint!"
+  - narration: j2
+    voice: J
+    scene: mixed      # « الجار » plisse les yeux.
+    lines:
+      - ar: "إنت كنت بتقول إيه للحاج؟"
+        en: "What were you telling the Hajj?"
+  - narration: w6
+    voice: W
+    scene: flatter      # Fwip : visage vert, tout sourire.
+    sfx: [[swish, "phrase 1 -0.4"]]
+    lines:
+      - ar: "كنت بقوله… إنك أستاذ الشاي!"
+        en: "I was telling him… you're the master of tea!"
+  - pause: 1.0
+    scene: brow      # « الحاج », qui a tout entendu, lève un sourcil. Un temps.
+  - narration: j3
+    voice: J
+    scene: ask      # Les deux le regardent.
+    lines:
+      - ar: "إنت مع مين بالظبط؟!"
+        en: "Who exactly are you with?!"
+  - narration: g2
+    voice: G
+    scene: ask
+    lines:
+      - ar: "أيوه… مع مين؟"
+        en: "Yes… with whom?"
+  - pause: 1.6
+    scene: spin      # Sa tête tourne comme une toupie, vrombit… et s'arrête au milieu : une moitié de visage verte qui sourit, une moitié blanche qui fait la tête.
+    sfx: [[stretch, 0.1], [hiss, 0.2], [click, 1.4]]      # la toupie qui vrombit, puis s'arrête net
+  - narration: w7
+    voice: W
+    scene: spin
+    lines:
+      - ar: "أنا… مع… الشاي!"
+        en: "I'm… with… the tea!"
+  - pause: 2.6
+    scene: laugh      # « الجار » et « الحاج » se regardent… et éclatent de rire. « الجار » efface le trait de craie du pied, rapproche sa chaise, glisse une feuille de menthe dans le verre du « الحاج », qui la laisse. « أبو وشّين » reste debout, seul, les bras pleins de verres vides.
+    sfx: [[whoosh, 1.1], [plop, 1.9]]      # la chaise rapprochée ; la feuille dans le verre (le rire est muet : aucun rire enregistré dans la banque)
+  - narration: g3
+    voice: G
+    scene: chair      # « الحاج », sans lever les yeux, tire une chaise.
+    sfx: [[click, "phrase 1 -0.4"]]      # la chaise tirée
+    lines:
+      - ar: "اقعد… بس بوشّ واحد."
+        en: "Sit down… but with one face."
+  - card: hadith.bukhari.6058
+    scene: chair
+  - narration: faces
+    scene: chair
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.bukhari.6058]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن من شرّ الناس عند ربنا يوم القيامة… اللي ليه وشّين: يروح لدول بوش… ولدول بوش."
+        en: "We're joking… but the Prophet ﷺ said among the worst on Judgement Day… is the two-faced: one face for these… one for those."
+  - verse: quran.9.119
+    scene: one      # L'image se calme, sans un bruit : il est assis avec eux, la tête arrêtée sur un seul visage, le sien, sans casquette ; devant lui, le verre qu'il aime vraiment. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: one
+    sources: [tafsir.muyassar.9.119, tafsir.saadi.9.119]
+    lines:
+      - ar: "يعني لما حد يسألك: إنت مع مين؟… تبقى مع الصادقين… في كلامك وفي كل حاجة."
+        en: "Meaning: when someone asks you “who are you with?”… be with the truthful… in what you say and in everything."
+  - narration: close
+    scene: end      # Les trois trinquent. Le nom de la page.
+    sfx: [[clink, 0.35]]      # ils trinquent
+    lines:
+      - ar: "ابعتها لأبو وشّين اللي تعرفه… مرّة لكل وش."
+        en: "Send it to the two-faced one you know… once for each face."

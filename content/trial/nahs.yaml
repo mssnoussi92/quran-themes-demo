@@ -1,0 +1,154 @@
+# Série « فيه ناس كده », épisode 7 : « المتشائم » (docs/scripts/nas-6-7.md ; fiche : docs/themes.md). Sa demande du
+# 2026-12-06 (« on crée 2 autres avant samedi ») et ses choix du même soir (questions à choix) : les deux pistes de la
+# galerie, « أبو وشّين » et « المتشائم ». La forme des épisodes 2 à 5 : le sketch d'abord, puis une seule carte de hadith
+# dont le narrateur dit le sens, un verset récité en entier, une phrase de sens, l'appel.
+# Script validé par lui le 2026-12-06 (question à choix : « Je valide « يوم نحس!! » », avec la phrase d'Ibn Mas'ud et
+# 27:47) ; voix, dessins et textes restent à faire et à valider.
+# - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
+#   telle dès sa première parole (« بنهزّر… »). Les présages du sketch sont ceux que les gens disent ; la vidéo n'en
+#   confirme aucun.
+# - La carte montre la parole du Prophète ﷺ seule (« الطِّيَرَةُ مِنَ الشِّرْكِ ») ; la suite du texte est dite par le
+#   narrateur comme une parole d'Ibn Mas'ud, comme at-Tirmidhi le rapporte d'al-Bukhari.
+# - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
+#   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
+id: nahs
+script_validated: { by: mssnoussi92, on: 2026-12-06 }      # question à choix du 2026-12-06 : « Je valide « يوم نحس!! » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", N: "Gemini 3.8 Flash TTS, Enceladus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المتشائم » : proposée par la session, à son oreille sur la vidéo
+text: 176-trial-nahs
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  N: { text: 177-trial-nahs-nahs, who: nahs }
+  J: { text: 178-trial-nahs-jar, who: jar }
+  G: { text: 179-trial-nahs-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: cat, title: "يوم نحس!!", tag: "فيه ناس كده · 7", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "يوم نحس!!", en: "Unlucky Day!!" }
+  part: 7
+  hashtags: ["#التوكل", "#سورة_النمل"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "قطة سودا، عين بترفّ، بومة الصبح… فقعد في البيت! اللي بيصيبك من خير أو شر… ربنا كاتبه."
+    en: "A black cat, a twitching eye, an owl in the morning… so he stayed home! Whatever good or bad comes to you… Allah wrote it."
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "عنده مقابلة شغل… بس شاف قطة سودا، وعينه الشمال رفّت، وبومة الصبح… فقعد في البيت! بنهزّر، بس النبي ﷺ قال إن الطيرة من الشرك (جامع الترمذي 1614، الألباني: صحيح). والآية 47 من سورة النمل بتقول إن اللي بيصيبك من خير أو شر عند ربنا."
+    en: "He had a job interview… but he saw a black cat, his left eye twitched, an owl in the morning… so he stayed home! A joke, but the Prophet ﷺ said that taking bad omens is a form of shirk (Jami' at-Tirmidhi 1614, Al-Albani: Sahih). And verse 47 of Surah an-Naml says that the good or bad that befalls you is with Allah."
+segments:
+  - pause: 0.8
+    scene: cat      # Première image : le titre en gros, « يوم نحس!! ». La rue, le matin. Sa porte s'ouvre : costume, cravate, le dossier « CV » sous le bras. Il pose un pied dehors : un chat noir traverse devant lui.
+    sfx: [[birds, -0.4]]      # le matin
+  - narration: n1
+    voice: N
+    scene: cat
+    lines:
+      - ar: "قطة سودا!… يوم نحس!"
+        en: "A black cat!… Unlucky day!"
+  - pause: 1.6
+    scene: back      # Il recule, claque la porte. Un temps. La porte se rouvre : il ressort à reculons, les yeux fermés.
+    sfx: [[thud, 0.15], [click, 1.1]]      # la porte claquée ; elle se rouvre
+  - narration: j1
+    voice: J
+    scene: groom      # « الجار », son chiffon à la main, à côté de sa voiture.
+    lines:
+      - ar: "على فين يا عريس؟"
+        en: "Where to, groom?"
+  - narration: n2
+    voice: N
+    scene: groom
+    lines:
+      - ar: "مقابلة شغل… بس شكلها مش هتمشي."
+        en: "A job interview… but it won't go well."
+  - narration: j2
+    voice: J
+    scene: eye      # « الجار » s'arrête de frotter. Lui pose un doigt sur sa paupière, qui saute.
+    lines:
+      - ar: "ليه بس؟"
+        en: "Why on earth?"
+  - narration: n3
+    voice: N
+    scene: eye
+    sfx: [[pop, "phrase 1 +0.2"], [pop, "phrase 1 +0.45"]]      # la paupière qui saute
+    lines:
+      - ar: "عيني الشمال بترفّ!"
+        en: "My left eye's twitching!"
+  - narration: j3
+    voice: J
+    scene: face      # « الجار », tout sourire.
+    lines:
+      - ar: "طب صباح الفل!"
+        en: "Well, good morning anyway!"
+  - narration: n4
+    voice: N
+    scene: face
+    lines:
+      - ar: "صباح إيه؟… ده إنت أول وش شفته!"
+        en: "Morning what?… Yours is the first face I saw!"
+  - narration: j4
+    voice: J
+    scene: mirror      # « الجار » se regarde dans le rétroviseur, vexé.
+    lines:
+      - ar: "ماله وشّي؟!"
+        en: "What's wrong with my face?!"
+  - narration: n5
+    voice: N
+    scene: bus      # Un microbus s'arrête devant lui ; sur sa vitre, le numéro « 13 ».
+    sfx: [[whoosh, "phrase 1 -0.8"]]      # le microbus arrive
+    lines:
+      - ar: "تلاتاشر؟!… لأ… أستنى اللي بعده."
+        en: "Thirteen?!… No… I'll wait for the next one."
+  - pause: 2.0
+    scene: wait      # Le microbus repart. Il attend ; l'horloge de la rue tourne d'un coup ; personne.
+    sfx: [[whoosh, 0.0], [ticks, 0.4]]      # le microbus repart ; l'heure qui passe
+  - narration: n6
+    voice: N
+    scene: owl      # Une chouette se pose sur le lampadaire, en plein jour : « هوو! ». Il sursaute.
+    sfx: [[flap, "phrase 1 -1.0"], [gasp, "phrase 1 -0.3"]]      # la chouette se pose ; il sursaute
+    lines:
+      - ar: "بومة؟!… الصبح؟!… خلاص… مش رايح!"
+        en: "An owl?!… In the morning?!… That's it… I'm not going!"
+  - pause: 1.8
+    scene: hide      # Il rentre en courant : la porte, le verrou, les volets ; sa chambre, sous la couverture.
+    sfx: [[thud, 0.2], [click, 0.55], [curtain, 0.8]]      # la porte, le verrou, les volets
+  - pause: 2.6
+    scene: message      # Son téléphone vibre. Le message, en gros à l'écran : « المقابلة خلصت… والوظيفة راحت لغيرك. » (dessiné, avec sa ligne anglaise : The interview is over… the job went to someone else.)
+    sfx: [[phone-vibrate, 0.0]]
+  - narration: n7
+    voice: N
+    scene: told      # Il sort la tête de la couverture, triomphant.
+    lines:
+      - ar: "شفتوا؟!… مش قلتلكم يوم نحس؟!"
+        en: "See?!… Didn't I tell you, unlucky day?!"
+  - narration: g1
+    voice: G
+    scene: hagg      # Dans la rue, sous sa fenêtre : « الحاج » sur sa chaise, le chat noir sur les genoux, tourne son thé.
+    sfx: [[stir, "phrase 1 -0.8"]]
+    lines:
+      - ar: "النحس مش في القطة… النحس إنك ما رحتش."
+        en: "The bad luck isn't the cat… it's that you didn't go."
+  - pause: 1.0
+    scene: purr      # Le chat ronronne. Le volet se referme doucement.
+  - card: hadith.tirmidhi.1614
+    scene: purr
+  - narration: omen
+    scene: purr
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.tirmidhi.1614]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن التشاؤم بالحاجات دي… من الشرك."
+        en: "We're joking… but the Prophet ﷺ said that taking bad omens from things like these… is a form of shirk."
+      - ar: "وابن مسعود قال: محدش فينا إلا وبيجيله الإحساس ده… بس ربنا بيشيله لما نتوكل عليه."
+        en: "And Ibn Mas'ud said: none of us is free of that feeling… but Allah removes it when we rely on Him."
+  - verse: quran.27.47
+    scene: next      # L'image se calme, sans un bruit : le lendemain matin, il ouvre sa porte ; le chat noir passe, il le laisse passer en souriant ; « الجار » lève la main ; le microbus « 13 » s'arrête, il monte. Le texte du mushaf et sa traduction à l'écran.
+  - narration: meaning
+    scene: next
+    sources: [tafsir.muyassar.27.47]
+    lines:
+      - ar: "يعني اللي بيصيبك من خير أو شر… ربنا هو اللي كاتبه… وده اختبار."
+        en: "Meaning: whatever good or bad befalls you… Allah is the One who wrote it… and it is a test."
+  - narration: close
+    scene: end      # Le microbus s'éloigne ; à la fenêtre arrière, il fait un signe au chat. Le nom de la page.
+    lines:
+      - ar: "ابعتها لأول وش تشوفه بكرة الصبح."
+        en: "Send it to the first face you see tomorrow morning."
