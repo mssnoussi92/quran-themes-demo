@@ -1677,8 +1677,11 @@ leurs voix et envoyés à lui** : l'épisode 5 (**1:31**, le sketch finit à 0:5
 du curieux : `Sadachbia`). Dit à lui : l'épisode 5 dépasse de 14 s la durée annoncée ; le « كام؟ » de « الحاج », dans
 l'épisode 2, est court (Whisper ne l'écrit pas, la mesure dit qu'il est là : à son oreille, une prise de plus possible
 le lendemain) ; le quota de voix du jour est dépensé. Deux outils en sont nés (`docs/model.md`) : une pause posée à la
-main dans une prise (`pauses`), un son baissé là où il tombe sur un mot fort (`sfx`, troisième valeur). **Rien de ces
-trois épisodes n'est validé** : vidéos, voix, textes et leurs dix sources attendent sa réponse.
+main dans une prise (`pauses`), un son baissé là où il tombe sur un mot fort (`sfx`, troisième valeur). **Les trois
+validés par lui le même jour** (questions à choix, une par épisode : « Validate all of episode 5 », « … 3 », « … 2 ») :
+chaque vidéo telle qu'envoyée, le personnage et sa voix (`Orus`, `Umbriel`, `Sadachbia`), les bruitages, la couverture,
+les textes, et leurs dix sources ; l'épisode 5 gardé entier (l'option de le raccourcir lui était offerte), le « كام؟ »
+gardé tel quel. **Les cinq épisodes de la série sont donc validés** ; la série n'a pas encore de date.
 
 **Validés par lui le 2026-12-05 (questions à choix)** : **le pilote** (« Je valide la vidéo et les 4 voix » : 1:59 tel
 qu'envoyé, `Algieba`, `Fenrir`, `Algenib`, `Charon` ; « Je valide les textes et « Some People » » ; « Je valide les 10

@@ -337,8 +337,11 @@ vidéo.
   `video/out/nas/ci-5/` de la session) : **1:16** (75,95 s), contre « ≈ 1:13 » annoncé : le sketch finit à 0:43, la partie
   sourcée dure 33 s ; −16,4 LUFS, crête −4,2 dBFS. Planches relues : chaque geste sur sa phrase ; « وإنت… » à 0:36,
   « مرتبك كام؟ » écrit à 0:37,7, son dernier mot dit vers 0:38. Envoyé à lui avec sa couverture ; textes proposés dans
-  `docs/retention/publication-nas.md`. **Rien n'est validé** : la vidéo, le personnage et sa voix `Sadachbia`, ce
-  « كام؟ », les textes et ses trois sources attendent sa réponse.
+  `docs/retention/publication-nas.md`.
+- **Validé par lui le 2026-12-06** (question à choix : « Validate all of episode 2 ») : la vidéo de 1:16 telle
+  qu'envoyée, le personnage, sa voix `Sadachbia`, les bruitages, la couverture, les textes à coller et
+  ses trois sources (Tirmidhi 2317, 17:36, al-Muyassar sur 17:36) ; le « كام؟ » court de « الحاج », signalé dans la
+  question (« If « كام؟ » at 0:38 is clear to your ear »), est gardé tel quel.
 
 ### Épisode 4 · `bakhil` (dessins faits le 2026-12-04, sans voix)
 
@@ -441,8 +444,11 @@ vidéo.
   `film` (run 47628423753, `video/out/nas/ci-3/` de la session) : **1:31** (91,07 s), contre « ≈ 1:17 » annoncé et 1:21 au
   brouillon : le sketch finit à 0:56 (ses répliques, dites lentement, durent plus que l'estimation), la partie sourcée
   dure 35 s ; −16,7 LUFS, crête −2,8 dBFS. Envoyé à lui avec sa couverture ; textes proposés dans
-  `docs/retention/publication-nas.md`. **Rien n'est validé** : la vidéo, le personnage et sa voix `Orus`, les textes et
-  ses quatre sources attendent sa réponse.
+  `docs/retention/publication-nas.md`.
+- **Validé par lui le 2026-12-06** (question à choix : « Validate all of episode 5 ») : la vidéo de 1:31 telle
+  qu'envoyée, le personnage, sa voix `Orus`, les bruitages, la couverture, les textes à coller et
+  ses quatre sources (Muslim 91a, 17:37, as-Sa'di et al-Muyassar sur 17:37) ; la durée, 14 s au-dessus de l'annonce,
+  lui avait été dite, avec l'option de raccourcir : il garde la vidéo entière.
 
 ### Épisode 3 · `gayy` (dessins faits le 2026-12-05, sans voix)
 
@@ -501,8 +507,10 @@ vidéo.
   fort, +0,15 dBFS dans la vidéo, écrêté ; ce son est baissé de 5 dB dans le fichier (`sfx`, troisième valeur :
   `docs/model.md`), rien d'autre ne change. **Second rendu** (run 47630994037, `video/out/nas/ci-4/` de la session) :
   **1:16** (76,48 s), contre « ≈ 1:14 » annoncé : le sketch finit à 0:46, la partie sourcée dure 30 s ; −16,3 LUFS,
-  crête −2,2 dBFS. Envoyé à lui avec sa couverture ; textes proposés dans `docs/retention/publication-nas.md`. **Rien
-  n'est validé** : la vidéo, le personnage et sa voix `Umbriel`, les textes et ses trois sources attendent sa réponse.
+  crête −2,2 dBFS. Envoyé à lui avec sa couverture ; textes proposés dans `docs/retention/publication-nas.md`.
+- **Validé par lui le 2026-12-06** (question à choix : « Validate all of episode 3 ») : la vidéo de 1:16 telle
+  qu'envoyée, le personnage, sa voix `Umbriel`, les bruitages, la couverture, les textes à coller et
+  ses trois sources (Bukhari 33, 61:2, al-Muyassar sur 61:2).
 
 ## Ses décisions attendues
 

@@ -1971,6 +1971,15 @@ lentement) ; le « كام؟ » court ; « ما هو… فيه إشارة! » dit
 à ≈ 248 Mio sur 256.
 
 **Envoyées à lui le 2026-12-06**, avec leurs couvertures ; textes proposés dans `docs/retention/publication-nas.md`
-(`publish.py --film nas` ; quran-reels les lit « pending » : il n'en publie rien). **Rien n'est validé** : pour chacun
-des trois épisodes, la vidéo, le personnage et sa voix, les textes et ses sources attendent sa réponse ; puis une
-date, sa page, `main` à sa demande, `page-files`.
+(`publish.py --film nas`).
+
+**Validés par lui le même jour**, par trois questions à choix, une par épisode, chacune avec ses textes en aperçu :
+« Validate all of episode 5 », « Validate all of episode 3 », « Validate all of episode 2 ». Pour chacun : la vidéo
+telle qu'envoyée, le personnage tel que dessiné et sa voix (`Orus`, `Umbriel`, `Sadachbia`), les bruitages, la
+couverture, les textes, et ses sources (dix en tout, passées à `validated` par `tools/sources/approve.py`). L'option
+« Shorten it first » lui était offerte pour l'épisode 5 : il le garde à 1:31 ; l'option « Redo « كام؟ » » pour
+l'épisode 2 : il garde la prise. Inscrit dans les trois fichiers (`validated`, `hook.validated`), dans le registre et
+dans les textes (quran-reels lit les cinq vidéos « ready »). **Les cinq épisodes de la série sont validés.**
+
+**Ce qui reste** : une date (sa décision ; la série n'est pas au calendrier), sa page (≈ 248 Mio sur 256, à
+recompter), `main` par une PR à sa demande, `page-files`.

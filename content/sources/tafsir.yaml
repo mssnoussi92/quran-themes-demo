@@ -1760,7 +1760,8 @@
     edition: Tafsir Muyassar
     verses: ["17:37"]
     retrieved: '2026-11-18'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "معاك 5 ثواني, page test (ma3ak), proposé le 2026-11-18"
   text_ar: ولا تمش في الأرض مختالا متكبرا؛ فإنك لن تَخْرِق الأرض بمشيك عليها بهذه الصفة، ولن تبلغ الجبال طولا بخيلائك وفخرك وكبرك.
 - id: tafsir.muyassar.18.96
@@ -1955,7 +1956,8 @@
     edition: السعدي Al-Sa'di
     verses: ["17:37"]
     retrieved: '2026-11-18'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "معاك 5 ثواني, page test (ma3ak), proposé le 2026-11-18"
   text_ar: 'يقول تعالى: { وَلَا تَمْشِ فِي الْأَرْضِ مَرَحًا } أي: كبرا وتيها وبطرا متكبرا على الحق ومتعاظما على الخلق. { إِنَّكَ } في فعلك ذلك { لَنْ تَخْرِقَ الْأَرْضَ وَلَنْ تَبْلُغَ الْجِبَالَ طُولًا } في تكبرك بل تكون حقيرا عند الله ومحتقرا عند الخلق مبغوضا ممقوتا قد اكتسبت أشر الأخلاق واكتسيت أرذلها من غير إدراك لبعض ما تروم.'
 - id: tafsir.saadi.18.96
@@ -2948,7 +2950,8 @@
     edition: Tafsir Muyassar
     verses: ["61:2"]
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "le sens de 61:2 (promettre ou dire, et ne pas tenir) ; sketch « جاي حالًا!! », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، لِمَ تَعِدون وعدًا، أو تقولون قولا ولا تفون به؟! وهذا إنكار على مَن يخالف فعلُه قولَه.
 - id: tafsir.muyassar.17.29
@@ -2975,6 +2978,7 @@
     edition: Tafsir Muyassar
     verses: ["17:36"]
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "le sens de 17:36 (ne pas suivre ce qu'on ne sait pas, vérifier ; on répond de ce qu'on a fait de son ouïe et de sa vue) ; sketch « الحشري », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: ولا تتبع -أيها الإنسان- ما لا تعلم، بل تأكَّد وتثبَّت. إن الإنسان مسؤول عما استعمَل فيه سمعه وبصره وفؤاده، فإذا استعمَلها في الخير نال الثواب، وإذا استعملها في الشر نال العقاب.

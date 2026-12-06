@@ -1,6 +1,6 @@
 # Some People · فيه ناس كده : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05** ; une vidéo qui ne l'est pas encore le dit dans sa section ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-05**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-06**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · The envier is here!! · الحسود وصل!!
 
@@ -94,8 +94,6 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 `nas-short-2-hishari.mp4`, signée `@quran_words_daily` · 1:15 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-2-hishari-cover.jpg`
 
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
-
 **Facebook · Titre**
 
 ```text
@@ -180,8 +178,6 @@ Ambience: BigSoundBank (Joseph Sardin)
 ## Short 3 · On my way!! · جاي حالًا!!
 
 `nas-short-3-gayy.mp4`, signée `@quran_words_daily` · 1:16 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-3-gayy-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **Facebook · Titre**
 
@@ -352,8 +348,6 @@ Ambience: BigSoundBank (Joseph Sardin)
 ## Short 5 · Puffed up over nothing!! · منفوخ على الفاضي!!
 
 `nas-short-5-manfukh.mp4`, signée `@quran_words_daily` · 1:31 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-5-manfukh-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **Facebook · Titre**
 
