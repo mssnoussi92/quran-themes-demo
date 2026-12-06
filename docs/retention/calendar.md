@@ -74,16 +74,16 @@ Les vidéos de ce calendrier passent sur la même Page que les reels de quran-re
 
 | Quand (heure de France) | Quoi | Où |
 | --- | --- | --- |
-| chaque matin, 10:00 (07:30 jusqu'au 2 décembre) | un reel de lecture, dans l'ordre (Juz' 'Amma) | Facebook, Instagram ; TikTok en brouillon, YouTube à la main |
+| chaque matin, 10:00 (07:30 jusqu'au 2 décembre) | un reel de lecture, dans l'ordre (Juz' 'Amma) ; du 7 au 13 décembre, sauf le 11, les shorts du pilote des accroches à sa place | Facebook, Instagram, YouTube (le run ; TikTok plus depuis le 29 novembre) |
 | le vendredi, 10:00 | Al-Kahf, un passage par vendredi (18:17-26 du 20 novembre au 18 décembre : les gens de la caverne) | les mêmes |
 | chaque jour, 12:30 | « Word of the day », un carrousel de trois images | Facebook, Instagram |
-| le dimanche, 19:30 | un reel des séries de versets (المنجيات, puis الدعاء à partir du 6 décembre) | les mêmes |
+| chaque soir, 18:00 (le dimanche seulement jusqu'au 6 décembre, 19:30 jusqu'au 19 novembre) | un reel des séries de versets : الدعاء depuis le 6 décembre, puis la suite de la file | les mêmes, et un brouillon TikTok (choix du propriétaire, 2026-12-06 : « Dès demain, lundi 7 », « Avec TikTok aussi ») |
 
 On n'en recopie ici que les règles, pas la liste : elle est recalculée chaque jour (un créneau manqué décale la suite,
 comme le 15 novembre au matin). Le calendrier de tout ce que publie la Page, reels et vidéos de ce fichier ensemble, est
 dans le catalogue de quran-reels : https://mssnoussi92.github.io/quran-reels/catalog/#calendar (les vidéos d'ici en
 bleu, lues dans ce fichier). Aucune collision entre les deux grilles : le reel le matin, ces vidéos à 18 h (13 h à partir du 27 novembre, 16 h à partir du 3 décembre), et le
-dimanche soir à 18 h, jour libre ici, la série des reels (à 19 h 30 jusqu'au 2026-11-19).
+reel des séries à 18 h, le dimanche soir seulement jusqu'au 6 décembre (à 19 h 30 jusqu'au 2026-11-19), chaque soir depuis le 7.
 
 ## Le calendrier
 

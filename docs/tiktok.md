@@ -99,6 +99,10 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
    (sa décision du même jour : « remove the check in meta, publish directly to draft TikTok ») ; **il le publie depuis
    l'application**, avec la légende de la page « À publier ». À partir du lundi 30 novembre ; un jour sans ligne n'envoie
    rien.
+   **Le même compte reçoit aussi, à partir du lundi 7 décembre, le reel du du'a de 18 h en brouillon** (choix du
+   propriétaire, 2026-12-06 : « Avec TikTok aussi », contre l'avis de la session : des récitations en arabe, que TikTok
+   montrait à l'Europe 2 à 4 s ; quran-reels, `also: [tiktok]` du créneau du soir). Le pilote se juge sur les vidéos en
+   anglais seules.
 5. La mesure : ses captures TikTok à 48 h et à 7 jours (skill `record-stats`), contre 1,9 à 3,8 s regardées et 0 à 2,7 %
    vues en entier. **Réussite : le temps regardé au moins doublé.** Sinon, la langue n'était pas le problème.
 
