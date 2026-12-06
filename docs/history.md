@@ -2071,3 +2071,16 @@ sous `systemd-inhibit`.
   `stills.cjs` résout ses chemins (`../build/bundle` passe) ; numpy dans la commande des tests (`CLAUDE.md`, le guide,
   `validate.yml`) : `test_sfx.py` tourne enfin, dans la CI aussi (PR #126 : 198 passés et 1 sauté, contre 185 et 2 sur
   `main` ; le sauté, sans doute `test_sets.py`, qui saute sans ffmpeg, absent du job `validate`).
+
+## 2026-12-06 · « فيه ناس كده » le matin de la semaine du 14
+
+Sa demande, le soir : « on continue comme ça la semaine du 14 aussi sans récitation du matin et on publie les sketch
+validés », puis ses réponses aux questions à choix : « Les 5 sketch pour le moment et on crée 2 autres avant samedi »,
+« Partout, revu le 13 ». Contre l'avis de la session, dit avant : il décide la deuxième semaine avant d'avoir vu la
+première, et c'est sur YouTube que le reel du matin compte le plus (médianes à 48 h du 2026-12-02 : 907 vues contre 276
+pour un short thématique ; Instagram 6 contre 128, Facebook 252 contre 207 ; heures différentes). Les cinq épisodes
+(`page-nas`) à 10 h du lundi 14 au jeudi 17 et le samedi 19, Facebook, Instagram et YouTube ; Al-Kahf garde le
+vendredi 18 ; le dimanche 20, le reel revient, sauf épisode nouveau validé à temps. La revue du 13 regarde les
+accroches sur YouTube à 10 h et propose, s'il le faut, de garder le reel sur YouTube. `calendar-matin.md` ;
+`config/schedule.yaml` de quran-reels.
+

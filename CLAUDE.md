@@ -311,9 +311,10 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   `video/out/nas/ci-3/`, `ci-4/`, `ci-5/` de la session, release `nas-candidate`) et **validés par lui le même jour**,
   un par un (« Validate all of episode 5 », « … 3 », « … 2 ») : la vidéo, le personnage et sa voix (`Orus`, `Umbriel`,
   `Sadachbia`), les textes, leurs dix sources ; l'épisode 5 gardé entier, le « كام؟ » court de « الحاج » (épisode 2,
-  0:38) gardé tel quel. **Les cinq épisodes sont donc validés.** **Sa date se choisit à la revue du
-  13 décembre** (son choix du 2026-12-06 : « Decide at the review of 13 December » ; la session recommandait les
-  dimanches à partir du 3 janvier ; noté pour cette revue dans `docs/insights.md` de quran-reels). Sur `main` (PR #122
+  0:38) gardé tel quel. **Les cinq épisodes sont donc validés.** **Au calendrier du matin, à 10 h, à la place du reel** (son choix du 2026-12-06, le même soir : « on continue comme ça
+  la semaine du 14 aussi sans récitation du matin et on publie les sketch validés » ; avant : « Decide at the review of
+  13 December ») : du lundi 14 au jeudi 17 et le samedi 19 décembre, Al-Kahf le vendredi 18 (`calendar-matin.md`) ;
+  **deux épisodes de plus à créer avant samedi** (sa demande, même soir), le premier validé pour le dimanche 20. Sur `main` (PR #122
   puis #123, à sa demande), fichiers publics (`page-nas`, par `page-files` après la fusion) ; **les cinq épisodes sont
   sur sa page** (le 6 : l'épisode 5 une fois les quiz 4 à 6 retirés, à sa demande) (fiche : `docs/themes.md` ;
   `docs/history.md`).
