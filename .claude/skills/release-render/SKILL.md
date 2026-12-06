@@ -209,6 +209,10 @@ uv run --with pyyaml python3 tools/trial/gallery.py --film film=<dir> --film dua
   call of their own before the page (the same paths: the page online keeps working), 64 MiB a call.
 - The page says what is validated from the files (`validated`): never mark by hand. It only shows; the files to
   publish are the full ones (the draft release, or the conversation for the first film).
+- **What a series leaves off the page**: a short written and not delivered yet (no video in `<dir>`), and a short
+  the series gives another page only (`elsewhere` of its file: the quizzes 4 to 6, published on the test page; the
+  owner, 2026-12-06: « u can delete the quiz from the page »). The tool says which; `remove` their media from the
+  page online.
 - **The calendar** opens the page: read from `docs/retention/calendar.md` (the hour, the week's grid, the measures
   routine, each dated row linked to its video's card), never typed in the tool; `--calendar none` leaves it out.
   When the owner says what he published, or quran-reels published it (`themes.json` of its `state` branch: since

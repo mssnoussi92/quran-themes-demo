@@ -135,6 +135,12 @@ def delivered_shorts(there: list[bool], per: int) -> list[bool] | None:
     return None if any(any(g) and not all(g) for g in groups) else [all(g) for g in groups]
 
 
+def other_page(film: dict, ids: list[str], here: list[bool]) -> list[int]:
+    """The places of the delivered shorts a series gives another page only (`elsewhere: { <page>: [<short>, …] }`)."""
+    given = {name for names in (film.get("elsewhere") or {}).values() for name in names or []}
+    return [k for k, (name, there) in enumerate(zip(ids, here)) if there and name in given]
+
+
 def sections_of(sections: list[dict], parts: list, kept: list[int]) -> list[dict] | None:
     """The texts of the delivered shorts of a series, in their order. publish.py names each by the number it is
     published under (« ## Short 4 · … »): a series delivered out of order, whose texts hold only the videos that exist,
@@ -181,13 +187,24 @@ def film_data(film_id: str, folder: Path, out: Path, release: str | None, tall: 
         here = delivered_shorts([(folder / f"{v['name']}.mp4").is_file() for v in listed if v["kind"] == "short"], per)
         if here is None:
             sys.exit(f"error: {film_id}: a short of {folder} has one of its drawings and not the other")
-        late = [s for s, there in zip(shorts, here) if not there]
+        late = [k for k, there in enumerate(here) if not there]
         if late:
-            print(f"  {film_id}: {', '.join(s['id'] for s in late)} not delivered yet, left off the page", flush=True)
-        names = {f"{film.get('files', film_id)}-short-{s['publish']['part']}-{s['id']}" for s in late}
+            print(f"  {film_id}: {', '.join(shorts[k]['id'] for k in late)} not delivered yet, left off the page", flush=True)
+        # A short the series gives another page only (`elsewhere`: the quizzes 4 to 6, published on the test page on
+        # Meta in November 2026, which never go to the Page) is not his to publish from here: left off the page too,
+        # with its media (the owner, 2026-12-06, asked about those three: « u can delete the quiz from the page »).
+        away = other_page(film, [s["id"] for s in shorts], here)
+        if away:
+            print(f"  {film_id}: {', '.join(shorts[k]['id'] for k in away)} published on another page only, left off the page", flush=True)
+        stem = lambda k: f"{film.get('files', film_id)}-short-{shorts[k]['publish'].get('part', k + 1)}"       # noqa: E731
+        for k in away:
+            for cast in casts:
+                for kind in ("mp4", "jpg"):
+                    (out / "media" / (stem(k) + (f"-{cast}" if cast else "") + f".{kind}")).unlink(missing_ok=True)
+        names = {f"{stem(k)}-{shorts[k]['id']}" for k in late + away}
         listed = [v for v in listed if not any(v["name"].startswith(n) for n in names)]
         stills = [s for s in stills if not any(s["name"].startswith(n) for n in names)]
-        kept = [k for k, there in enumerate(here) if there]
+        kept = [k for k, there in enumerate(here) if there and k not in away]
         shorts = [shorts[k] for k in kept]
     written = ROOT / film["publish"].get("out", "")
     if not film["publish"].get("out") or not written.is_file():
