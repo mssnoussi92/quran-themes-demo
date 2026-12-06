@@ -1928,3 +1928,70 @@ thématiques tant qu'il n'a pas un jeton et un changement de code ; quran-reels 
 - son ordinateur : « Linux » ;
 - les deux autres dépôts : « quran-reels now, the other later » : quran-reels préparé tout de suite (la ligne « pas de
   PC », une page pour une session chez lui), book-vs-science quand la chaîne reprendra.
+
+Fait le même soir : la PR #122 de ce dépôt (checks verts, fusionnée : `main` porte le guide, les outils et la série
+telle qu'elle est) et la PR #151 de quran-reels (`CLAUDE.md`, `docs/ordinateur.md`), fusionnée de même. **À faire à la
+reprise de book-vs-science** : sa ligne « depuis son téléphone (pas de PC) » et sa page pour une session chez lui.
+
+## « فيه ناس كده » : les épisodes 5, 3 et 2 rendus avec leurs voix (2026-12-06)
+
+**D'où ça part** : ses scripts validés un à un le 4 décembre ; les dessins faits ; neuf prises de voix à demander le 6
+(le palier gratuit donne dix requêtes par jour). Aucun message de lui ce jour-là : la session s'est réveillée par sa
+tâche planifiée, qui n'est pas une validation.
+
+**Les voix.** Neuf requêtes, neuf prises alignées et gardées (`content/trial/takes/`) : l'épisode 5 (narrateur,
+« المنفوخ » = `Orus`, « الجار », « الحاج »), l'épisode 3 (narrateur, le retardataire = `Umbriel`, « الجار », « الحاج »),
+et la réplique de « الحاج » de l'épisode 2, refaite. Une dixième requête (cette réplique, avec une direction sur son
+dernier mot) a été refusée par le palier (429) : rien n'a été fait ni dépensé. Le workflow `voice-test` ne garde qu'un
+run en attente : les runs se lancent l'un après l'autre.
+
+**« كام؟ »** (épisode 2). Whisper écrit « وإنت… مرتبك » sans « كام », sur la prise du 5 comme sur celle du 6. La session
+avait écrit le 5 que le mot n'était pas dit ; mesuré le 6, c'était faux : la prise coupée juste avant sa dernière
+syllabe donne encore « وإنت مرتبك » en entier, la dernière syllabe est donc un mot de plus, un « كام » court. La prise
+du 6, où il est 4 dB plus fort, est gardée ; c'est son oreille qui juge, à 0:38 de la vidéo.
+
+**Deux manques des outils, comblés** (`docs/model.md`) :
+
+- **une pause posée à la main** (`pauses` d'un short ; `prepare.py`, `rules.py`, `tests/test_pauses_by_hand.py`, skill
+  `narration-takes`) : « الحاج » étire « وإنت… », Whisper le compte court, et « مرتبك كام؟ » s'écrivait 1,3 s avant
+  d'être dit. `align.py` n'est pas touché : les vidéos validées sortent identiques ;
+- **un son baissé là où il tombe** (`sfx: [[son, quand, -5]]` ; `tools/trial/sfx.py`, `tests/test_sfx.py`) : au premier
+  rendu de l'épisode 3, le clic de la clé tombait sur un mot fort et la vidéo écrêtait (+0,15 dBFS à 0:10). La note
+  du 3 décembre (« +1 dB dans la somme fait −2 dBFS dans la vidéo ») était incomplète : l'AAC laisse un clic dépasser
+  son niveau d'environ 2 dB. `prepare.py` prévient maintenant avant le rendu ; rien n'est baissé qui ne soit écrit dans
+  le fichier.
+
+**Les rendus** (workflow `film`, `only`, release brouillon `nas-candidate`) : l'épisode 5 (run 47628423753 : **1:31**,
+−16,7 LUFS, crête −2,8 dBFS), l'épisode 3 (run 47630994037, après un premier rendu écarté : **1:16**, −16,3 LUFS,
+crête −2,2 dBFS), l'épisode 2 (run 47629733497 : **1:16**, −16,4 LUFS, crête −4,2 dBFS). Chaque vidéo relue sur ses
+planches : les gestes tombent sur leurs phrases, le verset est récité seul, sans un son dessous.
+
+**Dit à lui** : l'épisode 5 fait 1:31 contre « ≈ 1:17 » annoncé (le sketch finit à 0:56 : le vantard parle
+lentement) ; le « كام؟ » court ; « ما هو… فيه إشارة! » dit d'un souffle ; le quota de voix du jour dépensé ; sa page
+à ≈ 248 Mio sur 256.
+
+**Envoyées à lui le 2026-12-06**, avec leurs couvertures ; textes proposés dans `docs/retention/publication-nas.md`
+(`publish.py --film nas`).
+
+**Validés par lui le même jour**, par trois questions à choix, une par épisode, chacune avec ses textes en aperçu :
+« Validate all of episode 5 », « Validate all of episode 3 », « Validate all of episode 2 ». Pour chacun : la vidéo
+telle qu'envoyée, le personnage tel que dessiné et sa voix (`Orus`, `Umbriel`, `Sadachbia`), les bruitages, la
+couverture, les textes, et ses sources (dix en tout, passées à `validated` par `tools/sources/approve.py`). L'option
+« Shorten it first » lui était offerte pour l'épisode 5 : il le garde à 1:31 ; l'option « Redo « كام؟ » » pour
+l'épisode 2 : il garde la prise. Inscrit dans les trois fichiers (`validated`, `hook.validated`), dans le registre et
+dans les textes (quran-reels lit les cinq vidéos « ready »). **Les cinq épisodes de la série sont validés.**
+
+**La date et `main`, ses deux réponses du même jour** (questions à choix). La date : « Decide at the review of
+13 December » (la session recommandait les dimanches libres à partir du 3 janvier, un sketch par semaine, avec ses
+mesures propres ; l'autre option : du 27 au 31 janvier, après le stock) ; la série se place donc à la revue, avec
+« فاهمينها غلط » et « الصاحب ساحب », et le point est noté pour elle dans `docs/insights.md` de quran-reels. `main` :
+« Yes, PR and merge now » : PR #123 (les trois épisodes, leurs prises, leurs textes, leurs sources, les deux outils),
+puis `page-files` pour `nas` (la pré-release publique `page-nas`).
+
+**Sa page** : comptée sur la liste des fichiers de l'artefact, elle pesait 248,25 Mio sur 256. « سنريهم آياتنا » 3,
+publié le 5 par quran-reels (`themes.json`), est barré au calendrier et en sort (3,87 Mio) ; les aperçus des épisodes
+2, 3 et 5 pèsent 3,65, 3,66 et 4,21 Mio : les trois ensemble dépassent de 170 Ko. Les épisodes 2 et 3 y sont ajoutés
+le 6 (la page : 251,84 Mio) ; l'épisode 5 quand la vidéo suivante est publiée et sort (« بس ربنا قال » 1, le 6 à 16 h, libère 1,9 Mio ; le
+film du 7, 12,5 Mio avec le quiz 3). Les quiz 4 à 6, publiés sur la page test en novembre, y sont toujours (6,45 Mio) :
+le calendrier de la page test n'est pas lu par `gallery.py` ; laissés, ce qu'ils deviennent est sa décision (point
+noté pour la revue).

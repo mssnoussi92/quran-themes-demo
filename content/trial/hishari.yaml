@@ -8,24 +8,28 @@
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: hishari
 script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « رايح فين؟! » »
+validated: { by: mssnoussi92, on: 2026-12-06, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-06 : « Validate all of episode 2 » (la vidéo de 1:16 telle qu'envoyée, donc avec son ambiance ; le personnage, la voix Sadachbia, les bruitages, la couverture, les textes à coller, les trois sources ; le « كام؟ » court de « الحاج », à 0:38, signalé dans la question, gardé tel quel)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", Q: "Gemini 3.8 Flash TTS, Sadachbia", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « الحشري » : proposée, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", Q: "Gemini 3.8 Flash TTS, Sadachbia", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « الحشري » : validée par lui sur la vidéo le 2026-12-06
 text: 156-trial-hishari
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   Q: { text: 157-trial-hishari-hishari, who: hishari }
   J: { text: 158-trial-hishari-jar, who: jar }
   G: { text: 159-trial-hishari-hagg, who: hagg }
+pauses:      # une pause posée à la main, lue sur l'enveloppe de la prise (docs/model.md) : Whisper compte court le « وإنت… » que الحاج étire et plaçait « مرتبك كام؟ » 1,3 s avant qu'il le dise
+  159-trial-hishari-hagg: { 2: [1.17, 1.69] }
 pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
 cover: { scene: manhole, title: "رايح فين؟!", tag: "فيه ناس كده · 2", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-06 (« Validate all of episode 2 »)
   title: { ar: "رايح فين؟!", en: "Where are you going?!" }
   part: 2
   hashtags: ["#الفضول", "#سورة_الإسراء"]
   hook:      # légende courte de Facebook et Instagram
     ar: "من الشباك… من الزبالة… من تحت الأرض: «رايح فين؟»! اللي ملكش فيه… سيبه."
     en: "From the window… from the bin… from under the street: “Where are you going?” What's none of your business… leave it."
+    validated: 2026-12-06
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "الحشري عايز يعرف كل حاجة: رايح فين، وجاي منين، والكيس فيه إيه، ومرتبك كام! بنهزّر، بس من حُسن إسلامك إنك تسيب اللي ملكش فيه (جامع الترمذي 2317، صحّحه الألباني)، واللي بتسمعه وتبص عليه هتتسأل عنه (سورة الإسراء 36)."
     en: "The nosy neighbour must know everything: where you're going, where you've been, what's in the bag, what you earn! A joke, but part of the excellence of your Islam is leaving what is none of your business (Jami' at-Tirmidhi 2317, graded sahih by al-Albani), and you will answer for what you listen to and look at (Surah al-Isra 36)."

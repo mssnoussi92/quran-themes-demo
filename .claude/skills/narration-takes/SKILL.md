@@ -107,6 +107,17 @@ heard: a line the voice changed, skipped or said twice.
   the levelling) is looked for at higher floors, and the warning should not come back; if it does,
   look at the envelope around that second before rendering, never render over it.
 - **An English take** (the TikTok channel): `align.py --lang en`; without it Whisper hears Arabic and invents it.
+- **A phrase written before it is said, in a take of one short line** (2026-12-06, « وإنت… مرتبك كام؟ », three
+  seconds): the voice drew « وإنت… » out for a second, Whisper timed the word at 0.4 s and gave its tail to the next
+  one, so the punchline was placed 1.3 s early with « no pause ». Read the timeline `prepare.py` prints against the
+  envelope (`python3 tools/audio/listen.py --envelope <take>`): when a phrase after a « … » has no pause and the
+  envelope shows one further on, set it in the short's file, `pauses: { <voice text>: { <phrase, counted from 1>:
+  [start, end] } }` (docs/model.md); `prepare.py` refuses a stretch that is not quiet in the take, so a new take of
+  the text makes the setting fail until it is read again or removed. Tell the owner which phrase was set by hand.
+- **Whisper drops a short last word** (same take: « كام؟ », 0.3 s, written by Whisper on neither of two takes). Before
+  asking for the text again, cut the take just before its last syllable and transcribe that: if the whole word before
+  is still heard, the syllable is another word, said short. Say so to the owner, who hears it on the video; a third
+  take is one more request of the day's ten.
 - **Words said outside the text** (`!! … said, and in no line of the text`, since 2026-11-30): the voice
   may go on past a line. After « بس ربنا قال: » it said 53:39 itself (`saay`), and every phrase was still
   found. The voice never says the Quran: cut that stretch out of the take (between the silences around it,

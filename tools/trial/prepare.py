@@ -198,6 +198,29 @@ def place(lines: list[str], whole: Path | None, by_pauses: bool = False, rule: i
     return starts, gaps, end
 
 
+def by_hand(starts: list[float], gaps: list, end: float, asked: dict, quiet: list[tuple[float, float]],
+            phrases: list[str], name: str) -> tuple[list[float], list]:
+    """The pauses set by hand in one take (`pauses.<voice text>` of a short: `{ <phrase, counted from 1>: [start,
+    end] }`, in seconds of the take, read at the envelope: `tools/audio/listen.py --envelope`). For a phrase Whisper
+    puts at the wrong second: in a take of one line and three seconds, a word drawn out before a « … » is timed short
+    and the next phrase is given its tail (« وإنت… مرتبك كام؟ », 2026-12-06: the punchline was written on screen 1.3 s
+    before the voice said it, and no pause was found before it). The phrase then starts at the end of that pause. It is
+    refused when the stretch is not quiet in this take (`quiet`: its silences at the highest floor), which is what a
+    new take of the same text gives: the pause is then read again, or the setting removed."""
+    starts, gaps = list(starts), list(gaps)
+    for n, span in sorted(asked.items()):
+        if not (isinstance(n, int) and 2 <= n <= len(starts)):
+            sys.exit(f"error: pauses.{name}.{n}: the take says {len(starts)} phrase(s); a pause is set before phrase 2 or later")
+        a, b = float(span[0]), float(span[1])
+        if not any(x <= a + 0.05 and b - 0.05 <= y for x, y in quiet):
+            sys.exit(f"error: pauses.{name}.{n}: {a}-{b} s is not a pause of this take (a new take? read its envelope again)")
+        if not (starts[n - 2] < b < (starts[n] if n < len(starts) else end)):
+            sys.exit(f"error: pauses.{name}.{n}: {a}-{b} s is not between the phrase before and the one after")
+        starts[n - 1], gaps[n - 1] = round(b, 3), (a, b)
+        print(f"pause set by hand before « {phrases[n - 1]} »: {a:.2f}-{b:.2f} s of {name}")
+    return starts, gaps
+
+
 def cut(starts: list[float], gaps: list, end: float, first: int, after: int, what: str = "") -> tuple[float, float]:
     """Where to cut the phrases [first, after) out of a take: 0.15 s of the pause before the first word is
     kept, and 0.25 s of the one after the last."""
@@ -501,6 +524,11 @@ def main() -> None:
         there = bool(args.takes) and any((args.takes / f"{stem}{ext}").is_file() for ext in (".flac", ".wav", ".mp3"))
         whole = None if not narrated or (args.draft and not there) else take_of(args.takes, label or args.voice, name, out_dir, args.trial)
         starts, gaps, take_end = place(said, whole, args.by_pauses, rule_of(spec), say) if said else ([], [], 0.0)
+        if whole is not None and (spec.get("pauses") or {}).get(name):      # a draft has no take to set a pause in
+            sys.path.insert(0, str(ROOT / "tools" / "audio"))
+            import align
+            starts, gaps = by_hand(starts, gaps, take_end, spec["pauses"][name], align.silences(whole, align.LOUDER_FLOORS[-1]),
+                                   [ph for l in said for ph in PHRASE_CUT.split(l.strip())], name)
         voices[label] = (whole, starts, gaps, take_end, trim(whole, rule_of(spec)))
         k = 0
         for seg in narrated:
@@ -609,9 +637,16 @@ def main() -> None:
     effects = None
     if any(seg.get("sfx") for seg in spec["segments"]):
         import sfx
-        events = [(sound_at(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
+        events = [(sound_at(made, at), sound, *lowered) for seg, made in pairs for sound, at, *lowered in seg.get("sfx") or []]
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
         effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial))   # an English version counts its Arabic short's word
+        # A sound that lands on a loud word can pass full scale with it (sfx.with_voice): said here, before a render.
+        loudest, when = sfx.with_voice(effects["file"], [(s["start"], out_dir.parent / s["file"]) for s in segments
+                                                         if s["kind"] == "narration" and s.get("file")])
+        if loudest > sfx.OVER:
+            near = ", ".join(f"« {sound} » at {at:.2f} s" for at, sound, *_ in sorted(events, key=lambda e: e[0]) if when - 1.5 <= at <= when + 0.05)
+            print(f"warning: the voice and the sounds reach {loudest:+.1f} dBFS at {when:.2f} s ({near or 'no sound starts just before'}): "
+                  f"the video can clip there; lower that sound in the file (`sfx: [[name, at, -5]]`)")
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})
     data = {"trial": args.trial, "voice": args.voice, "voice_name": spec["voices"][args.voice], "handle": spec["handle"],
             "handles": handles,                             # where the page has another name (TikTok): prop `platform`

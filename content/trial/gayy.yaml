@@ -8,8 +8,9 @@
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: gayy
 script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « جاي حالًا!! » »
+validated: { by: mssnoussi92, on: 2026-12-06, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-06 : « Validate all of episode 3 » (la vidéo de 1:16 telle qu'envoyée, donc avec son ambiance ; le personnage, la voix Umbriel, les bruitages, la couverture, les textes à coller, les trois sources)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", T: "Gemini 3.8 Flash TTS, Umbriel", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « اللي «في السكة» » : proposée, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", T: "Gemini 3.8 Flash TTS, Umbriel", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « اللي «في السكة» » : validée par lui sur la vidéo le 2026-12-06
 text: 160-trial-gayy
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   T: { text: 161-trial-gayy-gayy, who: gayy }
@@ -19,13 +20,14 @@ pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
 cover: { scene: bed, title: "جاي حالًا!!", tag: "فيه ناس كده · 3", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-06 (« Validate all of episode 3 »)
   title: { ar: "جاي حالًا!!", en: "On my way!!" }
   part: 3
   hashtags: ["#الصدق", "#سورة_الصف"]
   hook:      # légende courte de Facebook et Instagram
     ar: "«في السكة… خمس دقايق!»… وهو لسه تحت البطانية! التأخير بيحصل… الكدب لأ."
     en: "“On my way… five minutes!”… from under the blanket! Being late happens… lying, no."
+    validated: 2026-12-06
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "«أنا في السكة… خمس دقايق!» وهو لسه في السرير. بنهزّر، بس الكدب في الكلام وخُلف الوعد من علامات المنافق (صحيح البخاري 33)، والآية 2 من سورة الصف بتعاتب اللي يقول وما يعملش. اتأخرت؟ قول الحقيقة."
     en: "“On my way… five minutes!” and he's still in bed. A joke, but lying when you speak and breaking a promise are among the signs of the hypocrite (Sahih al-Bukhari 33), and verse 2 of Surah as-Saff blames those who say what they do not do. Running late? Say the truth."
@@ -59,7 +61,7 @@ segments:
   - narration: t2
     voice: T
     scene: shower      # Coupe. Derrière le rideau de douche, de la mousse plein la tête, le téléphone tenu à bout de bras, au sec.
-    sfx: [[shower, -0.05], [lock, "phrase 1 +0.15"]]      # la douche ; la brosse tournée comme une clé
+    sfx: [[shower, -0.05], [lock, "phrase 1 +0.15", -5]]      # la douche ; la brosse tournée comme une clé, baissée de 5 dB : elle tombe sur un mot fort (docs/model.md)
     lines:
       - ar: "نازل أهو… بقفل الباب!"
         en: "Coming down now… just locking the door!"

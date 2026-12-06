@@ -131,7 +131,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ~~mer. 2 déc.~~ | ~~Les gens de la caverne, short 2 : le soleil~~ | les quatre | release `kahf-candidate` | « Short 2 » |
 | ~~jeu. 3 déc.~~ | ~~Les gens de la caverne, short 3 : le réveil~~ | les quatre | release `kahf-candidate` | « Short 3 » |
 | ~~ven. 4 déc.~~ | ~~« آية وحكايتها » 3 : l'espoir~~ | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 3 » |
-| sam. 5 déc. | « سنريهم آياتنا » 3 : le ciel | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 3 » |
+| ~~sam. 5 déc.~~ | ~~« سنريهم آياتنا » 3 : le ciel~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 3 » |
 | dim. 6 déc. | « بس ربنا قال » 1 : حسّيت إن الفرصة راحت منك؟ (57:23) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 1 » |
 | lun. 7 déc. | « مخيّر ولا مسيّر؟ » : le film | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `qadar-film-9x16-tiktok.mp4`) | releases `qadar-candidate`, `qadar-9x16-candidate` | `publication-qadar.md` : « Le film » ; `publication-qadar-9x16.md` |
 | lun. 7 déc. | « معاك 5 ثواني » 3 : مين قال الجملة دي في القرآن؟ (5:28, 59:16) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 3 » |

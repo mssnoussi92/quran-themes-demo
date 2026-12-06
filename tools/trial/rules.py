@@ -717,6 +717,23 @@ class Checker:
                 self.out.error(file, f"`speakers.{label}` says no line: no narration carries `voice: {label}`")
             elif speakers[label].get("text"):
                 self.voice_text(file, spec, said, name=speakers[label]["text"])
+        # A pause set by hand in a take (`pauses`, tools/trial/prepare.py `by_hand`): of one of this file's voice
+        # texts, before a phrase that is not the first; whether it is a pause of the take is checked when the take is cut.
+        pauses = spec.get("pauses")
+        if pauses is not None and not (isinstance(pauses, dict) and pauses):
+            self.out.error(file, "`pauses` is a mapping: { <voice text>: { <phrase, counted from 1>: [start, end] } }")
+        elif pauses:
+            texts = {spec.get("text"), *(entry.get("text") for entry in speakers.values())}
+            for name, sets in pauses.items():
+                if name not in texts:
+                    self.out.error(file, f"`pauses.{name}`: not a voice text of this file")
+                if not (isinstance(sets, dict) and sets):
+                    self.out.error(file, f"`pauses.{name}` is a mapping: {{ <phrase, counted from 1>: [start, end] }}")
+                    continue
+                for n, span in sets.items():
+                    numbers = isinstance(span, list) and len(span) == 2 and all(isinstance(x, (int, float)) and not isinstance(x, bool) for x in span)
+                    if not (isinstance(n, int) and not isinstance(n, bool) and n >= 2 and numbers and 0 <= span[0] < span[1]):
+                        self.out.error(file, f"`pauses.{name}.{n}`: a phrase counted from 1, never the first, and its pause [start, end] in seconds of the take")
         first = next(iter(lines), None)
         if first and first.get(self.say):
             phrase = [p for p in script.PHRASE_CUT.split(first[self.say].strip()) if p][0]

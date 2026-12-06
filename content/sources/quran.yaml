@@ -4249,7 +4249,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:37
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "معاك 5 ثواني, page test (ma3ak), proposé le 2026-11-18"
   text_ar: وَلَا تَمْشِ فِى ٱلْأَرْضِ مَرَحًا ۖ إِنَّكَ لَن تَخْرِقَ ٱلْأَرْضَ وَلَن تَبْلُغَ ٱلْجِبَالَ طُولًا
   text_en: And do not walk upon the earth exultantly. Indeed, you will never tear the earth [apart], and you will never reach the mountains in height.
@@ -5330,7 +5331,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=61:2
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« pourquoi dites-vous ce que vous ne faites pas ? » : le verset du sketch « جاي حالًا!! » (celui qui est toujours « en route ») ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ لِمَ تَقُولُونَ مَا لَا تَفْعَلُونَ
   text_en: O you who have believed, why do you say what you do not do?
@@ -5369,7 +5371,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:36
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-04'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "ne suis pas ce dont tu n'as aucune connaissance ; l'ouïe, la vue et le cœur, on en répondra : le verset du sketch « الحشري » (le curieux qui demande, déduit et répète) ; série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا
   text_en: And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart - about all those [one] will be questioned.

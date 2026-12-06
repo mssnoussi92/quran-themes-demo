@@ -8,8 +8,9 @@
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: manfukh
 script_validated: { by: mssnoussi92, on: 2026-12-04 }      # question à choix du 2026-12-04 : « Je valide « منفوخ على الفاضي!! » »
+validated: { by: mssnoussi92, on: 2026-12-06, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-06 : « Validate all of episode 5 » (la vidéo de 1:31 telle qu'envoyée, donc avec son ambiance ; le personnage, la voix Orus, les bruitages, la couverture, les textes à coller, les quatre sources)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", M: "Gemini 3.8 Flash TTS, Orus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المنفوخ » : proposée, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", M: "Gemini 3.8 Flash TTS, Orus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المنفوخ » : validée par lui sur la vidéo le 2026-12-06
 text: 168-trial-manfukh
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   M: { text: 169-trial-manfukh-manfukh, who: manfukh }
@@ -19,13 +20,14 @@ pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
 cover: { scene: rise, title: "منفوخ على الفاضي!!", tag: "فيه ناس كده · 5", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-06 (« Validate all of episode 5 »)
   title: { ar: "منفوخ على الفاضي!!", en: "Puffed up over nothing!!" }
   part: 5
   hashtags: ["#التواضع", "#سورة_الإسراء"]
   hook:      # légende courte de Facebook et Instagram
     ar: "«إنتو عارفين أنا مين؟»… وكل كلمة ينفخ أكتر… لحد ما طار! اللبس الحلو مش كِبر… الكِبر إنك تستصغر الناس."
     en: "“Do you know who I am?”… and with every word he swells… until he floats away! Dressing well is not arrogance… arrogance is looking down on people."
+    validated: 2026-12-06
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "«إنتو عارفين أنا مين؟» وكل كلمة ينفخ أكتر… لحد ما طار فوق الشارع! بنهزّر، بس اللبس الحلو مش كِبر: الكِبر إنك ترفض الحق وتستصغر الناس (صحيح مسلم 91). والآية 37 من سورة الإسراء بتنهى عن مشية المتكبّر."
     en: "“Do you know who I am?” and with every word he swells… until he floats over the street! A joke, but dressing well is not arrogance: arrogance is rejecting the truth and looking down on people (Sahih Muslim 91). And verse 37 of Surah al-Isra forbids walking the earth with pride."

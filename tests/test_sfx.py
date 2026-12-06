@@ -36,7 +36,7 @@ def test_every_sound_a_file_names_is_made():
         spec = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
         segments = list(spec.get("segments") or []) + [s for c in spec.get("chapters") or [] for s in c.get("segments") or []]
         for seg in segments:
-            for sound, _ in (seg.get("sfx") or []) if isinstance(seg, dict) else []:
+            for sound, *_ in (seg.get("sfx") or []) if isinstance(seg, dict) else []:
                 assert sound in sfx.names(), f"{path.name}: no sound « {sound} »"
 
 
@@ -57,3 +57,48 @@ def test_a_recorded_sound_plays_as_it_is_stored_and_never_under_a_verse(tmp_path
     assert "glass 1" in made["summary"]
     with pytest.raises(SystemExit, match="no sound « glas »"):
         sfx.track([(1.0, "glas")], [], 3.0, tmp_path / "z.wav", word="qalb")
+
+
+def samples(path):
+    import wave
+
+    import numpy as np
+    with wave.open(str(path)) as w:
+        return np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768.0
+
+
+def test_a_sound_can_be_lowered_where_it_lands_and_never_raised(tmp_path):
+    """« lock » over a line of « جاي حالًا!! » (2026-12-06): with the voice it passed full scale. Its file lowers it there."""
+    plain = samples(sfx.track([(1.0, "lock")], [], 3.0, tmp_path / "a.wav", word="")["file"])
+    lower = samples(sfx.track([(1.0, "lock", -6)], [], 3.0, tmp_path / "b.wav", word="")["file"])
+    same = samples(sfx.track([(1.0, "lock", 0)], [], 3.0, tmp_path / "c.wav", word="")["file"])
+    assert abs(abs(lower).max() / abs(plain).max() - 10 ** (-6 / 20)) < 0.01
+    assert (same == plain).all()
+    for wrong in ((1.0, "lock", 3), (1.0, "lock", -3, -3), (1.0, "lock", "soft"), (1.0, "lock", True)):
+        with pytest.raises(SystemExit, match="lowered by"):
+            sfx.track([wrong], [], 3.0, tmp_path / "d.wav", word="")
+    # two sounds at the same second, one lowered: still sorted, both played
+    both = sfx.track([(1.0, "lock", -6), (1.0, "click")], [], 3.0, tmp_path / "e.wav", word="")
+    assert "lock 1" in both["summary"] and "click 1" in both["summary"]
+
+
+def test_the_voice_and_a_sound_are_measured_together(tmp_path):
+    import wave
+
+    import numpy as np
+    effects = sfx.track([(1.0, "lock")], [], 3.0, tmp_path / "fx.wav", word="")["file"]
+    alone, at = sfx.with_voice(effects, [])
+    assert -2.5 < alone < -1.0 and 1.0 <= at < 1.2
+    peak = int(round(at * sfx.RATE))
+    sign = 1.0 if samples(effects)[peak] > 0 else -1.0
+    voice = tmp_path / "voice.wav"                      # a voice at -6 dBFS, the same way as the sound at its peak
+    with wave.open(str(voice), "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(sfx.RATE)
+        w.writeframes((np.full(sfx.RATE, sign * 0.5) * 32767).astype("<i2").tobytes())
+    together, when = sfx.with_voice(effects, [(0.5, voice)])
+    assert together > sfx.OVER and abs(when - at) < 0.001
+    other = tmp_path / "recitation.wav"                 # not at RATE: left out, no sound plays under a recitation
+    with wave.open(str(other), "wb") as w:
+        w.setnchannels(1), w.setsampwidth(2), w.setframerate(44100)
+        w.writeframes((np.full(44100, sign * 0.9) * 32767).astype("<i2").tobytes())
+    assert sfx.with_voice(effects, [(0.5, other)])[0] == alone

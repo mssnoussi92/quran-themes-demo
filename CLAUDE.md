@@ -307,10 +307,16 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   un à un (`docs/scripts/nas-2-5.md`) ; **les quatre sont dessinés** (brouillons muets : 1:18, 1:17, 1:19 et 1:21, vérifiés
   sur planches). **L'épisode 4, « البخيل », est rendu avec ses voix et envoyé** (2026-12-05 : 1:16, `video/out/nas/ci-2/` de la
   session, release `nas-candidate`) : **tout validé par lui le 2026-12-05** (la vidéo, le personnage et sa voix `Puck`,
-  les textes, ses trois sources). L'épisode 2 a ses voix, **sauf la prise de الحاج, à refaire** (elle ne dit pas
-  « كام؟ » : texte 159). Restent, à partir du 6 décembre : 9 requêtes de voix (épisodes 5 et 3, et cette prise), les
-  rendus des épisodes 2, 5 et 3, ses validations un épisode à la fois ; puis une date (la série n'est pas au
-  calendrier), `main` et `page-files` (fiche : `docs/themes.md` ; `docs/history.md`).
+  les textes, ses trois sources). **Les épisodes 5, 3 et 2 rendus avec leurs voix le 2026-12-06** (1:31, 1:16 et 1:16 ;
+  `video/out/nas/ci-3/`, `ci-4/`, `ci-5/` de la session, release `nas-candidate`) et **validés par lui le même jour**,
+  un par un (« Validate all of episode 5 », « … 3 », « … 2 ») : la vidéo, le personnage et sa voix (`Orus`, `Umbriel`,
+  `Sadachbia`), les textes, leurs dix sources ; l'épisode 5 gardé entier, le « كام؟ » court de « الحاج » (épisode 2,
+  0:38) gardé tel quel. **Les cinq épisodes sont donc validés.** **Sa date se choisit à la revue du
+  13 décembre** (son choix du 2026-12-06 : « Decide at the review of 13 December » ; la session recommandait les
+  dimanches à partir du 3 janvier ; noté pour cette revue dans `docs/insights.md` de quran-reels). Sur `main` (PR #122
+  puis #123, à sa demande), fichiers publics (`page-nas`, par `page-files` après la fusion) ; sur sa page : les épisodes
+  1 à 4, **l'épisode 5 dès qu'une vidéo publiée en sort** (il manquait 170 Ko le 6 : la page est à 256 Mio)
+  (fiche : `docs/themes.md` ; `docs/history.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

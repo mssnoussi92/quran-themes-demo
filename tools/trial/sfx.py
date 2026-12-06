@@ -6,7 +6,8 @@ Every sound is made here from noise and a falling sine (numpy), nothing download
 musical: no note, no melody, no instrument; ticks, a low knock, a breath of air, clicks. A sound never plays under a
 verse (nor under a hadith): the track stops with an error rather than put one there.
 
-The events come from the short's file, `sfx` of a segment: `[sound, seconds after the segment starts]`:
+The events come from the short's file, `sfx` of a segment: `[sound, seconds after the segment starts]`, and, when a
+sound lands on a loud word, a third value, the decibels it is lowered by there (`[lock, 1.2, -5]`; never raised):
 
   scan     the counter of the opening: one tick each time the scan of the grid reaches a verse that holds the word,
            ticks closer and closer as the scan speeds up, over a breath that rises (times: SCAN_LEAD, SCAN and `scan_x`,
@@ -306,12 +307,16 @@ SOUNDS = {"impact": knock, "whoosh": whoosh, "pops": pops, "click": click, "lock
           "coins": coins, "crack": crack, "rewind": rewind, "clock": clock}
 
 
-def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:
-    """The track of `events` ((seconds, sound)), `total` seconds long, written to `out`. `quiet`: the verses."""
+def track(events: list[tuple], quiet: list[tuple[float, float]], total: float, out: Path, word: str) -> dict:
+    """The track of `events` ((seconds, sound), or (seconds, sound, decibels) for a sound lowered there), `total` seconds
+    long, written to `out`. `quiet`: the verses."""
     made = SOUNDS
     audio = np.zeros(int((total + 1) * RATE))
     counts: dict[str, int] = {}
-    for at, sound in sorted(events):
+    for at, sound, *lowered in sorted(events, key=lambda e: (e[0], e[1])):
+        if len(lowered) > 1 or any(isinstance(g, bool) or not isinstance(g, (int, float)) or g > 0 for g in lowered):
+            raise SystemExit(f"error: the sound « {sound} » at {at:.2f} s: after its time, one number at most, the decibels "
+                             f"it is lowered by (0 or less), not {lowered}")
         if sound == "scan":
             clip, ticks = scan(word)
             at -= SCAN_LEAD
@@ -322,6 +327,8 @@ def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], tot
             clip = recorded(sound)
             if clip is None:
                 raise SystemExit(f"error: no sound « {sound} » ({', '.join(sorted(names()))})")
+        if lowered and lowered[0]:
+            clip = clip * 10 ** (lowered[0] / 20)
         begin, end = at, at + len(clip) / RATE
         hit = next(((a, b) for a, b in quiet if begin < b + 0.1 and end > a - 0.1), None)
         if hit:
@@ -340,6 +347,31 @@ def track(events: list[tuple[float, str]], quiet: list[tuple[float, float]], tot
         w.setframerate(RATE)
         w.writeframes((np.clip(audio, -1, 1) * 32767).astype("<i2").tobytes())
     return {"file": out, "summary": ", ".join(f"{k} {v}" for k, v in counts.items()) + f"; peak {20 * math.log10(max(peak, 1e-9)):.1f} dBFS"}
+
+
+OVER = 0.5      # dBFS, of the voice and the sounds added as they are prepared, where `with_voice` warns (see there)
+
+
+def with_voice(effects: Path, voiced: list[tuple[float, Path]]) -> tuple[float, float]:
+    """The loudest sample of the effects track once the voice is on it: (dBFS, its second). `voiced`: (start, file) of
+    every spoken segment. The sounds are made without the voice, and a hit that lands on a loud word adds to it: the
+    key of « جاي حالًا!! » (2026-12-06) reached +1.2 dBFS here and +0.15 dBFS in its video, clipped. The video carries
+    each track 3 dB lower in each of its two channels, and AAC lets a click pass its level by up to 2 dB (both measured
+    on that video): over OVER here, lower that sound in the file (`sfx: [[lock, 1.2, -5]]`). A file that is not 16-bit
+    mono at RATE (a recitation) is left out: no sound plays under one."""
+    with wave.open(str(effects)) as w:
+        mix = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768.0
+    for start, path in voiced:
+        with wave.open(str(path)) as w:
+            if (w.getnchannels(), w.getsampwidth(), w.getframerate()) != (1, 2, RATE):
+                continue
+            voice = np.frombuffer(w.readframes(w.getnframes()), dtype="<i2").astype(float) / 32768.0
+        i = max(0, int(round(start * RATE)))
+        mix[i:i + len(voice)] += voice[: max(0, len(mix) - i)]
+    if not len(mix):
+        return -180.0, 0.0
+    at = int(np.argmax(np.abs(mix)))
+    return 20 * math.log10(max(float(abs(mix[at])), 1e-9)), at / RATE
 
 
 def main() -> None:
