@@ -333,6 +333,12 @@ vidéo.
 - **Une pause posée à la main** (`pauses` du fichier, `docs/model.md`) : « الحاج » étire « وإنت… » une seconde,
   Whisper le compte court et plaçait « مرتبك كام؟ » à 0,39 s de la réplique, 1,3 s avant qu'il le dise ; la pause lue
   sur l'enveloppe (1,17 à 1,69 s de la prise) la remet à 1,67 s.
+- **Le rendu (2026-12-06)** : workflow `film` (run 47629733497, release brouillon `nas-candidate`,
+  `video/out/nas/ci-5/` de la session) : **1:16** (75,95 s), contre « ≈ 1:13 » annoncé : le sketch finit à 0:43, la partie
+  sourcée dure 33 s ; −16,4 LUFS, crête −4,2 dBFS. Planches relues : chaque geste sur sa phrase ; « وإنت… » à 0:36,
+  « مرتبك كام؟ » écrit à 0:37,7, son dernier mot dit vers 0:38. Envoyé à lui avec sa couverture ; textes proposés dans
+  `docs/retention/publication-nas.md`. **Rien n'est validé** : la vidéo, le personnage et sa voix `Sadachbia`, ce
+  « كام؟ », les textes et ses trois sources attendent sa réponse.
 
 ### Épisode 4 · `bakhil` (dessins faits le 2026-12-04, sans voix)
 
@@ -429,6 +435,14 @@ vidéo.
 - **Ce qui attend les voix** : les gestes et les crans tombent sur les phrases (`at(n)`) ; les trois silences (l'entrée,
   la montée, le moineau) sont réglés sur le brouillon ; les planches sont à relire une fois les quatre prises alignées.
 - **Couverture** (proposée) : lui en ballon au-dessus des toits, un moineau qui arrive, le titre au-dessus.
+- **Les voix et le rendu (2026-12-06)** : les quatre prises alignées (narrateur, « المنفوخ » = `Orus`, « الجار »,
+  « الحاج ») : chaque phrase retrouvée, rien hors du texte ; son « دي… » est dit bas, une hésitation jouée. Planches
+  relues sur le minutage des voix : les crans de la veste et les gestes tombent sur leurs phrases. Rendu par le workflow
+  `film` (run 47628423753, `video/out/nas/ci-3/` de la session) : **1:31** (91,07 s), contre « ≈ 1:17 » annoncé et 1:21 au
+  brouillon : le sketch finit à 0:56 (ses répliques, dites lentement, durent plus que l'estimation), la partie sourcée
+  dure 35 s ; −16,7 LUFS, crête −2,8 dBFS. Envoyé à lui avec sa couverture ; textes proposés dans
+  `docs/retention/publication-nas.md`. **Rien n'est validé** : la vidéo, le personnage et sa voix `Orus`, les textes et
+  ses quatre sources attendent sa réponse.
 
 ### Épisode 3 · `gayy` (dessins faits le 2026-12-05, sans voix)
 
@@ -480,6 +494,15 @@ vidéo.
   prises alignées.
 - **Couverture** (proposée) : lui endormi, le téléphone sur l'oreiller, la main aux cinq doigts, le titre au-dessus du
   lit.
+- **Les voix et le rendu (2026-12-06)** : les quatre prises alignées (narrateur, le retardataire = `Umbriel`,
+  « الجار », « الحاج ») : chaque phrase retrouvée, rien hors du texte ; « ما هو… فيه إشارة! » est dit d'un souffle
+  (Whisper l'entend mal à vitesse normale ; ralenti à 0,7×, il écrit « ما هو في إشارة؟ »). Planches relues sur le
+  minutage des voix. **Premier rendu (run 47628746492) écarté** : à 0:10, le clic de la clé (`lock`) tombait sur un mot
+  fort, +0,15 dBFS dans la vidéo, écrêté ; ce son est baissé de 5 dB dans le fichier (`sfx`, troisième valeur :
+  `docs/model.md`), rien d'autre ne change. **Second rendu** (run 47630994037, `video/out/nas/ci-4/` de la session) :
+  **1:16** (76,48 s), contre « ≈ 1:14 » annoncé : le sketch finit à 0:46, la partie sourcée dure 30 s ; −16,3 LUFS,
+  crête −2,2 dBFS. Envoyé à lui avec sa couverture ; textes proposés dans `docs/retention/publication-nas.md`. **Rien
+  n'est validé** : la vidéo, le personnage et sa voix `Umbriel`, les textes et ses trois sources attendent sa réponse.
 
 ## Ses décisions attendues
 

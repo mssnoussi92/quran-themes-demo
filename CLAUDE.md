@@ -307,11 +307,14 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   un à un (`docs/scripts/nas-2-5.md`) ; **les quatre sont dessinés** (brouillons muets : 1:18, 1:17, 1:19 et 1:21, vérifiés
   sur planches). **L'épisode 4, « البخيل », est rendu avec ses voix et envoyé** (2026-12-05 : 1:16, `video/out/nas/ci-2/` de la
   session, release `nas-candidate`) : **tout validé par lui le 2026-12-05** (la vidéo, le personnage et sa voix `Puck`,
-  les textes, ses trois sources). L'épisode 2 a ses voix, **sauf la prise de الحاج, à refaire** (elle ne dit pas
-  « كام؟ » : texte 159). Restent, à partir du 6 décembre : 9 requêtes de voix (épisodes 5 et 3, et cette prise), les
-  rendus des épisodes 2, 5 et 3, ses validations un épisode à la fois ; puis une date (la série n'est pas au
-  calendrier) et `page-files`. Ce qui est fait est sur `main` depuis le 2026-12-05 (PR #122, à sa demande) ; la suite
-  y ira par une nouvelle PR (fiche : `docs/themes.md` ; `docs/history.md`).
+  les textes, ses trois sources). **Les épisodes 5, 3 et 2 sont rendus avec leurs voix et envoyés à lui le 2026-12-06**
+  (1:31, 1:16 et 1:16 ; `video/out/nas/ci-3/`, `ci-4/`, `ci-5/` de la session, release `nas-candidate` ; voix proposées
+  à son oreille : `Orus`, `Umbriel`, `Sadachbia` ; textes proposés dans `docs/retention/publication-nas.md`) :
+  **rien d'eux n'est validé**, ni vidéo, ni voix, ni texte, ni leurs dix sources. Dans l'épisode 2, le « كام؟ » de
+  « الحاج » est court (à son oreille, à 0:38 ; une prise de plus : une requête, texte 159, puis un rendu). Restent : ses
+  validations, un épisode à la fois ; puis une date (la série n'est pas au calendrier), sa page (≈ 248 Mio sur 256 :
+  à recompter) et `page-files`. Ce qui était fait le 5 est sur `main` (PR #122, à sa demande) ; la suite y ira par une
+  nouvelle PR, à sa demande (fiche : `docs/themes.md` ; `docs/history.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

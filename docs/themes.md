@@ -1670,9 +1670,15 @@ Prophète ﷺ dits par la synthèse) et **le pilote rendu** (workflow `film`, ru
 **les huit voix des épisodes 2 et 4 faites** le même jour (les dix requêtes du jour) ; **l'épisode 4 rendu avec ses
 voix** (run 47501229714 : **1:16**, le sketch finit à 0:41 ; envoyé à lui avec sa couverture, textes dans
 `docs/retention/publication-nas.md`) ; **l'épisode 3 dessiné** (brouillon muet de 1:17 ; trois décors nouveaux : la
-chambre, la salle de bains, le salon ; quatre sons nouveaux dans la banque). **Une prise à refaire** : celle de « الحاج »
-dans l'épisode 2 ne dit pas le dernier mot de « وإنت… مرتبك كام؟ ». Restent : les voix des épisodes 5 et 3 et cette
-prise (9 requêtes, à partir du 6 décembre), les rendus des épisodes 2, 5 et 3, ses validations une à une.
+chambre, la salle de bains, le salon ; quatre sons nouveaux dans la banque). **Le 2026-12-06** : les neuf prises qui
+manquaient (épisodes 5 et 3, et la réplique de « الحاج » de l'épisode 2, refaite), puis **les trois épisodes rendus avec
+leurs voix et envoyés à lui** : l'épisode 5 (**1:31**, le sketch finit à 0:56 ; voix du vantard : `Orus`), l'épisode 3
+(**1:16**, le sketch finit à 0:46 ; voix du retardataire : `Umbriel`), l'épisode 2 (**1:16**, le sketch finit à 0:43 ; voix
+du curieux : `Sadachbia`). Dit à lui : l'épisode 5 dépasse de 14 s la durée annoncée ; le « كام؟ » de « الحاج », dans
+l'épisode 2, est court (Whisper ne l'écrit pas, la mesure dit qu'il est là : à son oreille, une prise de plus possible
+le lendemain) ; le quota de voix du jour est dépensé. Deux outils en sont nés (`docs/model.md`) : une pause posée à la
+main dans une prise (`pauses`), un son baissé là où il tombe sur un mot fort (`sfx`, troisième valeur). **Rien de ces
+trois épisodes n'est validé** : vidéos, voix, textes et leurs dix sources attendent sa réponse.
 
 **Validés par lui le 2026-12-05 (questions à choix)** : **le pilote** (« Je valide la vidéo et les 4 voix » : 1:59 tel
 qu'envoyé, `Algieba`, `Fenrir`, `Algenib`, `Charon` ; « Je valide les textes et « Some People » » ; « Je valide les 10
