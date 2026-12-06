@@ -273,8 +273,8 @@ def prepare(args) -> None:
     effects = None
     if sounds:
         import sfx
-        events = [(P.sound_at(made, at), sound) for wanted, made in sounds for sound, at in wanted]
-        if any(sound == "scan" for _, sound in events):
+        events = [(P.sound_at(made, at), sound, *lowered) for wanted, made in sounds for sound, at, *lowered in wanted]
+        if any(sound == "scan" for _, sound, *_ in events):
             sys.exit("error: « scan » counts the word of one short: a film cannot play it yet")
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause")]
         effects = sfx.track(events, quiet, total, out_dir / f"{fid}-{args.voice}-sfx.wav", word=fid)

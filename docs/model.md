@@ -134,7 +134,12 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   **Le niveau se lit sur la vidéo rendue, pas sur la somme des pistes** (2026-12-03) : la voix et les effets sont
   mono, et le rendu les joue 3 dB plus bas dans chaque canal stéréo (la sonie ne change pas). Un coup tombé sur un
   mot fait +1 dB au-dessus de la pleine échelle dans la somme brute et -2,0 dBFS dans la vidéo : la ligne « peak »
-  de `check.py` dit ce qui est vrai.
+  de `check.py` dit ce qui est vrai. **Pas toujours** (2026-12-06, « جاي حالًا!! ») : un clic sec (`lock`) tombé sur un
+  mot fort faisait +1,2 dBFS dans la somme et **+0,15 dBFS dans la vidéo**, écrêté : l'AAC laisse un clic dépasser son
+  niveau de 2 dB environ. Depuis : **un son se baisse là où il tombe**, par une troisième valeur, des décibels, jamais
+  plus fort (`sfx: [[lock, "phrase 1 +0.15", -5]]`), et `prepare.py` **prévient avant le rendu** quand la voix et les
+  sons passent +0,5 dBFS ensemble (`sfx.with_voice` : la seconde, le son). Les vidéos déjà rendues n'en changent pas :
+  rien n'est baissé qui ne soit écrit dans le fichier.
   **Les sons enregistrés** (2026-12-03, `content/sfx/`) : le bruit d'une chose vraie que l'image montre (un téléphone
   qui vibre sur une table, une voiture qui ne démarre pas, un verre qui casse, un coq) ne se fait pas avec du bruit
   filtré. `content/sfx/bank.yaml` nomme chaque son, `tools/trial/foley.py` le rend avec earshot

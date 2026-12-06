@@ -59,7 +59,7 @@ segments:
   - narration: t2
     voice: T
     scene: shower      # Coupe. Derrière le rideau de douche, de la mousse plein la tête, le téléphone tenu à bout de bras, au sec.
-    sfx: [[shower, -0.05], [lock, "phrase 1 +0.15"]]      # la douche ; la brosse tournée comme une clé
+    sfx: [[shower, -0.05], [lock, "phrase 1 +0.15", -5]]      # la douche ; la brosse tournée comme une clé, baissée de 5 dB : elle tombe sur un mot fort (docs/model.md)
     lines:
       - ar: "نازل أهو… بقفل الباب!"
         en: "Coming down now… just locking the door!"

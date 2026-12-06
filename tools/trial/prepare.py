@@ -637,9 +637,16 @@ def main() -> None:
     effects = None
     if any(seg.get("sfx") for seg in spec["segments"]):
         import sfx
-        events = [(sound_at(made, at), sound) for seg, made in pairs for sound, at in seg.get("sfx") or []]
+        events = [(sound_at(made, at), sound, *lowered) for seg, made in pairs for sound, at, *lowered in seg.get("sfx") or []]
         quiet = [(s["start"], s["start"] + s["seconds"]) for s in segments if s["kind"] not in ("narration", "pause", "opening") and not s.get("card")]
         effects = sfx.track(events, quiet, total, out_dir / f"{tag}-sfx.wav", word=spec.get("drawing", args.trial))   # an English version counts its Arabic short's word
+        # A sound that lands on a loud word can pass full scale with it (sfx.with_voice): said here, before a render.
+        loudest, when = sfx.with_voice(effects["file"], [(s["start"], out_dir.parent / s["file"]) for s in segments
+                                                         if s["kind"] == "narration" and s.get("file")])
+        if loudest > sfx.OVER:
+            near = ", ".join(f"« {sound} » at {at:.2f} s" for at, sound, *_ in sorted(events, key=lambda e: e[0]) if when - 1.5 <= at <= when + 0.05)
+            print(f"warning: the voice and the sounds reach {loudest:+.1f} dBFS at {when:.2f} s ({near or 'no sound starts just before'}): "
+                  f"the video can clip there; lower that sound in the file (`sfx: [[name, at, -5]]`)")
     handles = yaml.safe_load((ROOT / "content" / "publish.yaml").read_text(encoding="utf-8")).get("handles", {})
     data = {"trial": args.trial, "voice": args.voice, "voice_name": spec["voices"][args.voice], "handle": spec["handle"],
             "handles": handles,                             # where the page has another name (TikTok): prop `platform`
