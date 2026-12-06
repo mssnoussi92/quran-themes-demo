@@ -50,7 +50,7 @@ segments:
   - narration: w1
     voice: W
     scene: mint      # « أبو وشّين » entre, glisse jusqu'à la table de « الجار » : visage vert, clin d'œil.
-    sfx: [[whoosh, "phrase 1 -0.5"]]      # il glisse jusqu'à la table
+    sfx: [[whoosh, 0.0]]      # il glisse jusqu'à la table
     lines:
       - ar: "عندك حق يا باشا!… الشاي من غير نعناع… ميّة سخنة!"
         en: "You're so right, boss!… Tea without mint… is just hot water!"
@@ -60,7 +60,7 @@ segments:
   - narration: w2
     voice: W
     scene: plain      # Il enjambe le trait de craie : sa tête tourne d'un coup, fwip : visage blanc, l'air grave. Chez « الحاج ».
-    sfx: [[swish, "phrase 1 -0.6"]]      # la tête qui tourne
+    sfx: [[swish, 0.04]]      # la tête qui tourne
     lines:
       - ar: "يا حاج… اللي بيحط نعناع… ما يفهمش في الشاي!"
         en: "Hajj… whoever puts mint in… knows nothing about tea!"
@@ -70,14 +70,14 @@ segments:
   - narration: w3
     voice: W
     scene: flipmint      # À gauche, fwip.
-    sfx: [[swish, "phrase 1 -0.3"]]
+    sfx: [[swish, 0.0]]
     lines:
       - ar: "النعناع صحة!"
         en: "Mint is health!"
   - narration: w4
     voice: W
     scene: flipplain      # À droite, fwip.
-    sfx: [[swish, "phrase 1 -0.3"]]
+    sfx: [[swish, 0.0]]
     lines:
       - ar: "والسادة أصل!"
         en: "And plain is the real thing!"
@@ -87,19 +87,21 @@ segments:
   - narration: w5
     voice: W
     scene: mixed      # Il arrive à gauche, la tête en retard : le visage blanc devant « الجار ».
+    sfx: [[swish, "phrase 2 -0.12"]]      # la tête rattrape le corps
     lines:
       - ar: "سادة!… قصدي… نعناع!"
         en: "Plain!… I mean… mint!"
   - narration: j2
     voice: J
     scene: mixed      # « الجار » plisse les yeux.
+    sfx: [[swish, "phrase 0 +0.5"]]      # un coup d'œil au « الحاج »
     lines:
       - ar: "إنت كنت بتقول إيه للحاج؟"
         en: "What were you telling the Hajj?"
   - narration: w6
     voice: W
     scene: flatter      # Fwip : visage vert, tout sourire.
-    sfx: [[swish, "phrase 1 -0.4"]]
+    sfx: [[swish, "phrase 0 -0.3"]]
     lines:
       - ar: "كنت بقوله… إنك أستاذ الشاي!"
         en: "I was telling him… you're the master of tea!"
@@ -127,15 +129,17 @@ segments:
       - ar: "أنا… مع… الشاي!"
         en: "I'm… with… the tea!"
   - pause: 2.6
-    scene: laugh      # « الجار » et « الحاج » se regardent… et éclatent de rire. « الجار » efface le trait de craie du pied, rapproche sa chaise, glisse une feuille de menthe dans le verre du « الحاج », qui la laisse. « أبو وشّين » reste debout, seul, les bras pleins de verres vides.
-    sfx: [[whoosh, 1.1], [plop, 1.9]]      # la chaise rapprochée ; la feuille dans le verre (le rire est muet : aucun rire enregistré dans la banque)
+    scene: laugh      # « الجار » et « الحاج » se regardent… et éclatent de rire. « الجار » fait glisser sa table et sa chaise par-dessus le trait de craie, qui s'efface, jusqu'au « الحاج » ; il glisse une feuille de menthe dans son verre, qu'il laisse. « أبو وشّين » reste debout, seul, les bras pleins de verres vides.
+    sfx: [[whoosh, 1.1], [plop, 1.9]]      # la table qui glisse ; la feuille dans le verre (le rire est muet : aucun rire enregistré dans la banque)
   - narration: g3
     voice: G
-    scene: chair      # « الحاج », sans lever les yeux, tire une chaise.
-    sfx: [[click, "phrase 1 -0.4"]]      # la chaise tirée
+    scene: chair      # « الحاج », sans lever les yeux, tire une chaise (son bras s'allonge jusqu'à elle, comme celui du « الجار » de l'épisode 4).
+    sfx: [[click, "phrase 0 -0.1"]]      # la chaise tirée
     lines:
       - ar: "اقعد… بس بوشّ واحد."
         en: "Sit down… but with one face."
+  - pause: 1.2
+    scene: chair      # Il s'assoit, ses verres vides posés par terre : sa tête s'arrête sur un seul visage, le sien, sans casquette (vu avant la carte).
   - card: hadith.bukhari.6058
     scene: chair
   - narration: faces
@@ -146,7 +150,7 @@ segments:
       - ar: "بنهزّر… بس النبي ﷺ قال إن من شرّ الناس عند ربنا يوم القيامة… اللي ليه وشّين: يروح لدول بوش… ولدول بوش."
         en: "We're joking… but the Prophet ﷺ said among the worst on Judgement Day… is the two-faced: one face for these… one for those."
   - verse: quran.9.119
-    scene: one      # L'image se calme, sans un bruit : il est assis avec eux, la tête arrêtée sur un seul visage, le sien, sans casquette ; devant lui, le verre qu'il aime vraiment. Le texte du mushaf et sa traduction à l'écran.
+    scene: one      # L'image se calme, sans un bruit : il est assis avec eux, à la longue table de l'épisode 4, la tête arrêtée sur un seul visage, le sien, sans casquette ; devant lui, ce qu'il aime vraiment : une tasse de café. Le texte du mushaf et sa traduction à l'écran.
   - narration: meaning
     scene: one
     sources: [tafsir.muyassar.9.119, tafsir.saadi.9.119]

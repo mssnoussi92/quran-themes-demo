@@ -3076,8 +3076,528 @@ const GAYY_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES) };
+// --------------------------------------------------------------------------------------------------------- « أبو وشّين »
+// Episode 6, « أبو وشّين!! » (docs/scripts/nas-6-7.md): the café, two camps and a chalk line on the ground between them:
+// الجار and his mint tea at his round table on the left, الحاج and his plain tea on his chair on the right. The two-faced
+// one agrees with each: his head flips, fwip, from one face to the other (green under a green cap toward the mint, white
+// under a white cap toward the plain), faster and faster, until both ask him whom he is with: it spins, and stops in
+// the middle. The two laugh, the neighbour slides his table over the line and rubs it out. Under the verse, the long
+// table of episode 4: the three of them, his head on one face, his own.
+
+const MINT_SKIN = "#bfeaa6";
+/** His body; his head is one of three (`wLook`). */
+const WS_BODY: Look = { shirt: "#f2b632", shorts: "#4d5566", shoes: "#2f2a2a", hair: "none", long: true };
+/** Toward the mint: a green cap, its peak toward the neighbour (our left), a mint leaf on it. */
+const MINT_CAP = (
+  <g>
+    <path d="M -158 -92 Q -170 -214 0 -218 Q 170 -214 158 -92 Q 80 -142 0 -142 Q -80 -142 -158 -92 Z" fill="#2f9e4e" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -30 -142 Q -150 -170 -226 -108 Q -140 -96 -62 -112 Z" fill="#1f7a3a" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <g transform="translate(46 -180) rotate(24)"><ellipse rx={26} ry={14} fill="#7fd66a" stroke={INK} strokeWidth={5} /><path d="M -20 0 L 20 0" stroke={INK} strokeWidth={3} /></g>
+    <circle cx={0} cy={-218} r={12} fill="#1f7a3a" stroke={INK} strokeWidth={6} />
+  </g>
+);
+/** Toward the plain: a white knitted cap, the one الحاج wears. */
+const PLAIN_CAP = (
+  <g>
+    <path d="M -150 -100 Q -152 -214 0 -218 Q 152 -214 150 -100 Q 0 -128 -150 -100 Z" fill="#fff" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -118 -152 Q 0 -170 118 -152 M -80 -188 Q 0 -200 80 -188" stroke="#c9ced8" strokeWidth={6} fill="none" strokeLinecap="round" />
+  </g>
+);
+/** A wink, the eye on our right shut. */
+const wink = (skin: string) => (
+  <g>
+    <ellipse cx={64} cy={-14} rx={58} ry={68} fill={skin} />
+    <path d="M 24 -2 Q 64 -40 104 -2" stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" />
+  </g>
+);
+type Side = "mint" | "plain" | "own";
+const wLook = (side: Side, winks = false): Look => side === "own"
+  ? { ...WS_BODY, hair: "tuft", headSkin: "#ffe7cf" }
+  : { ...WS_BODY, headSkin: side === "mint" ? MINT_SKIN : "#ffffff", over: <>{winks ? wink(side === "mint" ? MINT_SKIN : "#ffffff") : null}{side === "mint" ? MINT_CAP : PLAIN_CAP}</> };
+/** Stopped in the middle: the mint half on our left (its face is the figure's), the plain half on our right (`face`). */
+const halfLook = (face: FaceSpec, t: number): Look => ({ ...WS_BODY, headSkin: MINT_SKIN, over: (
+  <g>
+    <clipPath id="ws-right"><rect x={0} y={-460} width={460} height={920} /></clipPath>
+    <clipPath id="ws-left"><rect x={-460} y={-460} width={460} height={920} /></clipPath>
+    <g clipPath="url(#ws-right)"><BigHead face={face} hair="none" skin="#ffffff" t={t} over={PLAIN_CAP} /></g>
+    <g clipPath="url(#ws-left)">{MINT_CAP}</g>
+    <path d="M 0 -226 L 0 172" stroke={INK} strokeWidth={7} strokeDasharray="20 14" />
+  </g>
+) });
+const WF = {
+  /** Yes, yes, all smiles (the mint side). */
+  yes: { eyes: "happy", brows: "up", mouth: "grin" },
+  winking: { eyes: "open", brows: "one", mouth: "grin" },
+  /** Grave, as the plain side should be. */
+  grave: { eyes: "half", brows: "angry", mouth: "flat" },
+  caught: { eyes: "bulge", brows: "worried", mouth: "wobble", sweat: 3 },
+  forced: { eyes: "bulge", brows: "up", mouth: "grin", sweat: 2 },
+  lost: { eyes: "open", brows: "worried", mouth: "frown" },
+  own: { eyes: "open", brows: "none", mouth: "smile" },
+} satisfies Record<string, FaceSpec>;
+/** A face with its eyes toward the neighbour (our left) or toward الحاج, and the mouth that speaks. */
+const facing = (f: FaceSpec, side: Side, open = 0): FaceSpec => look(f, side === "mint" ? -0.85 : 0.85, 0, open);
+
+/** A flip of his head that began `since` seconds ago: how squeezed it is now, whether it has turned, whether it is
+ * turning. */
+const flipped = (since: number, d = 0.18) => {
+  const f = Math.max(0, Math.min(1, since / d));
+  return { k: Math.max(0.06, Math.abs(Math.cos(f * Math.PI))), past: f >= 0.5, on: f > 0 && f < 1 };
+};
+/** The lines of a head that turns, around it (its centre, its radius). */
+const Whirl: React.FC<{ at: Pt; r: number; k: number }> = ({ at: [x, y], r, k }) => (k <= 0.02 ? null : (
+  <g transform={`translate(${x} ${y})`} opacity={Math.min(1, k)} stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round">
+    {[-1, 1].map((s) => <g key={s}><path d={`M ${s * (r + 26)} -70 Q ${s * (r + 60)} 0 ${s * (r + 26)} 70`} /><path d={`M ${s * (r + 64)} -36 Q ${s * (r + 84)} 0 ${s * (r + 64)} 36`} /></g>)}
+  </g>
+));
+
+/** A glass of tea, its base at (0, 6): mint (its sprig, a bunch of it: `bunch`), plain (`leaf`: one leaf of mint
+ * floats on it), or empty; `stir`: a spoon that turns in it. */
+const SPRIG: [number, number, number][] = [[-14, -70, -40], [12, -78, 35], [-4, -98, -10], [-24, -88, -62], [22, -96, 52]];
+const Chai: React.FC<{ kind: "mint" | "plain" | "empty"; t?: number; s?: number; bunch?: boolean; leaf?: boolean; stir?: boolean; steam?: boolean }> = ({ kind, t = 0, s = 1, bunch, leaf, stir, steam = kind !== "empty" }) => (
+  <g transform={`scale(${s})`}>
+    {steam ? [0, 1].map((i) => <path key={i} d={`M ${-8 + i * 16} -62 q ${10 * Math.sin(t * 3 + i * 2)} -16 0 -32 q ${-10 * Math.sin(t * 3 + i * 2)} -16 0 -30`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.9} />) : null}
+    {stir ? <path d={`M ${Math.sin(t * 9) * 7} -30 L ${Math.sin(t * 9) * 12} -86`} stroke="#c9ced8" strokeWidth={6} strokeLinecap="round" /> : null}
+    <path d="M -21 -54 L 21 -54 L 15 6 L -15 6 Z" fill="#f4fbff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    {kind === "empty" ? <path d="M -15.4 -6 L 15.4 -6 L 14.8 0 L -14.8 0 Z" fill="#e6c58e" opacity={0.7} />
+      : <path d="M -18.4 -38 L 18.4 -38 L 13.6 2.5 L -13.6 2.5 Z" fill={kind === "mint" ? "#b8542a" : "#8e2412"} />}
+    {leaf ? <ellipse cx={4} cy={-40} rx={10} ry={4.5} fill="#3fae52" stroke={INK} strokeWidth={2.5} /> : null}
+    <path d="M -15 -48 L -12 -10" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+    {kind === "mint" ? (
+      <g transform={bunch ? "translate(0 -10) scale(1.45)" : undefined}>
+        <path d="M -2 -38 Q -6 -70 -6 -100 M 2 -38 Q 10 -66 20 -94 M -2 -42 Q -16 -62 -26 -86" stroke="#2f7d3a" strokeWidth={4} fill="none" strokeLinecap="round" />
+        {SPRIG.map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={12} ry={6.5} fill="#3fae52" stroke={INK} strokeWidth={3.5} transform={`rotate(${r} ${x} ${y})`} />)}
+      </g>
+    ) : null}
+  </g>
+);
+/** What he holds against his chest, in his own measure: glasses piled up (mint and plain, one after the other). */
+const STACK: Pt[] = [[-46, -206], [0, -206], [46, -206], [-23, -266], [23, -266], [-23, -326], [23, -326], [0, -386]];
+const Stack: React.FC<{ n: number; t: number; empty?: boolean; wobble?: number; last?: number }> = ({ n, t, empty, wobble = 0, last = 1 }) => (
+  <g>
+    {STACK.slice(0, n).map(([x, y], i) => (
+      <g key={i} transform={`translate(${x + Math.sin(t * 40 + i) * 5 * wobble} ${y}) rotate(${Math.sin(t * 33 + i * 2) * 7 * wobble}) scale(${i === n - 1 ? last : 1})`}>
+        <Chai kind={empty ? "empty" : i % 2 ? "plain" : "mint"} t={t + i} s={0.95} steam={false} />
+      </g>
+    ))}
+  </g>
+);
+/** His own taste, at last: a small cup of coffee on its saucer, its foot at (0, 0). */
+const Coffee: React.FC<{ t: number; s?: number }> = ({ t, s = 1.7 }) => (
+  <g transform={`scale(${s})`}>
+    {[0, 1].map((i) => <path key={i} d={`M ${-6 + i * 12} -40 q ${7 * Math.sin(t * 3 + i * 2)} -12 0 -24 q ${-7 * Math.sin(t * 3 + i * 2)} -12 0 -22`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.9} />)}
+    <ellipse cx={0} cy={-2} rx={32} ry={8} fill="#f4f4f4" stroke={INK} strokeWidth={5} />
+    <path d="M 16 -26 q 15 0 13 10 q -2 9 -15 6" fill="none" stroke={INK} strokeWidth={5} />
+    <path d="M -19 -32 L 19 -32 Q 19 -4 0 -4 Q -19 -4 -19 -32 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <ellipse cx={0} cy={-32} rx={19} ry={5} fill="#4a2a18" stroke={INK} strokeWidth={4} />
+  </g>
+);
+
+const [W_FEET, W_S] = [1440, 0.9];                                         // where he stands, and how big he is
+const [W_AT_J, W_LINE, W_AT_G] = [436, 540, 628];                          // at the neighbour's table, on the line, at الحاج's
+const WG = 884;                                                            // الحاج's chair
+const [W_TABLE, W_TOP] = [64, 1222];                                       // the neighbour's table (from him), the top of it
+const J_MINT: Pt = [JX + W_TABLE + 62, W_TOP - 4];                         // his glass of mint on it
+const W_HEAD = (x: number, y = W_FEET, s = W_S): Pt => [x, y - 534 * s];
+const wIn = (x: number, y = W_FEET) => ([px, py]: Pt): Pt => [(px - x) / W_S, (py - y) / W_S];
+/** الحاج's hand when he holds a glass out to the one standing at his side (his own measure). */
+const G_GIVES: Pt = [-150, -200];
+const W_TITLE = <SketchTitle x={540} y={430} lines={[{ text: "أبو", size: 150 }, { text: "وشّين!!", band: true, size: 150 }]} />;
+/** The left arm out at the neighbour; a glass held up in the left hand, in the right one. */
+const AIM_L = P([-96, 8], [14, -8], [-10, 4], [12, -4], -6, -4);
+const UP_L = P([-40, -100], [14, -8], [-8, 2], [8, -2], -4, 0);
+const UP_R = P([-14, 8], [40, 100], [-8, 2], [8, -2], 4, 0);
+const AWAY_L = P([-100, 6], [30, 60], [-8, 2], [8, -2], 6, 4);              // the mint held as far from الحاج as he can
+const glassIn = (kind: "mint" | "plain", t: number) => <g transform="translate(0 -24)"><Chai kind={kind} t={t} s={1.5} steam={false} /></g>;
+/** A glass in الحاج's hand. */
+const held = (t: number, leaf = false, stir = false) => <g transform="translate(0 -14)"><Chai kind="plain" t={t} s={1.5} leaf={leaf} stir={stir} /></g>;
+
+/** The neighbour's round café table, its top at (x, W_TOP). */
+const RoundTable: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} ${W_TOP})`}>
+    <rect x={-13} y={14} width={26} height={166} fill="#6f7786" stroke={INK} strokeWidth={7} />
+    <ellipse cx={0} cy={184} rx={74} ry={16} fill="#6f7786" stroke={INK} strokeWidth={7} />
+    <ellipse cx={0} cy={12} rx={146} ry={30} fill="#b9b1a2" stroke={INK} strokeWidth={8} />
+    <ellipse cx={0} cy={0} rx={146} ry={30} fill="#efe8da" stroke={INK} strokeWidth={8} />
+  </g>
+);
+/** The chalk line on the ground between the two camps; `erase`: rubbed out. */
+const CHALK = "M 540 1194 Q 530 1420 548 1620 Q 562 1800 552 1980";
+const Chalk: React.FC<{ erase?: number }> = ({ erase = 0 }) => (
+  <g>
+    <path d={CHALK} stroke="#ffffff" strokeWidth={16} fill="none" strokeLinecap="round" strokeDasharray="70 12 34 9" opacity={0.92 * (1 - 0.9 * erase)} />
+    {erase > 0 ? <path d={CHALK} stroke="#ffffff" strokeWidth={84} fill="none" opacity={0.16 * erase} strokeLinecap="round" /> : null}
+  </g>
+);
+/** A café chair seen from the front, its feet at (x, y): its `back`, behind the one who sits on it, then its `seat` and
+ * front legs, over him (and under his legs: SeatedLegs). */
+const CafeChair: React.FC<{ x: number; y: number; s?: number; part: "back" | "seat" }> = ({ x, y, s = W_S, part }) => {
+  const wood = "#b07a4a";
+  const wooden = (path: string) => <><path d={path} stroke={INK} strokeWidth={30} strokeLinecap="round" fill="none" /><path d={path} stroke={wood} strokeWidth={16} strokeLinecap="round" fill="none" /></>;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {part === "back" ? (
+        <>
+          <ellipse cx={0} cy={6} rx={150} ry={18} fill="rgba(20,12,30,.22)" />
+          {wooden("M -92 -200 L -92 -428 M 92 -200 L 92 -428 M -84 -40 L -84 -200 M 84 -40 L 84 -200")}
+          <rect x={-104} y={-432} width={208} height={42} rx={10} fill={wood} stroke={INK} strokeWidth={8} />
+          <rect x={-104} y={-332} width={208} height={26} rx={8} fill={wood} stroke={INK} strokeWidth={8} />
+        </>
+      ) : (
+        <>
+          <rect x={-116} y={-216} width={232} height={30} rx={8} fill={wood} stroke={INK} strokeWidth={8} />
+          {wooden("M -104 -190 L -108 -6 M 104 -190 L 108 -6")}
+        </>
+      )}
+    </g>
+  );
+};
+/** The café: the line, the neighbour behind his table (`jx`: where he sits), what is on it, الحاج, and the one who
+ * goes from one to the other; `zoom`: a closer shot. */
+const Camps: React.FC<{ jx?: number; jar: React.ReactNode; hagg: React.ReactNode; him?: React.ReactNode; on?: React.ReactNode; behind?: React.ReactNode; over?: React.ReactNode; erase?: number; zoom?: [number, number, number] }> = ({ jx = JX, jar, hagg, him, on, behind, over, erase = 0, zoom }) => (
+  <g transform={zoomed(zoom)}>
+    <Chalk erase={erase} />
+    {behind}
+    <ChairBack x={jx} />
+    {jar}
+    <RoundTable x={jx + W_TABLE} />
+    {on}
+    {hagg}
+    {him}
+    {over}
+  </g>
+);
+const camps = (zoom?: [number, number, number]) => street(B_VIEW, () => ({ win: 0, zoom }));
+/** The neighbour, seated at his table at `jx`, his hand on a point of the picture (or in his lap). */
+const jarAt = (jx: number, hand: Pt | null, face: FaceSpec, t: number, right?: React.ReactNode, lean = 0) => (
+  <Hany x={jx} y={SITS} s={B_S} half pose={hand ? holds([-60, -200], inFig(jx, SITS)(hand), { lean }) : sat({ lean })} look={JAR} t={t} face={face} right={right} />
+);
+
+const WISHSHEN_SCENES: Record<string, Scene> = {
+  // The café: the neighbour's mint, الحاج's plain tea, the chalk line between them. In the café's door, one who listens
+  // to both, his head turning from one to the other.
+  debate: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const title = at(0) < -0.15;
+    const gSays = at(2) > -0.1;
+    const up = ease(at(1), -0.15, 0.15) * (1 - ease(at(2), -0.3, 0.1));     // « مالوش طعم! »: his mint, up
+    const cup: Pt = [lerp(J_MINT[0], JX + 176, up), lerp(J_MINT[1] - 24, 980, up)];
+    const turn = flipped(at(2) + 0.3);                                       // the one at the door turns to الحاج
+    const side: Side = turn.past ? "plain" : "mint";
+    return (
+      <>
+        <Camps
+          jar={jarAt(JX, up > 0.02 ? cup : null, look(gSays ? JF.wary : FACES.joy, gSays ? 0.95 : 0.4, gSays ? 0 : -0.3, talk("jar")), t, up > 0.02 ? glassIn("mint", t) : null)}
+          on={up > 0.02 ? null : <g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+          hagg={<Hagg x={WG} y={STANDS} face={look(gSays ? DEADPAN : SERENE, -0.2, 0.9, talk("hagg"))} t={t} holding={held(t, false, true)} />}
+          behind={<Hany x={526} y={1192} s={0.42} shadow={false} pose={POSES.stand} look={wLook(side)} turn={turn.k} face={facing(title ? WF.winking : WF.yes, side)} t={t} />}
+        />
+        {title ? W_TITLE : null}
+      </>
+    );
+  } },
+  // He slides to the neighbour's table: green, a wink. He gets a glass of mint.
+  mint: { set: "street", back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const k = ease(u, -0.05, 0.32);
+    const [x, y, s] = [lerp(526, W_AT_J, k), lerp(1192, W_FEET, k), lerp(0.42, W_S, k)];
+    const winks = at(0) > 0.1 && at(1) < -0.2;
+    const sweep = at(2) > -0.1 && at(2) < 1.0;                               // « ميّة سخنة! »
+    const push = ease(at(2), 1.0, 1.35);                                     // the neighbour pushes a glass to him
+    const takes = at(2) > 1.45;
+    const second: Pt = [lerp(J_MINT[0] - 50, J_MINT[0] + 76, push), J_MINT[1]];
+    const reachK = ease(at(2), 1.25, 1.45);
+    const pose = k < 1 ? { ...P([-120, -10], [120, 10], [-26, 8], [26, -8], -10, 0) }
+      : takes ? UP_L
+      : reachK > 0 ? holds(wIn(x)([second[0], second[1] - 40]), [14, -190])
+      : sweep ? POSE.ask : AIM_L;
+    return (
+      <Camps
+        jar={jarAt(JX, push > 0 && push < 1 ? [second[0] - 30, second[1] - 30] : null, look(FACES.joy, 0.9, -0.1), t)}
+        on={<>
+          <g transform={`translate(${J_MINT[0] - 50} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>
+          {push > 0 && !takes ? <g transform={`translate(${second[0]} ${second[1]})`}><Chai kind="mint" t={t + 1} s={1.6} /></g> : null}
+        </>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.3, 0.9)} t={t} holding={held(t, false, true)} />}
+        him={<>
+          <Hany x={x} y={y} s={s} pose={pose} look={wLook("mint", winks)} face={facing(winks ? WF.winking : WF.yes, "mint", talk("wishshen"))} t={t}
+            left={takes ? glassIn("mint", t) : k >= 1 && !sweep && reachK <= 0 ? FINGER : null} />
+          {k > 0.05 && k < 0.95 ? <><Marks x={x + 120} y={y - 300} r={60} n={3} from={-20} span={40} /><Marks x={x + 150} y={y - 120} r={60} n={3} from={-20} span={40} /></> : null}
+        </>}
+      />
+    );
+  } },
+  // Over the line: fwip, white, grave. The mint held away from الحاج; a glass of plain in the other hand.
+  plain: { set: "street", back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const hop = ease(u, -0.05, 0.34);
+    const x = lerp(W_AT_J, W_AT_G, hop);
+    const turn = flipped(u - 0.06);
+    const side: Side = turn.past ? "plain" : "mint";
+    const give = ease(at(2), 1.0, 1.35) * (1 - ease(at(2), 1.55, 1.85));    // الحاج holds out a glass of plain
+    const has = at(2) > 1.45;
+    const wag = at(2) > -0.1 && at(2) < 1.0;                                 // « ما يفهمش في الشاي! »
+    const right: [number, number] = has ? [40, 100] : give > 0.3 ? [120, -20] : wag ? [150, 20] : [14, -8];
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(at(1) > 0 ? JF.wary : FACES.calm, 0.95, -0.1), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(at(1) > 0 ? { ...SERENE, eyes: "half" } : RAISED, -0.85, 0)} t={t} offer={give} to={G_GIVES} holding={held(t)} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...AWAY_L, armR: right, lift: Math.sin(hop * Math.PI) * 60 }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "plain" ? WF.grave : WF.yes, side, talk("wishshen"))} left={glassIn("mint", t)} right={has ? glassIn("plain", t) : wag ? FINGER : null} />
+          <Whirl at={W_HEAD(x)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // On the line, one foot in each camp: fwip, to the mint, the glass up.
+  flipmint: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const turn = flipped(u);
+    const side: Side = turn.past ? "mint" : "plain";
+    return (
+      <Camps
+        jar={jarAt(JX, [JX + 120, 1010], look(FACES.joy, 0.9, -0.2), t, glassIn("mint", t))}
+        hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.85, 0)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...UP_L, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "mint" ? WF.yes : WF.grave, side, talk("wishshen"))} left={glassIn("mint", t)} right={glassIn("plain", t)} />
+          <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Fwip, to the plain.
+  flipplain: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const turn = flipped(u);
+    const side: Side = turn.past ? "plain" : "mint";
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(JF.wary, 0.95, 0), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.85, 0)} t={t} holding={held(t)} offer={0.35} to={G_GIVES} />}
+        him={<>
+          <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...UP_R, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "plain" ? WF.grave : WF.yes, side, talk("wishshen"))} left={glassIn("mint", t)} right={glassIn("plain", t)} />
+          <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Left, right, left, faster and faster, a glass from each side every time; then his body goes left, and his head
+  // does not follow.
+  fast: { set: "street", back: camps(), draw: (u, t) => {
+    const flips = [0.2, 0.75, 1.2, 1.55];
+    const done = flips.filter((a) => u - a >= 0.09).length;
+    const now = flips.map((a) => flipped(u - a, 0.16)).find((f) => f.on);
+    const side: Side = done % 2 ? "mint" : "plain";
+    const lurch = ease(u, 1.85, 2.05);
+    const x = lerp(W_LINE, 452, lurch);
+    const n = Math.min(6, 2 + done);
+    const fresh = done > 0 ? pop(u, flips[done - 1] + 0.05, 0.3) : 1;
+    return (
+      <Camps
+        jar={jarAt(JX, side === "mint" && done > 0 ? [JX + 150, 1060] : null, look(FACES.joy, 0.9, 0), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.85, 0)} t={t} holding={held(t)} offer={side === "plain" && done > 0 ? 0.6 : 0} to={G_GIVES} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -12 * lurch, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={now ? now.k : 1} t={t}
+            face={facing(side === "plain" ? (lurch > 0.5 ? WF.caught : WF.grave) : WF.yes, side)} front={<Stack n={n} t={t} last={fresh} wobble={u > 2.1 ? 1 - ease(u, 2.1, 2.4) : 0} />} />
+          <Whirl at={W_HEAD(x)} r={150 * W_S} k={now ? 1.2 : 0} />
+        </>}
+      />
+    );
+  } },
+  // His body at the neighbour's, his head still white: « سادة!… قصدي… نعناع! ». The neighbour narrows his eyes; a glance at
+  // الحاج while he asks.
+  mixed: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const fixes = flipped(at(2) + 0.12);                                     // « نعناع! »: the head catches up
+    const glance = flipped(at(3) - 0.5);                                     // « إنت كنت بتقول إيه للحاج؟ »: a glance at الحاج
+    const side: Side = glance.past ? "plain" : fixes.past ? "mint" : "plain";
+    const face = glance.past ? WF.caught : fixes.past ? WF.forced : at(1) > -0.1 ? WF.caught : WF.grave;
+    const asks = at(3) > -0.1;
+    return (
+      <Camps
+        jar={jarAt(JX, asks ? [JX + 150, 1040] : null, look(asks ? JF.cross : at(0) > 0 ? FACES.shock : FACES.joy, 0.95, 0, talk("jar")), t, asks ? FINGER : null, asks ? 8 : 0)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(at(0) > 0 ? RAISED : SERENE, -0.85, 0)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook(side)} turn={fixes.on ? fixes.k : glance.on ? glance.k : 1} t={t}
+            face={look(face, glance.past ? 0.9 : -0.85, 0, talk("wishshen"))} front={<Stack n={6} t={t} />} />
+          <Whirl at={W_HEAD(452)} r={150 * W_S} k={fixes.on || glance.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Fwip: green, all smiles: « إنك أستاذ الشاي! ». الحاج has heard.
+  flatter: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const turn = flipped(at(0) + 0.3);
+    const side: Side = turn.past ? "mint" : "plain";
+    const master = at(1) > -0.1;
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(master ? FACES.smug : JF.wary, 0.95, master ? -0.4 : 0), t)}
+        on={<>
+          <g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>
+          {master ? <><Shine x={JX - 120} y={760} r={30} t={t} /><Shine x={JX + 130} y={720} r={24} t={t + 1} /><Shine x={JX + 40} y={650} r={20} t={t + 2} /></> : null}
+        </>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(master ? DEADPAN : SERENE, -0.85, master ? 0 : 0.8)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "mint" ? WF.yes : WF.caught, side, talk("wishshen"))} front={<Stack n={6} t={t} />} />
+          <Whirl at={W_HEAD(452)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // الحاج, who has heard everything: one eyebrow goes up.
+  brow: { set: "street", back: camps([1.9, WG - 40, 880]), draw: (u, t) => {
+    const up = u > 0.3;
+    return (
+      <Camps zoom={[1.9, WG - 40, 880]}
+        jar={jarAt(JX, null, look(FACES.smug, 0.95, -0.4), t)}
+        hagg={<>
+          <Hagg x={WG} y={STANDS} face={look({ eyes: "half", brows: up ? "one" : "none", mouth: "flat" }, -0.9, 0)} t={t} holding={held(t)} />
+          {up && u < 0.75 ? <Marks x={WG + 40} y={STANDS - 452 * 0.95 - 70} r={70} n={3} from={-60} span={50} /> : null}
+        </>}
+        him={<Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook("mint")} t={t} face={facing(WF.yes, "mint")} front={<Stack n={6} t={t} />} />}
+      />
+    );
+  } },
+  // Both look at him: whom is he with?
+  ask: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const eyes = Math.sin(u * 7) > 0 ? -0.9 : 0.9;
+    return (
+      <Camps
+        jar={jarAt(JX, [JX + 170, 1020], look(JF.cross, 0.95, 0, talk("jar")), t, FINGER, 10)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look({ eyes: "half", brows: "one", mouth: "flat" }, -0.9, 0, talk("hagg"))} t={t} holding={held(t)} />}
+        him={<Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...HUG, legL: [-24, 8], legR: [24, -8], lift: Math.abs(Math.sin(t * 22)) * 6 }} look={wLook("mint")} t={t}
+          face={look(WF.caught, eyes, 0)} front={<Stack n={6} t={t} wobble={0.4} />} />}
+      />
+    );
+  } },
+  // His head spins like a top, roars… and stops in the middle: half green and smiling, half white and frowning.
+  // (The cover: that head, under the title.)
+  spin: { set: "street", still: 2, back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const frozen = at(0) === at(1);
+    const v = frozen ? 2 : u;
+    const p = ease(v, 0.1, 1.4);
+    const angle = p * Math.PI * 14;                                          // seven turns
+    const spinning = v > 0.1 && v < 1.4;
+    const side: Side = Math.floor(angle / Math.PI + 0.5) % 2 === 0 ? "mint" : "plain";
+    const settle = v >= 1.4 ? Math.sin((v - 1.4) * 22) * 9 * Math.exp(-(v - 1.4) * 3.5) : 0;
+    const tea = !frozen && at(2) > -0.1;                                     // « الشاي! »
+    const open = frozen ? 0 : talk("wishshen");
+    const half = halfLook(look({ ...WF.grave, mouth: tea ? "grin" : "frown" }, 0.85, 0, open), t);
+    return (
+      <>
+        <Camps
+          jar={jarAt(JX, null, look(DEADPAN, 0.95, 0), t)}
+          on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+          hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.9, 0)} t={t} holding={held(t)} />}
+          him={<>
+            <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...HUG, head: settle, legL: [-24, 8], legR: [24, -8], lift: tea ? Math.abs(Math.sin(at(2) * 9)) * 30 * (1 - ease(at(2), 0.4, 0.8)) : 0 }}
+              look={spinning ? wLook(side) : half} turn={spinning ? Math.max(0.06, Math.abs(Math.cos(angle))) : 1} t={t}
+              face={spinning ? facing(side === "mint" ? WF.yes : WF.grave, side) : look(tea ? WF.yes : WF.forced, -0.85, 0, open)} front={<Stack n={6} t={t} wobble={spinning ? 0.8 : 0} />} />
+            <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={spinning ? 1.4 : 0} />
+            {spinning ? <Marks x={W_LINE} y={W_HEAD(W_LINE)[1]} r={210} n={6} from={-170} span={160} /> : null}
+          </>}
+        />
+        {frozen ? W_TITLE : null}
+      </>
+    );
+  } },
+  // The two of them look at each other and burst out laughing; the neighbour slides his table over the line, rubs it out,
+  // and drops a leaf of mint into الحاج's glass, who lets it. The other one is left standing, his arms full of empty
+  // glasses.
+  laugh: { set: "street", back: camps(), draw: (u, t) => {
+    const slide = ease(u, 0.95, 1.35);
+    const jx = lerp(JX, 560, slide);
+    const x = lerp(W_LINE, 250, ease(u, 1.0, 1.4));
+    const leaf = ease(u, 1.5, 1.9);
+    const glass = glassOf(WG, STANDS);
+    const from: Pt = [jx + 160, 1010];
+    const laughing = u < 1.0 || u > 2.0;
+    const shake = laughing ? Math.sin(t * 30) * 4 : 0;
+    return (
+      <Camps jx={jx} erase={ease(u, 1.05, 1.4)}
+        jar={jarAt(jx, leaf > 0 && leaf < 1 ? [lerp(from[0], glass[0] - 30, leaf * 0.5), 1010] : null, look(laughing ? FACES.joy : SERENE, 0.9, 0), t, null, shake)}
+        hagg={<Hagg x={WG} y={STANDS} face={look(laughing ? FACES.joy : { ...SERENE, eyes: "closed" }, -0.9, 0)} t={t} holding={held(t, u > 1.9)} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...HUG, lean: u > 1.0 && u < 1.4 ? -14 : 0 }} look={halfLook(look(WF.lost, 0.6, 0.6), t)} t={t}
+            face={look(WF.lost, -0.4, 0.6)} front={<Stack n={6} t={t} empty />} />
+          {u > 1.0 && u < 1.4 ? <Marks x={x + 140} y={W_FEET - 300} r={70} n={3} from={-20} span={40} /> : null}
+        </>}
+        over={<>
+          {leaf > 0 && leaf < 1 ? <g transform={`translate(${lerp(from[0], glass[0], leaf)} ${lerp(from[1], glass[1] - 70, leaf) - Math.sin(leaf * Math.PI) * 90}) rotate(${leaf * 300})`}><ellipse rx={14} ry={7} fill="#3fae52" stroke={INK} strokeWidth={4} /></g> : null}
+          {u > 1.9 && u < 2.3 ? <Marks x={glass[0]} y={glass[1] - 70} r={44} n={4} from={-150} span={120} /> : null}
+        </>}
+      />
+    );
+  } },
+  // الحاج, without raising his eyes, pulls out a chair for him: « اقعد… بس بوشّ واحد. » (The picture stays under the
+  // hadith's card.)
+  chair: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const pull = ease(at(0), -0.6, -0.1);                                    // the click of the chair, before « اقعد… »
+    const reachK = ease(at(0), -1.1, -0.6) * (1 - ease(at(0), 0.05, 0.4));
+    const cx = lerp(420, 320, pull);
+    const one = at(1) > -0.1;                                                // « بس بوشّ واحد. »
+    const sits = ease(at(1), 0.9, 1.3);                                      // in the beat after the line, before the card
+    const shoulder: Pt = [WG - 62 * 0.95, STANDS - 322 * 0.95];
+    const rail: Pt = [cx + 60, W_FEET - 410 * W_S];
+    const own = wLook("own");
+    return (
+      <Camps jx={560} erase={1}
+        jar={jarAt(560, null, look(SERENE, -0.6, 0.2), t)}
+        on={<g transform={`translate(${560 + W_TABLE + 70} ${W_TOP - 4})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.3, 0.9, talk("hagg"))} t={t} holding={one ? FINGER : held(t, true)} offer={one ? 1 : 0} to={[-140, -400]} />}
+        him={<>
+          <CafeChair x={cx} y={W_FEET} part="back" />
+          {sits > 0.5 ? <Hany x={cx} y={W_FEET - (214 - 188) * W_S} s={W_S} half shadow={false} pose={holds([-64, -176], [64, -176])} look={own} t={t} face={look(SERENE, 0.6, 0)} /> : null}
+          <CafeChair x={cx} y={W_FEET} part="seat" />
+          {sits > 0.5
+            ? <><SeatedLegs x={cx} y={W_FEET} look={own} /><g transform={`translate(128 ${W_FEET + 206 * W_S}) scale(${W_S})`}><Stack n={6} t={t} empty /></g></>
+            : <Hany x={lerp(250, cx, sits * 2)} y={W_FEET} s={W_S} pose={{ ...HUG }} look={halfLook(look(WF.lost, 0.6, 0.4), t)} t={t} face={look(one ? WF.lost : RAISED, 0.7, 0.2)} front={<Stack n={6} t={t} empty />} />}
+          {reachK > 0.02 ? <LongArm from={shoulder} to={[lerp(shoulder[0], rail[0], reachK), lerp(shoulder[1], rail[1], reachK)]} sleeve="#dfe7f2" /> : null}
+        </>}
+      />
+    );
+  } },
+  // Under the verse: the long table of the café, the three of them; his head on one face, his own, no cap; in front of him
+  // what he really likes.
+  one: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (_u, t, at) => {
+    const raise = ease(at(0), 0.2, 0.7);
+    return (
+      <AtTable
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(SERENE, 0.8, 0.2)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.2)} t={t} holding={held(t, true)} sip={Math.max(0, Math.sin(t * 0.8)) ** 2 * 0.6} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={raise > 0.02 ? holds([-70, -200], bSat([lerp(B_CUP[0], 560, raise), lerp(B_CUP[1] - 20, 1040, raise)])) : sat()} look={wLook("own")} t={t}
+          face={look(raise > 0.5 ? FACES.joy : WF.own, 0, 0.3)} right={raise > 0.02 ? <g transform="translate(0 -6)"><Coffee t={t} s={1.5} /></g> : null} />}
+        on={<>
+          <g transform={`translate(${J_CUP[0]} ${J_CUP[1]})`}><Chai kind="mint" bunch t={t} s={1.7} /></g>
+          {raise > 0.02 ? null : <g transform={`translate(${B_CUP[0] + 30} ${B_CUP[1]})`}><Coffee t={t} /></g>}
+        </>}
+      />
+    );
+  } },
+  // The three of them raise their glasses, and clink.
+  end: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at) => {
+    const up = ease(u, 0.0, 0.35);
+    return (
+      <>
+        <CallBand id="nas-call-6" k={ease(at(0), -0.15, 0.25)} />
+        <AtTable
+          j={<Hany x={JX} y={SITS} s={B_S} half pose={holds([-60, -200], jSat([lerp(330, 440, up), lerp(1150, 1090, up)]))} look={JAR} t={t} face={look(FACES.joy, 0.7, 0)} right={glassIn("mint", t)} />}
+          g={<Hagg x={GX} y={STANDS} face={look(FACES.joy, -0.6, 0)} t={t} holding={held(t, true)} offer={up} to={[(650 - GX) / 0.95, (1095 - STANDS) / 0.95]} />}
+          b={<Hany x={BX} y={SITS} s={B_S} half pose={holds([-70, -200], bSat([lerp(560, 545, up), lerp(1120, 1085, up)]))} look={wLook("own")} t={t} face={look(FACES.joy, 0, -0.2)}
+            right={<g transform="translate(0 -6)"><Coffee t={t} s={1.5} /></g>} />}
+          on={u > 0.35 && u < 0.8 ? <Marks x={545} y={1070} r={40} n={5} from={15} span={150} /> : null}
+        />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"], wishshen: ["فيه ناس كده", "6"] };

@@ -256,7 +256,9 @@ export const POSES = {
 
 export type Look = { shirt: string; shorts: string; shoes: string; hair?: "spikes" | "tuft" | "none"; skin?: string;
   /** What is drawn under and over his head (BigHead): a character of his own, in another series. `long`: trousers. */
-  under?: React.ReactNode; over?: React.ReactNode; long?: boolean };
+  under?: React.ReactNode; over?: React.ReactNode; long?: boolean;
+  /** The colour of the head alone, when it is not the hands' (`skin`): « أبو وشّين », green on one side, white on the other. */
+  headSkin?: string };
 /** هاني: a teal shirt, navy shorts, red shoes; the others of a scene are greyed (LOOKS.other). */
 export const LOOKS: Record<"hany" | "pyjama" | "kid" | "other", Look> = {
   hany: { shirt: "#18a999", shorts: "#27356b", shoes: "#e3262d", hair: "spikes" },
@@ -275,11 +277,14 @@ type HanyProps = { x: number; y: number; s?: number; pose: Pose; face: FaceSpec;
   /** Something held against the chest, in the figure's own units from his feet: over the shirt, under the arms. */
   front?: React.ReactNode;
   /** The head alone, larger (it swells with his anger). */
-  big?: number };
+  big?: number;
+  /** The head alone, squeezed sideways: 1 as drawn, 0 edge-on, back to 1 when it has turned (« أبو وشّين »: his head
+   * flips from one face to the other). */
+  turn?: number };
 
 /** The figure seen from the front, its feet at (x, y): thin ink limbs, a shirt and shorts in colour, round hands, the big
  * head on a short neck. The same angles as the rig of Hooks.tsx (`Pose`), other proportions. */
-export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = LOOKS.hany, t = 0, flip, right, left, shadow = true, half, sit, front, big = 1 }) => {
+export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = LOOKS.hany, t = 0, flip, right, left, shadow = true, half, sit, front, big = 1, turn = 1 }) => {
   const [L1, L2, TORSO, A1, A2, NECK] = [98, 96, 212, 104, 100, 134];
   const hip: [number, number] = [0, -(L1 + L2) + 6 - p.lift];
   const up = (len: number, a: number): [number, number] => [hip[0] + Math.sin(rad(a)) * len, hip[1] - Math.cos(rad(a)) * len];
@@ -337,8 +342,8 @@ export const Hany: React.FC<HanyProps> = ({ x, y, s = 1, pose: p, face, look = L
       {ink([sh(-1), eL, hL])}{ink([sh(1), eR, hR])}
       {cloth(sh(-1), eL, 0.5, 30, look.shirt)}{cloth(sh(1), eR, 0.5, 30, look.shirt)}
       {hand(hL, left)}{hand(hR, right)}
-      <g transform={`translate(${head[0]} ${head[1]}) rotate(${p.lean + p.head}) scale(${(flip ? -HEAD : HEAD) * big} ${HEAD * big})`}>
-        <BigHead face={face} hair={look.hair} skin={look.skin} t={t} under={look.under} over={look.over} />
+      <g transform={`translate(${head[0]} ${head[1]}) rotate(${p.lean + p.head}) scale(${(flip ? -HEAD : HEAD) * big * turn} ${HEAD * big})`}>
+        <BigHead face={face} hair={look.hair} skin={look.headSkin ?? look.skin} t={t} under={look.under} over={look.over} />
       </g>
     </g>
   );
