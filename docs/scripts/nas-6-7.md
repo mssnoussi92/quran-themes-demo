@@ -4,8 +4,9 @@
 matin, « et on crée 2 autres avant samedi ». **Ses choix (questions à choix, même soir)** : les deux défauts de la galerie
 que la session recommandait, « أبو وشّين » et « المتشائم » (`docs/themes.md`, la fiche de la série).
 
-**État : les deux scripts attendent sa validation.** Aucune requête de voix avant son « je valide » (une question à choix
-par épisode). Ensuite, par épisode : quatre voix, les dessins, le rendu, sa validation à la vidéo.
+**État : les deux scripts sont validés par lui le 2026-12-06** (une question à choix par épisode, son choix à chacune :
+« Je valide « أبو وشّين!! » », avec 9:119 ; « Je valide « يوم نحس!! » », avec la phrase d'Ibn Mas'ud et 27:47). Restent,
+par épisode : quatre voix, les dessins, le rendu, sa validation à la vidéo.
 
 La forme est celle des épisodes 2 à 5 (`docs/scripts/nas-2-5.md`, « Sketch 50 s + 20 s », son choix) : le sketch
 d'abord, puis une carte de hadith dont le narrateur dit le sens, un verset récité en entier, une phrase de sens, l'appel.

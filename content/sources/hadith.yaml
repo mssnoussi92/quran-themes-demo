@@ -2622,3 +2622,48 @@
   text_en: "It Is narrated on the authority of Abdullah b. Mas'ud that the Messenger of Allah (ﷺ), observed:He who has in his heart the weight of a mustard seed of pride shall not enter Paradise. A person (amongst his hearers) said: Verily a person loves that his dress should be fine, and his shoes should be fine. He (the Holy Prophet) remarked: Verily, Allah is Graceful and He loves Grace. Pride is disdaining the truth (out of self-conceit) and contempt for the people"
   excerpt_ar: إِنَّ اللَّهَ جَمِيلٌ يُحِبُّ الْجَمَالَ الْكِبْرُ بَطَرُ الْحَقِّ وَغَمْطُ النَّاسِ
   excerpt_en: Verily, Allah is Graceful and He loves Grace. Pride is disdaining the truth (out of self-conceit) and contempt for the people
+- id: hadith.bukhari.6058
+  type: hadith
+  ref: {collection: bukhari, number: 6058}
+  grade: sahih
+  graded_by: Sahih al-Bukhari
+  url: https://sunnah.com/bukhari:6058
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6058.json
+    text_en: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/6058.json
+    translator: Muhsin Khan
+    book: 78
+    hadith_in_book: 88
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "l'homme à deux visages, un pour chaque côté : la carte montrée après le sketch « أبو وشّين », son sens dit par le narrateur ; série « فيه ناس كده », épisode 6 (2026-12-06)"
+  excerpt_ar: تَجِدُ مِنْ شَرِّ النَّاسِ يَوْمَ الْقِيَامَةِ عِنْدَ اللَّهِ ذَا الْوَجْهَيْنِ، الَّذِي يَأْتِي هَؤُلاَءِ بِوَجْهٍ وَهَؤُلاَءِ بِوَجْهٍ
+  excerpt_en: The worst people in the Sight of Allah on the Day of Resurrection will be the double faced people who appear to some people with one face and to other people with another face
+  text_ar: حَدَّثَنَا عُمَرُ بْنُ حَفْصٍ، حَدَّثَنَا أَبِي، حَدَّثَنَا الأَعْمَشُ، حَدَّثَنَا أَبُو صَالِحٍ، عَنْ أَبِي هُرَيْرَةَ ـ رضى الله عنه ـ قَالَ قَالَ النَّبِيُّ صلى الله عليه وسلم ‏ "‏ تَجِدُ مِنْ شَرِّ النَّاسِ يَوْمَ الْقِيَامَةِ عِنْدَ اللَّهِ ذَا الْوَجْهَيْنِ، الَّذِي يَأْتِي هَؤُلاَءِ بِوَجْهٍ وَهَؤُلاَءِ بِوَجْهٍ ‏"‏‏.‏
+  text_en: Narrated Abu Huraira:The Prophet (ﷺ) said, "The worst people in the Sight of Allah on the Day of Resurrection will be the double faced people who appear to some people with one face and to other people with another face
+- id: hadith.tirmidhi.1614
+  type: hadith
+  ref: {collection: tirmidhi, number: 1614}
+  grade: sahih
+  graded_by: al-Albani
+  url: https://sunnah.com/tirmidhi:1614
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-tirmidhi/1614.json
+    text_en: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-tirmidhi/1614.json
+    translator: Unknown
+    book: 21
+    hadith_in_book: 77
+    grades:
+    - {name: Ahmad Muhammad Shakir, grade: Sahih}
+    - {name: Al-Albani, grade: Sahih}
+    - {name: Bashar Awad Maarouf, grade: Hasan Sahih}
+    - {name: Zubair Ali Zai, grade: Isnaad Sahih}
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "« الطِّيَرَةُ مِنَ الشِّرْكِ » : la carte montrée après le sketch « يوم نحس » (la parole du Prophète ﷺ seule), son sens dit par le narrateur ; la suite (« وَمَا مِنَّا إِلاَّ… بِالتَّوَكُّلِ ») est dite comme une parole d'Ibn Mas'ud, comme at-Tirmidhi le rapporte d'al-Bukhari ; série « فيه ناس كده », épisode 7 (2026-12-06)"
+  excerpt_ar: الطِّيَرَةُ مِنَ الشِّرْكِ
+  excerpt_en: At-Tiyarah is from Shirk
+  text_ar: حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، حَدَّثَنَا سُفْيَانُ، عَنْ سَلَمَةَ بْنِ كُهَيْلٍ، عَنْ عِيسَى بْنِ عَاصِمٍ، عَنْ زِرٍّ، عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏"‏ الطِّيَرَةُ مِنَ الشِّرْكِ ‏"‏ ‏.‏ وَمَا مِنَّا إِلاَّ وَلَكِنَّ اللَّهَ يُذْهِبُهُ بِالتَّوَكُّلِ ‏.‏ قَالَ أَبُو عِيسَى وَفِي الْبَابِ عَنْ أَبِي هُرَيْرَةَ وَحَابِسٍ التَّمِيمِيِّ وَعَائِشَةَ وَابْنِ عُمَرَ وَسَعْدٍ ‏.‏ وَهَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ لاَ نَعْرِفُهُ إِلاَّ مِنْ حَدِيثِ سَلَمَةَ بْنِ كُهَيْلٍ وَرَوَى شُعْبَةُ أَيْضًا عَنْ سَلَمَةَ هَذَا الْحَدِيثَ ‏.‏ قَالَ سَمِعْتُ مُحَمَّدَ بْنَ إِسْمَاعِيلَ يَقُولُ كَانَ سُلَيْمَانُ بْنُ حَرْبٍ يَقُولُ فِي هَذَا الْحَدِيثِ ‏"‏ وَمَا مِنَّا إِلاَّ وَلَكِنَّ اللَّهَ يُذْهِبُهُ بِالتَّوَكُّلِ ‏"‏ ‏.‏ قَالَ سُلَيْمَانُ هَذَا عِنْدِي قَوْلُ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ وَمَا مِنَّا‏.‏
+  text_en: "Narrated 'Abdullah bin Mas'ud: That the Messenger of Allah (ﷺ) said: \"At-Tiyarah is from Shirk, and none among us (it influences) except that Allah will remove it with Tawakkul (reliance).\" [Abu 'Eisa said:] I heard Muhammad bin Isma'il saying: \"Sulaiman bin Harb used to say about this Hadith: 'And none among us (it influences) except that Allah will remove it with Tawakkul (reliance)' - Sulaiman would say: 'To me, this is a saying of 'Abdullah bin Mas'ud.'\" There are narrations on this topic from Sa'd, Abu Hurairah, Habis At-Tamimi, 'Aishah and Ibn 'Umar. This Hadith is Hasan Sahih, we do not know of it except as a narration of Salamah bin Khuail. Shu'bah also reported this Hadith from Salamah"

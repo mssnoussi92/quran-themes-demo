@@ -2982,3 +2982,42 @@
   validated_by: mssnoussi92
   notes: "le sens de 17:36 (ne pas suivre ce qu'on ne sait pas, vérifier ; on répond de ce qu'on a fait de son ouïe et de sa vue) ; sketch « الحشري », série « فيه ناس كده », épisodes 2 à 5 (2026-12-04)"
   text_ar: ولا تتبع -أيها الإنسان- ما لا تعلم، بل تأكَّد وتثبَّت. إن الإنسان مسؤول عما استعمَل فيه سمعه وبصره وفؤاده، فإذا استعمَلها في الخير نال الثواب، وإذا استعملها في الشر نال العقاب.
+- id: tafsir.muyassar.9.119
+  type: tafsir
+  ref: {edition: muyassar, surah: 9, ayah: 119}
+  url: https://quran.com/9:119/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/9:119
+    edition: Tafsir Muyassar
+    verses: ["9:119"]
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "le sens de 9:119 (être avec ceux qui sont vrais, en toute chose) ; sketch « أبو وشّين », série « فيه ناس كده », épisode 6 (2026-12-06)"
+  text_ar: يا أيها الذين صدَّقوا الله ورسوله وعملوا بشرعه، امتثلوا أوامر الله واجتنبوا نواهيه في كل ما تفعلون وتتركون، وكونوا مع الصادقين في أَيمانهم وعهودهم، وفي كل شأن من شؤونهم.
+- id: tafsir.saadi.9.119
+  type: tafsir
+  ref: {edition: saadi, surah: 9, ayah: 119}
+  url: https://quran.com/9:119/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/9:119
+    edition: السعدي Al-Sa'di
+    verses: ["9:119"]
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "le sens de 9:119 (vrais dans leurs paroles, leurs actes et leurs états) ; sketch « أبو وشّين », série « فيه ناس كده », épisode 6 (2026-12-06)"
+  text_ar: أي‏:‏ ‏{‏يَا أَيُّهَا الَّذِينَ آمَنُوا‏}‏ باللّه، وبما أمر اللّه بالإيمان به، قوموا بما يقتضيه الإيمان، وهو القيام بتقوى اللّه تعالى، باجتناب ما نهى اللّه عنه والبعد عنه‏.‏ ‏{‏وَكُونُوا مَعَ الصَّادِقِينَ‏}‏ في أقوالهم وأفعالهم وأحوالهم، الذين أقوالهم صدق، وأعمالهم، وأحوالهم لا تكون إلا صدقا خلية من الكسل والفتور، سالمة من المقاصد السيئة، مشتملة على الإخلاص والنية الصالحة، فإن الصدق يهدي إلى البر، وإن البر يهدي إلى الجنة‏.‏ قال الله تعالى‏:‏ ‏{‏هَذَا يَوْمُ يَنْفَعُ الصَّادِقِينَ صِدْقُهُمْ‏}‏ الآية‏.‏
+- id: tafsir.muyassar.27.47
+  type: tafsir
+  ref: {edition: muyassar, surah: 27, ayah: 47}
+  url: https://quran.com/27:47/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/27:47
+    edition: Tafsir Muyassar
+    verses: ["27:47"]
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "le sens de 27:47 (le bien et le mal qui arrivent sont décrétés par Dieu ; une épreuve) ; sketch « يوم نحس », série « فيه ناس كده », épisode 7 (2026-12-06)"
+  text_ar: 'قال قوم صالح له: تَشاءَمْنا بك وبمن معك ممن دخل في دينك، قال لهم صالح: ما أصابكم الله مِن خير أو شر فهو مقدِّره عليكم ومجازيكم به، بل أنتم قوم تُخْتَبرون بالسراء والضراء والخير والشر.'
