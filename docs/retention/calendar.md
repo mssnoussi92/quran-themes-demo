@@ -98,7 +98,8 @@ deviennent 6, 7 et 8 (leur badge seul a changé).
 **Le matin, du 7 au 13 décembre, sauf le vendredi 11 : les six shorts du pilote des accroches, à la place du reel**
 (décision du propriétaire, 2026-12-02 : « pauser pendant une semaine les reels de récitation la semaine prochaine et
 tester ces vidéos thématiques à partir du lundi ») : à 10 h (7 h 30 jusqu'à sa décision du même soir), dans leur propre calendrier,
-`calendar-matin.md` ; ce calendrier-ci, à 16 h, ne change pas.
+`calendar-matin.md` ; ce calendrier-ci, à 16 h, ne change pas. **La semaine du 14 de même** (son choix du 2026-12-06) :
+les cinq épisodes de « فيه ناس كده » du lundi 14 au jeudi 17 et le samedi 19, Al-Kahf le vendredi 18.
 
 **Le quiz « معاك 5 ثواني » sur Instagram, les lundis d'un film** (choix du propriétaire, 2026-11-17 : « à partir du lundi
 prochain, sur Instagram seulement, puisque c'est le jour du film et qu'on ne publie plus de films sur Instagram » ;
