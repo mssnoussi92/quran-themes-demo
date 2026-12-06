@@ -2004,3 +2004,19 @@ l'outil, pas dans une liste à la main : un short qu'une série donne à une aut
 même : **les cinq épisodes sont sur sa page**, qui pèse 249,66 Mio (149 fichiers) ; le réveil prévu à 16 h 40 pour
 l'épisode 5 est annulé. Le point de la revue du 13 est mis à jour dans quran-reels (la question des quiz n'est plus à
 poser). « بس ربنا قال » 1, prévu le 6 à 16 h, sera à barrer au calendrier, une fois publié, à la prochaine mise à jour de la page.
+
+## Le relevé du dimanche du dépôt stats remplace les captures (2026-12-06)
+
+Le propriétaire a créé le dépôt privé `mssnoussi92/quran-words-daily-stats` : chaque dimanche, une session lit TikTok
+Studio, YouTube Studio et Meta Business Suite dans son Chrome et écrit un relevé par plateforme (CSV, résumé, ses tableaux
+de bord) et un rapport. **Sa décision, le même jour** : ce relevé **remplace les captures TikTok et l'export de YouTube
+Studio**, **complète ce que l'API ne donne pas**, et la revue de la semaine le lit avec `insights.json`. Ses quatre
+choix (questions à choix, les recommandations de la session) : la revue automatique passe de 09:23 à **20:23** le
+dimanche (le relevé du 6 a été poussé vers 14 h) ; le relevé est **importé dans la page « Statistiques »** de quran-reels
+(`quran-reels insights import-stats`, PR #154 de quran-reels : sur le relevé du 6, 172 entrées rattachées, dont 21
+vidéos thématiques TikTok sur 22 par leur titre anglais) ; les **captures restent en secours** (skill `record-stats`) ;
+**les propositions sont faites dans la revue seulement**, le rapport du dépôt stats donne les faits. Et « Spectateurs »
+de Business Suite pris pour la portée des reels Facebook. Quatre données manquent encore à l'extraction (« Ont choisi de
+regarder » par Short YouTube, l'accroche TikTok par vidéo, les avis « Qualité du contenu » de Meta, la légende TikTok
+exacte) : il les ajoute lui-même dans sa session du dépôt stats (son choix). Ici : `CLAUDE.md` et les renvois
+`record-stats` et `weekly-review`.
