@@ -2069,4 +2069,5 @@ sous `systemd-inhibit`.
 - trois améliorations vues dans la journée : « Les trois, sur cette branche ». Faites et essayées : le hook remet le
   navigateur de Remotion après son `npm ci` sur l'ordinateur (réinstallation forcée : « Remotion's browser: ok ») ;
   `stills.cjs` résout ses chemins (`../build/bundle` passe) ; numpy dans la commande des tests (`CLAUDE.md`, le guide,
-  `validate.yml`) : `test_sfx.py` tourne enfin, dans la CI aussi (199 tests, aucun sauté).
+  `validate.yml`) : `test_sfx.py` tourne enfin, dans la CI aussi (PR #126 : 198 passés et 1 sauté, contre 185 et 2 sur
+  `main` ; le sauté, sans doute `test_sets.py`, qui saute sans ffmpeg, absent du job `validate`).
