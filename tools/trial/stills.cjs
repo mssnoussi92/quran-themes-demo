@@ -43,11 +43,14 @@ const parse = (job, composition, voice) => {
 };
 
 (async () => {
-  const [, , out, outDir, composition, ...jobs] = process.argv;
+  const [, , bundleArg, outDirArg, composition, ...jobs] = process.argv;
   if (!composition || !jobs.length) {
     console.error("usage: node ../tools/trial/stills.cjs <bundle-dir> <out-dir> <composition> <job> [<job> ...]");
     process.exit(2);
   }
+  // relative to where it is run (video/): webpack refuses a relative bundle directory (2026-12-06, ../build/bundle)
+  const out = path.resolve(bundleArg);
+  const outDir = path.resolve(outDirArg);
   const voice = process.env.VOICE || "D";
   const plans = jobs.map((job) => parse(job, composition, voice));     // a job written wrong stops before the bundle
   const browserExecutable = process.env.REMOTION_BROWSER_EXECUTABLE || null;

@@ -53,6 +53,15 @@ if [ -f video/package.json ] && command -v npm >/dev/null 2>&1; then
     if (cd video && { [ -f package-lock.json ] && npm ci --no-audit --no-fund || npm install --no-audit --no-fund; }) >"$log" 2>&1; then
       sums video/package.json video/package-lock.json 2>/dev/null > "$hashes" || rm -f "$hashes"
       echo "  video/ dependencies: ok"
+      # npm ci empties node_modules/, Remotion's own browser with it (.remotion/): on the owner's computer, put it
+      # back now rather than at the first still (2026-12-06). A cloud session has its own (REMOTION_BROWSER_EXECUTABLE).
+      if [ "${CLAUDE_CODE_REMOTE:-}" != "true" ]; then
+        if (cd video && npx remotion browser ensure) >>"$log" 2>&1; then
+          echo "  Remotion's browser: ok"
+        else
+          echo "  Remotion's browser: FAILED (see $log); it is fetched again at the first still or render"
+        fi
+      fi
     else
       echo "  video/ dependencies: FAILED (see $log)"
     fi

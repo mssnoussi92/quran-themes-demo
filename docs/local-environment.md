@@ -70,9 +70,9 @@ cd quran-themes-demo
   `--fetch-timeout=600000 --fetch-retries=5 --fetch-retry-maxtimeout=120000`. Le modèle Whisper, par le protocole de
   Hugging Face par défaut (xet), a échoué après 7 minutes (112 erreurs DNS au journal) ; avec `HF_HUB_DISABLE_XET=1`,
   simple HTTPS qui reprend où il s'est arrêté : 30 minutes, coupé deux fois et repris.
-- **Le premier hook efface le navigateur de Remotion.** À la première session, il ne trouve pas son empreinte
-  (`video/node_modules/.install.sha256`) et refait `npm ci`, qui vide `node_modules/`, `.remotion/` compris. Relancer
-  `npx remotion browser ensure` après lui, sinon Remotion le retélécharge à la première image (100 Mo).
+- **Le premier hook refait `npm ci`** : il ne trouve pas son empreinte (`video/node_modules/.install.sha256`), et
+  `npm ci` vide `node_modules/`, le navigateur de Remotion (`.remotion/`) compris. Depuis le 2026-12-06, le hook le
+  remet aussitôt sur l'ordinateur (« Remotion's browser: ok ») ; le jour même, il avait fallu le relancer à la main.
 - **La veille.** Sous Xfce, sur secteur, l'ordinateur ne se met pas en veille par défaut (inactivité `14` = jamais,
   capot rabattu = écran verrouillé) : posé explicitement le 2026-12-06 à sa demande (`xfconf-query -c
   xfce4-power-manager -p /xfce4-power-manager/inactivity-on-ac -n -t uint -s 14`, et `lid-action-on-ac` à `3`). Sur
@@ -93,17 +93,17 @@ parallèle. **Sur sa machine, les huit passent le 2026-12-06** (le 6 après une 
 
 1. Au démarrage d'une session, le hook n'annonce rien de manquant. *Le 2026-12-06 : « git, gh, uv, node v22.23.5, npm,
    ffmpeg, ffprobe: found », ni `gh` ni `PIXABAY_API_KEY` signalés.*
-2. `uv run --with pytest --with jsonschema --with pyyaml pytest -q tests` : tout passe (environ 5 minutes dans le
-   cloud). *Sur sa machine : 186 passés, 1 sauté, en 12 minutes. Le sauté est `tests/test_sfx.py` : cette commande
-   n'apporte pas numpy, ni celle de `validate.yml`.*
+2. `uv run --with pytest --with jsonschema --with pyyaml --with numpy pytest -q tests` : tout passe (environ 5
+   minutes dans le cloud). *Sur sa machine : 186 passés, 1 sauté, en 12 minutes. Le sauté était `tests/test_sfx.py` :
+   la commande d'alors n'apportait pas numpy, ni celle de `validate.yml` ; ajouté aux deux le 2026-12-06.*
 3. `uv run --with jsonschema --with pyyaml scripts/validate.py` et
    `uv run --with pyyaml python3 tools/trial/rules.py --all` : 0 erreur.
 4. `cd video && npm run typecheck`. *52 s.*
 5. Un brouillon d'un short déjà fait : son clip (`clip.py --trial <id> --out build/clips/<id>.mp4`), `prepare.py
    --trial <id> --draft --clip …`, quelques images (`stills.cjs`), leur planche (`sheet.py`), ouvertes depuis le disque.
    *Avec `ghafur` : le clip en 14 minutes (15 s de téléchargement, le reste pour encoder son ralenti ×3 en 1440p), le
-   brouillon en 1 minute, dix images en 3 minutes. `stills.cjs` veut des chemins absolus (webpack refuse
-   `../build/bundle`).*
+   brouillon en 1 minute, dix images en 3 minutes. `stills.cjs` voulait des chemins absolus (webpack refusait
+   `../build/bundle`) : il les résout depuis le 2026-12-06.*
 6. GitHub par `gh` : la liste des runs de `voice-test`, une prise téléchargée (`tools/trial/release.py
    voice-test-latest`), identique à celle du dépôt. *La forme écrite partout, `release.py <tag> --out <dossier>
    '<motif>'`, répondait « unrecognized arguments » : corrigé le 2026-12-06 (`parse_intermixed_args`,
@@ -176,6 +176,9 @@ minutes), contre environ 4 sur GitHub : 2,2 fois plus lent, et une vidéo à la 
 un short de 1:30, environ 25 minutes ; un film de 8 minutes, environ 2 h 10 ; un film, ses trois shorts et leurs
 jumeaux TikTok, environ 4 h 40 à la suite (sans le film vertical), la machine éveillée et rien de lourd à côté.
 Le workflow `film` fait le même lot en à peu près 70 minutes, en jobs parallèles, sans lui.
+
+**Sa décision du 2026-12-06, avec ce chiffre** (question à choix) : « Rester public ». Les rendus restent gratuits sur
+GitHub Actions, quran-reels ne change pas. Ce qui suit reste la liste à relire si la question revenait.
 
 Ce que cela casserait, dans l'ordre du coût. À relire sur la page des tarifs de GitHub au moment de décider.
 

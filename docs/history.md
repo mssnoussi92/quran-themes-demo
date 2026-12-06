@@ -2044,6 +2044,13 @@ rendre » ; puis le rendu.
 défaut ; son choix « Jamais sur secteur » est posé explicitement (§2), et les longs travaux de la session tournent
 sous `systemd-inhibit`.
 
-**Vu, à proposer** : le hook pourrait relancer `npx remotion browser ensure` après son `npm ci` ; `stills.cjs`
-pourrait résoudre ses chemins (`path.resolve`) ; la commande des tests (le guide, `validate.yml`) pourrait apporter
-numpy, pour que `test_sfx.py` tourne.
+**Ses trois réponses, le même jour** (questions à choix) :
+
+- le dépôt privé, reposé avec la vitesse mesurée (4 h 40 chez lui pour un film, ses trois shorts et leurs jumeaux
+  TikTok, contre 70 minutes sur GitHub ; la règle « zéro dépense » exclut des minutes payées) : « Rester public »,
+  la recommandation de la session (`docs/local-environment.md`, §6) ;
+- la branche : « Oui, PR et fusion » ;
+- trois améliorations vues dans la journée : « Les trois, sur cette branche ». Faites et essayées : le hook remet le
+  navigateur de Remotion après son `npm ci` sur l'ordinateur (réinstallation forcée : « Remotion's browser: ok ») ;
+  `stills.cjs` résout ses chemins (`../build/bundle` passe) ; numpy dans la commande des tests (`CLAUDE.md`, le guide,
+  `validate.yml`) : `test_sfx.py` tourne enfin, dans la CI aussi (199 tests, aucun sauté).
