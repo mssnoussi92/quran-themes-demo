@@ -5377,3 +5377,42 @@
   text_ar: وَلَا تَقْفُ مَا لَيْسَ لَكَ بِهِۦ عِلْمٌ ۚ إِنَّ ٱلسَّمْعَ وَٱلْبَصَرَ وَٱلْفُؤَادَ كُلُّ أُو۟لَـٰٓئِكَ كَانَ عَنْهُ مَسْـُٔولًا
   text_en: And do not pursue that of which you have no knowledge. Indeed, the hearing, the sight and the heart - about all those [one] will be questioned.
   text_fr: 'Et ne poursuis pas ce dont tu n’as aucune connaissance. L’ouïe, la vue et le cœur: sur tout cela, en vérité, on sera interrogé.'
+- id: quran.9.119
+  type: ayah
+  ref: {surah: 9, ayah: 119}
+  url: https://quran.com/9/119
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=9:119
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=9:119
+    translator: Saheeh International
+    surah_ar: التوبة
+    surah_en: At-Tawbah
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=9:119
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-06'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "soyez avec ceux qui sont vrais : le verset du sketch « أبو وشّين » (« إنت مع مين؟ ») ; série « فيه ناس كده », épisode 6 (2026-12-06)"
+  text_ar: يَـٰٓأَيُّهَا ٱلَّذِينَ ءَامَنُوا۟ ٱتَّقُوا۟ ٱللَّهَ وَكُونُوا۟ مَعَ ٱلصَّـٰدِقِينَ
+  text_en: O you who have believed, fear Allāh and be with those who are true.
+  text_fr: Ô vous qui croyez ! Craignez Allah et soyez avec les véridiques !
+- id: quran.27.47
+  type: ayah
+  ref: {surah: 27, ayah: 47}
+  url: https://quran.com/27/47
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=27:47
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=27:47
+    translator: Saheeh International
+    surah_ar: النمل
+    surah_en: An-Naml
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=27:47
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-06'
+  status: proposed
+  notes: "Thamoud tient Salih et les croyants pour un mauvais présage ; « طَـٰٓئِرُكُمْ عِندَ ٱللَّهِ » : le verset du sketch « يوم نحس » ; série « فيه ناس كده », épisode 7 (2026-12-06)"
+  text_ar: قَالُوا۟ ٱطَّيَّرْنَا بِكَ وَبِمَن مَّعَكَ ۚ قَالَ طَـٰٓئِرُكُمْ عِندَ ٱللَّهِ ۖ بَلْ أَنتُمْ قَوْمٌ تُفْتَنُونَ
+  text_en: They said, "We consider you a bad omen, you and those with you." He said, "Your omen [i.e., fate] is with Allāh. Rather, you are a people being tested."
+  text_fr: 'Ils dirent : "Nous voyons en toi et en ceux qui sont avec toi. des porteurs de malheur." Il dit : "Votre sort dépend d’Allah. Mais vous êtes plutôt des gens qu’on soumet à la tentation.'

@@ -1,6 +1,6 @@
 # Some People · فيه ناس كده : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-06**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06 et le 2026-12-07** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-07**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi. **Pas encore dans ce fichier, faute de voix** : l'épisode 7 (يوم نحس!!).
 
 ## Short 1 · The envier is here!! · الحسود وصل!!
 
@@ -429,4 +429,90 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #التواضع #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_الإسراء
+```
+
+## Short 6 · Two-Faced!! · أبو وشّين!!
+
+`nas-short-6-wishshen.mp4`, signée `@quran_words_daily` · 1:19 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-6-wishshen-cover.jpg`
+
+**Facebook · Titre**
+
+```text
+أبو وشّين!!
+Two-Faced!!
+```
+
+**Facebook · Description**
+
+```text
+«عندك حق يا باشا!»… «عندك حق يا حاج!»… لحد ما اتسأل: إنت مع مين؟ خلّي كلامك واحد… مع الكل.
+“You're so right, boss!”… “You're so right, Hajj!”… until someone asked: who are you with? Keep one word… for everyone.
+
+🎙️ أصوات بالذكاء الاصطناعي · AI voices
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#الصدق #القرآن_الكريم #فيه_ناس_كده
+```
+
+**Instagram · Titre**
+
+```text
+أبو وشّين!!
+Two-Faced!!
+```
+
+**Instagram · Description**
+
+```text
+«عندك حق يا باشا!»… «عندك حق يا حاج!»… لحد ما اتسأل: إنت مع مين؟ خلّي كلامك واحد… مع الكل.
+“You're so right, boss!”… “You're so right, Hajj!”… until someone asked: who are you with? Keep one word… for everyone.
+
+🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#الصدق #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_التوبة
+```
+
+**YouTube · Titre (25/100)**
+
+```text
+أبو وشّين!! · Two-Faced!!
+```
+
+**YouTube · Description**
+
+```text
+أبو وشّين مع النعناع عند الجار… ومع السادة عند الحاج، وكل وش بكوباية شاي! بنهزّر، بس النبي ﷺ قال إن من شرّ الناس يوم القيامة اللي ليه وشّين (صحيح البخاري 6058). والآية 119 من سورة التوبة بتقول: كونوا مع الصادقين.
+
+Two-Faced is all for mint with the neighbour… and all for plain tea with the Hajj, and each face earns him a glass! A joke, but the Prophet ﷺ said that among the worst people on the Day of Resurrection is the two-faced (Sahih al-Bukhari 6058). And verse 119 of Surah at-Tawbah says: be with those who are true.
+
+فيه ناس كده · 6 · Some People · 6
+
+أصوات الشخصيات والراوي مولَّدة بالذكاء الاصطناعي · Voices: AI-generated (Gemini TTS, Egyptian Arabic): the characters and the narrator
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Sahih al-Bukhari 6058 · https://sunnah.com/bukhari:6058
+• Surah At-Tawbah (9:119) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/9/119
+• Meaning after Al-Tafsir al-Muyassar (9:119) · https://quran.com/9:119/tafsirs/ar-tafsir-muyassar
+• Meaning after Tafsir as-Sa'di (9:119) · https://quran.com/9:119/tafsirs/ar-tafseer-al-saddi
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#الصدق #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_التوبة
 ```

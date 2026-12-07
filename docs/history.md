@@ -2084,3 +2084,24 @@ vendredi 18 ; le dimanche 20, le reel revient, sauf épisode nouveau validé à 
 accroches sur YouTube à 10 h et propose, s'il le faut, de garder le reel sur YouTube. `calendar-matin.md` ;
 `config/schedule.yaml` de quran-reels.
 
+
+## 2026-12-07 · « فيه ناس كده » 6 et 7 : les voix, l'épisode 6 validé
+
+Les deux épisodes de sa demande du 2026-12-06 (« on crée 2 autres avant samedi »), « أبو وشّين!! » (`wishshen`) et
+« يوم نحس!! » (`nahs`), scripts validés par lui le 2026-12-06 (`docs/scripts/nas-6-7.md`), dessinés le même soir.
+
+**Les voix** : sept requêtes le matin du 2026-12-07 (le narrateur `D` des deux, « أبو وشّين » en `Achird`, « المتشائم » en
+`Enceladus`, « الجار » des deux en `Algenib`, « الحاج » de l'épisode 6 en `Charon`) ; la huitième, « الحاج » de l'épisode 7,
+refusée (429) : trois requêtes du jour venaient d'ailleurs que ce dépôt ; elle est redemandée le lendemain. Cinq runs
+lancés d'un coup, trois annulés par le groupe de concurrence de `voice-test` avant toute requête : relancés l'un après
+l'autre, rien de dépensé, noté dans le skill `narration-takes` (§8). Dans la prise de « المتشائم », Whisper écrit
+« تلاتاشر » en chiffres (« 13 ») : l'alignement plaçait « لأ… » 1 s trop tôt ; deux pauses posées à la main
+(`pauses` de `nahs.yaml`), lues sur l'enveloppe.
+
+**L'épisode 6** rendu par le workflow `film` (run 47778918417, `only: wishshen`, release brouillon `nas-candidate`) :
+1:19, −16,6 LUFS, crête −1,9 dBFS, vu sur planches (les gestes sur leurs répliques, la carte de Bukhari 6058 et ses trois
+écrans anglais, 9:119 récité seul à l'écran, la carte de fin) ; « قصدي » y est dit à l'égyptienne, « أصدي ». Envoyé avec
+sa couverture et ses textes. **Tout validé par lui le 2026-12-07** (question à choix : « Je valide tout l'épisode 6 » :
+la vidéo de 1:19 telle qu'envoyée, le personnage et sa voix `Achird`, les bruitages, la couverture, les textes à coller,
+ses quatre sources : Bukhari 6058, 9:119, al-Muyassar et as-Sa'di sur 9:119). **La voix `Enceladus` de « المتشائم »**
+gardée par lui sur sa prise (« Garder Enceladus »), à valider sur la vidéo de l'épisode 7.

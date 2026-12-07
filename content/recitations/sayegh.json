@@ -969,6 +969,25 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "9:119": {
+      "file": "009.mp3",
+      "start": 2607.93,
+      "end": 2616.17,
+      "seconds": 8.24,
+      "words": [
+        [1, 0.0, 2.44],
+        [2, 2.44, 3.2],
+        [3, 3.2, 3.92],
+        [4, 3.92, 4.4],
+        [5, 4.4, 4.94],
+        [6, 4.94, 5.88],
+        [7, 5.88, 6.18],
+        [8, 6.18, 8.24]
+      ],
+      "heard": "ياأيها الذين آمنوا اتقوا الله وكونوا مع الصادقين",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
     "10:11": {
       "file": "010.mp3",
       "start": 212.61,
@@ -3715,6 +3734,30 @@
         [7, 5.56, 8.18]
       ],
       "heard": "قال سننظر أصدقت أم كنت من الكاذبين",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "27:47": {
+      "file": "027.mp3",
+      "start": 719.73,
+      "end": 738.11,
+      "seconds": 18.38,
+      "words": [
+        [1, 0.0, 0.62],
+        [2, 0.62, 1.64],
+        [3, 1.64, 2.18],
+        [4, 2.18, 3.18],
+        [5, 3.18, 4.72],
+        [6, 4.72, 5.44],
+        [7, 5.44, 8.48],
+        [8, 8.48, 9.6],
+        [9, 9.6, 10.74],
+        [10, 10.74, 12.6],
+        [11, 12.6, 14.14],
+        [12, 14.14, 14.94],
+        [13, 14.94, 18.38]
+      ],
+      "heard": "قالوا اطيرنا بك وبمن معك قال طائركم عند الله بل أنتم قوم تفتنون",
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },

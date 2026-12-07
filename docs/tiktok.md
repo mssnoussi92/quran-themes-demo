@@ -105,6 +105,11 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
    anglais seules.
 5. La mesure : ses captures TikTok à 48 h et à 7 jours (skill `record-stats`), contre 1,9 à 3,8 s regardées et 0 à 2,7 %
    vues en entier. **Réussite : le temps regardé au moins doublé.** Sinon, la langue n'était pas le problème.
+   **Jugé à la revue du 2026-12-06** (relevé du dimanche du dépôt stats, à âge égal) : +37 % de temps regardé, pas le
+   double du critère. Son choix (question à choix, « Rien de neuf, juger le 20 ») : rien de nouveau en anglais après le
+   stock (la dernière vidéo le 14 décembre) ; les accroches anglaises (« Short 10 » à « 15 », du 9 au 14) se jugent à la
+   revue du 20 décembre, qui décide la suite de la chaîne (`docs/insights.md` de quran-reels, « À la revue du dimanche
+   20 décembre »).
 
 **La limite** : la voix gratuite (10 requêtes par jour, partagées avec book-vs-science qui en prend 3) permet 3 à 5 vidéos
 TikTok par semaine au plus.

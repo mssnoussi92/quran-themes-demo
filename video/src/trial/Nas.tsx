@@ -7,7 +7,7 @@
 // Everybody here is invented: a street of today and its neighbours. Nobody of the Quran or of a hadith is drawn; under a
 // hadith's card and under the recitation the picture is veiled.
 import React from "react";
-import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS, Phone, Zzz, Window } from "./Takhayyal";
+import { BigHead, FACES, Hany, LOOKS, POSES, SketchTitle, sketch, Pop, pop, ease, Marks, POSE, P, lerp, rnd, F, INK, YELLOW, RED, SKETCH, TAKHAYYAL_LAYOUTS, Phone, Zzz, Window, Say } from "./Takhayyal";
 import type { FaceSpec, Frame, Look, Scene } from "./Takhayyal";
 import { keyed, walking } from "./Hooks";
 import type { Pose } from "./Hooks";
@@ -410,20 +410,25 @@ const Peeker: React.FC<{ id: string; box: [number, number, number, number]; s: n
 );
 
 /** A street cat seen from the side, its paws on (x, y). */
-const Cat: React.FC<{ x: number; y: number; t: number; scared?: boolean; turn?: number }> = ({ x, y, t, scared, turn = 0 }) => (
+const Cat: React.FC<{ x: number; y: number; t: number; scared?: boolean; turn?: number; black?: boolean }> = ({ x, y, t, scared, turn = 0, black }) => {
+  const fur = black ? "#2a2a33" : "#ef9a3c";
+  return (
   <g transform={`translate(${x} ${y}) rotate(${-turn})`}>
-    <path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={INK} strokeWidth={19} fill="none" strokeLinecap="round" /><path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke="#ef9a3c" strokeWidth={9} fill="none" strokeLinecap="round" />
+    <path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={INK} strokeWidth={19} fill="none" strokeLinecap="round" /><path d={`M -44 -40 q -40 -${scared ? 70 : 20 + Math.sin(t * 3) * 8} -14 -${scared ? 104 : 64}`} stroke={fur} strokeWidth={9} fill="none" strokeLinecap="round" />
     <path d="M -34 0 L -34 -24 M -10 0 L -10 -24 M 22 0 L 22 -24 M 42 0 L 42 -24" stroke={INK} strokeWidth={13} strokeLinecap="round" />
-    <ellipse cx={0} cy={-44} rx={56} ry={30} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
+    <ellipse cx={0} cy={-44} rx={56} ry={30} fill={fur} stroke={INK} strokeWidth={8} />
     <g transform="translate(50 -78)">
-      <path d="M -30 -18 L -24 -52 L -4 -30 Z M 30 -18 L 24 -52 L 4 -30 Z" fill="#ef9a3c" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
-      <circle r={34} fill="#ef9a3c" stroke={INK} strokeWidth={8} />
-      {[-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={scared ? 10 : 6} fill={scared ? "#fff" : INK} stroke={INK} strokeWidth={scared ? 4 : 0} />)}
+      <path d="M -30 -18 L -24 -52 L -4 -30 Z M 30 -18 L 24 -52 L 4 -30 Z" fill={fur} stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      <circle r={34} fill={fur} stroke={INK} strokeWidth={8} />
+      {[-13, 13].map((dx) => black
+        ? <g key={dx}><circle cx={dx} cy={-4} r={9} fill="#ffd81f" stroke={INK} strokeWidth={3} /><ellipse cx={dx + 2} cy={-4} rx={2.5} ry={7} fill={INK} /></g>
+        : <circle key={dx} cx={dx} cy={-4} r={scared ? 10 : 6} fill={scared ? "#fff" : INK} stroke={INK} strokeWidth={scared ? 4 : 0} />)}
       {scared ? [-13, 13].map((dx) => <circle key={dx} cx={dx} cy={-4} r={3.5} fill={INK} />) : null}
       <path d="M -5 10 L 5 10 L 0 16 Z" fill="#c2495a" />
     </g>
   </g>
-);
+  );
+};
 
 // ------------------------------------------------------------------------------------------------------------- the poses
 
@@ -3076,8 +3081,950 @@ const GAYY_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES) };
+// --------------------------------------------------------------------------------------------------------- « أبو وشّين »
+// Episode 6, « أبو وشّين!! » (docs/scripts/nas-6-7.md): the café, two camps and a chalk line on the ground between them:
+// الجار and his mint tea at his round table on the left, الحاج and his plain tea on his chair on the right. The two-faced
+// one agrees with each: his head flips, fwip, from one face to the other (green under a green cap toward the mint, white
+// under a white cap toward the plain), faster and faster, until both ask him whom he is with: it spins, and stops in
+// the middle. The two laugh, the neighbour slides his table over the line and rubs it out. Under the verse, the long
+// table of episode 4: the three of them, his head on one face, his own.
+
+const MINT_SKIN = "#bfeaa6";
+/** His body; his head is one of three (`wLook`). */
+const WS_BODY: Look = { shirt: "#f2b632", shorts: "#4d5566", shoes: "#2f2a2a", hair: "none", long: true };
+/** Toward the mint: a green cap, its peak toward the neighbour (our left), a mint leaf on it. */
+const MINT_CAP = (
+  <g>
+    <path d="M -158 -92 Q -170 -214 0 -218 Q 170 -214 158 -92 Q 80 -142 0 -142 Q -80 -142 -158 -92 Z" fill="#2f9e4e" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -30 -142 Q -150 -170 -226 -108 Q -140 -96 -62 -112 Z" fill="#1f7a3a" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <g transform="translate(46 -180) rotate(24)"><ellipse rx={26} ry={14} fill="#7fd66a" stroke={INK} strokeWidth={5} /><path d="M -20 0 L 20 0" stroke={INK} strokeWidth={3} /></g>
+    <circle cx={0} cy={-218} r={12} fill="#1f7a3a" stroke={INK} strokeWidth={6} />
+  </g>
+);
+/** Toward the plain: a white knitted cap, the one الحاج wears. */
+const PLAIN_CAP = (
+  <g>
+    <path d="M -150 -100 Q -152 -214 0 -218 Q 152 -214 150 -100 Q 0 -128 -150 -100 Z" fill="#fff" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+    <path d="M -118 -152 Q 0 -170 118 -152 M -80 -188 Q 0 -200 80 -188" stroke="#c9ced8" strokeWidth={6} fill="none" strokeLinecap="round" />
+  </g>
+);
+/** A wink, the eye on our right shut. */
+const wink = (skin: string) => (
+  <g>
+    <ellipse cx={64} cy={-14} rx={58} ry={68} fill={skin} />
+    <path d="M 24 -2 Q 64 -40 104 -2" stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" />
+  </g>
+);
+type Side = "mint" | "plain" | "own";
+const wLook = (side: Side, winks = false): Look => side === "own"
+  ? { ...WS_BODY, hair: "tuft", headSkin: "#ffe7cf" }
+  : { ...WS_BODY, headSkin: side === "mint" ? MINT_SKIN : "#ffffff", over: <>{winks ? wink(side === "mint" ? MINT_SKIN : "#ffffff") : null}{side === "mint" ? MINT_CAP : PLAIN_CAP}</> };
+/** Stopped in the middle: the mint half on our left (its face is the figure's), the plain half on our right (`face`). */
+const halfLook = (face: FaceSpec, t: number): Look => ({ ...WS_BODY, headSkin: MINT_SKIN, over: (
+  <g>
+    <clipPath id="ws-right"><rect x={0} y={-460} width={460} height={920} /></clipPath>
+    <clipPath id="ws-left"><rect x={-460} y={-460} width={460} height={920} /></clipPath>
+    <g clipPath="url(#ws-right)"><BigHead face={face} hair="none" skin="#ffffff" t={t} over={PLAIN_CAP} /></g>
+    <g clipPath="url(#ws-left)">{MINT_CAP}</g>
+    <path d="M 0 -226 L 0 172" stroke={INK} strokeWidth={7} strokeDasharray="20 14" />
+  </g>
+) });
+const WF = {
+  /** Yes, yes, all smiles (the mint side). */
+  yes: { eyes: "happy", brows: "up", mouth: "grin" },
+  winking: { eyes: "open", brows: "one", mouth: "grin" },
+  /** Grave, as the plain side should be. */
+  grave: { eyes: "half", brows: "angry", mouth: "flat" },
+  caught: { eyes: "bulge", brows: "worried", mouth: "wobble", sweat: 3 },
+  forced: { eyes: "bulge", brows: "up", mouth: "grin", sweat: 2 },
+  lost: { eyes: "open", brows: "worried", mouth: "frown" },
+  own: { eyes: "open", brows: "none", mouth: "smile" },
+} satisfies Record<string, FaceSpec>;
+/** A face with its eyes toward the neighbour (our left) or toward الحاج, and the mouth that speaks. */
+const facing = (f: FaceSpec, side: Side, open = 0): FaceSpec => look(f, side === "mint" ? -0.85 : 0.85, 0, open);
+
+/** A flip of his head that began `since` seconds ago: how squeezed it is now, whether it has turned, whether it is
+ * turning. */
+const flipped = (since: number, d = 0.18) => {
+  const f = Math.max(0, Math.min(1, since / d));
+  return { k: Math.max(0.06, Math.abs(Math.cos(f * Math.PI))), past: f >= 0.5, on: f > 0 && f < 1 };
+};
+/** The lines of a head that turns, around it (its centre, its radius). */
+const Whirl: React.FC<{ at: Pt; r: number; k: number }> = ({ at: [x, y], r, k }) => (k <= 0.02 ? null : (
+  <g transform={`translate(${x} ${y})`} opacity={Math.min(1, k)} stroke={INK} strokeWidth={8} fill="none" strokeLinecap="round">
+    {[-1, 1].map((s) => <g key={s}><path d={`M ${s * (r + 26)} -70 Q ${s * (r + 60)} 0 ${s * (r + 26)} 70`} /><path d={`M ${s * (r + 64)} -36 Q ${s * (r + 84)} 0 ${s * (r + 64)} 36`} /></g>)}
+  </g>
+));
+
+/** A glass of tea, its base at (0, 6): mint (its sprig, a bunch of it: `bunch`), plain (`leaf`: one leaf of mint
+ * floats on it), or empty; `stir`: a spoon that turns in it. */
+const SPRIG: [number, number, number][] = [[-14, -70, -40], [12, -78, 35], [-4, -98, -10], [-24, -88, -62], [22, -96, 52]];
+const Chai: React.FC<{ kind: "mint" | "plain" | "empty"; t?: number; s?: number; bunch?: boolean; leaf?: boolean; stir?: boolean; steam?: boolean }> = ({ kind, t = 0, s = 1, bunch, leaf, stir, steam = kind !== "empty" }) => (
+  <g transform={`scale(${s})`}>
+    {steam ? [0, 1].map((i) => <path key={i} d={`M ${-8 + i * 16} -62 q ${10 * Math.sin(t * 3 + i * 2)} -16 0 -32 q ${-10 * Math.sin(t * 3 + i * 2)} -16 0 -30`} stroke="#fff" strokeWidth={5} fill="none" strokeLinecap="round" opacity={0.9} />) : null}
+    {stir ? <path d={`M ${Math.sin(t * 9) * 7} -30 L ${Math.sin(t * 9) * 12} -86`} stroke="#c9ced8" strokeWidth={6} strokeLinecap="round" /> : null}
+    <path d="M -21 -54 L 21 -54 L 15 6 L -15 6 Z" fill="#f4fbff" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+    {kind === "empty" ? <path d="M -15.4 -6 L 15.4 -6 L 14.8 0 L -14.8 0 Z" fill="#e6c58e" opacity={0.7} />
+      : <path d="M -18.4 -38 L 18.4 -38 L 13.6 2.5 L -13.6 2.5 Z" fill={kind === "mint" ? "#b8542a" : "#8e2412"} />}
+    {leaf ? <ellipse cx={4} cy={-40} rx={10} ry={4.5} fill="#3fae52" stroke={INK} strokeWidth={2.5} /> : null}
+    <path d="M -15 -48 L -12 -10" stroke="#fff" strokeWidth={3} strokeLinecap="round" opacity={0.8} />
+    {kind === "mint" ? (
+      <g transform={bunch ? "translate(0 -10) scale(1.45)" : undefined}>
+        <path d="M -2 -38 Q -6 -70 -6 -100 M 2 -38 Q 10 -66 20 -94 M -2 -42 Q -16 -62 -26 -86" stroke="#2f7d3a" strokeWidth={4} fill="none" strokeLinecap="round" />
+        {SPRIG.map(([x, y, r], i) => <ellipse key={i} cx={x} cy={y} rx={12} ry={6.5} fill="#3fae52" stroke={INK} strokeWidth={3.5} transform={`rotate(${r} ${x} ${y})`} />)}
+      </g>
+    ) : null}
+  </g>
+);
+/** What he holds against his chest, in his own measure: glasses piled up (mint and plain, one after the other). */
+const STACK: Pt[] = [[-46, -206], [0, -206], [46, -206], [-23, -266], [23, -266], [-23, -326], [23, -326], [0, -386]];
+const Stack: React.FC<{ n: number; t: number; empty?: boolean; wobble?: number; last?: number }> = ({ n, t, empty, wobble = 0, last = 1 }) => (
+  <g>
+    {STACK.slice(0, n).map(([x, y], i) => (
+      <g key={i} transform={`translate(${x + Math.sin(t * 40 + i) * 5 * wobble} ${y}) rotate(${Math.sin(t * 33 + i * 2) * 7 * wobble}) scale(${i === n - 1 ? last : 1})`}>
+        <Chai kind={empty ? "empty" : i % 2 ? "plain" : "mint"} t={t + i} s={0.95} steam={false} />
+      </g>
+    ))}
+  </g>
+);
+/** His own taste, at last: a small cup of coffee on its saucer, its foot at (0, 0). */
+const Coffee: React.FC<{ t: number; s?: number }> = ({ t, s = 1.7 }) => (
+  <g transform={`scale(${s})`}>
+    {[0, 1].map((i) => <path key={i} d={`M ${-6 + i * 12} -40 q ${7 * Math.sin(t * 3 + i * 2)} -12 0 -24 q ${-7 * Math.sin(t * 3 + i * 2)} -12 0 -22`} stroke="#fff" strokeWidth={4} fill="none" strokeLinecap="round" opacity={0.9} />)}
+    <ellipse cx={0} cy={-2} rx={32} ry={8} fill="#f4f4f4" stroke={INK} strokeWidth={5} />
+    <path d="M 16 -26 q 15 0 13 10 q -2 9 -15 6" fill="none" stroke={INK} strokeWidth={5} />
+    <path d="M -19 -32 L 19 -32 Q 19 -4 0 -4 Q -19 -4 -19 -32 Z" fill="#fff" stroke={INK} strokeWidth={5} strokeLinejoin="round" />
+    <ellipse cx={0} cy={-32} rx={19} ry={5} fill="#4a2a18" stroke={INK} strokeWidth={4} />
+  </g>
+);
+
+const [W_FEET, W_S] = [1440, 0.9];                                         // where he stands, and how big he is
+const [W_AT_J, W_LINE, W_AT_G] = [436, 540, 628];                          // at the neighbour's table, on the line, at الحاج's
+const WG = 884;                                                            // الحاج's chair
+const [W_TABLE, W_TOP] = [64, 1222];                                       // the neighbour's table (from him), the top of it
+const J_MINT: Pt = [JX + W_TABLE + 62, W_TOP - 4];                         // his glass of mint on it
+const W_HEAD = (x: number, y = W_FEET, s = W_S): Pt => [x, y - 534 * s];
+const wIn = (x: number, y = W_FEET) => ([px, py]: Pt): Pt => [(px - x) / W_S, (py - y) / W_S];
+/** الحاج's hand when he holds a glass out to the one standing at his side (his own measure). */
+const G_GIVES: Pt = [-150, -200];
+const W_TITLE = <SketchTitle x={540} y={430} lines={[{ text: "أبو", size: 150 }, { text: "وشّين!!", band: true, size: 150 }]} />;
+/** The left arm out at the neighbour; a glass held up in the left hand, in the right one. */
+const AIM_L = P([-96, 8], [14, -8], [-10, 4], [12, -4], -6, -4);
+const UP_L = P([-40, -100], [14, -8], [-8, 2], [8, -2], -4, 0);
+const UP_R = P([-14, 8], [40, 100], [-8, 2], [8, -2], 4, 0);
+const AWAY_L = P([-100, 6], [30, 60], [-8, 2], [8, -2], 6, 4);              // the mint held as far from الحاج as he can
+const glassIn = (kind: "mint" | "plain", t: number) => <g transform="translate(0 -24)"><Chai kind={kind} t={t} s={1.5} steam={false} /></g>;
+/** A glass in الحاج's hand. */
+const held = (t: number, leaf = false, stir = false) => <g transform="translate(0 -14)"><Chai kind="plain" t={t} s={1.5} leaf={leaf} stir={stir} /></g>;
+
+/** The neighbour's round café table, its top at (x, W_TOP). */
+const RoundTable: React.FC<{ x: number }> = ({ x }) => (
+  <g transform={`translate(${x} ${W_TOP})`}>
+    <rect x={-13} y={14} width={26} height={166} fill="#6f7786" stroke={INK} strokeWidth={7} />
+    <ellipse cx={0} cy={184} rx={74} ry={16} fill="#6f7786" stroke={INK} strokeWidth={7} />
+    <ellipse cx={0} cy={12} rx={146} ry={30} fill="#b9b1a2" stroke={INK} strokeWidth={8} />
+    <ellipse cx={0} cy={0} rx={146} ry={30} fill="#efe8da" stroke={INK} strokeWidth={8} />
+  </g>
+);
+/** The chalk line on the ground between the two camps; `erase`: rubbed out. */
+const CHALK = "M 540 1194 Q 530 1420 548 1620 Q 562 1800 552 1980";
+const Chalk: React.FC<{ erase?: number }> = ({ erase = 0 }) => (
+  <g>
+    <path d={CHALK} stroke="#ffffff" strokeWidth={16} fill="none" strokeLinecap="round" strokeDasharray="70 12 34 9" opacity={0.92 * (1 - 0.9 * erase)} />
+    {erase > 0 ? <path d={CHALK} stroke="#ffffff" strokeWidth={84} fill="none" opacity={0.16 * erase} strokeLinecap="round" /> : null}
+  </g>
+);
+/** A café chair seen from the front, its feet at (x, y): its `back`, behind the one who sits on it, then its `seat` and
+ * front legs, over him (and under his legs: SeatedLegs). */
+const CafeChair: React.FC<{ x: number; y: number; s?: number; part: "back" | "seat" }> = ({ x, y, s = W_S, part }) => {
+  const wood = "#b07a4a";
+  const wooden = (path: string) => <><path d={path} stroke={INK} strokeWidth={30} strokeLinecap="round" fill="none" /><path d={path} stroke={wood} strokeWidth={16} strokeLinecap="round" fill="none" /></>;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      {part === "back" ? (
+        <>
+          <ellipse cx={0} cy={6} rx={150} ry={18} fill="rgba(20,12,30,.22)" />
+          {wooden("M -92 -200 L -92 -428 M 92 -200 L 92 -428 M -84 -40 L -84 -200 M 84 -40 L 84 -200")}
+          <rect x={-104} y={-432} width={208} height={42} rx={10} fill={wood} stroke={INK} strokeWidth={8} />
+          <rect x={-104} y={-332} width={208} height={26} rx={8} fill={wood} stroke={INK} strokeWidth={8} />
+        </>
+      ) : (
+        <>
+          <rect x={-116} y={-216} width={232} height={30} rx={8} fill={wood} stroke={INK} strokeWidth={8} />
+          {wooden("M -104 -190 L -108 -6 M 104 -190 L 108 -6")}
+        </>
+      )}
+    </g>
+  );
+};
+/** The café: the line, the neighbour behind his table (`jx`: where he sits), what is on it, الحاج, and the one who
+ * goes from one to the other; `zoom`: a closer shot. */
+const Camps: React.FC<{ jx?: number; jar: React.ReactNode; hagg: React.ReactNode; him?: React.ReactNode; on?: React.ReactNode; behind?: React.ReactNode; over?: React.ReactNode; erase?: number; zoom?: [number, number, number] }> = ({ jx = JX, jar, hagg, him, on, behind, over, erase = 0, zoom }) => (
+  <g transform={zoomed(zoom)}>
+    <Chalk erase={erase} />
+    {behind}
+    <ChairBack x={jx} />
+    {jar}
+    <RoundTable x={jx + W_TABLE} />
+    {on}
+    {hagg}
+    {him}
+    {over}
+  </g>
+);
+const camps = (zoom?: [number, number, number]) => street(B_VIEW, () => ({ win: 0, zoom }));
+/** The neighbour, seated at his table at `jx`, his hand on a point of the picture (or in his lap). */
+const jarAt = (jx: number, hand: Pt | null, face: FaceSpec, t: number, right?: React.ReactNode, lean = 0) => (
+  <Hany x={jx} y={SITS} s={B_S} half pose={hand ? holds([-60, -200], inFig(jx, SITS)(hand), { lean }) : sat({ lean })} look={JAR} t={t} face={face} right={right} />
+);
+
+const WISHSHEN_SCENES: Record<string, Scene> = {
+  // The café: the neighbour's mint, الحاج's plain tea, the chalk line between them. In the café's door, one who listens
+  // to both, his head turning from one to the other.
+  debate: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const title = at(0) < -0.15;
+    const gSays = at(2) > -0.1;
+    const up = ease(at(1), -0.15, 0.15) * (1 - ease(at(2), -0.3, 0.1));     // « مالوش طعم! »: his mint, up
+    const cup: Pt = [lerp(J_MINT[0], JX + 176, up), lerp(J_MINT[1] - 24, 980, up)];
+    const turn = flipped(at(2) + 0.3);                                       // the one at the door turns to الحاج
+    const side: Side = turn.past ? "plain" : "mint";
+    return (
+      <>
+        <Camps
+          jar={jarAt(JX, up > 0.02 ? cup : null, look(gSays ? JF.wary : FACES.joy, gSays ? 0.95 : 0.4, gSays ? 0 : -0.3, talk("jar")), t, up > 0.02 ? glassIn("mint", t) : null)}
+          on={up > 0.02 ? null : <g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+          hagg={<Hagg x={WG} y={STANDS} face={look(gSays ? DEADPAN : SERENE, -0.2, 0.9, talk("hagg"))} t={t} holding={held(t, false, true)} />}
+          behind={<Hany x={526} y={1192} s={0.42} shadow={false} pose={POSES.stand} look={wLook(side)} turn={turn.k} face={facing(title ? WF.winking : WF.yes, side)} t={t} />}
+        />
+        {title ? W_TITLE : null}
+      </>
+    );
+  } },
+  // He slides to the neighbour's table: green, a wink. He gets a glass of mint.
+  mint: { set: "street", back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const k = ease(u, -0.05, 0.32);
+    const [x, y, s] = [lerp(526, W_AT_J, k), lerp(1192, W_FEET, k), lerp(0.42, W_S, k)];
+    const winks = at(0) > 0.1 && at(1) < -0.2;
+    const sweep = at(2) > -0.1 && at(2) < 1.0;                               // « ميّة سخنة! »
+    const push = ease(at(2), 1.0, 1.35);                                     // the neighbour pushes a glass to him
+    const takes = at(2) > 1.45;
+    const second: Pt = [lerp(J_MINT[0] - 50, J_MINT[0] + 76, push), J_MINT[1]];
+    const reachK = ease(at(2), 1.25, 1.45);
+    const pose = k < 1 ? { ...P([-120, -10], [120, 10], [-26, 8], [26, -8], -10, 0) }
+      : takes ? UP_L
+      : reachK > 0 ? holds(wIn(x)([second[0], second[1] - 40]), [14, -190])
+      : sweep ? POSE.ask : AIM_L;
+    return (
+      <Camps
+        jar={jarAt(JX, push > 0 && push < 1 ? [second[0] - 30, second[1] - 30] : null, look(FACES.joy, 0.9, -0.1), t)}
+        on={<>
+          <g transform={`translate(${J_MINT[0] - 50} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>
+          {push > 0 && !takes ? <g transform={`translate(${second[0]} ${second[1]})`}><Chai kind="mint" t={t + 1} s={1.6} /></g> : null}
+        </>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.3, 0.9)} t={t} holding={held(t, false, true)} />}
+        him={<>
+          <Hany x={x} y={y} s={s} pose={pose} look={wLook("mint", winks)} face={facing(winks ? WF.winking : WF.yes, "mint", talk("wishshen"))} t={t}
+            left={takes ? glassIn("mint", t) : k >= 1 && !sweep && reachK <= 0 ? FINGER : null} />
+          {k > 0.05 && k < 0.95 ? <><Marks x={x + 120} y={y - 300} r={60} n={3} from={-20} span={40} /><Marks x={x + 150} y={y - 120} r={60} n={3} from={-20} span={40} /></> : null}
+        </>}
+      />
+    );
+  } },
+  // Over the line: fwip, white, grave. The mint held away from الحاج; a glass of plain in the other hand.
+  plain: { set: "street", back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const hop = ease(u, -0.05, 0.34);
+    const x = lerp(W_AT_J, W_AT_G, hop);
+    const turn = flipped(u - 0.06);
+    const side: Side = turn.past ? "plain" : "mint";
+    const give = ease(at(2), 1.0, 1.35) * (1 - ease(at(2), 1.55, 1.85));    // الحاج holds out a glass of plain
+    const has = at(2) > 1.45;
+    const wag = at(2) > -0.1 && at(2) < 1.0;                                 // « ما يفهمش في الشاي! »
+    const right: [number, number] = has ? [40, 100] : give > 0.3 ? [120, -20] : wag ? [150, 20] : [14, -8];
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(at(1) > 0 ? JF.wary : FACES.calm, 0.95, -0.1), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(at(1) > 0 ? { ...SERENE, eyes: "half" } : RAISED, -0.85, 0)} t={t} offer={give} to={G_GIVES} holding={held(t)} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...AWAY_L, armR: right, lift: Math.sin(hop * Math.PI) * 60 }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "plain" ? WF.grave : WF.yes, side, talk("wishshen"))} left={glassIn("mint", t)} right={has ? glassIn("plain", t) : wag ? FINGER : null} />
+          <Whirl at={W_HEAD(x)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // On the line, one foot in each camp: fwip, to the mint, the glass up.
+  flipmint: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const turn = flipped(u);
+    const side: Side = turn.past ? "mint" : "plain";
+    return (
+      <Camps
+        jar={jarAt(JX, [JX + 120, 1010], look(FACES.joy, 0.9, -0.2), t, glassIn("mint", t))}
+        hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.85, 0)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...UP_L, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "mint" ? WF.yes : WF.grave, side, talk("wishshen"))} left={glassIn("mint", t)} right={glassIn("plain", t)} />
+          <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Fwip, to the plain.
+  flipplain: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const turn = flipped(u);
+    const side: Side = turn.past ? "plain" : "mint";
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(JF.wary, 0.95, 0), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.85, 0)} t={t} holding={held(t)} offer={0.35} to={G_GIVES} />}
+        him={<>
+          <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...UP_R, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "plain" ? WF.grave : WF.yes, side, talk("wishshen"))} left={glassIn("mint", t)} right={glassIn("plain", t)} />
+          <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Left, right, left, faster and faster, a glass from each side every time; then his body goes left, and his head
+  // does not follow.
+  fast: { set: "street", back: camps(), draw: (u, t) => {
+    const flips = [0.2, 0.75, 1.2, 1.55];
+    const done = flips.filter((a) => u - a >= 0.09).length;
+    const now = flips.map((a) => flipped(u - a, 0.16)).find((f) => f.on);
+    const side: Side = done % 2 ? "mint" : "plain";
+    const lurch = ease(u, 1.85, 2.05);
+    const x = lerp(W_LINE, 452, lurch);
+    const n = Math.min(6, 2 + done);
+    const fresh = done > 0 ? pop(u, flips[done - 1] + 0.05, 0.3) : 1;
+    return (
+      <Camps
+        jar={jarAt(JX, side === "mint" && done > 0 ? [JX + 150, 1060] : null, look(FACES.joy, 0.9, 0), t)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.85, 0)} t={t} holding={held(t)} offer={side === "plain" && done > 0 ? 0.6 : 0} to={G_GIVES} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -12 * lurch, legL: [-24, 8], legR: [24, -8] }} look={wLook(side)} turn={now ? now.k : 1} t={t}
+            face={facing(side === "plain" ? (lurch > 0.5 ? WF.caught : WF.grave) : WF.yes, side)} front={<Stack n={n} t={t} last={fresh} wobble={u > 2.1 ? 1 - ease(u, 2.1, 2.4) : 0} />} />
+          <Whirl at={W_HEAD(x)} r={150 * W_S} k={now ? 1.2 : 0} />
+        </>}
+      />
+    );
+  } },
+  // His body at the neighbour's, his head still white: « سادة!… قصدي… نعناع! ». The neighbour narrows his eyes; a glance at
+  // الحاج while he asks.
+  mixed: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const fixes = flipped(at(2) + 0.12);                                     // « نعناع! »: the head catches up
+    const glance = flipped(at(3) - 0.5);                                     // « إنت كنت بتقول إيه للحاج؟ »: a glance at الحاج
+    const side: Side = glance.past ? "plain" : fixes.past ? "mint" : "plain";
+    const face = glance.past ? WF.caught : fixes.past ? WF.forced : at(1) > -0.1 ? WF.caught : WF.grave;
+    const asks = at(3) > -0.1;
+    return (
+      <Camps
+        jar={jarAt(JX, asks ? [JX + 150, 1040] : null, look(asks ? JF.cross : at(0) > 0 ? FACES.shock : FACES.joy, 0.95, 0, talk("jar")), t, asks ? FINGER : null, asks ? 8 : 0)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(at(0) > 0 ? RAISED : SERENE, -0.85, 0)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook(side)} turn={fixes.on ? fixes.k : glance.on ? glance.k : 1} t={t}
+            face={look(face, glance.past ? 0.9 : -0.85, 0, talk("wishshen"))} front={<Stack n={6} t={t} />} />
+          <Whirl at={W_HEAD(452)} r={150 * W_S} k={fixes.on || glance.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // Fwip: green, all smiles: « إنك أستاذ الشاي! ». الحاج has heard.
+  flatter: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const turn = flipped(at(0) + 0.3);
+    const side: Side = turn.past ? "mint" : "plain";
+    const master = at(1) > -0.1;
+    return (
+      <Camps
+        jar={jarAt(JX, null, look(master ? FACES.smug : JF.wary, 0.95, master ? -0.4 : 0), t)}
+        on={<>
+          <g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>
+          {master ? <><Shine x={JX - 120} y={760} r={30} t={t} /><Shine x={JX + 130} y={720} r={24} t={t + 1} /><Shine x={JX + 40} y={650} r={20} t={t + 2} /></> : null}
+        </>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(master ? DEADPAN : SERENE, -0.85, master ? 0 : 0.8)} t={t} holding={held(t)} />}
+        him={<>
+          <Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook(side)} turn={turn.k} t={t}
+            face={facing(side === "mint" ? WF.yes : WF.caught, side, talk("wishshen"))} front={<Stack n={6} t={t} />} />
+          <Whirl at={W_HEAD(452)} r={150 * W_S} k={turn.on ? 1 : 0} />
+        </>}
+      />
+    );
+  } },
+  // الحاج, who has heard everything: one eyebrow goes up.
+  brow: { set: "street", back: camps([1.9, WG - 40, 880]), draw: (u, t) => {
+    const up = u > 0.3;
+    return (
+      <Camps zoom={[1.9, WG - 40, 880]}
+        jar={jarAt(JX, null, look(FACES.smug, 0.95, -0.4), t)}
+        hagg={<>
+          <Hagg x={WG} y={STANDS} face={look({ eyes: "half", brows: up ? "one" : "none", mouth: "flat" }, -0.9, 0)} t={t} holding={held(t)} />
+          {up && u < 0.75 ? <Marks x={WG + 40} y={STANDS - 452 * 0.95 - 70} r={70} n={3} from={-60} span={50} /> : null}
+        </>}
+        him={<Hany x={452} y={W_FEET} s={W_S} pose={{ ...HUG, lean: -10 }} look={wLook("mint")} t={t} face={facing(WF.yes, "mint")} front={<Stack n={6} t={t} />} />}
+      />
+    );
+  } },
+  // Both look at him: whom is he with?
+  ask: { set: "street", back: camps(), draw: (u, t, _at, _cover, _film, talk) => {
+    const eyes = Math.sin(u * 7) > 0 ? -0.9 : 0.9;
+    return (
+      <Camps
+        jar={jarAt(JX, [JX + 170, 1020], look(JF.cross, 0.95, 0, talk("jar")), t, FINGER, 10)}
+        on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look({ eyes: "half", brows: "one", mouth: "flat" }, -0.9, 0, talk("hagg"))} t={t} holding={held(t)} />}
+        him={<Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...HUG, legL: [-24, 8], legR: [24, -8], lift: Math.abs(Math.sin(t * 22)) * 6 }} look={wLook("mint")} t={t}
+          face={look(WF.caught, eyes, 0)} front={<Stack n={6} t={t} wobble={0.4} />} />}
+      />
+    );
+  } },
+  // His head spins like a top, roars… and stops in the middle: half green and smiling, half white and frowning.
+  // (The cover: that head, under the title.)
+  spin: { set: "street", still: 2, back: camps(), draw: (u, t, at, _cover, _film, talk) => {
+    const frozen = at(0) === at(1);
+    const v = frozen ? 2 : u;
+    const p = ease(v, 0.1, 1.4);
+    const angle = p * Math.PI * 14;                                          // seven turns
+    const spinning = v > 0.1 && v < 1.4;
+    const side: Side = Math.floor(angle / Math.PI + 0.5) % 2 === 0 ? "mint" : "plain";
+    const settle = v >= 1.4 ? Math.sin((v - 1.4) * 22) * 9 * Math.exp(-(v - 1.4) * 3.5) : 0;
+    const tea = !frozen && at(2) > -0.1;                                     // « الشاي! »
+    const open = frozen ? 0 : talk("wishshen");
+    const half = halfLook(look({ ...WF.grave, mouth: tea ? "grin" : "frown" }, 0.85, 0, open), t);
+    return (
+      <>
+        <Camps
+          jar={jarAt(JX, null, look(DEADPAN, 0.95, 0), t)}
+          on={<g transform={`translate(${J_MINT[0]} ${J_MINT[1]})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+          hagg={<Hagg x={WG} y={STANDS} face={look(DEADPAN, -0.9, 0)} t={t} holding={held(t)} />}
+          him={<>
+            <Hany x={W_LINE} y={W_FEET} s={W_S} pose={{ ...HUG, head: settle, legL: [-24, 8], legR: [24, -8], lift: tea ? Math.abs(Math.sin(at(2) * 9)) * 30 * (1 - ease(at(2), 0.4, 0.8)) : 0 }}
+              look={spinning ? wLook(side) : half} turn={spinning ? Math.max(0.06, Math.abs(Math.cos(angle))) : 1} t={t}
+              face={spinning ? facing(side === "mint" ? WF.yes : WF.grave, side) : look(tea ? WF.yes : WF.forced, -0.85, 0, open)} front={<Stack n={6} t={t} wobble={spinning ? 0.8 : 0} />} />
+            <Whirl at={W_HEAD(W_LINE)} r={150 * W_S} k={spinning ? 1.4 : 0} />
+            {spinning ? <Marks x={W_LINE} y={W_HEAD(W_LINE)[1]} r={210} n={6} from={-170} span={160} /> : null}
+          </>}
+        />
+        {frozen ? W_TITLE : null}
+      </>
+    );
+  } },
+  // The two of them look at each other and burst out laughing; the neighbour slides his table over the line, rubs it out,
+  // and drops a leaf of mint into الحاج's glass, who lets it. The other one is left standing, his arms full of empty
+  // glasses.
+  laugh: { set: "street", back: camps(), draw: (u, t) => {
+    const slide = ease(u, 0.95, 1.35);
+    const jx = lerp(JX, 560, slide);
+    const x = lerp(W_LINE, 250, ease(u, 1.0, 1.4));
+    const leaf = ease(u, 1.5, 1.9);
+    const glass = glassOf(WG, STANDS);
+    const from: Pt = [jx + 160, 1010];
+    const laughing = u < 1.0 || u > 2.0;
+    const shake = laughing ? Math.sin(t * 30) * 4 : 0;
+    return (
+      <Camps jx={jx} erase={ease(u, 1.05, 1.4)}
+        jar={jarAt(jx, leaf > 0 && leaf < 1 ? [lerp(from[0], glass[0] - 30, leaf * 0.5), 1010] : null, look(laughing ? FACES.joy : SERENE, 0.9, 0), t, null, shake)}
+        hagg={<Hagg x={WG} y={STANDS} face={look(laughing ? FACES.joy : { ...SERENE, eyes: "closed" }, -0.9, 0)} t={t} holding={held(t, u > 1.9)} />}
+        him={<>
+          <Hany x={x} y={W_FEET} s={W_S} pose={{ ...HUG, lean: u > 1.0 && u < 1.4 ? -14 : 0 }} look={halfLook(look(WF.lost, 0.6, 0.6), t)} t={t}
+            face={look(WF.lost, -0.4, 0.6)} front={<Stack n={6} t={t} empty />} />
+          {u > 1.0 && u < 1.4 ? <Marks x={x + 140} y={W_FEET - 300} r={70} n={3} from={-20} span={40} /> : null}
+        </>}
+        over={<>
+          {leaf > 0 && leaf < 1 ? <g transform={`translate(${lerp(from[0], glass[0], leaf)} ${lerp(from[1], glass[1] - 70, leaf) - Math.sin(leaf * Math.PI) * 90}) rotate(${leaf * 300})`}><ellipse rx={14} ry={7} fill="#3fae52" stroke={INK} strokeWidth={4} /></g> : null}
+          {u > 1.9 && u < 2.3 ? <Marks x={glass[0]} y={glass[1] - 70} r={44} n={4} from={-150} span={120} /> : null}
+        </>}
+      />
+    );
+  } },
+  // الحاج, without raising his eyes, pulls out a chair for him: « اقعد… بس بوشّ واحد. » (The picture stays under the
+  // hadith's card.)
+  chair: { set: "street", back: camps(), draw: (_u, t, at, _cover, _film, talk) => {
+    const pull = ease(at(0), -0.6, -0.1);                                    // the click of the chair, before « اقعد… »
+    const reachK = ease(at(0), -1.1, -0.6) * (1 - ease(at(0), 0.05, 0.4));
+    const cx = lerp(420, 296, pull);
+    const one = at(1) > -0.1;                                                // « بس بوشّ واحد. »
+    const sits = ease(at(1), 0.9, 1.3);                                      // in the beat after the line, before the card
+    const shoulder: Pt = [WG - 62 * 0.95, STANDS - 322 * 0.95];
+    const rail: Pt = [cx + 60, W_FEET - 410 * W_S];
+    const own = wLook("own");
+    return (
+      <Camps jx={560} erase={1}
+        jar={jarAt(560, null, look(SERENE, -0.6, 0.2), t)}
+        on={<g transform={`translate(${560 + W_TABLE + 70} ${W_TOP - 4})`}><Chai kind="mint" bunch t={t} s={1.6} /></g>}
+        hagg={<Hagg x={WG} y={STANDS} face={look(SERENE, -0.3, 0.9, talk("hagg"))} t={t} holding={one ? FINGER : held(t, true)} offer={one ? 1 : 0} to={[-140, -400]} />}
+        him={<>
+          <CafeChair x={cx} y={W_FEET} part="back" />
+          {sits > 0.5 ? <Hany x={cx} y={W_FEET - (214 - 188) * W_S} s={W_S} half shadow={false} pose={holds([-64, -176], [64, -176])} look={own} t={t} face={look(SERENE, 0.6, 0)} /> : null}
+          <CafeChair x={cx} y={W_FEET} part="seat" />
+          {sits > 0.5
+            ? <><SeatedLegs x={cx} y={W_FEET} look={own} /><g transform={`translate(128 ${W_FEET + 206 * W_S}) scale(${W_S})`}><Stack n={6} t={t} empty /></g></>
+            : <Hany x={lerp(250, cx, sits * 2)} y={W_FEET} s={W_S} pose={{ ...HUG }} look={halfLook(look(WF.lost, 0.6, 0.4), t)} t={t} face={look(one ? WF.lost : RAISED, 0.7, 0.2)} front={<Stack n={6} t={t} empty />} />}
+          {reachK > 0.02 ? <LongArm from={shoulder} to={[lerp(shoulder[0], rail[0], reachK), lerp(shoulder[1], rail[1], reachK)]} sleeve="#dfe7f2" /> : null}
+        </>}
+      />
+    );
+  } },
+  // Under the verse: the long table of the café, the three of them; his head on one face, his own, no cap; in front of him
+  // what he really likes.
+  one: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (_u, t, at) => {
+    const raise = ease(at(0), 0.2, 0.7);
+    return (
+      <AtTable
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={sat()} look={JAR} t={t} face={look(SERENE, 0.8, 0.2)} />}
+        g={<Hagg x={GX} y={STANDS} face={look(SERENE, -0.6, 0.2)} t={t} holding={held(t, true)} sip={Math.max(0, Math.sin(t * 0.8)) ** 2 * 0.6} />}
+        b={<Hany x={BX} y={SITS} s={B_S} half pose={raise > 0.02 ? holds([-70, -200], bSat([lerp(B_CUP[0], 560, raise), lerp(B_CUP[1] - 20, 1040, raise)])) : sat()} look={wLook("own")} t={t}
+          face={look(raise > 0.5 ? FACES.joy : WF.own, 0, 0.3)} right={raise > 0.02 ? <g transform="translate(0 -6)"><Coffee t={t} s={1.5} /></g> : null} />}
+        on={<>
+          <g transform={`translate(${J_CUP[0]} ${J_CUP[1]})`}><Chai kind="mint" bunch t={t} s={1.7} /></g>
+          {raise > 0.02 ? null : <g transform={`translate(${B_CUP[0] + 30} ${B_CUP[1]})`}><Coffee t={t} /></g>}
+        </>}
+      />
+    );
+  } },
+  // The three of them raise their glasses, and clink.
+  end: { set: "street", back: street(B_VIEW, () => ({ win: 0 })), draw: (u, t, at) => {
+    const up = ease(u, 0.0, 0.35);
+    return (
+      <>
+        <CallBand id="nas-call-6" k={ease(at(0), -0.15, 0.25)} />
+        <AtTable
+          j={<Hany x={JX} y={SITS} s={B_S} half pose={holds([-60, -200], jSat([lerp(330, 440, up), lerp(1150, 1090, up)]))} look={JAR} t={t} face={look(FACES.joy, 0.7, 0)} right={glassIn("mint", t)} />}
+          g={<Hagg x={GX} y={STANDS} face={look(FACES.joy, -0.6, 0)} t={t} holding={held(t, true)} offer={up} to={[(650 - GX) / 0.95, (1095 - STANDS) / 0.95]} />}
+          b={<Hany x={BX} y={SITS} s={B_S} half pose={holds([-70, -200], bSat([lerp(560, 545, up), lerp(1120, 1085, up)]))} look={wLook("own")} t={t} face={look(FACES.joy, 0, -0.2)}
+            right={<g transform="translate(0 -6)"><Coffee t={t} s={1.5} /></g>} />}
+          on={u > 0.35 && u < 0.8 ? <Marks x={545} y={1070} r={40} n={5} from={15} span={150} /> : null}
+        />
+      </>
+    );
+  } },
+};
+
+// ------------------------------------------------------------------------------------------------ « يوم نحس!! » (7)
+
+/** المتشائم: a navy suit, his hair combed flat with a parting; the collar and the red tie are on his chest (`SuitFront`). */
+const NAHS: Look = {
+  shirt: "#2b3a67", shorts: "#2b3a67", shoes: "#1d1d22", hair: "none", long: true,
+  over: (
+    <g>
+      <path d="M -160 -58 Q -172 -206 0 -210 Q 172 -206 160 -58 Q 132 -146 -36 -150 L -58 -136 Q -118 -132 -160 -58 Z" fill="#1f1a17" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
+      <path d="M -58 -138 L -66 -200" stroke="#5b5048" strokeWidth={6} strokeLinecap="round" />
+      <path d="M 10 -186 Q 70 -184 112 -150" stroke="#5b5048" strokeWidth={8} fill="none" strokeLinecap="round" />
+    </g>
+  ),
+};
+/** His white collar, his red tie and the lapels of his jacket, on his chest (the figure's measure, from his feet). */
+const SuitFront: React.FC = () => (
+  <g strokeLinejoin="round">
+    <path d="M -44 -402 L 44 -402 L 0 -300 Z" fill="#fff" stroke={INK} strokeWidth={7} />
+    <path d="M -12 -396 L 12 -396 L 9 -372 L -9 -372 Z" fill={RED} stroke={INK} strokeWidth={6} />
+    <path d="M -9 -372 L 9 -372 L 19 -268 L 0 -244 L -19 -268 Z" fill={RED} stroke={INK} strokeWidth={6} />
+    <path d="M -46 -400 L -6 -296 M 46 -400 L 6 -296" stroke="#1b2647" strokeWidth={8} strokeLinecap="round" />
+  </g>
+);
+/** His folder, « CV » on it, its middle at the hand. */
+const Folder: React.FC<{ s?: number }> = ({ s = 1 }) => (
+  <g transform={`rotate(-8) scale(${s})`}>
+    <rect x={-44} y={-58} width={88} height={112} rx={8} fill="#f2b632" stroke={INK} strokeWidth={7} />
+    <text y={16} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={40} fill={INK}>CV</text>
+  </g>
+);
+const NF = {
+  calm: { eyes: "open", brows: "none", mouth: "flat" },
+  dread: { eyes: "open", brows: "worried", mouth: "frown" },
+  sure: { eyes: "half", brows: "worried", mouth: "flat" },
+  omen: { eyes: "bulge", brows: "worried", mouth: "gasp", sweat: 2 },
+  shut: { eyes: "closed", brows: "worried", mouth: "wobble", sweat: 1 },
+  told: { eyes: "half", brows: "one", mouth: "grin" },
+} satisfies Record<string, FaceSpec>;
+/** A twitch at his left eye (our right), in the figure's measure: three short strokes beside it. */
+const Twitch: React.FC<{ k: number }> = ({ k }) => k <= 0 ? null : (
+  <g transform="translate(130 -600)" opacity={k}>
+    {[[-6, -36, 20, -66], [26, -8, 64, -18], [22, 26, 58, 44]].map(([a, b, c, e], i) => <path key={i} d={`M ${a} ${b} L ${c} ${e}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />)}
+  </g>
+);
+
+const N_DOOR = -420;                                                         // his door (the street's measure)
+const N_WINDOWS = [-438, -162];                                              // his two windows upstairs
+const N_VIEW = { door: -980, car: VIEW.car, stop: 548 };
+const N_IN: Pt = [N_DOOR - N_VIEW.door, BASE + 8];                           // in his doorway (the door shot)
+const N_OUT: Pt = [N_DOOR - N_VIEW.door, BASE + 66];                         // one step out, on the pavement
+const N_S = 0.72;                                                             // his size on the pavement, further than the road
+const N_LAMP: Pt = [LAMP[0] - N_VIEW.stop, LAMP[1] - 26];                    // the top of the lamp's hood (the stop shot)
+const N_POLE = POLE - N_VIEW.stop;
+const N_AT = 220;                                                            // where he waits for the microbus
+const N_BUS = 660;                                                           // where the microbus stops
+const N_STOPS = 400;                                                         // where it stops the next morning, at his door: its last window clear of the neighbour
+
+/** His house, over the ironing shop of the street (the frame's left edge at the street's x0): his two windows upstairs
+ * (`win`: their leaves shut), his door (`door`: 0 shut, 1 open), its step, his number. */
+const HisHouse: React.FC<{ x0: number; door?: number; win?: number }> = ({ x0, door = 0, win = 0 }) => {
+  const [dx, dw, top] = [N_DOOR - 100, 200, 690];
+  const leaf = dw * (1 - 0.82 * door);
+  return (
+    <g transform={`translate(${-x0} 0)`}>
+      <rect x={-600} y={340} width={600} height={BASE - 340} fill="#e9d3c0" stroke={INK} strokeWidth={9} />
+      <rect x={-612} y={316} width={624} height={36} rx={6} fill="#c79b7b" stroke={INK} strokeWidth={8} />
+      <rect x={-595} y={608} width={590} height={12} fill="#c79b7b" />
+      {N_WINDOWS.map((x) => <UpperWindow key={x} x={x} y={470} k={win} lit={0} />)}
+      <rect x={-232} y={872} width={144} height={168} rx={8} fill="#44506a" stroke={INK} strokeWidth={8} />
+      <path d="M -160 872 L -160 1040 M -232 956 L -88 956" stroke={INK} strokeWidth={6} />
+      <rect x={-246} y={1040} width={172} height={18} rx={6} fill="#c79b7b" stroke={INK} strokeWidth={6} />
+      <path d="M -186 1040 L -192 1006 Q -160 990 -128 1006 L -134 1040 Z" fill="#c2603c" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[[-176, 990], [-160, 976], [-142, 990]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r={16} fill="#3fae52" stroke={INK} strokeWidth={5} />)}
+      <rect x={dx - 18} y={top - 18} width={dw + 36} height={BASE - top + 18} rx={10} fill="#c79b7b" stroke={INK} strokeWidth={8} />
+      <rect x={dx} y={top} width={dw} height={BASE - top} fill="#1d1712" stroke={INK} strokeWidth={8} />
+      <rect x={dx} y={top} width={leaf} height={BASE - top} fill="#6b4a33" stroke={INK} strokeWidth={8} />
+      {door < 0.5 ? <><rect x={dx + 18} y={top + 30} width={dw - 36} height={170} rx={6} fill="none" stroke="#4e3524" strokeWidth={6} /><circle cx={dx + dw - 24} cy={1060} r={9} fill="#f2b632" stroke={INK} strokeWidth={4} /></> : null}
+      <rect x={N_DOOR + 122} y={760} width={60} height={44} rx={8} fill="#2f86e0" stroke={INK} strokeWidth={6} />
+      <text x={N_DOOR + 152} y={795} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={34} fill="#fff">7</text>
+      <rect x={dx - 34} y={BASE - 8} width={dw + 68} height={22} rx={5} fill="#cdbfa8" stroke={INK} strokeWidth={6} />
+    </g>
+  );
+};
+/** The black cat of the street: the street cat (`Cat`), in black, yellow eyes. Curled up in a lap: `CatCurl`. */
+const CatCurl: React.FC<{ x: number; y: number; t: number; purr?: boolean }> = ({ x, y, t, purr }) => {
+  const k = purr ? 1 + Math.sin(t * 26) * 0.025 : 1 + Math.sin(t * 2.4) * 0.02;
+  return (
+    <g transform={`translate(${x} ${y}) scale(${k})`}>
+      <path d="M 66 -6 Q 104 -10 92 -40 Q 80 -62 52 -52" stroke={INK} strokeWidth={22} fill="none" strokeLinecap="round" /><path d="M 66 -6 Q 104 -10 92 -40 Q 80 -62 52 -52" stroke="#2a2a33" strokeWidth={10} fill="none" strokeLinecap="round" />
+      <ellipse cx={10} cy={-34} rx={78} ry={36} fill="#2a2a33" stroke={INK} strokeWidth={8} />
+      <g transform="translate(-58 -46)">
+        <path d="M -30 -16 L -26 -52 L -4 -30 Z M 28 -18 L 24 -52 L 4 -30 Z" fill="#2a2a33" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+        <circle r={32} fill="#2a2a33" stroke={INK} strokeWidth={8} />
+        {[-12, 12].map((dx) => <path key={dx} d={`M ${dx - 8} -2 Q ${dx} 6 ${dx + 8} -2`} stroke="#ffd81f" strokeWidth={5} fill="none" strokeLinecap="round" />)}
+        <path d="M -5 10 L 5 10 L 0 16 Z" fill="#c2495a" />
+      </g>
+      {purr ? [0, 1, 2].map((i) => <path key={i} d={`M ${-104 - i * 16} ${-70 - i * 18} q -10 8 0 16 q 10 8 0 16`} stroke="#fff" strokeWidth={6} fill="none" strokeLinecap="round" opacity={0.5 + 0.5 * Math.sin(t * 20 + i)} />) : null}
+    </g>
+  );
+};
+/** The neighbour's side mirror, on his car's door (the car of the car shot), and what it shows: a little face. */
+const SideMirror: React.FC<{ face?: FaceSpec; t: number }> = ({ face, t }) => {
+  const [x, y] = [CAR_AT - VIEW.car + 150 * 1.3, F + 24 - 176 * 1.3];
+  return (
+    <g>
+      <path d={`M ${x - 10} ${y + 30} L ${x + 4} ${y + 8}`} stroke={INK} strokeWidth={12} strokeLinecap="round" />
+      <ellipse cx={x + 10} cy={y - 8} rx={30} ry={22} fill="#2f86e0" stroke={INK} strokeWidth={7} />
+      <ellipse cx={x + 10} cy={y - 8} rx={22} ry={15} fill="#cdeaff" />
+      {face ? <g transform={`translate(${x + 10} ${y - 6}) scale(0.085)`}><BigHead face={face} hair="none" t={t} over={JAR.over} /></g> : null}
+    </g>
+  );
+};
+/** A white microbus seen from its side, its front to the left, its wheels on y: the number on a card in its first window
+ * (`n`), and a head at its last window (`rider`). */
+const Microbus: React.FC<{ x: number; y: number; t: number; n?: string; rider?: React.ReactNode; shake?: number }> = ({ x, y, t, n = "13", rider, shake = 0 }) => (
+  <g transform={`translate(${x} ${y + Math.sin(t * 34) * 3 * shake})`}>
+    <ellipse cx={0} cy={4} rx={390} ry={20} fill="rgba(20,12,30,.28)" />
+    <path d="M -372 -40 L -372 -224 Q -368 -292 -324 -334 L -284 -376 Q -266 -396 -236 -396 L 352 -396 Q 374 -396 374 -372 L 374 -40 Z" fill="#f4f4f4" stroke={INK} strokeWidth={11} strokeLinejoin="round" />
+    <path d="M -370 -164 L 372 -164" stroke="#2f86e0" strokeWidth={26} />
+    <path d="M -370 -122 L 372 -122" stroke={RED} strokeWidth={10} />
+    <path d="M -358 -232 Q -352 -294 -314 -330 L -280 -364 L -280 -232 Z" fill="#cdeaff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
+    <clipPath id="nahs-bus-last"><rect x={228} y={-360} width={128} height={118} rx={12} /></clipPath>
+    {[-256, -96, 66, 228].map((wx) => <rect key={wx} x={wx} y={-360} width={128} height={118} rx={12} fill="#cdeaff" stroke={INK} strokeWidth={8} />)}
+    {rider ? <g clipPath="url(#nahs-bus-last)">{rider}</g> : null}
+    {rider ? <rect x={228} y={-360} width={128} height={118} rx={12} fill="none" stroke={INK} strokeWidth={8} /> : null}
+    <rect x={-246} y={-350} width={108} height={86} rx={6} fill="#fff8ec" stroke={INK} strokeWidth={6} />
+    <text x={-192} y={-282} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={68} fill={RED}>{n}</text>
+    <path d="M -110 -232 L -110 -46 M 52 -232 L 52 -46" stroke={INK} strokeWidth={6} />
+    <path d="M 34 -150 l 0 26" stroke={INK} strokeWidth={9} strokeLinecap="round" />
+    <ellipse cx={-364} cy={-92} rx={12} ry={18} fill="#ffe36b" stroke={INK} strokeWidth={6} />
+    <circle cx={-236} cy={-40} r={72} fill="#1b1d25" /><circle cx={244} cy={-40} r={72} fill="#1b1d25" />
+    {[-236, 244].map((wx) => <g key={wx}><circle cx={wx} cy={-50} r={56} fill="#2a2c35" stroke={INK} strokeWidth={8} /><circle cx={wx} cy={-50} r={22} fill="#d9dde5" stroke={INK} strokeWidth={6} /></g>)}
+  </g>
+);
+/** The clock on the lamp post, its middle at (x, y): `m` minutes past eight. */
+const StreetClock: React.FC<{ x: number; y: number; m: number }> = ({ x, y, m }) => (
+  <g transform={`translate(${x} ${y})`}>
+    <path d="M 0 -60 L 0 -86" stroke={INK} strokeWidth={14} strokeLinecap="round" />
+    <circle r={60} fill="#fff8ec" stroke={INK} strokeWidth={10} />
+    {Array.from({ length: 12 }, (_, i) => { const a = (i * Math.PI) / 6; return <path key={i} d={`M ${Math.sin(a) * 40} ${-Math.cos(a) * 40} L ${Math.sin(a) * 48} ${-Math.cos(a) * 48}`} stroke={INK} strokeWidth={i % 3 ? 4 : 7} strokeLinecap="round" />; })}
+    <path d="M 0 0 L 0 -40" stroke={INK} strokeWidth={7} strokeLinecap="round" transform={`rotate(${m * 6})`} />
+    <path d="M 0 0 L 0 -26" stroke={INK} strokeWidth={10} strokeLinecap="round" transform={`rotate(${240 + m * 0.5})`} />
+    <circle r={6} fill={RED} stroke={INK} strokeWidth={4} />
+  </g>
+);
+/** An owl, its feet at (x, y); `flap`: its wings beat; `hoo`: its beak open. */
+const Owl: React.FC<{ x: number; y: number; t: number; flap?: number; hoo?: boolean; blink?: boolean }> = ({ x, y, t, flap = 0, hoo, blink }) => {
+  const w = flap > 0 ? 20 + Math.sin(t * 38) * 50 * flap : 0;
+  return (
+    <g transform={`translate(${x} ${y})`}>
+      {[-1, 1].map((side) => (
+        <path key={side} transform={`translate(${side * 44} -70) rotate(${side * -w})`} d={`M 0 -30 Q ${side * 60} -10 ${side * 26} 46 Q ${side * 6} 20 0 -30 Z`} fill="#6e5038" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
+      ))}
+      <ellipse cx={0} cy={-66} rx={52} ry={64} fill="#8a6a4a" stroke={INK} strokeWidth={8} />
+      <ellipse cx={0} cy={-48} rx={32} ry={38} fill="#e2cda8" />
+      {[[-12, -54], [12, -54], [0, -40], [-12, -28], [12, -28]].map(([a, b], i) => <path key={i} d={`M ${a - 6} ${b} q 6 6 12 0`} stroke="#a4855e" strokeWidth={4} fill="none" />)}
+      <path d="M -46 -112 L -40 -148 L -18 -120 Z M 46 -112 L 40 -148 L 18 -120 Z" fill="#6e5038" stroke={INK} strokeWidth={6} strokeLinejoin="round" />
+      {[-21, 21].map((ex) => (
+        <g key={ex}>
+          <circle cx={ex} cy={-96} r={22} fill="#ffd81f" stroke={INK} strokeWidth={6} />
+          {blink ? <path d={`M ${ex - 18} -96 L ${ex + 18} -96`} stroke={INK} strokeWidth={6} strokeLinecap="round" /> : <circle cx={ex} cy={-96} r={10} fill={INK} />}
+        </g>
+      ))}
+      {hoo ? <path d="M -9 -80 L 9 -80 L 6 -64 L -6 -64 Z" fill="#3a2010" stroke="#e08a2a" strokeWidth={5} strokeLinejoin="round" /> : <path d="M -8 -80 L 8 -80 L 0 -66 Z" fill="#e08a2a" stroke={INK} strokeWidth={4} strokeLinejoin="round" />}
+      <path d="M -16 -2 l -8 6 M -16 -2 l 0 8 M 16 -2 l 8 6 M 16 -2 l 0 8" stroke="#e08a2a" strokeWidth={6} strokeLinecap="round" />
+    </g>
+  );
+};
+/** The message on his phone, filling the frame (`k`: it comes up from the blanket): written, with its English line. */
+const Message: React.FC<{ k: number }> = ({ k }) => k <= 0 ? null : (
+  <g transform={`translate(540 ${lerp(1500, 930, k)}) scale(${lerp(0.25, 1, k)})`}>
+    <rect x={-330} y={-560} width={660} height={1120} rx={70} fill="#22242c" stroke={INK} strokeWidth={12} />
+    <rect x={-296} y={-500} width={592} height={1000} rx={34} fill="#eef3f8" />
+    <rect x={-70} y={-534} width={140} height={14} rx={7} fill="#3a3d48" />
+    <g transform="translate(-200 -400)">
+      <rect x={-40} y={-30} width={80} height={60} rx={8} fill="#fff" stroke={INK} strokeWidth={6} />
+      <path d="M -40 -26 L 0 6 L 40 -26" stroke={INK} strokeWidth={6} fill="none" strokeLinejoin="round" />
+    </g>
+    <rect x={-262} y={-300} width={524} height={520} rx={40} fill="#fff" stroke={INK} strokeWidth={8} />
+    <text x={232} y={-196} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={INK} style={{ direction: "rtl" }}>المقابلة خلصت…</text>
+    <text x={232} y={-110} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={INK} style={{ direction: "rtl" }}>والوظيفة راحت</text>
+    <text x={232} y={-24} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={58} fill={RED} style={{ direction: "rtl" }}>لغيرك.</text>
+    {["The interview is over…", "the job went to", "someone else."].map((line, i) => (
+      <text key={i} x={-232} y={64 + i * 46} fontFamily={SKETCH} fontWeight={700} fontSize={36} fill="#5a6272">{line}</text>
+    ))}
+  </g>
+);
+/** His bedroom: the bed, the shut window; his head on the pillow (`up`: 0 under the blanket to the eyes, 1 out of it). */
+const NahsBed: React.FC<{ face: FaceSpec; t: number; up: number; shake?: number; fists?: number[]; on?: React.ReactNode }> = ({ face, t, up, shake = 0, fists = [], on }) => (
+  <InBed paint={N_ROOM} blanket="#3b6fd1" fists={fists}
+    wall={<g transform="translate(840 480) scale(1.3)"><UpperWindow x={0} y={0} k={1} lit={0} /></g>} on={on}>
+    <g transform={`translate(${540 + Math.sin(t * 32) * 5 * shake} ${lerp(1138, 990, up) + Math.sin(t * 1.6) * 3}) rotate(${lerp(0, -4, up)}) scale(1.12)`}>
+      <BigHead face={face} hair="none" t={t} over={NAHS.over} />
+    </g>
+  </InBed>
+);
+const N_ROOM = "#cfe0ea";
+const N_TITLE = <SketchTitle x={540} y={430} lines={[{ text: "يوم", size: 150 }, { text: "نحس!!", band: true, size: 150 }]} />;
+const nahs = (x: number, y: number, s: number, pose: Pose, face: FaceSpec, t: number, more: { flip?: boolean; folder?: boolean } = {}) => (
+  <Hany x={x} y={y} s={s} pose={pose} look={NAHS} t={t} face={face} flip={more.flip} front={<SuitFront />} left={more.folder === false ? null : <Folder />} />
+);
+/** One hand over his eyes (he will not see it), the folder in the other. */
+const BLIND = (lift = 0) => holds([-40, -190], [-24, -560], { lift });
+const doorShot = (state: (u: number, t: number, at: (n: number) => number) => StreetState = () => ({})) => street(N_VIEW.door, state);
+const carShot = (zoom?: (u: number, at: (n: number) => number) => [number, number, number] | undefined) =>
+  street(N_VIEW.car, (u, _t, at) => ({ ...SHUT_BEHIND, shut: { y: 1, z: 0, a: 0 }, win: 0, board: undefined, zoom: zoom?.(u, at) }));
+const carParked = (t: number, mirror?: FaceSpec) => <><HisHouse x0={N_VIEW.car} /><Car x={CAR_AT - N_VIEW.car} y={F + 24} t={t} shine={1} /><SideMirror face={mirror} t={t} /></>;
+const polishing = (t: number, face: FaceSpec, rub = true) => (
+  <Hany x={925} y={F + 62} flip pose={rub ? P([-20, 14], [78 + Math.sin(t * 11) * 9, 16], [-10, 4], [12, -4], 6, 2) : POSES.stand} face={face} look={JAR} t={t}
+    right={rub ? <rect x={-24} y={-18} width={50} height={40} rx={10} fill={YELLOW} stroke={INK} strokeWidth={7} transform="rotate(14)" /> : null} />
+);
+/** The stop shot, a little wider than the others: the owl on the lamp stays under the band the apps cover at the top. */
+const N_STOP_Z: [number, number, number] = [0.88, 540, 900];
+const stopShot = (state: (u: number) => StreetState = () => ({})) => street(N_VIEW.stop, (u) => ({ shut: { a: 0, b: 0 }, win: 0, zoom: N_STOP_Z, ...state(u) }));
+const AtStop: React.FC<{ children: React.ReactNode }> = ({ children }) => <g transform={zoomed(N_STOP_Z)}>{children}</g>;
+
+const NAHS_SCENES: Record<string, Scene> = {
+  // His door opens on the morning, his suit, his folder; a black cat crosses in front of him: « قطة سودا!… يوم نحس! »
+  cat: { set: "street", still: 0.95, back: doorShot(), draw: (u, t, at) => {
+    const frozen = at(0) === at(1);
+    const title = frozen || at(0) < -0.15;
+    const step = ease(u, 0.05, 0.6);
+    const seen = u > 0.75;
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={1} />
+        {nahs(N_IN[0] + 10 * step, lerp(N_IN[1], N_OUT[1], step), N_S, seen ? POSES.dread : keyed(u, [[0, POSES.stand], [0.4, walking(0.6)]]), look(seen ? NF.omen : NF.calm, seen ? 0.6 : 0, seen ? 0.7 : 0), t, { folder: !seen })}
+        <Cat x={lerp(250, 1100, u / 2.6)} y={KERB - 14} t={t} black scared={false} />
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {seen && u < 1.4 ? <Marks x={N_OUT[0]} y={N_OUT[1] - 534 * N_S} r={150} n={5} from={-160} span={140} /> : null}
+        {title ? N_TITLE : null}
+      </>
+    );
+  } },
+  // Back in, the door slammed. A beat. It opens again: he comes out with a hand over his eyes.
+  back: { set: "street", back: doorShot(), draw: (u, t) => {
+    const door = u < 0.15 ? 1 - u / 0.15 : ease(u, 1.1, 1.24);
+    const out = ease(u, 1.2, 1.6);
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={door} />
+        {u < 0.12 ? nahs(N_IN[0], N_IN[1] - 6, N_S, POSE.recoil, look(NF.omen, 0, 0), t) : null}
+        {u > 1.18 ? nahs(N_IN[0] + 20 * out, lerp(N_IN[1], N_OUT[1], out), N_S, BLIND(), look(NF.shut, 0, 0), t) : null}
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {u > 0.15 && u < 0.4 ? <Marks x={N_IN[0]} y={980} r={110} n={5} from={-160} span={140} /> : null}
+      </>
+    );
+  } },
+  // The neighbour polishes his car: « على فين يا عريس؟ » « مقابلة شغل… بس شكلها مش هتمشي. »
+  groom: { set: "street", back: carShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const hand = ease(u, 0.1, 0.5);
+    return (
+      <>
+        {carParked(t)}
+        {polishing(t, look(at(1) > -0.1 ? { eyes: "open", brows: "up", mouth: "flat" } : FACES.joy, -0.8, 0, talk("jar")), at(1) < -0.1)}
+        {nahs(180, F + 62, 1, hand < 1 ? holds([-40, -190], [lerp(-24, 60, hand), lerp(-560, -200, hand)]) : POSES.stand, look(at(1) > -0.1 ? NF.sure : NF.dread, 0.85, 0, talk("nahs")), t)}
+      </>
+    );
+  } },
+  // The neighbour stops rubbing: « ليه بس؟ » He lays a finger on his left eyelid, which jumps: « عيني الشمال بترفّ! »
+  eye: { set: "street", back: carShot((_u, at) => {
+    const k = ease(at(1), -0.3, 0.1);
+    return k > 0 ? [lerp(1, 1.7, k), lerp(540, 330, k), lerp(960, 900, k)] : undefined;
+  }), draw: (_u, t, at, _cover, _film, talk) => {
+    const k = ease(at(1), -0.3, 0.1);
+    const jump = [0.2, 0.45].reduce((m, a) => Math.max(m, 1 - Math.abs(at(1) - a) / 0.12), 0);
+    const z = k > 0 ? [lerp(1, 1.7, k), lerp(540, 330, k), lerp(960, 900, k)] as [number, number, number] : undefined;
+    return (
+      <g transform={z ? `translate(${540 - z[1] * z[0]} ${960 - z[2] * z[0]}) scale(${z[0]})` : undefined}>
+        {carParked(t)}
+        {polishing(t, look({ eyes: "open", brows: "up", mouth: "flat" }, -0.8, 0.1, talk("jar")), false)}
+        {nahs(180, F + 62, 1, at(1) > -0.2 ? holds([-40, -190], [70, -592]) : POSES.stand, look(at(1) > -0.2 ? NF.omen : NF.sure, 0.7, -0.3, talk("nahs")), t)}
+        <g transform={`translate(180 ${F + 62})`}><Twitch k={jump} /></g>
+      </g>
+    );
+  } },
+  // « طب صباح الفل! » « صباح إيه؟… ده إنت أول وش شفته! »: a red cross by the neighbour's face.
+  face: { set: "street", back: carShot(), draw: (_u, t, at, _cover, _film, talk) => {
+    const blamed = at(2) > 0.2;
+    return (
+      <>
+        {carParked(t)}
+        <Hany x={925} y={F + 62} flip pose={at(1) > -0.1 ? POSES.stand : P([-20, 14], [150, -20], [-10, 4], [12, -4], 0, -6)} face={look(blamed ? HF.hurt : FACES.joy, -0.8, 0, talk("jar"))} look={JAR} t={t} />
+        {nahs(180, F + 62, 1, at(2) > -0.1 ? AIM : POSES.stand, look(at(2) > -0.1 ? NF.omen : NF.sure, 0.85, 0, talk("nahs")), t)}
+        <Cross x={760} y={760} k={pop(at(2), 0.35, 0.3)} s={0.9} />
+      </>
+    );
+  } },
+  // The neighbour looks at himself in his side mirror: « ماله وشّي؟! »
+  mirror: { set: "street", back: carShot(() => [1.9, 820, 1030]), draw: (u, t, _at, _cover, _film, talk) => (
+    <g transform={`translate(${540 - 820 * 1.9} ${960 - 1030 * 1.9}) scale(1.9)`}>
+      {carParked(t, look(HF.hurt, 0.4, 0))}
+      <Hany x={925} y={F + 62} flip pose={{ ...POSES.stand, lean: 16 * ease(u, 0, 0.3) }} face={look(HF.hurt, -0.9, 0.5, talk("jar"))} look={JAR} t={t} />
+    </g>
+  ) },
+  // At the stop: a microbus pulls up, « 13 » on a card in its window. « تلاتاشر؟!… لأ… أستنى اللي بعده. »
+  bus: { set: "street", back: stopShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const x = lerp(1600, N_BUS, ease(u, 0, 0.9) ** 0.6);
+    const no = at(1) > -0.1;
+    const folds = at(2) > -0.1;
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={0} />
+        <Microbus x={x} y={F + 20} t={t} shake={u < 0.9 ? 1 : 0} />
+        {nahs(N_AT, F + 62, 1, folds ? holds([30, -300], [-30, -300]) : no ? P([-20, 14], [100, -30 + Math.sin(t * 20) * 26], [-10, 4], [12, -4], 0, 0) : at(0) > -0.1 ? POSE.recoil : POSES.stand,
+          look(at(0) > -0.1 && !no ? NF.omen : NF.sure, 0.9, -0.1, talk("nahs")), t, { folder: !folds })}
+        {at(0) > 0 && at(0) < 0.8 ? <Marks x={N_BUS - 192} y={F + 20 - 306} r={90} n={5} from={-160} span={140} /> : null}
+      </AtStop>
+    );
+  } },
+  // The microbus goes. He waits; the clock turns; nobody. An owl flies down onto the lamp, in broad day: « هوو! »
+  wait: { set: "street", back: stopShot(), draw: (u, t) => {
+    const fly = ease(u, 1.25, 1.85);
+    const jump = Math.sin(Math.min(1, Math.max(0, (u - 2.15) / 0.35)) * Math.PI);
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={90 * ease(u, 0.45, 1.3)} />
+        {fly > 0 ? <Owl x={lerp(1150, N_LAMP[0], fly)} y={lerp(-120, N_LAMP[1], fly) - Math.sin(fly * Math.PI) * 40} t={t} flap={fly < 1 ? 1 : 1 - ease(u, 1.85, 2.0)} hoo={u > 1.95 && u < 2.5} /> : null}
+        {u > 1.95 && u < 2.6 ? <Say x={760} y={420} text="هوو!" to={[N_LAMP[0] + 30, N_LAMP[1] - 80]} size={64} /> : null}
+        <Microbus x={lerp(N_BUS, -560, ease(u, 0, 0.75))} y={F + 20} t={t} shake={u < 0.75 ? 1 : 0} />
+        {nahs(N_AT, F + 62, 1, u > 2.1 ? { ...POSES.cheer, lift: 70 * jump } : keyed(u, [[0, POSES.stand], [0.5, P([-14, 8], [14, -8], [-8, 2], [8 + 10 * Math.sin(t * 14), -2], 0, 0)]]),
+          look(u > 2.1 ? FACES.shock : NF.sure, u > 1.2 ? 0.6 : 0.8, u > 0.4 && u < 1.4 ? -0.8 : -0.2), t, { folder: u < 2.1 })}
+      </AtStop>
+    );
+  } },
+  // « بومة؟!… الصبح؟!… خلاص… مش رايح! », and he runs.
+  owl: { set: "street", back: stopShot(), draw: (u, t, at, _cover, _film, talk) => {
+    const run = ease(at(3), 0.1, 0.9);
+    return (
+      <AtStop>
+        <StreetClock x={N_POLE} y={600} m={90} />
+        <Owl x={N_LAMP[0]} y={N_LAMP[1]} t={t} blink={Math.sin(u * 2.6) > 0.96} />
+        {nahs(lerp(N_AT, -200, run), F + 62, 1, run > 0 ? walking(u * 3) : at(2) > -0.1 ? POSES.dread : AIM_UP,
+          look(at(2) > -0.1 ? FACES.panic : NF.omen, 0.6, -0.9, talk("nahs")), t, { folder: false, flip: run > 0 })}
+      </AtStop>
+    );
+  } },
+  // Home at a run: the door, the bolt, the shutters; his bed, under the blanket.
+  hide: { set: "street", back: (frame, u, t, at) => (u < 1.05 ? doorShot()(frame, u, t, at) : plain(N_ROOM)()), draw: (u, t) => u < 1.05 ? (
+    <>
+      <HisHouse x0={N_VIEW.door} door={u < 0.12 ? 1 : 1 - slam(u, 0.12)} win={ease(u, 0.75, 1.0)} />
+      {u < 0.14 ? nahs(lerp(N_IN[0] + 160, N_IN[0], u / 0.14), N_IN[1], N_S, walking(u * 4), look(FACES.panic, -0.6, 0), t, { folder: false, flip: true }) : null}
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+      {u > 0.5 && u < 0.75 ? <Marks x={N_IN[0] + 52} y={1050} r={50} n={4} from={-150} span={120} /> : null}
+    </>
+  ) : <NahsBed face={look(NF.shut, 0, 0)} t={t} up={0} shake={1} /> },
+  // His phone shakes on the blanket. The message: « المقابلة خلصت… والوظيفة راحت لغيرك. »
+  message: { set: "room", back: plain(N_ROOM), draw: (u, t) => {
+    const k = ease(u, 0.45, 0.8);
+    return (
+      <>
+        <NahsBed face={look(k > 0 ? NF.omen : NF.shut, 0, 0.6)} t={t} up={0.2 * k} shake={1 - k}
+          on={k < 0.5 ? <g transform={`translate(${720 + Math.sin(t * 47) * 5} 1420) rotate(${-12 + Math.sin(t * 60) * 4})`}><FlatPhone ring t={t} /></g> : null} />
+        <Message k={k} />
+      </>
+    );
+  } },
+  // His head out of the blanket, triumphant: « شفتوا؟!… مش قلتلكم يوم نحس؟! »
+  told: { set: "room", back: plain(N_ROOM), draw: (u, t, at, _cover, _film, talk) => (
+    <NahsBed face={look(NF.told, at(1) > -0.1 ? 0 : -0.5, 0, talk("nahs"))} t={t} up={ease(u, 0, 0.3)} fists={at(1) > -0.1 ? [] : [350, 730]}
+      on={at(1) > -0.1 ? <>{[-1, 1].map((side) => <g key={side} transform={`translate(${540 + side * 250} ${1060 - 30 * Math.abs(Math.sin(t * 6))})`}><circle r={30} fill="#fff" stroke={INK} strokeWidth={8} /></g>)}</> : null} />
+  ) },
+  // Under his window, الحاج on his chair, the black cat in his lap, stirring his tea: « النحس مش في القطة… النحس إنك ما رحتش. »
+  hagg: { set: "street", back: doorShot(), draw: (_u, t, _at, _cover, _film, talk) => (
+    <>
+      <HisHouse x0={N_VIEW.door} win={0.6} />
+      <Peeker id="nahs-up" box={[N_WINDOWS[0] - N_VIEW.door - 25, 382, 50, 176]} s={0.32} k={1} face={look(NF.sure, -0.3, 0.6)} t={t} />
+      <Hagg x={300} y={STANDS} face={look(SERENE, 0.2, -0.7, talk("hagg"))} t={t} holding={held(t, false, true)} />
+      <CatCurl x={300} y={STANDS - 132} t={t} />
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+    </>
+  ) },
+  // The cat purrs. The shutter closes, slowly. (The picture stays under the hadith's card.)
+  purr: { set: "street", back: doorShot(), draw: (u, t) => (
+    <>
+      <HisHouse x0={N_VIEW.door} win={lerp(0.6, 1, ease(u, 0.1, 1.0))} />
+      <Peeker id="nahs-up" box={[N_WINDOWS[0] - N_VIEW.door - 25, 382, 50, 176]} s={0.32} k={1 - ease(u, 0, 0.5)} face={look(NF.sure, -0.3, 0.6)} t={t} />
+      <Hagg x={300} y={STANDS} face={look({ ...SERENE, eyes: "closed" }, 0, 0)} t={t} sip={Math.max(0, Math.sin(t * 0.8)) ** 2 * 0.6} />
+      <CatCurl x={300} y={STANDS - 132} t={t} purr />
+      <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+    </>
+  ) },
+  // Under the verse, without a sound: the next morning. He opens his door, lets the black cat pass with a smile, the
+  // neighbour raises a hand, the microbus « 13 » stops; he gets on.
+  next: { set: "street", back: doorShot(), draw: (u, t) => {
+    const out = ease(u, 0.6, 1.8);
+    const cat = ease(u, 2.4, 6.4);
+    const bow = ease(u, 3.4, 4.0) * (1 - ease(u, 6.2, 6.8));
+    const wave = ease(u, 6.8, 7.3) * (1 - ease(u, 9.4, 9.9));
+    const bus = ease(u, 10, 12.4);
+    const board = ease(u, 13.4, 14.2);
+    const x = lerp(N_IN[0], N_IN[0] + 60 * board, out);
+    return (
+      <>
+        <HisHouse x0={N_VIEW.door} door={ease(u, 0, 0.6) * (1 - ease(u, 14.4, 15))} />
+        {board < 1 ? nahs(x, lerp(N_IN[1], N_OUT[1], out), N_S, bow > 0.02 ? P([-20, 14], [lerp(14, 70, bow), lerp(-8, 30, bow)], [-8, 2], [8, -2], 8 * bow, 0) : POSES.stand,
+          look(SERENE, cat > 0 && cat < 1 ? lerp(-0.8, 0.8, cat) : 0.3, 0.6 * bow), t) : null}
+        {cat < 1 ? <Cat x={lerp(-80, 1100, cat)} y={KERB - 14} t={t} black /> : null}
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        {bus > 0 ? <Microbus x={lerp(1700, N_STOPS, bus ** 0.7)} y={F + 20} t={t} shake={bus < 1 ? 1 : 0}
+          rider={board > 0.5 ? <g transform={`translate(${292 + 0} ${-300 + 60 * (1 - board)}) scale(0.36)`}><BigHead face={look(SERENE, 0.4, 0)} hair="none" t={t} over={NAHS.over} /></g> : null} /> : null}
+        <Hany x={912} y={F + 62} flip pose={wave > 0.02 ? P([-20, 14], [lerp(14, 160, wave) + Math.sin(t * 9) * 14 * wave, -20], [-10, 4], [12, -4], 0, 0) : POSES.stand} face={look(FACES.joy, -0.8, 0)} look={JAR} t={t} />
+      </>
+    );
+  } },
+  // The microbus drives off; at its last window he waves to the cat, sitting at his door.
+  end: { set: "street", back: doorShot(), draw: (u, t, at) => {
+    const go = ease(u, 0.3, 3.2);
+    return (
+      <>
+        <CallBand id="nas-call-7" k={ease(at(0), -0.15, 0.25)} />
+        <HisHouse x0={N_VIEW.door} />
+        <Cat x={N_IN[0] - 40} y={KERB - 14} t={t} black />
+        <Car x={CAR_AT - N_VIEW.door} y={F + 24} t={t} shine={0.6} />
+        <Microbus x={lerp(N_STOPS, -700, go ** 1.4)} y={F + 20} t={t} shake={go > 0 && go < 1 ? 1 : 0}
+          rider={<g transform="translate(292 -300) scale(0.36)"><BigHead face={look(FACES.joy, -0.6, 0.3)} hair="none" t={t} over={NAHS.over} /></g>} />
+        {go > 0.02 && go < 0.9 ? <g transform={`translate(${lerp(N_STOPS, -700, go ** 1.4) + 340} ${F + 20 - 330 + Math.sin(t * 9) * 10})`}><circle r={18} fill="#fff" stroke={INK} strokeWidth={6} /></g> : null}
+        <Hany x={912} y={F + 62} flip pose={POSES.stand} face={look(FACES.joy, -0.8, 0)} look={JAR} t={t} />
+      </>
+    );
+  } },
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa };
-export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"] };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa, nahs: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"], wishshen: ["فيه ناس كده", "6"], nahs: ["فيه ناس كده", "7"] };
