@@ -167,6 +167,9 @@ voix dans un short ».
 - **One run per voice**: `gemini_voices: "H=Fenrir"`, `gemini_texts: content/voice-test/153-trial-hasud-hasud.txt`,
   `gemini_max_requests: "1"`. The take is `H-trial-hasud-hasud.flac` in the release `voice-test-latest`: download it
   into `content/trial/takes/`, commit, align (`tools/audio/align.py <take> <text>`).
+- **Dispatch the runs one after the other**, each once the one before has finished: the workflow's concurrency group
+  (`voice-test`) keeps one run going and one waiting, and a new run cancels the one waiting (2026-12-07: five runs
+  dispatched at once, three cancelled before any request; nothing spent, but they had to be dispatched again).
 - **Choosing a voice** is the owner's ear: send him each character's take as an MP3 as soon as it is made, with the
   voice's name; a voice he dislikes is asked again with another name, the next day if the quota is spent. The voices
   are validated on the whole video like the narrator's.

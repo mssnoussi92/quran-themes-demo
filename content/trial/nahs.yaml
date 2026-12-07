@@ -20,6 +20,8 @@ speakers:      # les voix des personnages : label -> son texte de voix (une pris
   N: { text: 177-trial-nahs-nahs, who: nahs }
   J: { text: 178-trial-nahs-jar, who: jar }
   G: { text: 179-trial-nahs-hagg, who: hagg }
+pauses:      # posées à la main, lues sur l'enveloppe de la prise (docs/model.md) : Whisper écrit « تلاتاشر » en chiffres (« 13 »), l'alignement ne le trouvait pas et plaçait « لأ… » 1 s trop tôt
+  177-trial-nahs-nahs: { 8: [13.66, 14.68], 9: [15.62, 16.10] }
 pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
