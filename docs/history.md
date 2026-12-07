@@ -2105,3 +2105,11 @@ sa couverture et ses textes. **Tout validé par lui le 2026-12-07** (question à
 la vidéo de 1:19 telle qu'envoyée, le personnage et sa voix `Achird`, les bruitages, la couverture, les textes à coller,
 ses quatre sources : Bukhari 6058, 9:119, al-Muyassar et as-Sa'di sur 9:119). **La voix `Enceladus` de « المتشائم »**
 gardée par lui sur sa prise (« Garder Enceladus »), à valider sur la vidéo de l'épisode 7.
+
+**Le même jour** : l'épisode 6 est public (`page-files` pour `nas`) et prend **le matin du dimanche 20 à 10 h**, comme il
+l'avait décidé le 6 (« le premier validé pour le dimanche 20 ») : sa ligne dans `calendar-matin.md`, le matin du 20 retiré
+de `config/schedule.yaml` de quran-reels (les reels reviennent le lundi 21), la tâche planifiée des sketches du matin
+étendue au 20. Rappel dit à lui, sans changer sa décision : sur YouTube, le reel du matin fait 907 vues à 48 h contre 276
+pour un short thématique ; la revue du 13 regarde ce point. **Sa page** : l'épisode 6 ajouté, « بس ربنا قال » 1, publié le
+6, barré au calendrier et sorti ; 252,34 Mio sur 256. Les shorts du matin (`calendar-matin.md`) n'en sortent pas
+d'eux-mêmes : `gallery.py` ne lit que `calendar.md` (« والنبي ﷺ علّمنا » 1, publié ce matin, y est encore).

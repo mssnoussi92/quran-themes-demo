@@ -318,7 +318,8 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   « أبو وشّين!! » et « يوم نحس!! » (`wishshen`, `nahs` ; scripts validés le 2026-12-06, `docs/scripts/nas-6-7.md`). **L'épisode
   6, « أبو وشّين!! », est validé par lui le 2026-12-07** (« Je valide tout l'épisode 6 » : la vidéo de 1:19, le personnage et
   sa voix `Achird`, les textes, ses quatre sources ; `video/out/nas/ci-6/` de la session) ; l'épisode 7 attend la prise de
-  « الحاج » (quota du jour dépensé), sa voix du personnage `Enceladus` gardée par lui sur sa prise. Sur `main` (PR #122
+  « الحاج » (quota du jour dépensé), sa voix du personnage `Enceladus` gardée par lui sur sa prise. **L'épisode 6 au matin du
+  dimanche 20 à 10 h** (`calendar-matin.md`), les reels de retour le lundi 21. Sur `main` (PR #122
   puis #123, à sa demande), fichiers publics (`page-nas`, par `page-files` après la fusion) ; **les cinq épisodes sont
   sur sa page** (le 6 : l'épisode 5 une fois les quiz 4 à 6 retirés, à sa demande) (fiche : `docs/themes.md` ;
   `docs/history.md`).
