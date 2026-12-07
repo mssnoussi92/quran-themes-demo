@@ -14,7 +14,7 @@
 id: nahs
 script_validated: { by: mssnoussi92, on: 2026-12-06 }      # question à choix du 2026-12-06 : « Je valide « يوم نحس!! » »
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", N: "Gemini 3.8 Flash TTS, Enceladus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المتشائم » : proposée par la session, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", N: "Gemini 3.8 Flash TTS, Enceladus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المتشائم » : gardée par lui sur sa prise le 2026-12-07 (« Garder Enceladus ») ; à valider sur la vidéo
 text: 176-trial-nahs
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   N: { text: 177-trial-nahs-nahs, who: nahs }

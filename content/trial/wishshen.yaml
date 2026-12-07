@@ -2,16 +2,17 @@
 # 2026-12-06 (« on crée 2 autres avant samedi ») et ses choix du même soir (questions à choix) : les deux pistes de la
 # galerie, « أبو وشّين » et « المتشائم ». La forme des épisodes 2 à 5 : le sketch d'abord, puis une seule carte de hadith
 # dont le narrateur dit le sens, un verset court récité en entier, une phrase de sens, l'appel.
-# Script validé par lui le 2026-12-06 (question à choix : « Je valide « أبو وشّين!! » », avec 9:119) ; voix, dessins et
-# textes restent à faire et à valider.
+# Script validé par lui le 2026-12-06 (question à choix : « Je valide « أبو وشّين!! » », avec 9:119) ; vidéo, voix, textes et
+# sources validés le 2026-12-07.
 # - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
 #   telle dès sa première parole (« بنهزّر… »).
 # - Les voix : `speakers` nomme la voix de chaque personnage (une prise par voix, une requête chacune) ; « الجار » et
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: wishshen
 script_validated: { by: mssnoussi92, on: 2026-12-06 }      # question à choix du 2026-12-06 : « Je valide « أبو وشّين!! » »
+validated: { by: mssnoussi92, on: 2026-12-07, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-07 : « Je valide tout l'épisode 6 » (la vidéo de 1:19 telle qu'envoyée, donc avec son ambiance ; le personnage, la voix Achird, les bruitages, la couverture, les textes à coller, les quatre sources)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", W: "Gemini 3.8 Flash TTS, Achird", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « أبو وشّين » : proposée par la session, à son oreille sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", W: "Gemini 3.8 Flash TTS, Achird", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « أبو وشّين » : validée par lui sur la vidéo le 2026-12-07
 text: 172-trial-wishshen
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   W: { text: 173-trial-wishshen-wishshen, who: wishshen }
@@ -21,13 +22,14 @@ pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
 clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
 cover: { scene: spin, title: "أبو وشّين!!", tag: "فيه ناس كده · 6", focus: 1000 }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-07 (« Je valide tout l'épisode 6 »)
   title: { ar: "أبو وشّين!!", en: "Two-Faced!!" }
   part: 6
   hashtags: ["#الصدق", "#سورة_التوبة"]
   hook:      # légende courte de Facebook et Instagram
     ar: "«عندك حق يا باشا!»… «عندك حق يا حاج!»… لحد ما اتسأل: إنت مع مين؟ خلّي كلامك واحد… مع الكل."
     en: "“You're so right, boss!”… “You're so right, Hajj!”… until someone asked: who are you with? Keep one word… for everyone."
+    validated: 2026-12-07
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "أبو وشّين مع النعناع عند الجار… ومع السادة عند الحاج، وكل وش بكوباية شاي! بنهزّر، بس النبي ﷺ قال إن من شرّ الناس يوم القيامة اللي ليه وشّين (صحيح البخاري 6058). والآية 119 من سورة التوبة بتقول: كونوا مع الصادقين."
     en: "Two-Faced is all for mint with the neighbour… and all for plain tea with the Hajj, and each face earns him a glass! A joke, but the Prophet ﷺ said that among the worst people on the Day of Resurrection is the two-faced (Sahih al-Bukhari 6058). And verse 119 of Surah at-Tawbah says: be with those who are true."
