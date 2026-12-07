@@ -9,8 +9,10 @@ lundi 7 au jeudi 10, du samedi 12 et du dimanche 13 décembre, Al-Kahf garde son
 récitation du matin et on publie les sketch validés », « Les 5 sketch pour le moment et on crée 2 autres avant samedi »,
 « Partout, revu le 13 ») : **les cinq épisodes de « فيه ناس كده »** (`docs/scripts/hasud.md`, `docs/scripts/nas-2-5.md`),
 dans leur ordre, du lundi 14 au jeudi 17 et le samedi 19 ; Al-Kahf garde le vendredi 18, comme le 11 (lu ainsi par la
-session). Le dimanche 20, le reel revient, sauf si un épisode nouveau est validé et rendu public avant : il prend alors
-ce matin-là (une ligne ici, et le matin du 20 retiré de `config/schedule.yaml` de quran-reels). Partout comme cette
+session). Le dimanche 20, le reel revenait, sauf si un épisode nouveau était validé et rendu public avant : **l'épisode 6,
+« أبو وشّين!! », validé par lui le 2026-12-07 et public (`page-nas`), prend ce matin-là** (sa décision du 6 : « le premier
+validé pour le dimanche 20 ») ; le matin du 20 est retiré de `config/schedule.yaml` de quran-reels, les reels reviennent
+le lundi 21. Partout comme cette
 semaine ; si les accroches font nettement moins que les reels sur YouTube à 10 h, la revue du 13 propose de garder le
 reel sur YouTube.
 
@@ -25,7 +27,7 @@ reel sur YouTube.
 - **Ce qui sort** : la ligne du jour, telle qu'écrite ici. Ses textes : `publication-accroches.md`,
   `publication-nabi.md` et `publication-nas.md`, mot pour mot ; ses fichiers : les pré-releases publiques `page-accroches`,
   `page-nabi` et `page-nas`.
-- **Un jour sans ligne n'envoie rien.** Les reels reviennent le dimanche 20 (le lundi 14 avant son choix du 2026-12-06).
+- **Un jour sans ligne n'envoie rien.** Les reels reviennent le lundi 21 (le lundi 14 avant son choix du 2026-12-06, le dimanche 20 avant l'épisode 6).
 - **L'ordre** : les accroches alternent (défi, croyance, aveu, puis de nouveau), le bonhomme d'abord, les autres styles
   ensuite ; ce qu'on lira : l'accroche à « passent 3 s » (Instagram), au début de la courbe (Facebook), au premier quart
   (YouTube), et ces six matins contre les reels du matin d'avant (l'essai de `config/insights.yaml` de quran-reels).
@@ -45,3 +47,4 @@ reel sur YouTube.
 | mer. 16 déc. | « فيه ناس كده » 3 : جاي حالًا!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 3 » |
 | jeu. 17 déc. | « فيه ناس كده » 4 : البخيل عازمنا!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 4 » |
 | sam. 19 déc. | « فيه ناس كده » 5 : منفوخ على الفاضي!! (المنفوخ) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 5 » |
+| dim. 20 déc. | « فيه ناس كده » 6 : أبو وشّين!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 6 » |
