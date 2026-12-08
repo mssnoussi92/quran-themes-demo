@@ -43,6 +43,9 @@ MOST = 20 * 1024 * 1024 - 400_000        # bytes: a file of the page, under the 
 ARTIFACT = 256 * 1024 * 1024              # bytes: the whole page, what an artifact holds
 PLATFORMS = (("facebook", "Facebook"), ("instagram", "Instagram"), ("tiktok", "TikTok"), ("youtube", "YouTube"))
 CALENDAR = ROOT / "docs" / "retention" / "calendar.md"
+# The other calendars of the Page, not shown on the page: a struck row there takes its video off it too (the morning shorts
+# of calendar-matin.md, 2026-12-07: « والنبي ﷺ علّمنا » 1, published at 10:00, stayed on the page).
+ALSO = [ROOT / "docs" / "retention" / "calendar-matin.md"]
 MONTHS = {"janv": 1, "févr": 2, "mars": 3, "avr": 4, "mai": 5, "juin": 6, "juil": 7, "août": 8, "sept": 9, "oct": 10,
           "nov": 11, "déc": 12}
 
@@ -483,10 +486,11 @@ def calendar(path: Path, films: list[dict]) -> dict:
             "grid": [(plain(a), plain(b)) for a, b, *_ in table(text, "La grille de la semaine")], "rows": rows}
 
 
-def published_off(cal: dict, films: list[dict], media: Path) -> list[dict]:
+def published_off(cal: dict, films: list[dict], media: Path, also: list[dict] = ()) -> list[dict]:
     """A video published (its date struck in the calendar) leaves the page, its card and its media (owner, 2026-11-18:
-    « supprimer ceux qui sont publiés »); a film or a series with nothing left goes. Its struck row stays, unlinked."""
-    gone = {slug for row in cal["rows"] if row["done"] for _, slug in row["links"]}
+    « supprimer ceux qui sont publiés »); a film or a series with nothing left goes. Its struck row stays, unlinked.
+    `also`: the Page's other calendars (the morning's), read the same way and not shown: their struck rows count too."""
+    gone = {slug for c in (cal, *also) for row in c["rows"] if row["done"] for _, slug in row["links"]}
     for row in cal["rows"]:
         row["links"] = [] if row["done"] else row["links"]
     for f in films:
@@ -636,6 +640,8 @@ def main() -> int:
     p.add_argument("--out", type=Path, default=ROOT / "build" / "gallery")
     p.add_argument("--date", help="the date written at the foot of the page (default: today)")
     p.add_argument("--calendar", default=str(CALENDAR), metavar="MD", help="the publication calendar (« none »: no calendar)")
+    p.add_argument("--also", action="append", metavar="MD", help="another calendar of the Page, whose struck rows leave the page "
+                   "too, not shown (default: calendar-matin.md; « none »: no other)")
     args = p.parse_args()
     releases = dict(item.split("=", 1) for item in args.release)
     talls = {k: Path(v) for k, v in (item.split("=", 1) for item in args.tall)}
@@ -654,7 +660,8 @@ def main() -> int:
     args.out.mkdir(parents=True, exist_ok=True)
     cal = None if args.calendar == "none" else calendar(Path(args.calendar), films)
     if cal:
-        films = published_off(cal, films, args.out / "media")
+        others = [Path(a) for a in (args.also or [str(m) for m in ALSO]) if a != "none"]
+        films = published_off(cal, films, args.out / "media", [calendar(o, films) for o in others if o.exists()])
     (args.out / "index.html").write_text(page(films[::-1], args.date or date.today().isoformat(), cal), encoding="utf-8")
     files = sorted(args.out.rglob("*"))
     total = sum(f.stat().st_size for f in files if f.is_file())

@@ -134,8 +134,8 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ~~ven. 4 déc.~~ | ~~« آية وحكايتها » 3 : l'espoir~~ | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 3 » |
 | ~~sam. 5 déc.~~ | ~~« سنريهم آياتنا » 3 : le ciel~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 3 » |
 | ~~dim. 6 déc.~~ | ~~« بس ربنا قال » 1 : حسّيت إن الفرصة راحت منك؟ (57:23)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 1 » |
-| lun. 7 déc. | « مخيّر ولا مسيّر؟ » : le film | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `qadar-film-9x16-tiktok.mp4`) | releases `qadar-candidate`, `qadar-9x16-candidate` | `publication-qadar.md` : « Le film » ; `publication-qadar-9x16.md` |
-| lun. 7 déc. | « معاك 5 ثواني » 3 : مين قال الجملة دي في القرآن؟ (5:28, 59:16) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 3 » |
+| ~~lun. 7 déc.~~ | ~~« مخيّر ولا مسيّر؟ » : le film~~ | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `qadar-film-9x16-tiktok.mp4`) | releases `qadar-candidate`, `qadar-9x16-candidate` | `publication-qadar.md` : « Le film » ; `publication-qadar-9x16.md` |
+| ~~lun. 7 déc.~~ | ~~« معاك 5 ثواني » 3 : مين قال الجملة دي في القرآن؟ (5:28, 59:16)~~ | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 3 » |
 | mar. 8 déc. | « مخيّر ولا مسيّر؟ », short 1 : «كله مكتوب… أتعب ليه؟» | les quatre | release `qadar-candidate` | `publication-qadar.md` : « Short 1 » |
 | mer. 9 déc. | « مخيّر ولا مسيّر؟ », short 2 : «لما ربنا يهديني» | les quatre | release `qadar-candidate` | « Short 2 » |
 | jeu. 10 déc. | « مخيّر ولا مسيّر؟ », short 3 : كلمة من حرفين («لو») | les quatre | release `qadar-candidate` | « Short 3 » |

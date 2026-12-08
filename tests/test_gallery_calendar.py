@@ -193,3 +193,25 @@ def test_the_texts_of_a_series_are_matched_by_the_number_they_are_published_unde
     # headings that carry no number: by their place in the file, as before
     a, b = {"heading": "Le premier"}, {"heading": "Le second"}
     assert gallery.sections_of([a, b], [1, 2], [0, 1]) == [a, b]
+
+
+def test_a_video_struck_in_the_morning_calendar_leaves_the_page_too(tmp_path):
+    """The morning shorts are in calendar-matin.md, not in calendar.md (2026-12-07): struck there, they leave the page; the
+    page still shows calendar.md alone."""
+    path, morning = tmp_path / "calendar.md", tmp_path / "calendar-matin.md"
+    path.write_text(SAMPLE, encoding="utf-8")
+    morning.write_text(SAMPLE.split("## Le calendrier")[0] + """## Le calendrier
+
+| Date | Quoi | Où | Fichiers | Texte |
+| --- | --- | --- | --- | --- |
+| ~~ven. 1 janv.~~ | ~~Série, short 1~~ | les trois | release `s-candidate` | `publication-s.md` : « Short 1 » |
+""", encoding="utf-8")
+    films = [{**f, "series": f["out"] == "publication-s.md", "cards": [dict(c) for c in f["cards"]]} for f in FILMS]
+    media = tmp_path / "media"
+    media.mkdir()
+    (media / "s-short-1.mp4").write_bytes(b"x")
+    cal = gallery.calendar(path, films)
+    kept = gallery.published_off(cal, films, media, [gallery.calendar(morning, films)])
+    assert [f["out"] for f in kept] == ["publication-k.md"] and not (media / "s-short-1.mp4").exists()
+    assert not cal["rows"][-1]["done"]                # calendar.md, the one shown, is not changed
+    assert gallery.ALSO[0].exists()                   # the real morning calendar, read by default
