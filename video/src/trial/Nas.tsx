@@ -3804,6 +3804,8 @@ const nahs = (x: number, y: number, s: number, pose: Pose, face: FaceSpec, t: nu
 /** One hand over his eyes (he will not see it), the folder in the other. */
 const BLIND = (lift = 0) => holds([-40, -190], [-24, -560], { lift });
 const doorShot = (state: (u: number, t: number, at: (n: number) => number) => StreetState = () => ({})) => street(N_VIEW.door, state);
+/** The closer shot of the side mirror. */
+const MIRROR_Z: [number, number, number] = [1.9, 820, 960];
 const carShot = (zoom?: (u: number, at: (n: number) => number) => [number, number, number] | undefined) =>
   street(N_VIEW.car, (u, _t, at) => ({ ...SHUT_BEHIND, shut: { y: 1, z: 0, a: 0 }, win: 0, board: undefined, zoom: zoom?.(u, at) }));
 const carParked = (t: number, mirror?: FaceSpec) => <><HisHouse x0={N_VIEW.car} /><Car x={CAR_AT - N_VIEW.car} y={F + 24} t={t} shine={1} /><SideMirror face={mirror} t={t} /></>;
@@ -3888,9 +3890,10 @@ const NAHS_SCENES: Record<string, Scene> = {
       </>
     );
   } },
-  // The neighbour looks at himself in his side mirror: « ماله وشّي؟! »
-  mirror: { set: "street", back: carShot(() => [1.9, 820, 1030]), draw: (u, t, _at, _cover, _film, talk) => (
-    <g transform={`translate(${540 - 820 * 1.9} ${960 - 1030 * 1.9}) scale(1.9)`}>
+  // The neighbour looks at himself in his side mirror: « ماله وشّي؟! » Framed a little higher than at first (1030), so the
+  // shop's board sits under the series name at the top, not behind it (2026-12-08).
+  mirror: { set: "street", back: carShot(() => MIRROR_Z), draw: (u, t, _at, _cover, _film, talk) => (
+    <g transform={`translate(${540 - MIRROR_Z[1] * MIRROR_Z[0]} ${960 - MIRROR_Z[2] * MIRROR_Z[0]}) scale(${MIRROR_Z[0]})`}>
       {carParked(t, look(HF.hurt, 0.4, 0))}
       <Hany x={925} y={F + 62} flip pose={{ ...POSES.stand, lean: 16 * ease(u, 0, 0.3) }} face={look(HF.hurt, -0.9, 0.5, talk("jar"))} look={JAR} t={t} />
     </g>
