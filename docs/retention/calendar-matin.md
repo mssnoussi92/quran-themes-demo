@@ -36,7 +36,7 @@ reel sur YouTube.
 
 | Date | Quoi | Où | Fichiers | Texte (section de `docs/retention/…`) |
 | --- | --- | --- | --- | --- |
-| lun. 7 déc. | « والنبي ﷺ علّمنا » 1 : جرّب: افتكر غلطة وقعت فيها… مرتين. (le défi, bonhomme) | Facebook, Instagram, YouTube | release `nabi-candidate` | `publication-nabi.md` : « Short 1 » |
+| ~~lun. 7 déc.~~ | ~~« والنبي ﷺ علّمنا » 1 : جرّب: افتكر غلطة وقعت فيها… مرتين. (le défi, bonhomme)~~ | Facebook, Instagram, YouTube | release `nabi-candidate` | `publication-nabi.md` : « Short 1 » |
 | mar. 8 déc. | « بس ربنا قال » 2 : بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟ (la croyance, bonhomme) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 2 » |
 | mer. 9 déc. | « بس ربنا قال » 3 : أنا كل يوم بقول: بكرة هبدأ… (l'aveu, bonhomme) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 3 » |
 | jeu. 10 déc. | « بس ربنا قال » 4 : بيقولوا: المؤمن ما يزعلش… بجد؟ (la croyance, écran partagé) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 4 » |
