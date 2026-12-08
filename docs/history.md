@@ -2113,3 +2113,20 @@ de `config/schedule.yaml` de quran-reels (les reels reviennent le lundi 21), la 
 pour un short thématique ; la revue du 13 regarde ce point. **Sa page** : l'épisode 6 ajouté, « بس ربنا قال » 1, publié le
 6, barré au calendrier et sorti ; 252,34 Mio sur 256. Les shorts du matin (`calendar-matin.md`) n'en sortent pas
 d'eux-mêmes : `gallery.py` ne lit que `calendar.md` (« والنبي ﷺ علّمنا » 1, publié ce matin, y est encore).
+
+## 2026-12-08 · « فيه ناس كده » 7 validé, en réserve ; les shorts du matin quittent sa page
+
+**La dernière voix** : « الحاج » de l'épisode 7 en `Charon`, la requête refusée la veille, faite le matin du 2026-12-08
+(une requête). **Le rendu** par le workflow `film` (`only: nahs`, release brouillon `nas-candidate`) : 1:34, −16,4 LUFS,
+crête −4,5 dBFS, contre « ≈ 1:24 » estimé (la carte de Tirmidhi 1614, dite par le narrateur, et 27:47 font 35 s). Vu sur
+planches : un défaut dans le plan du rétroviseur (« ماله وشّي؟! », 1,2 s), l'enseigne « بقالة » derrière le nom de la
+série en haut ; le plan recadré plus haut (`MIRROR_Z` de `Nas.tsx`) et l'épisode rendu de nouveau (run 48018822006),
+sans requête de voix. Envoyé avec sa couverture et ses textes. **Tout validé par lui le 2026-12-08** (question à choix :
+« Je valide tout l'épisode 7 » : la vidéo de 1:34 telle qu'envoyée, la voix `Enceladus` de « المتشائم », les textes à
+coller, ses trois sources : Tirmidhi 1614, 27:47, al-Muyassar sur 27:47). **Sa date** : « En réserve, placé à la revue du
+20 » (son choix ; la revue aura les chiffres à 48 h des cinq premiers sketchs, du 14 au 19), noté pour elle dans
+`docs/insights.md` de quran-reels.
+
+**Sa page** : `gallery.py` lit aussi `calendar-matin.md` (`ALSO`, `--also`) : une ligne barrée du calendrier du matin y
+sort sa vidéo, comme celles de `calendar.md`. Barrés ce jour, d'après `themes.json` et `themes-matin.json` de quran-reels :
+le film « مخيّر ولا مسيّر؟ » et le quiz 3 (Instagram) du lundi 7, « والنبي ﷺ علّمنا » 1 du matin du 7. L'épisode 7 y entre.

@@ -3,7 +3,7 @@
 # galerie, « أبو وشّين » et « المتشائم ». La forme des épisodes 2 à 5 : le sketch d'abord, puis une seule carte de hadith
 # dont le narrateur dit le sens, un verset récité en entier, une phrase de sens, l'appel.
 # Script validé par lui le 2026-12-06 (question à choix : « Je valide « يوم نحس!! » », avec la phrase d'Ibn Mas'ud et
-# 27:47) ; voix, dessins et textes restent à faire et à valider.
+# 27:47) ; tout validé par lui le 2026-12-08 (vidéo, voix, textes, sources).
 # - Le sketch est le nôtre (gags, répliques, personnages) : une scène inventée, exagérée exprès, que le narrateur dit
 #   telle dès sa première parole (« بنهزّر… »). Les présages du sketch sont ceux que les gens disent ; la vidéo n'en
 #   confirme aucun.
@@ -13,8 +13,9 @@
 #   « الحاج » sont ceux du pilote, avec leurs voix (docs/model.md, « Plusieurs voix »).
 id: nahs
 script_validated: { by: mssnoussi92, on: 2026-12-06 }      # question à choix du 2026-12-06 : « Je valide « يوم نحس!! » »
+validated: { by: mssnoussi92, on: 2026-12-08, what: [voice, montage, sets, sound, ambience, cover, publish] }      # question à choix du 2026-12-08 : « Je valide tout l'épisode 7 » (la vidéo de 1:34 telle qu'envoyée, le plan du rétroviseur recadré compris ; la voix Enceladus du pessimiste, les textes à coller, les trois sources) ; sa date : « En réserve, placé à la revue du 20 »
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", N: "Gemini 3.8 Flash TTS, Enceladus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المتشائم » : gardée par lui sur sa prise le 2026-12-07 (« Garder Enceladus ») ; à valider sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", N: "Gemini 3.8 Flash TTS, Enceladus", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المتشائم » : gardée par lui sur sa prise le 2026-12-07 (« Garder Enceladus »), validée sur la vidéo le 2026-12-08
 text: 176-trial-nahs
 speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
   N: { text: 177-trial-nahs-nahs, who: nahs }
@@ -33,6 +34,7 @@ publish:      # proposés par la session, à valider par lui avec la vidéo
   hook:      # légende courte de Facebook et Instagram
     ar: "قطة سودا، عين بترفّ، بومة الصبح… فقعد في البيت! اللي بيصيبك من خير أو شر… ربنا كاتبه."
     en: "A black cat, a twitching eye, an owl in the morning… so he stayed home! Whatever good or bad comes to you… Allah wrote it."
+    validated: 2026-12-08
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "عنده مقابلة شغل… بس شاف قطة سودا، وعينه الشمال رفّت، وبومة الصبح… فقعد في البيت! بنهزّر، بس النبي ﷺ قال إن الطيرة من الشرك (جامع الترمذي 1614، الألباني: صحيح). والآية 47 من سورة النمل بتقول إن اللي بيصيبك من خير أو شر عند ربنا."
     en: "He had a job interview… but he saw a black cat, his left eye twitched, an owl in the morning… so he stayed home! A joke, but the Prophet ﷺ said that taking bad omens is a form of shirk (Jami' at-Tirmidhi 1614, Al-Albani: Sahih). And verse 47 of Surah an-Naml says that the good or bad that befalls you is with Allah."
