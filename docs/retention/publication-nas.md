@@ -1,6 +1,6 @@
 # Some People · فيه ناس كده : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06 et le 2026-12-07** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-07**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi. **Pas encore dans ce fichier, faute de voix** : l'épisode 7 (يوم نحس!!).
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06 et le 2026-12-07** ; une vidéo qui ne l'est pas encore le dit dans sa section ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-07**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · The envier is here!! · الحسود وصل!!
 
@@ -515,4 +515,91 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #الصدق #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_التوبة
+```
+
+## Short 7 · Unlucky Day!! · يوم نحس!!
+
+`nas-short-7-nahs.mp4`, signée `@quran_words_daily` · 1:33 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-7-nahs-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**Facebook · Titre**
+
+```text
+يوم نحس!!
+Unlucky Day!!
+```
+
+**Facebook · Description**
+
+```text
+قطة سودا، عين بترفّ، بومة الصبح… فقعد في البيت! اللي بيصيبك من خير أو شر… ربنا كاتبه.
+A black cat, a twitching eye, an owl in the morning… so he stayed home! Whatever good or bad comes to you… Allah wrote it.
+
+🎙️ أصوات بالذكاء الاصطناعي · AI voices
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#التوكل #القرآن_الكريم #فيه_ناس_كده
+```
+
+**Instagram · Titre**
+
+```text
+يوم نحس!!
+Unlucky Day!!
+```
+
+**Instagram · Description**
+
+```text
+قطة سودا، عين بترفّ، بومة الصبح… فقعد في البيت! اللي بيصيبك من خير أو شر… ربنا كاتبه.
+A black cat, a twitching eye, an owl in the morning… so he stayed home! Whatever good or bad comes to you… Allah wrote it.
+
+🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#التوكل #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_النمل
+```
+
+**YouTube · Titre (25/100)**
+
+```text
+يوم نحس!! · Unlucky Day!!
+```
+
+**YouTube · Description**
+
+```text
+عنده مقابلة شغل… بس شاف قطة سودا، وعينه الشمال رفّت، وبومة الصبح… فقعد في البيت! بنهزّر، بس النبي ﷺ قال إن الطيرة من الشرك (جامع الترمذي 1614، الألباني: صحيح). والآية 47 من سورة النمل بتقول إن اللي بيصيبك من خير أو شر عند ربنا.
+
+He had a job interview… but he saw a black cat, his left eye twitched, an owl in the morning… so he stayed home! A joke, but the Prophet ﷺ said that taking bad omens is a form of shirk (Jami' at-Tirmidhi 1614, Al-Albani: Sahih). And verse 47 of Surah an-Naml says that the good or bad that befalls you is with Allah.
+
+فيه ناس كده · 7 · Some People · 7
+
+أصوات الشخصيات والراوي مولَّدة بالذكاء الاصطناعي · Voices: AI-generated (Gemini TTS, Egyptian Arabic): the characters and the narrator
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Jami' at-Tirmidhi 1614 · Al-Albani: Sahih · https://sunnah.com/tirmidhi:1614
+• Surah An-Naml (27:47) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/27/47
+• Meaning after Al-Tafsir al-Muyassar (27:47) · https://quran.com/27:47/tafsirs/ar-tafsir-muyassar
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#التوكل #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_النمل
 ```
