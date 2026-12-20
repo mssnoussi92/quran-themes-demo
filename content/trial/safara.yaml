@@ -48,7 +48,7 @@ segments:
     scene: meaning
     sources: [tafsir.muyassar.80.15, tafsir.saadi.80.15]
     lines:
-      - ar: "«سفرة» هنا… معناها: الملايكة."
+      - ar: "«سَفَرَة» هنا… معناها: الملايكة."
         en: "\"Safarah\" here… means: the angels."
   - narration: envoys
     scene: meaning

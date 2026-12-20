@@ -623,7 +623,7 @@ lui. Aucun ange n'est figuré, ni les pages qu'ils tiennent : le texte et la ré
 **versets 80:11-16, récités entiers** (le mot en or quand il est récité)
 
 **narration · `meaning`** (la référence écrite sous chaque réplique)
-- «سفرة» هنا… معناها: الملايكة.  
+- «سَفَرَة» هنا… معناها: الملايكة.  
   *"Safarah" here… means: the angels.* · al-Muyassar sur 80:9-16 (« بأيدي ملائكة كتبة ») et as-Sa'di sur 80:15 (« وهم الملائكة »)
 - سمّاهم كده… عشان هم السُّفَرا بين ربنا ورسله… زي السفير بالظبط.  
   *They are called so… because they are the envoys between God and His messengers… just like an ambassador.* · as-Sa'di sur
