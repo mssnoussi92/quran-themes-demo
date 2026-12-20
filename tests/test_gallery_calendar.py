@@ -177,9 +177,11 @@ def test_a_short_given_to_another_page_only_is_left_off_the_owner_s_page(tmp_pat
     for stale in ("quiz-short-4.mp4", "quiz-short-4.jpg", "quiz-short-3.mp4"):        # from an earlier build of the page
         (media / stale).write_bytes(b"")
     film = gallery.film_data("quiz", tmp_path, tmp_path / "out", None)
-    assert [c["slug"] for c in film["cards"]] == ["quiz-short-1", "quiz-short-2", "quiz-short-3"]
-    assert [c["file"] for c in film["cards"]] == ["quiz-short-1-sayyara.mp4", "quiz-short-2-khatima.mp4", "quiz-short-3-qalaha.mp4"]
-    assert sorted(f.name for f in media.iterdir()) == ["quiz-short-1.mp4", "quiz-short-2.mp4", "quiz-short-3.mp4"]
+    # the quiz 7 (« سفرة », 2026-12-20) is the Page's again: on the owner's page, after the three first ones
+    assert [c["slug"] for c in film["cards"]] == ["quiz-short-1", "quiz-short-2", "quiz-short-3", "quiz-short-7"]
+    assert [c["file"] for c in film["cards"]] == ["quiz-short-1-sayyara.mp4", "quiz-short-2-khatima.mp4", "quiz-short-3-qalaha.mp4",
+                                                  "quiz-short-7-safara.mp4"]
+    assert sorted(f.name for f in media.iterdir()) == ["quiz-short-1.mp4", "quiz-short-2.mp4", "quiz-short-3.mp4", "quiz-short-7.mp4"]
 
 
 def test_the_texts_of_a_series_are_matched_by_the_number_they_are_published_under():
