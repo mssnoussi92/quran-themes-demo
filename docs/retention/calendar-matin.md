@@ -38,13 +38,13 @@ reel sur YouTube.
 | --- | --- | --- | --- | --- |
 | ~~lun. 7 déc.~~ | ~~« والنبي ﷺ علّمنا » 1 : جرّب: افتكر غلطة وقعت فيها… مرتين. (le défi, bonhomme)~~ | Facebook, Instagram, YouTube | release `nabi-candidate` | `publication-nabi.md` : « Short 1 » |
 | ~~mar. 8 déc.~~ | ~~« بس ربنا قال » 2 : بيقولوا: الفلوس ما بتجيبش سعادة… بجد؟ (la croyance, bonhomme)~~ | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 2 » |
-| mer. 9 déc. | « بس ربنا قال » 3 : أنا كل يوم بقول: بكرة هبدأ… (l'aveu, bonhomme) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 3 » |
-| jeu. 10 déc. | « بس ربنا قال » 4 : بيقولوا: المؤمن ما يزعلش… بجد؟ (la croyance, écran partagé) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 4 » |
-| sam. 12 déc. | « بس ربنا قال » 5 : جرّب: افتكر آخر خبر بعته… كنت متأكد منه؟ (le défi, typographie animée) | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 5 » |
-| dim. 13 déc. | « والنبي ﷺ علّمنا » 2 : أنا بقالي أسبوعين بقارن… ولسه ما اخترتش. (l'aveu, écran partagé) | Facebook, Instagram, YouTube | release `nabi-candidate` | `publication-nabi.md` : « Short 2 » |
-| lun. 14 déc. | « فيه ناس كده » 1 : الحسود وصل!! (le pilote) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 1 » |
-| mar. 15 déc. | « فيه ناس كده » 2 : رايح فين؟! (الحشري) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 2 » |
-| mer. 16 déc. | « فيه ناس كده » 3 : جاي حالًا!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 3 » |
-| jeu. 17 déc. | « فيه ناس كده » 4 : البخيل عازمنا!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 4 » |
-| sam. 19 déc. | « فيه ناس كده » 5 : منفوخ على الفاضي!! (المنفوخ) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 5 » |
-| dim. 20 déc. | « فيه ناس كده » 6 : أبو وشّين!! | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 6 » |
+| ~~mer. 9 déc.~~ | ~~« بس ربنا قال » 3 : أنا كل يوم بقول: بكرة هبدأ… (l'aveu, bonhomme)~~ | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 3 » |
+| ~~jeu. 10 déc.~~ | ~~« بس ربنا قال » 4 : بيقولوا: المؤمن ما يزعلش… بجد؟ (la croyance, écran partagé)~~ | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 4 » |
+| ~~sam. 12 déc.~~ | ~~« بس ربنا قال » 5 : جرّب: افتكر آخر خبر بعته… كنت متأكد منه؟ (le défi, typographie animée)~~ | Facebook, Instagram, YouTube | release `accroches-candidate` | `publication-accroches.md` : « Short 5 » |
+| ~~dim. 13 déc.~~ | ~~« والنبي ﷺ علّمنا » 2 : أنا بقالي أسبوعين بقارن… ولسه ما اخترتش. (l'aveu, écran partagé)~~ | Facebook, Instagram, YouTube | release `nabi-candidate` | `publication-nabi.md` : « Short 2 » |
+| ~~lun. 14 déc.~~ | ~~« فيه ناس كده » 1 : الحسود وصل!! (le pilote)~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 1 » |
+| ~~mar. 15 déc.~~ | ~~« فيه ناس كده » 2 : رايح فين؟! (الحشري)~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 2 » |
+| ~~mer. 16 déc.~~ | ~~« فيه ناس كده » 3 : جاي حالًا!!~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 3 » |
+| ~~jeu. 17 déc.~~ | ~~« فيه ناس كده » 4 : البخيل عازمنا!!~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 4 » |
+| ~~sam. 19 déc.~~ | ~~« فيه ناس كده » 5 : منفوخ على الفاضي!! (المنفوخ)~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 5 » |
+| ~~dim. 20 déc.~~ | ~~« فيه ناس كده » 6 : أبو وشّين!!~~ | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 6 » |

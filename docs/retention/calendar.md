@@ -136,19 +136,19 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ~~dim. 6 déc.~~ | ~~« بس ربنا قال » 1 : حسّيت إن الفرصة راحت منك؟ (57:23)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 1 » |
 | ~~lun. 7 déc.~~ | ~~« مخيّر ولا مسيّر؟ » : le film~~ | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `qadar-film-9x16-tiktok.mp4`) | releases `qadar-candidate`, `qadar-9x16-candidate` | `publication-qadar.md` : « Le film » ; `publication-qadar-9x16.md` |
 | ~~lun. 7 déc.~~ | ~~« معاك 5 ثواني » 3 : مين قال الجملة دي في القرآن؟ (5:28, 59:16)~~ | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 3 » |
-| mar. 8 déc. | « مخيّر ولا مسيّر؟ », short 1 : «كله مكتوب… أتعب ليه؟» | les quatre | release `qadar-candidate` | `publication-qadar.md` : « Short 1 » |
-| mer. 9 déc. | « مخيّر ولا مسيّر؟ », short 2 : «لما ربنا يهديني» | les quatre | release `qadar-candidate` | « Short 2 » |
-| jeu. 10 déc. | « مخيّر ولا مسيّر؟ », short 3 : كلمة من حرفين («لو») | les quatre | release `qadar-candidate` | « Short 3 » |
-| ven. 11 déc. | « آية وحكايتها » 4 : 24:22, le pardon à un proche | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 4 » |
-| sam. 12 déc. | « سنريهم آياتنا » 4 : l'embryon | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 4 » |
-| dim. 13 déc. | « بس ربنا قال » 6 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 6 » |
-| lun. 14 déc. | « تخيّل لو… » : le film (42:27, 10:11, 28:71-73, 17:11) | YouTube (16:9) ; Facebook (vertical) | releases `takhayyal-candidate`, `takhayyal-9x16-candidate` | `publication-takhayyal.md` : « Le film » ; `publication-takhayyal-9x16.md` |
-| mar. 15 déc. | « تخيّل لو… », short 1 : لو صحيت لقيت نفسك غني؟ (42:27) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 1 » |
-| mer. 16 déc. | « تخيّل لو… », short 2 : لو دعوة الغضب اتحققت؟ (10:11) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 2 » |
-| jeu. 17 déc. | « تخيّل لو… », short 3 : لو الليل ما خلصش؟ (28:71) | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 3 » |
-| ven. 18 déc. | « لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
-| sam. 19 déc. | « سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`) | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
-| dim. 20 déc. | « بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
+| ~~mar. 8 déc.~~ | ~~« مخيّر ولا مسيّر؟ », short 1 : «كله مكتوب… أتعب ليه؟»~~ | les quatre | release `qadar-candidate` | `publication-qadar.md` : « Short 1 » |
+| ~~mer. 9 déc.~~ | ~~« مخيّر ولا مسيّر؟ », short 2 : «لما ربنا يهديني»~~ | les quatre | release `qadar-candidate` | « Short 2 » |
+| ~~jeu. 10 déc.~~ | ~~« مخيّر ولا مسيّر؟ », short 3 : كلمة من حرفين («لو»)~~ | les quatre | release `qadar-candidate` | « Short 3 » |
+| ~~ven. 11 déc.~~ | ~~« آية وحكايتها » 4 : 24:22, le pardon à un proche~~ | les quatre | release `ayah-candidate` | `publication-ayah.md` : « Short 4 » |
+| ~~sam. 12 déc.~~ | ~~« سنريهم آياتنا » 4 : l'embryon~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 4 » |
+| ~~dim. 13 déc.~~ | ~~« بس ربنا قال » 6 : كل حاجة جت فوق دماغك مرة واحدة؟ (94:5-6)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 6 » |
+| ~~lun. 14 déc.~~ | ~~« تخيّل لو… » : le film (42:27, 10:11, 28:71-73, 17:11)~~ | YouTube (16:9) ; Facebook (vertical) | releases `takhayyal-candidate`, `takhayyal-9x16-candidate` | `publication-takhayyal.md` : « Le film » ; `publication-takhayyal-9x16.md` |
+| ~~mar. 15 déc.~~ | ~~« تخيّل لو… », short 1 : لو صحيت لقيت نفسك غني؟ (42:27)~~ | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 1 » |
+| ~~mer. 16 déc.~~ | ~~« تخيّل لو… », short 2 : لو دعوة الغضب اتحققت؟ (10:11)~~ | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 2 » |
+| ~~jeu. 17 déc.~~ | ~~« تخيّل لو… », short 3 : لو الليل ما خلصش؟ (28:71)~~ | Facebook, Instagram, YouTube | release `takhayyal-candidate` | `publication-takhayyal.md` : « Short 3 » |
+| ~~ven. 18 déc.~~ | ~~« لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31)~~ | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
+| ~~sam. 19 déc.~~ | ~~« سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`)~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
+| ~~dim. 20 déc.~~ | ~~« بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
 | lun. 21 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
 | lun. 21 déc. | « معاك 5 ثواني » 7 : «سفرة» في سورة عبس؟ (80:15) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 7 » |
 | mar. 22 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
