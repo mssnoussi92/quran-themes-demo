@@ -34,7 +34,10 @@ tall:
 files: takhayyal                 # takhayyal-film-16x9.mp4, takhayyal-short-<n>-<id>.mp4
 title: { ar: "تخيّل لو…", en: "Imagine if…" }
 handle: "@quran_words_daily"
-platforms: [facebook, instagram, youtube]  # pas TikTok : une chaîne à part depuis le 2026-11-29 (sa décision), comme « بس ربنا قال » ; ni jumeaux TikTok
+platforms: [facebook, instagram, youtube, tiktok]  # TikTok ajouté le 2026-12-20 : les trois shorts essayés sur la chaîne
+# TikTok, tels quels (arabe, sous-titres anglais), rendus une seconde fois signés @quran.words.daily (son choix, question à
+# choix : « Tester 3 sketches validés » ; brouillons les 23, 24 et 25 décembre, calendar-tiktok.md). Avant : pas TikTok,
+# une chaîne à part depuis le 2026-11-29 (sa décision), ni jumeaux TikTok.
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 143-trial-takhayyal
 outro: 12
