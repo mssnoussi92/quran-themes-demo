@@ -104,7 +104,7 @@ les cinq épisodes de « فيه ناس كده » du lundi 14 au jeudi 17 et le s
 **Le quiz « معاك 5 ثواني » sur Instagram, les lundis d'un film** (choix du propriétaire, 2026-11-17 : « à partir du lundi
 prochain, sur Instagram seulement, puisque c'est le jour du film et qu'on ne publie plus de films sur Instagram » ;
 publié par quran-reels, qui sort chaque ligne d'un même jour sur ses propres plateformes) : une ligne de plus sous le
-film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir du 27 novembre, donc le lundi 30) ; les lundis d'un film sont le 23 et le 30 novembre, puis le 7 décembre (le film de « مخيّر ولا مسيّر؟ », avancé ; le stock de la Page n'a que trois quiz).
+film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir du 27 novembre, donc le lundi 30) ; les lundis d'un film sont le 23 et le 30 novembre, puis le 7 décembre (le film de « مخيّر ولا مسيّر؟ », avancé ; le stock de la Page n'a que trois quiz) ; à 16 h depuis le 3 décembre. **Un quatrième le lundi 21 décembre** (demande du propriétaire, 2026-12-20 : « sur Instagram il faut produire un épisode de quiz pour lundi » ; script « سفرة » validé le même soir, `content/trial/safara.yaml`) : le film de « وتحسبونه هيّنًا » n'y va pas.
 
 | Date | Quoi | Où | Fichiers | Texte (section de `docs/retention/…`) |
 | --- | --- | --- | --- | --- |
@@ -150,6 +150,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | sam. 19 déc. | « سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`) | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
 | dim. 20 déc. | « بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
 | lun. 21 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
+| lun. 21 déc. | « معاك 5 ثواني » 7 : «سفرة» في سورة عبس؟ (80:15) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 7 » |
 | mar. 22 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
 | mer. 23 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
 | jeu. 24 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |

@@ -5019,6 +5019,88 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "80:11": {
+      "file": "080.mp3",
+      "start": 37.81,
+      "end": 42.35,
+      "seconds": 4.54,
+      "words": [
+        [1, 0.0, 0.5],
+        [2, 0.5, 3.16],
+        [3, 3.16, 4.54]
+      ],
+      "heard": "كلا إنها تذكرة",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "80:12": {
+      "file": "080.mp3",
+      "start": 42.35,
+      "end": 46.37,
+      "seconds": 4.02,
+      "words": [
+        [1, 0.0, 0.56],
+        [2, 0.56, 2.74],
+        [3, 2.74, 4.02]
+      ],
+      "heard": "فمن شاء ذكره",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "80:13": {
+      "file": "080.mp3",
+      "start": 46.37,
+      "end": 49.33,
+      "seconds": 2.96,
+      "words": [
+        [1, 0.0, 0.2],
+        [2, 0.2, 0.94],
+        [3, 0.94, 2.96]
+      ],
+      "heard": "في صحف مكرمة",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "80:14": {
+      "file": "080.mp3",
+      "start": 49.33,
+      "end": 52.47,
+      "seconds": 3.14,
+      "words": [
+        [1, 0.0, 1.12],
+        [2, 1.12, 3.14]
+      ],
+      "heard": "مرفوعة مطهرة",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "80:15": {
+      "file": "080.mp3",
+      "start": 52.47,
+      "end": 54.55,
+      "seconds": 2.08,
+      "words": [
+        [1, 0.0, 0.86],
+        [2, 0.86, 2.08]
+      ],
+      "heard": "بأيدي سفرة",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "80:16": {
+      "file": "080.mp3",
+      "start": 54.55,
+      "end": 56.99,
+      "seconds": 2.44,
+      "words": [
+        [1, 0.0, 0.78],
+        [2, 0.78, 2.44]
+      ],
+      "heard": "كرام بررة",
+      "match": 1.0,
+      "note": "end 56.99 s at -35 dB",
+      "method": "set by hand (envelope), words by Whisper"
+    },
     "80:27": {
       "file": "080.mp3",
       "start": 105.77,

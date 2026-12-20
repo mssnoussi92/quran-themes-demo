@@ -3024,3 +3024,73 @@
   validated_by: mssnoussi92
   notes: "le sens de 27:47 (le bien et le mal qui arrivent sont décrétés par Dieu ; une épreuve) ; sketch « يوم نحس », série « فيه ناس كده », épisode 7 (2026-12-06)"
   text_ar: 'قال قوم صالح له: تَشاءَمْنا بك وبمن معك ممن دخل في دينك، قال لهم صالح: ما أصابكم الله مِن خير أو شر فهو مقدِّره عليكم ومجازيكم به، بل أنتم قوم تُخْتَبرون بالسراء والضراء والخير والشر.'
+- id: tafsir.muyassar.80.15
+  type: tafsir
+  ref: {edition: muyassar, surah: 80, ayah: 15}
+  url: https://quran.com/80:15/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/80:15
+    edition: Tafsir Muyassar
+    verses: ["80:9", "80:10", "80:11", "80:12", "80:13", "80:14", "80:15", "80:16"]
+    retrieved: '2026-12-20'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« بأيدي ملائكة كتبة، سفراء بين الله وخلقه » : سفرة, les anges, envoyés entre Dieu et Sa création ; le Coran en pages préservées (معاك 5 ثواني, safara, proposé le 2026-12-20)"
+  text_ar: وأمَّا من كان حريصا على لقائك، وهو يخشى الله من التقصير في الاسترشاد، فأنت عنه تتشاغل. ليس الأمر كما فعلت أيها الرسول، إن هذه السورة موعظة لك ولكل من شاء الاتعاظ. فمن شاء ذكر الله وَأْتَمَّ بوحيه. هذا الوحي، وهو القرآن في صحف معظمة، موقرة، عالية القدر مطهرة من الدنس والزيادة والنقص، بأيدي ملائكة كتبة، سفراء بين الله وخلقه، كرام الخلق، أخلاقهم وأفعالهم بارة طاهرة.
+- id: tafsir.saadi.80.14
+  type: tafsir
+  ref: {edition: saadi, surah: 80, ayah: 14}
+  url: https://quran.com/80:14/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/80:14
+    edition: السعدي Al-Sa'di
+    verses: ["80:14"]
+    retrieved: '2026-12-20'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« مطهرة… عن أن تنالها أيدي الشياطين » : aucun démon ne l'atteint (معاك 5 ثواني, safara, proposé le 2026-12-20)"
+  text_ar: '[ مَرْفُوعَةٍ } القدر والرتبة { مُطَهَّرَةٌ } من الآفات و عن أن تنالها أيدي الشياطين أو يسترقوها'
+- id: tafsir.saadi.80.15
+  type: tafsir
+  ref: {edition: saadi, surah: 80, ayah: 15}
+  url: https://quran.com/80:15/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/80:15
+    edition: السعدي Al-Sa'di
+    verses: ["80:15"]
+    retrieved: '2026-12-20'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وهم الملائكة الذين هم السفراء بين الله وبين عباده » (معاك 5 ثواني, safara, proposé le 2026-12-20)"
+  text_ar: '{ بِأَيْدِي سَفَرَةٍ } وهم الملائكة [الذين هم] السفراء بين الله وبين عباده،'
+- id: tafsir.saadi.80.16
+  type: tafsir
+  ref: {edition: saadi, surah: 80, ayah: 16}
+  url: https://quran.com/80:16/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/80:16
+    edition: السعدي Al-Sa'di
+    verses: ["80:16"]
+    retrieved: '2026-12-20'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« جعل السفراء فيه إلى الرسل الملائكة… ولم يجعل للشياطين عليه سبيلا » (معاك 5 ثواني, safara, proposé le 2026-12-20)"
+  text_ar: '{ كِرَامٍ } أي: كثيري الخير والبركة، { بَرَرَةٍ } قلوبهم وأعمالهم.وذلك كله حفظ من الله لكتابه، أن جعل السفراء فيه إلى الرسل الملائكة الكرام الأقوياء الأتقياء، ولم يجعل للشياطين عليه سبيلا، وهذا مما يوجب الإيمان به وتلقيه بالقبول، ولكن مع هذا أبى الإنسان إلا كفورا.'
+- id: tafsir.ibn-kathir.80.15
+  type: tafsir
+  ref: {edition: ibn-kathir, surah: 80, ayah: 15}
+  url: https://quran.com/80:15/tafsirs/ar-tafsir-ibn-kathir
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/14/by_ayah/80:15
+    edition: Tafsir Ibn Kathir
+    verses: ["80:15"]
+    retrieved: '2026-12-20'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "les avis (anges : Ibn Abbas, Mujahid… ; Compagnons ; lecteurs), Ibn Jarir : le juste, les anges ; « السفير » ; al-Bukhari : comme l'envoyé qui réconcilie (معاك 5 ثواني, safara, proposé le 2026-12-20)"
+  text_ar: "وقوله ( بأيدي سفرة ) قال ابن عباس ومجاهد والضحاك وابن زيد هي الملائكة . وقال وهب بن منبه هم أصحاب محمد صلى الله عليه وسلم وقال قتادة هم القراء وقال ابن جريج عن ابن عباس السفرة بالنبطية القراء\nوقال ابن جرير الصحيح أن السفرة الملائكة والسفرة يعني بين الله وبين خلقه ومنه يقال : السفير الذي يسعى بين الناس في الصلح والخير كما قال الشاعر :\nوما أدع السفارة بين قومي وما أمشي بغش إن مشيت\nوقال البخاري سفرة الملائكة . سفرت أصلحت بينهم وجعلت الملائكة إذا نزلت بوحي الله وتأديته كالسفير الذي يصلح بين القوم ."

@@ -1,6 +1,6 @@
 # You Have 5 Seconds · معاك 5 ثواني : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-11-17**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18 et le 2026-12-20** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-20**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · A "car" in Surat Yusuf? · «سيارة» في سورة يوسف؟
 
@@ -664,4 +664,116 @@ Footage: Pixabay (AcornStudioSpain) · Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #سورة_النمل #القرآن_الكريم #معاك_5_ثواني #Quran #قصص_القرآن
+```
+
+## Short 7 · A "dining table" in Surat 'Abasa? · «سفرة» في سورة عبس؟
+
+`quiz-short-7-safara.mp4` (TikTok : `quiz-short-7-safara-tiktok.mp4`, signée `@quran.words.daily`) · 0:49 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `quiz-short-7-safara-cover.jpg`
+
+**Facebook · Titre**
+
+```text
+«سفرة» في سورة عبس؟
+A "dining table" in Surat 'Abasa?
+```
+
+**Facebook · Description**
+
+```text
+«سفرة» في سورة عبس… لا سفرة الأكل ولا رحلة. معاك 5 ثواني.
+"Safarah" in Surat 'Abasa… neither a dining table nor a trip. You have 5 seconds.
+
+🎙️ صوت بالذكاء الاصطناعي · AI voice
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#سورة_عبس #القرآن_الكريم #معاك_5_ثواني
+```
+
+**Instagram · Titre**
+
+```text
+«سفرة» في سورة عبس؟
+A "dining table" in Surat 'Abasa?
+```
+
+**Instagram · Description**
+
+```text
+«سفرة» في سورة عبس… لا سفرة الأكل ولا رحلة. معاك 5 ثواني.
+"Safarah" in Surat 'Abasa… neither a dining table nor a trip. You have 5 seconds.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#سورة_عبس #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
+```
+
+Sur TikTok : la vidéo `quiz-short-7-safara-tiktok.mp4`, signée `@quran.words.daily`.
+
+**TikTok · Titre**
+
+```text
+«سفرة» في سورة عبس؟
+A "dining table" in Surat 'Abasa?
+```
+
+**TikTok · Description**
+
+```text
+«سفرة» في سورة عبس… لا سفرة الأكل ولا رحلة. معاك 5 ثواني.
+"Safarah" in Surat 'Abasa… neither a dining table nor a trip. You have 5 seconds.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**TikTok · Hashtags (5)**
+
+```text
+#سورة_عبس #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
+```
+
+**YouTube · Titre (55/100)**
+
+```text
+«سفرة» في سورة عبس؟ · A "dining table" in Surat 'Abasa?
+```
+
+**YouTube · Description**
+
+```text
+«سفرة» في سورة عبس (عبس 15) مش سفرة الأكل ولا رحلة: معناها الملائكة، السفرا بين ربنا ورسله… والقرآن في إيديهم محفوظ من كل شيطان.
+
+"Safarah" in Surat 'Abasa (80:15) is neither a dining table nor a trip: al-Muyassar and as-Sa'di read it as the angels, the envoys between God and His messengers. The Quran in their hands is kept from every devil.
+
+معاك 5 ثواني · 7 · You Have 5 Seconds · 7
+
+صوت الراوي مولَّد بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic)
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Surah 'Abasa (80:11-16) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/80/11-16
+• Meaning after Al-Tafsir al-Muyassar (80:15) · https://quran.com/80:15/tafsirs/ar-tafsir-muyassar
+• Meaning after Tafsir as-Sa'di (80:15) · https://quran.com/80:15/tafsirs/ar-tafseer-al-saddi
+• Meaning after Tafsir as-Sa'di (80:16) · https://quran.com/80:16/tafsirs/ar-tafseer-al-saddi
+• Meaning after Tafsir Ibn Kathir (80:15) · https://quran.com/80:15/tafsirs/ar-tafsir-ibn-kathir
+• Meaning after Tafsir as-Sa'di (80:14) · https://quran.com/80:14/tafsirs/ar-tafseer-al-saddi
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#سورة_عبس #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
 ```

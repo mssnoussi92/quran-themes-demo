@@ -2144,3 +2144,16 @@ et le lecteur de quran-reels rattache chaque dimanche à sa vidéo. « الصا�
 26 janvier se décide à la revue du 3 janvier** (son choix ; la session recommandait des sketches en shorts, sans film 16:9 :
 les cinq films mis en ligne par quran-reels ont fait 31 vues au plus sur YouTube).
 
+
+### 2026-12-20 · Un quiz 7 pour Instagram, « «سفرة» في سورة عبس؟ »
+
+Sa demande du soir : « sur Instagram il faut produire un épisode de quiz pour lundi » (le film du lundi 21 n'y va pas ; les
+trois quiz de la Page étaient sortis). Avis donné avant : le quiz 3 a fait 1 398 vues à 48 h sur Instagram, comme les autres
+vidéos de décembre (1 248 en médiane, 25 vidéos), mais aucun commentaire, sa raison d'être ; son gain est de remplir le lundi
+d'Instagram. Trois choix proposés (« سفرة » recommandé, « نعمة الله » 14:34, un quiz de la page test signé de nouveau) :
+**script « سفرة » validé** le même soir (80:15 : les anges, al-Muyassar, as-Sa'di, Ibn Kathir avec Ibn Jarir ; la nuit du
+quiz 2). Sources au registre, coupe de 80:11-16 (la fin de 80:16 sur l'enveloppe), voix : **la première prise lisait
+« سُفرة »** (mesure des voyelles : F2 ≈ 980 Hz), refaite avec le mot voyellé dans la réplique (la règle de `voice-spelling`,
+oubliée avant la requête) ; deux requêtes. Rendu par le workflow `film` (run 50685720087, 0:49), **tout validé par lui le
+2026-12-20** (« je valide tout » : la vidéo, la voix, la couverture, la légende Instagram, les 11 sources). Au calendrier le
+lundi 21 décembre à 16 h, Instagram seul (`content/trial/safara.yaml`, `docs/scripts/quiz.md`, « Short 7 »).

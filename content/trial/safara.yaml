@@ -1,0 +1,76 @@
+# « معاك 5 ثواني », quiz 7 de la Page (content/trial/quiz.yaml ; script : docs/scripts/quiz.md, « Short 7 ») : le sens d'un
+# mot. « سَفَرَةٍ » de 80:15 n'est ni la table du repas (« السفرة » en égyptien) ni un voyage (« سفرة ») : ce sont les anges,
+# les envoyés entre Dieu et Ses messagers (al-Muyassar, as-Sa'di ; Ibn Kathir cite les autres avis et retient celui-là avec
+# Ibn Jarir). Les lettres sont les mêmes, pas les voyelles : le mot est écrit voyellé, du registre. Aucun ange n'est figuré :
+# la nuit générée du quiz 2 et sa lumière qui monte (KhatimaPicture). Demandé par le propriétaire le 2026-12-20 pour
+# Instagram, le lundi 21 décembre (le film du jour n'y va pas). Script écrit par la session le 2026-12-20.
+id: safara
+# « Je valide le script « سفرة » » du propriétaire (2026-12-20, question à choix nommant le script tel qu'envoyé en aperçu :
+# la question, les trois choix, la récitation de 80:11-16, les trois répliques de sens et leurs références, la fin ; le
+# clip du quiz 2). Ni la voix, ni la vidéo, ni les textes à coller. Inscrit sur sa parole.
+script_validated: { by: mssnoussi92, on: 2026-12-20 }
+# « Je valide tout » du propriétaire (2026-12-20, question à choix nommant la vidéo telle qu'envoyée, workflow `film`, run
+# 50685720087 : montage, voix, ambiance ; la couverture ; la légende Instagram de l'aperçu ; les 11 sources, 80:11-16 et
+# cinq passages de tafsir). Inscrit sur sa parole.
+validated: { by: mssnoussi92, on: 2026-12-20, what: [voice, montage, cover, publish, ambience] }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 180-trial-safara
+# la nuit générée du quiz 2 (khatima), choisie par le propriétaire le 2026-11-17 et validée sur sa vidéo le 2026-11-18 ;
+# reprise pour ce short dans le script qu'il a validé le 2026-12-20 (« le clip du quiz 2, déjà validé »)
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1380, veil: 0.6 }
+ambience: { source: bigsoundbank, id: "1880", title: "Campaign at Night #4", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/campaign-at-night-4-s1880.html", from: 20, seconds: 60, level: -38 }
+cover: { scene: ask, title: "«سفرة» في سورة عبس؟", tag: "معاك 5 ثواني", focus: 1000 }
+quiz:
+  head: { verse: quran.80.15, from: 2, to: 2 }        # « سَفَرَةٍ », écrit en or au-dessus de la question
+  choices:
+    - { ar: "سفرة الأكل", en: "the dining table" }
+    - { ar: "رحلة سفر", en: "a trip" }
+    - { ar: "ملائكة", en: "angels", right: true }
+publish:
+  title: { en: "A \"dining table\" in Surat 'Abasa?", ar: "«سفرة» في سورة عبس؟" }
+  part: 7
+  hashtags: ["#سورة_عبس", "#معاني_الكلمات"]
+  hook:      # légende courte d'Instagram ; proposée par la session, validée par le propriétaire le 2026-12-20 (« je valide tout »)
+    ar: "«سفرة» في سورة عبس… لا سفرة الأكل ولا رحلة. معاك 5 ثواني."
+    en: "\"Safarah\" in Surat 'Abasa… neither a dining table nor a trip. You have 5 seconds."
+    validated: 2026-12-20
+  description:
+    en: "\"Safarah\" in Surat 'Abasa (80:15) is neither a dining table nor a trip: al-Muyassar and as-Sa'di read it as the angels, the envoys between God and His messengers. The Quran in their hands is kept from every devil."
+    ar: "«سفرة» في سورة عبس (عبس 15) مش سفرة الأكل ولا رحلة: معناها الملائكة، السفرا بين ربنا ورسله… والقرآن في إيديهم محفوظ من كل شيطان."
+segments:
+  - narration: ask
+    silent: true
+    hold: 6.8
+    scene: ask
+    sfx: [[count, 0], [impact, 5.0]]
+    lines:
+      - ar: "في سورة عبس يعني إيه؟"
+        en: "In Surat 'Abasa… what does it mean?"
+  - verses: [quran.80.11, quran.80.12, quran.80.13, quran.80.14, quran.80.15, quran.80.16]
+    scene: listen
+  - narration: meaning
+    scene: meaning
+    sources: [tafsir.muyassar.80.15, tafsir.saadi.80.15]
+    lines:
+      - ar: "«سَفَرَة» هنا… معناها: الملايكة."
+        en: "\"Safarah\" here… means: the angels."
+  - narration: envoys
+    scene: meaning
+    sources: [tafsir.saadi.80.15, tafsir.saadi.80.16, tafsir.ibn-kathir.80.15]
+    lines:
+      - ar: "سمّاهم كده… عشان هم السُّفَرا بين ربنا ورسله… زي السفير بالظبط."
+        en: "They are called so… because they are the envoys between God and His messengers… just like an ambassador."
+  - narration: kept
+    scene: meaning
+    sources: [tafsir.saadi.80.14, tafsir.saadi.80.16]
+    lines:
+      - ar: "والقرآن في إيديهم… محفوظ، ولا شيطان يقرب له."
+        en: "And the Quran in their hands… is kept safe: no devil comes near it."
+  - narration: close
+    scene: close
+    lines:
+      - ar: "تفتكر فيه كلمة تانية في القرآن… معناها غير اللي بنقوله النهارده؟"
+        en: "Do you think there's another word in the Quran… whose meaning isn't what we say today?"
+      - ar: "ولسه فيه أسئلة… تابعنا."
+        en: "And there are more questions… follow us."

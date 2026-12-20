@@ -594,3 +594,47 @@ barré)
   bêtes ; la pièce de prière, reprise ; le puits, repris ; le fleuve et la caisse.
 - **La voix** : 7 requêtes, une par quiz (sur les 10 du palier gratuit), le jour de ta validation.
 - **Les textes** des légendes (titre, accroche, hashtags) : avec les vidéos, à valider.
+
+## Short 7 · `safara` · «سفرة» في سورة عبس؟ · A "dining table" in Surat 'Abasa?
+
+**Script validé par le propriétaire le 2026-12-20** (question à choix : « Je valide le script « سفرة » », sur l'aperçu
+ci-dessous, tel quel). Demandé par lui le même soir pour Instagram, le lundi 21 décembre : le film du jour
+(« وتحسبونه هيّنًا ») n'y va pas, et le stock de la Page n'avait plus de quiz (les trois sont sortis les 23 et 30 novembre et
+le 7 décembre). Écrit par la session ; sens vérifiés le 2026-12-20 dans al-Muyassar, as-Sa'di et Ibn Kathir (quran.ai, puis
+le registre). Environ **0:47** : 6,8 s de question, 19,2 s de récitation (80:11-16 entiers, Tawfiq As-Sayegh, coupes du
+2026-12-20 ; la fin de 80:16 posée sur l'enveloppe, au plus calme avant 80:17), la voix.
+
+**Pourquoi ce mot** : en égyptien, « السُّفرة » est la table du repas et « سَفْرة » un voyage ; dans 80:15, « سَفَرَةٍ » sont
+les anges. Les lettres sont les mêmes, pas les voyelles : le mot est écrit voyellé (registre). Ibn Kathir cite les avis
+(les anges : Ibn Abbas, Mujahid, ad-Dahhak, Ibn Zayd ; les Compagnons : Wahb ; les lecteurs : Qatada) et retient les anges
+avec Ibn Jarir ; al-Muyassar et as-Sa'di disent les anges. « قرّاء », un avis rapporté, n'est pas parmi les choix : aucun mauvais choix n'est vrai pour un commentateur.
+
+**L'image** : la nuit générée du quiz 2 et sa lumière qui monte sous la récitation (`KhatimaPicture`), déjà validée par
+lui. Aucun ange n'est figuré, ni les pages qu'ils tiennent : le texte et la récitation seulement.
+
+**Muet · `ask`** (première image ; 5 s de compteur ; aucune voix)
+- Écrit : « سَفَرَةٍ » (80:15, en or, du registre) · « في سورة عبس يعني إيه؟ »  
+  *In Surat 'Abasa… what does it mean?*
+- Les trois choix : **سفرة الأكل** · **رحلة سفر** · **ملائكة**  
+  *the dining table · a trip · angels* ; les deux mauvais sont ce que « سفرة » veut dire aujourd'hui.
+
+**Muet · `answer`** (le choc ; « سفرة الأكل » et « رحلة سفر » barrés ; « ملائكة » en or)
+
+**versets 80:11-16, récités entiers** (le mot en or quand il est récité)
+
+**narration · `meaning`** (la référence écrite sous chaque réplique)
+- «سَفَرَة» هنا… معناها: الملايكة.  
+  *"Safarah" here… means: the angels.* · al-Muyassar sur 80:9-16 (« بأيدي ملائكة كتبة ») et as-Sa'di sur 80:15 (« وهم الملائكة »)
+- سمّاهم كده… عشان هم السُّفَرا بين ربنا ورسله… زي السفير بالظبط.  
+  *They are called so… because they are the envoys between God and His messengers… just like an ambassador.* · as-Sa'di sur
+  80:15 (« السفراء بين الله وبين عباده ») et 80:16 (« جعل السفراء فيه إلى الرسل الملائكة ») ; Ibn Kathir sur 80:15 (Ibn Jarir :
+  « ومنه يقال: السفير » ; al-Bukhari : « كالسفير الذي يصلح بين القوم »)
+- والقرآن في إيديهم… محفوظ، ولا شيطان يقرب له.  
+  *And the Quran in their hands… is kept safe: no devil comes near it.* · as-Sa'di sur 80:14 (« عن أن تنالها أيدي الشياطين ») et
+  80:16 (« ولم يجعل للشياطين عليه سبيلا »)
+
+**narration · `close`**
+- تفتكر فيه كلمة تانية في القرآن… معناها غير اللي بنقوله النهارده؟  
+  *Do you think there's another word in the Quran… whose meaning isn't what we say today?* · la question ouverte
+- ولسه فيه أسئلة… تابعنا.  
+  *And there are more questions… follow us.* · aucun quiz suivant n'est prévu : la phrase générique
