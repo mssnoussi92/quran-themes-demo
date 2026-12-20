@@ -738,7 +738,7 @@ const YammPicture: Drawn = ({ t, show, since, horizon }) => {
 const IDS = Object.keys(QUIZ) as Id[];
 export const QUIZ_PICTURES: Record<string, Drawn> = {
   sayyara: SayyaraPicture, khatima: KhatimaPicture, qalaha: QalahaPicture, "qalaha-en": QalahaPicture, dabba: DabbaPicture, sabr: SabrPicture, hudhud: HudhudPicture,
-  qitr: QitrPicture, marah: MarahPicture, dhahib: DhahibPicture, abb: AbbPicture, khashi: KhashiPicture, faqir: FaqirPicture, yamm: YammPicture,
+  safara: KhatimaPicture, qitr: QitrPicture, marah: MarahPicture, dhahib: DhahibPicture, abb: AbbPicture, khashi: KhashiPicture, faqir: FaqirPicture, yamm: YammPicture,
 };
 export const QUIZ_OVERLAYS: Record<string, Drawn> = Object.fromEntries(IDS.map((id) => [id, makeOverlay(id)]));
 /** The question and the lines of the voice under the words of the question (to 600); the countdown, the choices and the

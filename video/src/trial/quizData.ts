@@ -412,6 +412,44 @@ export const QUIZ = {
   ],
   "both": false
  },
+ "safara": {
+  "head": {
+   "id": "quran.80.15",
+   "surah": 80,
+   "ayah": 15,
+   "name": "عبس",
+   "name_en": "'Abasa",
+   "first": 2,
+   "last": 2,
+   "words": [
+    "سَفَرَةٍ"
+   ]
+  },
+  "choices": [
+   {
+    "ar": "سفرة الأكل",
+    "en": "the dining table",
+    "right": false,
+    "icon": null,
+    "note": null
+   },
+   {
+    "ar": "رحلة سفر",
+    "en": "a trip",
+    "right": false,
+    "icon": null,
+    "note": null
+   },
+   {
+    "ar": "ملائكة",
+    "en": "angels",
+    "right": true,
+    "icon": null,
+    "note": null
+   }
+  ],
+  "both": false
+ },
  "qitr": {
   "head": {
    "id": "quran.18.96",

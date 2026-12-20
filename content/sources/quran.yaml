@@ -4388,6 +4388,120 @@
   text_ar: وَقَالَ إِنِّى ذَاهِبٌ إِلَىٰ رَبِّى سَيَهْدِينِ
   text_en: And [then] he said, "Indeed, I will go to [where I am ordered by] my Lord; He will guide me.
   text_fr: 'Et il dit : "Moi, je pars vers mon Seigneur et Il me guidera.'
+- id: quran.80.11
+  type: ayah
+  ref: {surah: 80, ayah: 11}
+  url: https://quran.com/80/11
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:11
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:11
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:11
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: كَلَّآ إِنَّهَا تَذْكِرَةٌ
+  text_en: No! Indeed, they [i.e., these verses] are a reminder;
+  text_fr: N’agis plus ainsi ! Vraiment ceci est un rappel,
+- id: quran.80.12
+  type: ayah
+  ref: {surah: 80, ayah: 12}
+  url: https://quran.com/80/12
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:12
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:12
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:12
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: فَمَن شَآءَ ذَكَرَهُۥ
+  text_en: So whoever wills may remember it.
+  text_fr: quiconque veut, donc, s’en rappelle,
+- id: quran.80.13
+  type: ayah
+  ref: {surah: 80, ayah: 13}
+  url: https://quran.com/80/13
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:13
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:13
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:13
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: فِى صُحُفٍ مُّكَرَّمَةٍ
+  text_en: '[It is recorded] in honored sheets,'
+  text_fr: consigné dans des feuilles honorées,
+- id: quran.80.14
+  type: ayah
+  ref: {surah: 80, ayah: 14}
+  url: https://quran.com/80/14
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:14
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:14
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:14
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: مَّرْفُوعَةٍ مُّطَهَّرَةٍۭ
+  text_en: Exalted and purified,
+  text_fr: élevées, purifiées,
+- id: quran.80.15
+  type: ayah
+  ref: {surah: 80, ayah: 15}
+  url: https://quran.com/80/15
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:15
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:15
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:15
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: بِأَيْدِى سَفَرَةٍ
+  text_en: '[Carried] by the hands of messenger-angels,'
+  text_fr: entre les mains d’ambassadeur ,
+- id: quran.80.16
+  type: ayah
+  ref: {surah: 80, ayah: 16}
+  url: https://quran.com/80/16
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=80:16
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=80:16
+    translator: Saheeh International
+    surah_ar: عبس
+    surah_en: "'Abasa"
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=80:16
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-20'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « سفرة » (safara) de la Page, proposé le 2026-12-20"
+  text_ar: كِرَامٍۭ بَرَرَةٍ
+  text_en: Noble and dutiful.
+  text_fr: nobles, obéissants.
 - id: quran.80.27
   type: ayah
   ref: {surah: 80, ayah: 27}
