@@ -2157,3 +2157,10 @@ quiz 2). Sources au registre, coupe de 80:11-16 (la fin de 80:16 sur l'enveloppe
 oubliée avant la requête) ; deux requêtes. Rendu par le workflow `film` (run 50685720087, 0:49), **tout validé par lui le
 2026-12-20** (« je valide tout » : la vidéo, la voix, la couverture, la légende Instagram, les 11 sources). Au calendrier le
 lundi 21 décembre à 16 h, Instagram seul (`content/trial/safara.yaml`, `docs/scripts/quiz.md`, « Short 7 »).
+
+**Sa page** (« oui, republie la page ») : le quiz 7 y entre, en tête ; barrés au calendrier d'après `themes.json` et
+`themes-matin.json` de quran-reels, les vidéos publiées du 8 au 20 décembre (13 lignes de `calendar.md`, 10 de
+`calendar-matin.md`) sortent de la page : 24 cartes et 48 médias, et six sections entières (« تخيّل لو… », « والنبي ﷺ علّمنا »,
+« بس ربنا قال » 2 à 5, « مخيّر ولا مسيّر؟ », « سنريهم آياتنا », « آية وحكايتها »). Refaite sur des vidéos-témoins
+(`witness.py`), les cartes restantes identiques à la page en ligne ; seuls `index.html` et les deux médias du quiz envoyés.
+Elle pèse ≈ 167 Mio sur 256.
