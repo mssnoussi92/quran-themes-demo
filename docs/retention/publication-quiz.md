@@ -1,6 +1,6 @@
 # You Have 5 Seconds · معاك 5 ثواني : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18** ; une vidéo qui ne l'est pas encore le dit dans sa section ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-11-17**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18 et le 2026-12-20** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-20**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · A "car" in Surat Yusuf? · «سيارة» في سورة يوسف؟
 
@@ -669,8 +669,6 @@ Footage: Pixabay (AcornStudioSpain) · Ambience: BigSoundBank (Joseph Sardin)
 ## Short 7 · A "dining table" in Surat 'Abasa? · «سفرة» في سورة عبس؟
 
 `quiz-short-7-safara.mp4` (TikTok : `quiz-short-7-safara-tiktok.mp4`, signée `@quran.words.daily`) · 0:49 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `quiz-short-7-safara-cover.jpg`
-
-Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
 
 **Facebook · Titre**
 

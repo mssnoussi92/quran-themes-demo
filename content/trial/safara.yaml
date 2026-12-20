@@ -9,6 +9,10 @@ id: safara
 # la question, les trois choix, la récitation de 80:11-16, les trois répliques de sens et leurs références, la fin ; le
 # clip du quiz 2). Ni la voix, ni la vidéo, ni les textes à coller. Inscrit sur sa parole.
 script_validated: { by: mssnoussi92, on: 2026-12-20 }
+# « Je valide tout » du propriétaire (2026-12-20, question à choix nommant la vidéo telle qu'envoyée, workflow `film`, run
+# 50685720087 : montage, voix, ambiance ; la couverture ; la légende Instagram de l'aperçu ; les 11 sources, 80:11-16 et
+# cinq passages de tafsir). Inscrit sur sa parole.
+validated: { by: mssnoussi92, on: 2026-12-20, what: [voice, montage, cover, publish, ambience] }
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 180-trial-safara
@@ -27,9 +31,10 @@ publish:
   title: { en: "A \"dining table\" in Surat 'Abasa?", ar: "«سفرة» في سورة عبس؟" }
   part: 7
   hashtags: ["#سورة_عبس", "#معاني_الكلمات"]
-  hook:      # légende courte d'Instagram ; proposée par la session le 2026-12-20, à valider
+  hook:      # légende courte d'Instagram ; proposée par la session, validée par le propriétaire le 2026-12-20 (« je valide tout »)
     ar: "«سفرة» في سورة عبس… لا سفرة الأكل ولا رحلة. معاك 5 ثواني."
     en: "\"Safarah\" in Surat 'Abasa… neither a dining table nor a trip. You have 5 seconds."
+    validated: 2026-12-20
   description:
     en: "\"Safarah\" in Surat 'Abasa (80:15) is neither a dining table nor a trip: al-Muyassar and as-Sa'di read it as the angels, the envoys between God and His messengers. The Quran in their hands is kept from every devil."
     ar: "«سفرة» في سورة عبس (عبس 15) مش سفرة الأكل ولا رحلة: معناها الملائكة، السفرا بين ربنا ورسله… والقرآن في إيديهم محفوظ من كل شيطان."
