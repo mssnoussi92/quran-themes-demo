@@ -2130,3 +2130,17 @@ coller, ses trois sources : Tirmidhi 1614, 27:47, al-Muyassar sur 27:47). **Sa d
 **Sa page** : `gallery.py` lit aussi `calendar-matin.md` (`ALSO`, `--also`) : une ligne barrée du calendrier du matin y
 sort sa vidéo, comme celles de `calendar.md`. Barrés ce jour, d'après `themes.json` et `themes-matin.json` de quran-reels :
 le film « مخيّر ولا مسيّر؟ » et le quiz 3 (Instagram) du lundi 7, « والنبي ﷺ علّمنا » 1 du matin du 7. L'épisode 7 y entre.
+
+## 2026-12-20 · Les dimanches de janvier : « فيه ناس كده » 7, puis « فاهمينها غلط »
+
+**Sa décision à la revue du 20 décembre** (quran-reels, ticket #166 ; question à choix : « Ép. 7 le 3, Ghalat ensuite », la
+recommandation de la session) : « فيه ناس كده » 7, « يوم نحس!! », le dimanche 3 janvier à 16 h ; « فاهمينها غلط » 1 à 4 les
+dimanches 10, 17, 24 et 31 janvier à 16 h ; Facebook, Instagram et YouTube (`docs/retention/calendar.md`). Les dimanches de
+janvier étaient libres : une vidéo de plus, sans retirer le reel du matin. Les chiffres de la revue : les sketches du matin
+(14 au 19 décembre) ont fait mieux que les reels et les accroches sur YouTube (703 vues à 48 h, n = 3, contre 537 pour les
+accroches) ; les sketches en général, 1 218 sur YouTube en médiane (n = 5, « تخيّل لو… » 1 à 4 098), contre 410 pour les autres
+shorts de 16 h. Fichiers publics (`page-nas`, `page-ghalat`) ; `tools/trial/reels_reads.py` : les cinq vidéos « ready »,
+et le lecteur de quran-reels rattache chaque dimanche à sa vidéo. « الصاحب ساحب » reste en réserve. **La production après le
+26 janvier se décide à la revue du 3 janvier** (son choix ; la session recommandait des sketches en shorts, sans film 16:9 :
+les cinq films mis en ligne par quran-reels ont fait 31 vues au plus sur YouTube).
+
