@@ -38,6 +38,9 @@ platforms: [facebook, instagram, youtube, tiktok]  # TikTok ajouté le 2026-12-2
 # TikTok, tels quels (arabe, sous-titres anglais), rendus une seconde fois signés @quran.words.daily (son choix, question à
 # choix : « Tester 3 sketches validés » ; brouillons les 23, 24 et 25 décembre, calendar-tiktok.md). Avant : pas TikTok,
 # une chaîne à part depuis le 2026-11-29 (sa décision), ni jumeaux TikTok.
+# Les trois jumeaux TikTok (workflow `film`, `only: tiktok`, run 50694801120, release brouillon `takhayyal-candidate`) et
+# leurs légendes TikTok (les mêmes que sur Instagram) : validés par lui le 2026-12-21 (question à choix : « Je valide les
+# 3 vidéos et les 3 légendes »).
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 143-trial-takhayyal
 outro: 12

@@ -1,6 +1,6 @@
 # Imagine if… · تخيّل لو… : textes de publication
 
-Pour le film et chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-03** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-03**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour le film et chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-03** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-21**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Le film · Imagine all your wishes came true… the Quran answered · تخيّل لو كل أمنياتك اتحققت… القرآن جاوب
 
@@ -59,7 +59,7 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ## Short 1 · What if you woke up rich? · لو صحيت لقيت نفسك غني؟
 
-`takhayyal-short-1-tharwa.mp4`, signée `@quran_words_daily` · 1:03 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `takhayyal-short-1-tharwa-cover.jpg`
+`takhayyal-short-1-tharwa.mp4` (TikTok : `takhayyal-short-1-tharwa-tiktok.mp4`, signée `@quran.words.daily`) · 1:03 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `takhayyal-short-1-tharwa-cover.jpg`
 
 **Facebook · Titre**
 
@@ -100,6 +100,30 @@ If you woke up rich… would you still be the same?
 ```
 
 **Instagram · Hashtags (5)**
+
+```text
+#الرزق #القرآن_الكريم #تخيل_لو #Quran #سورة_الشورى
+```
+
+Sur TikTok : la vidéo `takhayyal-short-1-tharwa-tiktok.mp4`, signée `@quran.words.daily`.
+
+**TikTok · Titre**
+
+```text
+لو صحيت لقيت نفسك غني؟
+What if you woke up rich?
+```
+
+**TikTok · Description**
+
+```text
+لو صحيت لقيت نفسك غني… هتفضل زي ما إنت؟
+If you woke up rich… would you still be the same?
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**TikTok · Hashtags (5)**
 
 ```text
 #الرزق #القرآن_الكريم #تخيل_لو #Quran #سورة_الشورى
@@ -146,7 +170,7 @@ Sur YouTube : choisir le film comme « vidéo associée » du short, pour que le
 
 ## Short 2 · What if your angry prayer came true? · لو دعوة الغضب اتحققت؟
 
-`takhayyal-short-2-daawa.mp4`, signée `@quran_words_daily` · 1:07 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `takhayyal-short-2-daawa-cover.jpg`
+`takhayyal-short-2-daawa.mp4` (TikTok : `takhayyal-short-2-daawa-tiktok.mp4`, signée `@quran.words.daily`) · 1:07 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `takhayyal-short-2-daawa-cover.jpg`
 
 **Facebook · Titre**
 
@@ -187,6 +211,30 @@ If every prayer you said in anger came true… where would you be now?
 ```
 
 **Instagram · Hashtags (5)**
+
+```text
+#الدعاء #القرآن_الكريم #تخيل_لو #Quran #سورة_يونس
+```
+
+Sur TikTok : la vidéo `takhayyal-short-2-daawa-tiktok.mp4`, signée `@quran.words.daily`.
+
+**TikTok · Titre**
+
+```text
+لو دعوة الغضب اتحققت؟
+What if your angry prayer came true?
+```
+
+**TikTok · Description**
+
+```text
+لو كل دعوة بتقولها وإنت متعصّب اتحققت… كان زمانك فين؟
+If every prayer you said in anger came true… where would you be now?
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**TikTok · Hashtags (5)**
 
 ```text
 #الدعاء #القرآن_الكريم #تخيل_لو #Quran #سورة_يونس
@@ -233,7 +281,7 @@ Sur YouTube : choisir le film comme « vidéo associée » du short, pour que le
 
 ## Short 3 · What if the night never ended? · لو الليل ما خلصش؟
 
-`takhayyal-short-3-sarmad.mp4`, signée `@quran_words_daily` · 1:04 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `takhayyal-short-3-sarmad-cover.jpg`
+`takhayyal-short-3-sarmad.mp4` (TikTok : `takhayyal-short-3-sarmad-tiktok.mp4`, signée `@quran.words.daily`) · 1:04 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `takhayyal-short-3-sarmad-cover.jpg`
 
 **Facebook · Titre**
 
@@ -274,6 +322,30 @@ Every day we wish the night were longer… what if it never ended?
 ```
 
 **Instagram · Hashtags (5)**
+
+```text
+#نعمة_الصبح #القرآن_الكريم #تخيل_لو #Quran #سورة_القصص
+```
+
+Sur TikTok : la vidéo `takhayyal-short-3-sarmad-tiktok.mp4`, signée `@quran.words.daily`.
+
+**TikTok · Titre**
+
+```text
+لو الليل ما خلصش؟
+What if the night never ended?
+```
+
+**TikTok · Description**
+
+```text
+كل يوم بنتمنى الليل يطول… طب لو طال وما خلصش؟
+Every day we wish the night were longer… what if it never ended?
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**TikTok · Hashtags (5)**
 
 ```text
 #نعمة_الصبح #القرآن_الكريم #تخيل_لو #Quran #سورة_القصص

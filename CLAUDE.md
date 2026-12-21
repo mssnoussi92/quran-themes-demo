@@ -265,7 +265,7 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sources (`docs/retention/publication-takhayyal.md`). La légende courte du film vertical sur Facebook
   (`publish.hook` du film ; le texte envoyé d'abord dépassait ses 400 caractères) validée le même jour (« A · the three wishes »).
   **Au calendrier** (sa demande : « after the مخير او مسير », puis son choix « 14 Dec, the rest +1 week ») : le film le lundi
-  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Il a choisi de tout produire sans attendre les mesures des bonshommes.
+  14 décembre, les shorts du 15 au 17 ; les trois films d'après une semaine plus tard chacun (`docs/history.md`) ; **sur TikTok, ses trois shorts tels quels, en arabe, pour un essai** (son choix du 2026-12-20 ; jumeaux signés `@quran.words.daily` et légendes TikTok validés par lui le 2026-12-21 ; brouillons à 11 h les 23, 24 et 25 décembre, `calendar-tiktok.md`, jugé le 3 janvier) ; sur `main` (PR #117), fichiers publics (`page-takhayyal`, `page-takhayyal-9x16`), sur sa page. Il a choisi de tout produire sans attendre les mesures des bonshommes.
 - **Deux séries écrites, scripts validés par lui le 2026-12-03** (ses deux autres choix du 2026-12-02 ; « Yes continue writing » ;
   questions à choix : « I validate the parables script », le nom « واضرب لهم مثلًا » · *A Parable* ; « I validate the Yusuf script »,
   « I validate both names » : la série « تلات قمصان », le film « قصة سيدنا يوسف في 3 قمصان ») :
