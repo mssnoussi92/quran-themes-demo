@@ -1,0 +1,32 @@
+# The side-by-side test of « أعطى كل شيء خلقه » (the owner's choice of 2026-12-21: the same 5-second shot, the elephant
+# drinking, in real 3D (Three.js) and in « faux 3D », pictures painted by FLUX in a clay look and moved in layers; he
+# chooses on the pictures). Painted by FLUX.1-schnell on a runner's CPU (workflow `sets`, tools/trial/sets.py), into the
+# pre-release khalq-sets-candidate. Here the animal is the subject: a set may hold the elephant, never a person.
+# `river` is the plate with no animal; `drink` the whole shot; `cut` the elephant alone on a flat green, cut out by us
+# and laid over the plate, so that the plate and the animal move apart (parallax).
+# Ready, not painted: the owner gives the go (« Ne lance pas ça maintenant… sois prêt », 2026-12-21; docs/themes.md).
+
+engine:
+  # The source of stable-diffusion.cpp as vendored by the PyPI package stable-diffusion-cpp-python (its sdist).
+  package: stable-diffusion-cpp-python==0.4.7
+  sha256: 998d1957260dd5ae4e18a8acc0c14b0a8757aaa9f96515197b6d5bbf46df9282
+
+models:                       # Hugging Face files; sha256 = the file's LFS id (x-linked-etag), checked after download
+  diffusion: { url: "https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_K_S.gguf", sha256: 4fd16477b3a5296d0cf722c4b92a9fd7f30d09ac7495826e4465d8de9c9fd973 }
+  t5xxl: { url: "https://huggingface.co/city96/t5-v1_1-xxl-encoder-gguf/resolve/main/t5-v1_1-xxl-encoder-Q4_K_M.gguf", sha256: 6be2b0b7e2de7cf2919340c88cb802a103a997ce46c53131cec91958c1db1af4 }
+  clip_l: { url: "https://huggingface.co/comfyanonymous/flux_text_encoders/resolve/main/clip_l.safetensors", sha256: 660c6f5b1abae9dc498ac2d21e1347d2abdb0cf6c0c0c8576cd796491d9a6cdd }
+  vae: { url: "https://huggingface.co/Comfy-Org/Lumina_Image_2.0_Repackaged/resolve/main/split_files/vae/ae.safetensors", sha256: afc8e28272cd15db3919bacdb6918ce9c1ed22e96cb12c4d5ed0fba823529e38 }
+
+size: [576, 1024]             # width, height: scaled to 1080x1920
+steps: 4
+
+styles:
+  clay: "3D claymation scene, plasticine clay models, stop-motion animation look, smooth rounded handmade shapes with fingerprint texture, soft studio lighting, soft shadows, warm pastel colors, shallow depth of field, cute and tactile"
+
+always: "vertical composition, no people, no human figures, no characters other than what is named, no text, no letters, no signs, no logos"
+
+sets:
+  - { id: river, seed: 211, prompt: "a calm river bank in the African savanna at golden hour, shallow blue water in the lower third, smooth pebbles, two acacia trees, soft rolling hills, a few round clouds, no animals" }
+  - { id: drink, seed: 221, prompt: "one big grey clay elephant standing at the edge of a calm river in the savanna, full body seen from the side, its long trunk curved down into the blue water to drink, large ears, acacia trees and soft hills behind, golden hour" }
+  - { id: drink-b, seed: 223, prompt: "one big grey clay elephant standing at the edge of a calm river in the savanna, full body seen from the side, its long trunk curved down into the blue water to drink, large ears, acacia trees and soft hills behind, golden hour" }
+  - { id: cut, seed: 231, prompt: "one big grey clay elephant, full body seen from the side, standing, long trunk hanging down, large ears, isolated on a plain flat bright green background, nothing else" }

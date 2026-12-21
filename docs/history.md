@@ -2178,3 +2178,17 @@ jumeaux rendus signés `@quran.words.daily` par le workflow `film` (`only: tikto
 légendes validées par lui le 2026-12-21** (« Je valide les 3 vidéos et les 3 légendes »). Au calendrier TikTok, en
 brouillon à 11 h, les 23, 24 et 25 décembre (`calendar-tiktok.md`, fichiers `page-takhayyal`) ; jugé à la revue du
 3 janvier (`trials` de quran-reels, `docs/tiktok.md`).
+
+### 2026-12-21 · Une série nouvelle, « أعطى كل شيء خلقه », et l'essai de la 3D (prêt, pas lancé)
+
+Deux reels Facebook envoyés par le propriétaire (l'éléphant en pâte à modeler de « سر الخلقة », le mari qui ronfle de
+« ASAP ») : analysés sur leurs images et leur son (`reference/khalq-styles-analysis.md`). Sa proposition : l'éléphant
+comme base d'une série « ولله في خلقه شؤون ». **Avis donné** : un dicton, pas un texte, et souvent ironique ;
+« أعطى كل شيء خلقه » (20:50) porte la thèse de chaque épisode ; pas d'ouverture « تخيّل… » (la série « تخيّل لو… ») ;
+aucun chiffre sans source. Sa question « pourquoi on ne peut pas produire de 3D ? » : la référence vient très
+probablement d'une IA vidéo (payante, ou une carte graphique) ; la vraie 3D est gratuite mais coûte des jours
+d'outillage et un rendu lent sans carte graphique. **Ses choix** (questions à choix) : le nom « أعطى كل شيء خلقه », les
+animaux d'abord, un essai côte à côte (le même plan de 5 s en vraie 3D, Three.js, et en faux 3D, FLUX en pâte à
+modeler animé en calques). **Pas lancé, à sa demande** : choix et styles enregistrés, l'essai prêt
+(`content/sets/khalq.yaml`, la fiche de `docs/themes.md`), il donne le go.
+
