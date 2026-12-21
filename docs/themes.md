@@ -1724,6 +1724,70 @@ ses quatorze scènes dans la rue du pilote et dans un décor nouveau (le salon d
 brouillon muet de 1:18 vérifié sur planches. Ce que l'image précise par rapport au script validé est écrit à la fin de
 `docs/scripts/nas-2-5.md` (« notes de production »). Restent ses quatre voix, le rendu et ses validations.
 
+## Série en préparation : « أعطى كل شيء خلقه », une créature et ce que Dieu lui a donné (idée du propriétaire, 2026-12-21)
+
+**Sa demande (2026-12-21)** : deux reels Facebook enregistrés (l'éléphant en pâte à modeler de « سر الخلقة », 86 277
+j'aime ; le mari qui ronfle de « ASAP », 13 211 j'aime) et « Analyse ces 2 styles de vidéo et essaye de l'adapter pour
+de nouveau contenu ; par exemple la vidéo de l'éléphant peut être la base de série ولله في خلقه شؤون ». Analyse des
+deux : `reference/khalq-styles-analysis.md`. Sa question ensuite : « pourquoi on ne peut pas produire de 3D ? »
+
+**Ce que la session lui a dit** (avant ses choix) :
+- **Le nom** : « ولله في خلقه شؤون » est un dicton populaire, ni verset ni hadith, souvent dit avec ironie devant une
+  bizarrerie. « أعطى كل شيء خلقه » est la parole de Moussa (Taha 20:50), et son sens d'après as-Sa'di est la thèse de
+  chaque épisode : « وأعطى كل مخلوق خلقه اللائق به… ثم هدى كل مخلوق إلى ما خلقه له » (chaque créature a reçu ce qui
+  lui convient, puis a été guidée vers ce pour quoi elle est faite).
+- **L'ouverture n'est pas « تخيّل… »**, déjà la série « تخيّل لو… » : on montre l'animal impossible et on écrit
+  « فيل… من غير خرطوم؟! ».
+- **Chaque chiffre a une source publiée** ; les « 40 000 muscles » de la référence se vérifient, ou ne se disent pas.
+- **Prendre leur forme, pas leur script** : l'animal impossible, problème puis réponse, l'effet visuel de chaque
+  réponse, le mot unique au centre ; ni leur texte, ni leur éléphant, ni leurs décors.
+- **La 3D** : la référence vient très probablement d'une IA qui génère de la vidéo (Kling, Veo, Hailuo…), payante ou
+  à quota minuscule, ou d'un modèle libre qui exige une carte graphique ; nous n'en avons pas (GitHub : 4 cœurs,
+  16 Go ; FLUX y met déjà 15 à 30 min par image fixe). La vraie 3D est gratuite (Blender ; Three.js, qui se branche sur
+  Remotion par `@remotion/three`, même version 4.0.541 que la nôtre), mais demande des modèles, une animation (trompe,
+  oreilles) et un rendu sur processeur : des jours d'outillage, et le risque d'une 3D « bon marché », pire qu'une 2D
+  propre. Sa première réponse (« pas de 3D ») corrigée ainsi : possible, pas encore, et pas sans coût en temps.
+
+**Ses choix (questions à choix, 2026-12-21)** :
+1. **Le nom : « أعطى كل شيء خلقه »** (Taha 20:50), plutôt que « ولله في خلقه شؤون » et « هذا خلق الله » (Luqman 31:11).
+2. **Les animaux d'abord** ; la série tirée du mari qui ronfle (les conseils des réseaux face au Coran) plus tard.
+3. **Le rendu : un essai côte à côte avant de choisir** : le même plan de 5 s, l'éléphant qui boit à la rivière, en
+   vraie 3D et en faux 3D ; il choisit à l'œil, temps de rendu mesuré. **Pas lancé** : « Ne lance pas ça maintenant,
+   mais enregistre les choix et les styles et sois prêt pour que je te donne le go pour commencer » (2026-12-21). Tout
+   est prêt (ci-dessous) ; rien ne part avant son go.
+
+**Un épisode (forme proposée, à écrire avec le skill `write-hook` ; ≈ 1 min)** :
+1. 0 à 3 s : l'animal **sans** ce qu'il a reçu, qui échoue (l'éléphant sans trompe, l'eau en bas, la nourriture en
+   haut) ; la question écrite.
+2. Le vrai animal et sa carte « فيل الغابة · خلقه الله ».
+3. Trois paires problème ⚠️ → réponse ✅, chacune avec un chiffre sourcé et son effet visuel (la radiographie de la
+   trompe, l'eau qui monte, la couleur de la chaleur, les oreilles qui battent).
+4. Le verset récité (Tawfiq As-Sayegh), son sens en une ligne (as-Sa'di, son nom écrit sous la réplique), l'épisode
+   suivant.
+Le narrateur : notre voix (Gemini, `Algieba`, égyptien), une requête par épisode, après son « je valide le script ».
+
+**Le pilote proposé (trois épisodes)** : l'éléphant (20:49-50, 14,6 s), le chameau (88:17-20, 15,8 s), l'abeille
+(16:68-69, 42,6 s : long pour un short, à peser au script). Durées mesurées sur les sourates de Tawfiq As-Sayegh. Aucun
+de ces versets n'est encore au registre ; les chiffres de chaque animal, chacun avec sa source publiée, se cherchent au
+script. Coût : trois requêtes de voix, deux animaux nouveaux à dessiner (des chameaux sont déjà dessinés en 2D).
+
+**L'essai côte à côte, prêt** (à son go) :
+- **B, faux 3D** : `content/sets/khalq.yaml`, style `clay` (pâte à modeler, lumière de studio douce), quatre images :
+  `river` (la rive sans animal), `drink` et `drink-b` (le plan entier, deux graines), `cut` (l'éléphant seul sur un
+  vert uni, découpé par nous). Lancer : le workflow `sets` avec `name: khalq` (quatre tâches en parallèle, ≈ 30 min).
+  Puis le plan en calques dans Remotion : la rive et l'éléphant découpé qui bougent à part (parallaxe), une avancée
+  lente, les rides et les gouttes de l'eau dessinées, une lueur bleue qui monte dans la trompe, une pastille ✅ par-dessus.
+  Limites, à montrer telles quelles : l'animal ne marche pas, rien ne garantit le même éléphant d'une image à l'autre.
+- **A, vraie 3D** : une composition Remotion à part (`@remotion/three` 4.0.541, `three`, `@react-three/fiber`),
+  l'éléphant construit en formes lisses façon argile (corps, pattes, oreilles qui battent, trompe en tube sur une
+  courbe qui plie pour plonger et remonter), lumière douce et ombres, l'eau ; 1080×1920, 150 images. Rendu dans
+  Chromium sans carte graphique (WebGL logiciel) ; temps par image mesuré sur 4 cœurs, comme sur GitHub.
+- **Ce qu'on lui montre** : les deux plans de 5 s, leurs planches, le temps par image de A et de B (FLUX), ce que
+  chacun sait animer ; puis une question à choix (A, B, ou le vrai animal filmé avec nos dessins dessus).
+
+**Pas encore décidé** : le rendu (après l'essai), la place au calendrier (le stock finit le 26 janvier ; la production
+d'après se décide à la revue du 3 janvier), les animaux du pilote (proposés, pas choisis).
+
 ## Faits (ancien circuit)
 
 Format `misconceptions` (avant l'exemple de vie ajouté au format le 2026-11-08) :

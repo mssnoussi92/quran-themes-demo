@@ -325,6 +325,12 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sur sa page** (le 6 : l'épisode 5 une fois les quiz 4 à 6 retirés, à sa demande ; les shorts du matin publiés en sortent
   depuis le 2026-12-08, `calendar-matin.md` lu par `gallery.py`) (fiche : `docs/themes.md` ;
   `docs/history.md`).
+- **Une série en préparation, « أعطى كل شيء خلقه »** (sa demande, 2026-12-21, d'après un reel d'éléphant en pâte à
+  modeler : `reference/khalq-styles-analysis.md`) : une créature privée de ce qu'elle a reçu, puis problème → réponse
+  avec des chiffres sourcés, le verset 20:50 et son sens (as-Sa'di). Ses choix : ce nom (plutôt que « ولله في خلقه
+  شؤون », un dicton), les animaux d'abord, **un essai côte à côte avant le rendu** (le même plan de 5 s en vraie 3D,
+  Three.js, et en faux 3D, FLUX en pâte à modeler animé en calques). **Prêt, pas lancé : il donne le go**
+  (`content/sets/khalq.yaml`, fiche dans `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :
