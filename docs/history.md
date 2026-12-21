@@ -2164,3 +2164,17 @@ lundi 21 décembre à 16 h, Instagram seul (`content/trial/safara.yaml`, `docs/s
 « بس ربنا قال » 2 à 5, « مخيّر ولا مسيّر؟ », « سنريهم آياتنا », « آية وحكايتها »). Refaite sur des vidéos-témoins
 (`witness.py`), les cartes restantes identiques à la page en ligne ; seuls `index.html` et les deux médias du quiz envoyés.
 Elle pèse ≈ 167 Mio sur 256.
+
+### 2026-12-21 · TikTok : un essai des sketches « تخيّل لو… » en arabe
+
+À la revue du 2026-12-20, les accroches anglaises de la chaîne TikTok ne font pas mieux que ses premières vidéos (604 vues
+et 3,4 s regardées, n = 4, contre 636 et 3,8 s) ; son choix : TikTok ne reçoit plus que les brouillons du du'a. Puis sa
+question (« Tu recommandes qu'on produise quelque chose pour TikTok ? ») : la session déconseille une production nouvelle
+(rien ne dit encore quelle forme y marche, et la voix gratuite est comptée) et propose un essai qui ne coûte aucune
+requête de voix. **Son choix** (question à choix : « Tester 3 sketches validés ») : les trois shorts de « تخيّل لو… » tels
+qu'ils sont sur la Page, en égyptien sous-titré en anglais. `tiktok` ajouté aux `platforms` de `takhayyal.yaml`, les trois
+jumeaux rendus signés `@quran.words.daily` par le workflow `film` (`only: tiktok`, run 50694801120 : 1:03, 1:07, 1:04,
+−16 LUFS, vus sur planches), leurs légendes TikTok les mêmes que sur Instagram (`publication-takhayyal.md`). **Vidéos et
+légendes validées par lui le 2026-12-21** (« Je valide les 3 vidéos et les 3 légendes »). Au calendrier TikTok, en
+brouillon à 11 h, les 23, 24 et 25 décembre (`calendar-tiktok.md`, fichiers `page-takhayyal`) ; jugé à la revue du
+3 janvier (`trials` de quran-reels, `docs/tiktok.md`).

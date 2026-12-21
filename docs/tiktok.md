@@ -110,6 +110,15 @@ selon les leçons, et redevient à valider (une réplique changée redevient à 
    stock (la dernière vidéo le 14 décembre) ; les accroches anglaises (« Short 10 » à « 15 », du 9 au 14) se jugent à la
    revue du 20 décembre, qui décide la suite de la chaîne (`docs/insights.md` de quran-reels, « À la revue du dimanche
    20 décembre »).
+   **À la revue du 2026-12-20** : les accroches anglaises font 604 vues et 3,4 s regardées (n = 4), contre 636 vues et
+   3,8 s pour les sept premières : rien n'en sort. Ses choix (questions à choix) : TikTok ne reçoit plus que les brouillons
+   du du'a (19 h depuis le 21 décembre), et, sur la recommandation de la session (« Tester 3 sketches validés »), **un
+   essai sans production : les trois shorts de « تخيّل لو… » tels quels, en égyptien sous-titré en anglais**, signés
+   `@quran.words.daily`, en brouillon à 11 h les 23, 24 et 25 décembre (`calendar-tiktok.md`) ; vidéos et légendes TikTok
+   validées par lui le 2026-12-21. TikTok donne ≈ 600 vues à chaque vidéo quelle qu'en soit la forme ; les sketches, en
+   tête partout ailleurs (1 218 vues en médiane sur YouTube), n'y avaient jamais été essayés. Jugé à la revue du 3 janvier
+   (`trials` de quran-reels) : nettement au-dessus des ≈ 600 vues (le double), des versions anglaises des sketches en
+   valent la peine ; sinon, la forme n'y change rien non plus.
 
 **La limite** : la voix gratuite (10 requêtes par jour, partagées avec book-vs-science qui en prend 3) permet 3 à 5 vidéos
 TikTok par semaine au plus.
