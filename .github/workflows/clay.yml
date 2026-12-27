@@ -1,0 +1,104 @@
+name: clay
+
+# The clay videos (tools/clay): Blender's Cycles on the runners' processors, no graphics card, no key, no paid service.
+# A clip is cut into shares, one runner each; the frames are joined into one silent video (artifact `clay-<clip>`),
+# which the short's montage then uses. About a minute a frame at 1080x1920 on 4 cores: a minute of clay (720 frames)
+# is twelve hours of one runner, forty minutes of twenty.
+on:
+  workflow_dispatch:
+    inputs:
+      clip:
+        description: "A clip of tools/clay/shots.py (CLIPS)"
+        required: true
+      shares:
+        description: "How many runners (20 at most run at once)"
+        default: "14"
+      percent:
+        description: "Size, in percent of 1080x1920"
+        default: "100"
+      samples:
+        description: "Light samples a pixel"
+        default: "12"
+  push:
+    paths: ["tools/clay/ask.json"]      # from a session's branch, before the workflow is on main: {"clip": …, "shares": …}
+
+permissions:
+  contents: read
+
+jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      clip: ${{ steps.p.outputs.clip }}
+      shares: ${{ steps.p.outputs.shares }}
+      total: ${{ steps.p.outputs.total }}
+      percent: ${{ steps.p.outputs.percent }}
+      samples: ${{ steps.p.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v7
+      - id: p
+        env:
+          ASKED: ${{ toJSON(inputs) }}
+        run: |
+          python3 - <<'PY' >> "$GITHUB_OUTPUT"
+          import json, os, re
+          a = json.loads(os.environ["ASKED"] or "null") or {}
+          a = a if a.get("clip") else json.load(open("tools/clay/ask.json"))
+          clip, n = str(a["clip"]), int(a.get("shares", 14))
+          assert re.fullmatch(r"[a-z0-9-]+", clip) and 1 <= n <= 60
+          print(f"clip={clip}\ntotal={n}\nshares={json.dumps(list(range(1, n + 1)))}")
+          print(f"percent={int(a.get('percent', 100))}\nsamples={int(a.get('samples', 12))}")
+          PY
+
+  draw:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      matrix:
+        share: ${{ fromJSON(needs.plan.outputs.shares) }}
+    env:
+      CLIP: ${{ needs.plan.outputs.clip }}
+      SHARE: ${{ matrix.share }}/${{ needs.plan.outputs.total }}
+      PERCENT: ${{ needs.plan.outputs.percent }}
+      SAMPLES: ${{ needs.plan.outputs.samples }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - name: Blender as a Python package
+        run: |
+          uv venv -q -p 3.13 /tmp/clay
+          uv pip install -q -p /tmp/clay/bin/python -r tools/clay/requirements.txt
+          /tmp/clay/bin/python -c "import bpy; print(bpy.app.version_string)"
+      - run: /tmp/clay/bin/python tools/clay/shots.py "$CLIP" --out frames --share "$SHARE" --percent "$PERCENT" --samples "$SAMPLES"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: frames-${{ matrix.share }}
+          path: frames
+          retention-days: 7
+
+  join:
+    needs: [plan, draw]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      CLIP: ${{ needs.plan.outputs.clip }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: frames-*
+          merge-multiple: true
+          path: frames
+      - name: One silent video, 12 pictures a second held in 30
+        run: |
+          F=$(uv run -q --with imageio-ffmpeg==0.8.1 python3 -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())")
+          ls frames | wc -l
+          "$F" -v error -y -framerate 12 -i frames/%04d.jpg -r 30 -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p "clay-$CLIP.mp4"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: clay-${{ needs.plan.outputs.clip }}
+          path: clay-*.mp4
