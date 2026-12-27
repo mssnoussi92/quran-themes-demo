@@ -7,6 +7,7 @@ Python package (`bpy`, Python 3.13) and renders with Cycles on the processor, no
 | --- | --- |
 | `clay.py` | the kit: shapes that melt into each other, clay materials (thumb marks, fingerprints), camera, lamps, render settings |
 | `bee.py` | the bee and the fly, with eyes, lids and mouths that can be posed |
+| `elephant.py` | the elephant, with its trunk (a tube on a curve that can bend) or without it |
 | `street.py` | the street (the houses of « فيه ناس كده »), the bin, the flowers, the dry twig that bends or breaks |
 | `shots.py` | the shots, frame by frame at 12 pictures a second, as in a stop-motion film; `CLIPS` lists them |
 | `ask.json` | the last clip asked for from a branch (pushing it starts the workflow `clay`) |
