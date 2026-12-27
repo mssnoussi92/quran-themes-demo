@@ -4032,10 +4032,14 @@ const NAHS_SCENES: Record<string, Scene> = {
 // a scene type of today and nobody of Yusuf's story: الجار waits (« قال: جاي حالًا! »), the seasons of « جاي حالًا!! » pass,
 // الحاج does not look up (« حالًا دي… بقالها سنين يا ابني. »).
 const UMMA_VEIL = (frame: Frame) => <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={0.74} />;
-const ummaCafe = (mood: "puzzled" | "calm" | "joy", veiled = true): Scene => ({
-  set: "street", back: street(B_VIEW, () => ({ win: 1 })), over: veiled ? UMMA_VEIL : undefined, draw: (_u, t) => {
+// The cover (Cover.tsx: a sketch draws its own title) is the only still that reaches the question at u = 99 (`still`):
+// the video's first frame writes the question with the quiz's gold word instead (QUIZ_OVERLAYS).
+const UMMA_TITLE = <SketchTitle x={540} y={330} lines={[{ text: "معاك 5 ثواني", size: 60 }, { text: "«أمّة»", band: true, size: 160 }, { text: "في سورة يوسف؟", size: 96 }]} />;
+const ummaCafe = (mood: "puzzled" | "calm" | "joy", veiled = true, titled = false): Scene => ({
+  set: "street", back: street(B_VIEW, () => ({ win: 1 })), over: veiled ? UMMA_VEIL : undefined, still: titled ? 99 : undefined, draw: (u, t) => {
     const puzzled = mood === "puzzled";
     return (
+      <>
       <AtTable
         j={<Hany x={JX} y={SITS} s={B_S} half pose={puzzled ? SCRATCH : holds([-60, -200], jSat([300, 1128]))} look={JAR} t={t}
           face={puzzled ? look(JF.wary, 0.6, -0.6) : look(mood === "joy" ? FACES.joy : SERENE, 0.7, 0)}
@@ -4044,11 +4048,13 @@ const ummaCafe = (mood: "puzzled" | "calm" | "joy", veiled = true): Scene => ({
         b={null}
         on={puzzled ? <Waits t={t} /> : null}
       />
+      {titled && u > 50 ? UMMA_TITLE : null}
+      </>
     );
   },
 });
 const UMMA_SCENES: Record<string, Scene> = {
-  ask: ummaCafe("puzzled"),
+  ask: ummaCafe("puzzled", true, true),
   listen: ummaCafe("puzzled", false),      // the verse's own veil (Takhayyal's sketch) is over it
   meaning: ummaCafe("calm"),
   // « قال: جاي حالًا! »: the tea has gone cold, a fly lands on the glass (the hour of « جاي حالًا!! »)
