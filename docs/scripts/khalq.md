@@ -4,7 +4,9 @@
 [are] helpful in creating the script, the hook and legend », puis, le hadith de l'abeille à l'appui : « Je pense النحلة
 peut aussi une bonne idée ».
 
-**État : proposé, rien n'est validé.** Aucune requête de voix avant son « je valide le script ».
+**État : script validé par lui le 2026-12-27** (questions à choix : « Je valide le script « نحلة » », « Blender, vraie 3D »,
+« L'abeille », et pour le hadith « Oui, ce hadith seulement »). Restent les deux voix, l'animation, le rendu, puis sa
+validation de la vidéo.
 
 ## Ce que disent nos chiffres, et ce que le script en fait
 
