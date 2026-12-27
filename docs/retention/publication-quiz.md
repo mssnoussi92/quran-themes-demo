@@ -1,6 +1,6 @@
 # You Have 5 Seconds · معاك 5 ثواني : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18 et le 2026-12-20** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-20**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook, Instagram et TikTok, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-11-18 et le 2026-12-20 et le 2026-12-27** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook, Instagram et TikTok (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-27**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · A "car" in Surat Yusuf? · «سيارة» في سورة يوسف؟
 
@@ -776,4 +776,117 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #سورة_عبس #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
+```
+
+## Short 8 · "Ummah" in Surat Yusuf? · «أمّة» في سورة يوسف؟
+
+`quiz-short-8-umma.mp4` (TikTok : `quiz-short-8-umma-tiktok.mp4`, signée `@quran.words.daily`) · 0:55 · 9:16 · Facebook, Instagram, TikTok, YouTube Shorts · couverture : `quiz-short-8-umma-cover.jpg`
+
+**Facebook · Titre**
+
+```text
+«أمّة» في سورة يوسف؟
+"Ummah" in Surat Yusuf?
+```
+
+**Facebook · Description**
+
+```text
+«أمّة» في سورة يوسف… لا شعب ولا إمام. معاك 5 ثواني.
+"Ummah" in Surat Yusuf… neither a people nor a leader. You have 5 seconds.
+
+🎙️ صوت بالذكاء الاصطناعي · AI voice
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#سورة_يوسف #القرآن_الكريم #معاك_5_ثواني
+```
+
+**Instagram · Titre**
+
+```text
+«أمّة» في سورة يوسف؟
+"Ummah" in Surat Yusuf?
+```
+
+**Instagram · Description**
+
+```text
+«أمّة» في سورة يوسف… لا شعب ولا إمام. معاك 5 ثواني.
+"Ummah" in Surat Yusuf… neither a people nor a leader. You have 5 seconds.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#سورة_يوسف #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
+```
+
+Sur TikTok : la vidéo `quiz-short-8-umma-tiktok.mp4`, signée `@quran.words.daily`.
+
+**TikTok · Titre**
+
+```text
+«أمّة» في سورة يوسف؟
+"Ummah" in Surat Yusuf?
+```
+
+**TikTok · Description**
+
+```text
+«أمّة» في سورة يوسف… لا شعب ولا إمام. معاك 5 ثواني.
+"Ummah" in Surat Yusuf… neither a people nor a leader. You have 5 seconds.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**TikTok · Hashtags (5)**
+
+```text
+#سورة_يوسف #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
+```
+
+**YouTube · Titre (46/100)**
+
+```text
+«أمّة» في سورة يوسف؟ · "Ummah" in Surat Yusuf?
+```
+
+**YouTube · Description**
+
+```text
+«أمّة» في سورة يوسف (يوسف 45) مش شعب ولا إمام: معناها مدة من الزمن… اللي نجا من السجن افتكر يوسف بعد سنين. ونفس الكلمة في القرآن جت بمعنى جماعة من الناس (القصص 23) وبمعنى إمام (النحل 120).
+
+"Ummah" in Surat Yusuf (12:45) is neither a people nor a leader: al-Muyassar and as-Sa'di read it as a period of time. The man who was freed from prison remembered Yusuf after years. Elsewhere in the Quran the same word means a group of people (28:23) and a leader (16:120).
+
+معاك 5 ثواني · 8 · You Have 5 Seconds · 8
+
+صوت الراوي مولَّد بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic)
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Surah Yusuf (12:45) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/12/45
+• Meaning after Al-Tafsir al-Muyassar (12:45) · https://quran.com/12:45/tafsirs/ar-tafsir-muyassar
+• Meaning after Tafsir as-Sa'di (12:45) · https://quran.com/12:45/tafsirs/ar-tafseer-al-saddi
+• Surah Al-Qasas (28:23) (told in the narration's own words) · https://quran.com/28/23
+• Meaning after Al-Tafsir al-Muyassar (28:23) · https://quran.com/28:23/tafsirs/ar-tafsir-muyassar
+• Surah An-Nahl (16:120) (told in the narration's own words) · https://quran.com/16/120
+• Meaning after Tafsir as-Sa'di (16:120) · https://quran.com/16:120/tafsirs/ar-tafseer-al-saddi
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#سورة_يوسف #القرآن_الكريم #معاك_5_ثواني #Quran #معاني_الكلمات
 ```

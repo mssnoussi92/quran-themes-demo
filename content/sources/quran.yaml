@@ -5551,7 +5551,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:45
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-27'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "معاك 5 ثواني, quiz « أمة » (umma) de la Page : « بعد أمة », après une durée ; script validé le 2026-12-27"
   text_ar: وَقَالَ ٱلَّذِى نَجَا مِنْهُمَا وَٱدَّكَرَ بَعْدَ أُمَّةٍ أَنَا۠ أُنَبِّئُكُم بِتَأْوِيلِهِۦ فَأَرْسِلُونِ
   text_en: But the one who was freed and remembered after a time said, "I will inform you of its interpretation, so send me forth."
@@ -5570,7 +5571,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=28:23
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-27'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« أمة من الناس » : un groupe de gens ; son numéro écrit sous une réplique, jamais récité ni dit (معاك 5 ثواني, umma, proposé le 2026-12-27)"
   text_ar: وَلَمَّا وَرَدَ مَآءَ مَدْيَنَ وَجَدَ عَلَيْهِ أُمَّةً مِّنَ ٱلنَّاسِ يَسْقُونَ وَوَجَدَ مِن دُونِهِمُ ٱمْرَأَتَيْنِ تَذُودَانِ ۖ قَالَ مَا خَطْبُكُمَا ۖ قَالَتَا لَا نَسْقِى حَتَّىٰ يُصْدِرَ ٱلرِّعَآءُ ۖ وَأَبُونَا شَيْخٌ كَبِيرٌ
   text_en: And when he came to the water [i.e., well] of Madyan, he found there a crowd of people watering [their flocks], and he found aside from them two women holding back [their flocks]. He said, "What is your circumstance?" They said, "We do not water until the shepherds dispatch [their flocks]; and our father is an old man."
@@ -5589,7 +5591,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=16:120
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-27'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« إن إبراهيم كان أمة » : un imam ; son numéro écrit sous une réplique, jamais récité ni dit (معاك 5 ثواني, umma, proposé le 2026-12-27)"
   text_ar: إِنَّ إِبْرَٰهِيمَ كَانَ أُمَّةً قَانِتًا لِّلَّهِ حَنِيفًا وَلَمْ يَكُ مِنَ ٱلْمُشْرِكِينَ
   text_en: Indeed, Abraham was a [comprehensive] leader, devoutly obedient to Allāh, inclining toward truth, and he was not of those who associate others with Allāh.
