@@ -105,8 +105,9 @@ type Segment = Narration | Verse | Reading | Pause | Opening;
 /** How the filmed clip sits in the frame: where it is cropped, how far down (or up) it is moved to leave the
  * text its place, how dark, the colour behind it, where its horizon is (the picture grows around it). */
 /** `veil`: how much of the dark veil behind the text is laid over the top of the clip (1 when not said; less for a
- * picture in full daylight, whose sky must stay a day sky). */
-export type Picture = { position?: string; shift?: number; brightness?: number; ground?: string; horizon?: number; rate?: number; veil?: number };
+ * picture in full daylight, whose sky must stay a day sky). `sharp`: no blur (a clay video is the picture itself, not a
+ * background; tools/clay). */
+export type Picture = { position?: string; shift?: number; brightness?: number; ground?: string; horizon?: number; rate?: number; veil?: number; sharp?: boolean };
 export type TrialData = {
   trial: string; voice: string; voice_name: string; handle: string; handles?: Record<string, string>;
   /** The language said and written large, and the one of the subtitles: Egyptian Arabic and English unless the file
@@ -1399,7 +1400,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       ) : current.kind === "verse" ? (
         <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
-        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && lang !== "ar" ? latest : undefined} />
+        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && (lang !== "ar" || (current.kind === "reading" && !current.en)) ? latest : undefined} />
       ) : null}
       <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: sketch ? 1 : 0.9, textShadow: sketch ? ring(4) : SHADOW }}>
         {handle}

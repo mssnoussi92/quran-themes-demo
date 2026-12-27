@@ -67,17 +67,17 @@ def warm(k):
     """The light of the street, white at 0, a low golden sun at 1."""
     lamps = sorted((o for o in bpy.data.objects if o.type == "LIGHT"), key=lambda o: o.name)
     day = (("#ffedc8", 1650), ("#bcdcff", 260), ("#ffd9a0", 700), ("#ffffff", 1300))
-    dusk = (("#ffc067", 1750), ("#ffd9b0", 200), ("#ffb35a", 900), ("#ffd08a", 1000))
+    dusk = (("#ffdba0", 1750), ("#ffe9cf", 230), ("#ffcf8f", 900), ("#ffebc8", 1150))
     for o, (c0, p0), (c1, p1) in zip(lamps, day, dusk):
         o.data.color, o.data.energy = mix(C.rgb(c0), C.rgb(c1), k), p0 + (p1 - p0) * k
     bg = bpy.context.scene.world.node_tree.nodes["Background"]
-    bg.inputs[0].default_value = (*mix(C.rgb("#d8eeff"), C.rgb("#ffe2b0"), k), 1)
+    bg.inputs[0].default_value = (*mix(C.rgb("#d8eeff"), C.rgb("#fff0d6"), k), 1)
 
 
 # --- things -------------------------------------------------------------------------------------------------------
 def more(m):
     """The colours this story adds to the street's."""
-    m.update(rock=C.clay("rock", "#b08d74", 0.7, scale=0.5), rock2=C.clay("rock2", "#94735f", 0.7, scale=0.5), hill=C.clay("hill", "#8fc46a", 0.5, scale=0.5),
+    m.update(rock=C.clay("rock", "#b7a08c", 0.7, scale=0.5), rock2=C.clay("rock2", "#8f8296", 0.7, scale=0.5), hill=C.clay("hill", "#8fc46a", 0.5, scale=0.5),
              bark=C.clay("bark", "#8a5f42", 0.8, scale=0.8), hollow=C.plain("hollow", "#3a2418", 0.8, 0.2), wax=C.clay("wax", "#f3b433", 0.35), honeyed=C.plain("honeyed", "#d9820f", 0.12, 0.7),
              jar=C.plain("jar", "#e39a1c", 0.08, 0.9), lid=C.clay("lid", "#fbf0d6", 0.4), dry=C.clay("dry", "#a87d4d", 0.8), grape=C.clay("grape", "#7d4fa8", 0.3),
              smell=C.clay("smell", "#a5c94a", 0.3), ring=C.clay("ring", "#2f6fd0", 0.35), beam=C.clay("beam", "#a9713f", 0.7, scale=0.8), gold=C.clay("goldsky", "#ffd488", 0.25, 0.9, scale=0.25, gloss=0.05))
@@ -87,9 +87,9 @@ def smell(m, T, k):
     """What the fly smells: three green ribbons that rise from the bin."""
     if k <= 0.02:
         return
-    for n, (x, h) in enumerate(((-2.35, 1.5), (-1.95, 2.0), (-1.55, 1.6))):
-        pts = [(x + 0.16 * math.sin(s * 7 + T * 6 + n * 2), 1.1, 1.55 + h * k * s) for s in np.linspace(0, 1, 9)]
-        C.model("smell", [(C.tube(pts, list(np.linspace(0.085, 0.02, 9))), 0.01)], m["smell"], step=0.03)
+    for n, (x, h) in enumerate(((-2.45, 0.85), (-1.98, 1.15), (-1.48, 0.9))):
+        pts = [(x + 0.13 * math.sin(s * 7 + T * 6 + n * 2), 0.9, 1.5 + h * k * s) for s in np.linspace(0, 1, 9)]
+        C.model("smell", [(C.tube(pts, list(np.linspace(0.11, 0.035, 9))), 0.01)], m["smell"], step=0.03)
 
 
 def skin(m):
@@ -105,8 +105,8 @@ def skin(m):
 def rose(m, at, r, dry=None, sway=0.0):
     """One big flower seen from the front; `dry`: the petal that has withered."""
     x, y, z = at
-    C.model("stem", [(C.tube([(x + 0.25, y + 0.2, z - 5.0), (x + 0.12, y + 0.2, z - 2.4), (x, y + 0.12, z)], [0.13, 0.12, 0.10]), 0.01),
-                     (C.ellipsoid((x + 0.72, y + 0.15, z - 1.75), (0.72, 0.12, 0.28)), 0.08)], m["leaf"], step=0.05)
+    C.model("stem", [(C.tube([(x + 0.2, y + 0.2, z - 3.2), (x + 0.12, y + 0.2, z - 2.2), (x, y + 0.12, z)], [0.13, 0.12, 0.10]), 0.01),
+                     (C.ellipsoid((x + 0.62, y + 0.15, z - 1.72), (0.62, 0.12, 0.25)), 0.08)], m["leaf"], step=0.05)
     good = []
     for i in range(8):
         a = 2 * math.pi * (i + 0.5) / 8 + math.radians(sway)
@@ -183,7 +183,8 @@ def sill(m):
     S.backdrop(m, clouds=False)
     S.house(-2.45, m["orange"], m, y=9), S.house(2.45, m["pink"], m, y=9, awning="shutter")
     S.block("sill", (0, 0.2, 0.15), (9, 2.6, 0.7), m["cream"], 0.12)
-    rose(m, (0.95, 1.1, 3.05), 1.75, dry=4)
+    S.block("under", (0, 0.9, -2.6), (12, 0.8, 5.0), m["pink"], 0.05)
+    rose(m, (1.02, 1.1, 3.2), 1.5, dry=4)
 
 
 def branch(m):
@@ -203,10 +204,13 @@ def hills(m, sky="gold"):
 
 def mountain(m):
     hills(m)
-    C.model("far", [(C.capsule((3.4, 9, -2), (3.0, 9, 4.6), 3.2, 0.5), 0.2), (C.capsule((-4.6, 10, -2), (-4.2, 10, 3.0), 3.4, 0.6), 0.2)], m["rock2"], step=0.12)
-    C.model("cliff", [(C.capsule((-1.7, 2.6, -2.2), (-1.5, 2.6, 5.2), 2.5, 0.75), 0.1), (C.capsule((0.4, 2.4, -2.4), (0.2, 2.6, 2.2), 2.2, 0.9), 0.35),
-                      (C.ellipsoid((-0.2, 0.9, 0.0), (1.6, 0.8, 0.5)), 0.3), (C.ellipsoid((-2.6, 1.0, 3.9), (0.9, 0.7, 0.6)), 0.3)], m["rock"], step=0.07,
-            dents=[(C.ellipsoid((-0.95, 0.25, 2.55), (1.35, 1.35, 1.25)), 0.18)])
+    for x, y, h, w, n in ((3.0, 9.5, 7.4, 3.0, 3), (-3.7, 11.0, 9.0, 3.6, 8)):      # two peaks and their snow
+        peak = [(C.stone((x, y, h * 0.18), (w * 1.25, w, h * 0.42), n), 0.05), (C.stone((x + 0.2, y, h * 0.50), (w * 0.85, w * 0.8, h * 0.34), n + 1), 0.05), (C.stone((x + 0.1, y, h * 0.76), (w * 0.48, w * 0.5, h * 0.26), n + 2), 0.05)]
+        C.model("peak", peak, m["rock2"], step=0.10, paint=None)
+        C.model("snow", [(C.stone((x + 0.1, y - 0.12, h * 0.86), (w * 0.44, w * 0.5, h * 0.17), n + 2), 0.05)], m["cloud"], step=0.07)
+    stones = (((-2.7, 2.8, -1.2), (2.1, 1.6, 1.9)), ((-0.4, 2.5, -1.4), (2.0, 1.6, 1.6)), ((1.7, 2.6, -1.9), (1.6, 1.4, 1.4)), ((-3.2, 2.9, 1.7), (1.8, 1.5, 2.1)), ((-1.0, 2.8, 1.8), (2.0, 1.5, 2.3)),
+              ((-2.7, 3.1, 4.4), (1.8, 1.4, 1.8)), ((-0.9, 3.0, 4.3), (1.5, 1.3, 1.4)), ((-2.0, 3.2, 6.0), (1.3, 1.2, 1.4)), ((0.9, 1.9, 0.2), (0.9, 0.9, 0.8)), ((-2.7, 1.5, -0.3), (0.9, 0.8, 0.7)))
+    C.model("cliff", [(C.stone(c, r, 20 + n), 0.07) for n, (c, r) in enumerate(stones)], m["rock"], step=0.055, dents=[(C.stone((-1.05, 0.95, 2.55), (1.30, 1.45, 1.35), 5, 10), 0.10)])
 
 
 def tree(m):
@@ -214,6 +218,7 @@ def tree(m):
     C.model("trunk", [(C.tube([(-0.9, 2.2, -2.4), (-0.95, 2.2, 1.5), (-0.7, 2.2, 5.2)], [1.75, 1.35, 1.2]), 0.05), (C.tube([(-0.8, 2.2, 4.4), (0.9, 2.0, 5.9), (2.6, 1.8, 6.6)], [0.6, 0.45, 0.3]), 0.4),
                       (C.tube([(-0.9, 2.0, -0.6), (0.7, 1.2, -1.7), (1.7, 0.9, -2.1)], [0.8, 0.5, 0.25]), 0.4)], m["bark"], step=0.07,
             dents=[(C.ellipsoid((-0.9, 0.55, 2.5), (0.98, 1.0, 1.35)), 0.16)])
+    C.model("shade", [(C.ellipsoid((-0.9, 1.42, 2.5), (0.80, 0.14, 1.12)), 0.01)], m["hollow"], step=0.04)
     C.model("leaves", [(C.ellipsoid(c, r), 0.2) for c, r in (((-1.7, 2.4, 6.7), (1.7, 1.3, 1.2)), ((0.5, 2.8, 7.5), (1.8, 1.3, 1.3)), ((2.5, 1.9, 6.9), (1.3, 1.1, 1.0)))], m["leaf"], step=0.09)
 
 
@@ -271,7 +276,7 @@ def p_sniff(T, b, m):
     smell(m, T, ease(T, stop + 0.35, what + 0.3))
     sniff = max(0.0, math.sin((T - what) * 17)) * (1 if T > stop + 0.45 else 0)
     put(B.fly(b, look=(0.0 - 0.34 * k, 0.05 - 0.42 * k), lid=0.02 + 0.46 * k, tilt=-10 + 16 * k, mouth_kind=voice(T, "oh" if T < what - 0.3 else "smile"), flap=flap(T)),
-        (-1.10 - 0.62 * k, -0.7 + 0.5 * k, 2.95 + 0.10 * sniff - 0.10 * k), (-4 + 15 * k + 5 * sniff, -7 * k, 26 - 40 * k), 1 + 0.07 * sniff)
+        (-1.10 - 0.62 * k, -0.7 + 0.5 * k, 2.95 + 0.10 * sniff + 0.42 * k), (-4 + 15 * k + 5 * sniff, -7 * k, 26 - 40 * k), 1 + 0.07 * sniff)
     no = ease(T, what + 0.35, what + 0.6)
     put(B.bee(b, look=(-0.36 * ease(T, stop + 0.2, stop + 0.5), -0.24 * k), lid=0.10 + 0.32 * no, tilt=8 * no, mouth_kind="flat" if no > 0.5 else "smile", flap=flap(T + 0.09)),
         (1.2 + 0.12 * no, -0.5, 3.55 + 0.10 * math.sin(T * 6)), (-6 - 4 * no, 5 * no, -18))
@@ -284,7 +289,7 @@ def p_dive(T, b, m):
     go = ease(t, 0.02, 0.50)
     if t < 0.60:                                                   # then it is inside: the lid of rubbish jumps
         put(B.fly(b, look=(-0.1, -0.5), lid=0.05, tilt=-6, mouth_kind="grin", flap=flap(T)),
-            (-1.72 - 0.28 * go, -0.2 + 1.5 * go, 2.85 - 2.1 * go + 1.25 * math.sin(go * math.pi)), (11 + 62 * go, -6, -14 + 20 * go), 1 + 0.16 * math.sin(go * math.pi))
+            (-1.72 - 0.28 * go, -0.2 + 1.5 * go, 3.37 - 2.6 * go + 1.25 * math.sin(go * math.pi)), (11 + 62 * go, -6, -14 + 20 * go), 1 + 0.16 * math.sin(go * math.pi))
     for n in range(4):                                             # what flies out as it lands
         d = t - 0.52
         if d > 0:
@@ -329,7 +334,7 @@ def close():
 
 
 def on_rose(T, b, look=(-0.30, -0.02), lid=0.12, mouth="smile"):
-    return put(B.bee(b, look=look, lid=lid, mouth_kind=mouth, flap=0), (1.05, 0.15, 5.05 + 0.03 * math.sin(T * 5)), (4, -3, -22), 1, 0.80)
+    return put(B.bee(b, look=look, lid=lid, mouth_kind=mouth, flap=0), (1.08, 0.15, 5.02 + 0.03 * math.sin(T * 5)), (4, -3, -22), 1, 0.80)
 
 
 def glass(m, b, at, size, look):
@@ -353,9 +358,9 @@ def p_petal(T, b, m):
     us = ease(T, but + 1.15, but + 1.35)                           # it looks at us: did you see that?
     nod = 0.06 * math.sin((T - nice) * 14) * (1 - found)
     f = B.fly(b, look=(0.42 - 0.46 * us, 0.18 - 0.22 * found), lid=0.26 + 0.22 * us, tilt=-6 + 14 * us, mouth_kind=voice(T, "flat" if us else "oh"), flap=flap(T, 14))
-    at = mix((-3.2, -0.9, 3.6), mix((-1.45, -0.9, 3.55), (-1.55, -0.9, 2.75), found), come)
+    at = mix((-3.4, -0.9, 3.7), mix((-1.62, -0.9, 3.55), (-1.52, -0.9, 2.72), found), come)
     put(f, (at[0], at[1], at[2] + nod), (-3, 6 * found, 30 - 22 * us), 1, 0.98)
-    glass(m, b, mix((at[0] + 1.02, -1.75, at[2] + 0.35 + nod), (at[0] + 0.92, -1.75, at[2] + 0.12), found), 1.0, (0.34 - 0.36 * us, 0.10 - 0.05 * found))
+    glass(m, b, mix((at[0] + 0.96, -1.75, at[2] + 0.42 + nod), (at[0] + 0.50, -2.0, at[2] + 0.30), found), 1.0, (0.34 - 0.36 * us, 0.10 - 0.05 * found))
     blink = 0.98 if but + 0.7 < T < but + 0.86 else 0.12
     on_rose(T, b, look=(-0.30, -0.26), lid=blink, mouth="smile" if T < but + 0.2 else "flat")
 
@@ -450,7 +455,7 @@ def p_mountain(T, b, m):
     a = WORD[7] - 0.25
     warm(1)
     C.camera((0.1 - 0.12 * ease(T, a, a + 2.4), -11.2, 2.9), (-0.15, 0, 2.75), lens=52, focus=(-0.9, 0.6, 2.6), fstop=2.2)
-    cells(m, (-1.25, 1.45, 3.25), 0.33, CLUSTER[:8], T, a + 0.15, 0.22)
+    cells(m, (-1.18, 1.62, 3.2), 0.32, CLUSTER[:8], T, a + 0.15, 0.22)
     builder(T, b, (0.72, -0.5, 2.95), 1, a)
 
 
@@ -458,7 +463,7 @@ def p_tree(T, b, m):
     a = WORD[9]
     warm(1)
     C.camera((0.25, -11.2, 3.2), (0.0, 0, 3.05), lens=52, focus=(-0.9, 0.8, 2.6), fstop=2.2)
-    cells(m, (-1.08, 1.35, 3.25), 0.29, CLUSTER[:7], T, a - 0.05, 0.16)
+    cells(m, (-1.04, 1.12, 3.05), 0.27, CLUSTER[:7], T, a - 0.05, 0.16)
     builder(T, b, (0.85, -0.4, 2.85), 1, a)
 
 
@@ -469,9 +474,9 @@ def p_trellis(T, b, m):
     a = WORD[11] - 0.05
     warm(1)
     C.camera((0, -11.8 + 0.5 * ease(T, a, a + 4), 3.2), (0, 0, 3.0), lens=52, focus=(0, 0.6, 3.4), fstop=2.2)
-    cells(m, (0.0, 1.0, 4.45), 0.34, HANGING, T, a + 0.1, 0.27)
+    cells(m, (-0.35, 1.0, 4.45), 0.34, HANGING, T, a + 0.1, 0.27)
     done = ease(T, a + 3.3, a + 3.6)
-    q = builder(T, b, (1.55, -0.4, 3.35), 1, a) if done < 0.5 else put(B.bee(b, look=(-0.05, 0), lid=0.12, mouth_kind="smile", flap=flap(T)), (1.45, -0.4, 3.3 + 0.05 * math.sin(T * 9)), (-3, -3, -18), 1, 0.74)
+    q = builder(T, b, (1.18, -0.4, 3.3), 1, a) if done < 0.5 else put(B.bee(b, look=(-0.05, 0), lid=0.12, mouth_kind="smile", flap=flap(T)), (1.15, -0.4, 3.25 + 0.05 * math.sin(T * 9)), (-3, -3, -18), 1, 0.74)
     return q
 
 
@@ -499,7 +504,7 @@ def p_drink(T, b, m):
     warm(0.6)
     close()
     sip = max(0.0, math.sin(T * 2 * math.pi / LOOPS["drink"] * FPS))
-    put(B.bee(b, look=(-0.02, -0.42), lid=0.34 + 0.2 * sip, mouth_kind="smile", flap=5 * sip), (0.92, -0.75, 4.05 - 0.10 * sip), (16 + 6 * sip, 0, -10), 1 - 0.03 * sip, 0.92)
+    put(B.bee(b, look=(-0.02, -0.42), lid=0.34 + 0.2 * sip, mouth_kind="smile", flap=5 * sip), (1.0, -0.75, 4.05 - 0.10 * sip), (16 + 6 * sip, 0, -10), 1 - 0.03 * sip, 0.92)
 
 
 def p_give(T, b, m):

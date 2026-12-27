@@ -63,6 +63,21 @@ def tube(points, radii, rings=0.0, every=0.12):
     return d
 
 
+def stone(centre, radii, seed=0, faces=16):
+    """A cut stone: flat faces, as if a knife had shaped the lump."""
+    c, r = np.asarray(centre, float), np.asarray(radii, float)
+    g = np.random.default_rng(seed)
+    n = g.normal(size=(faces, 3))
+    n = np.vstack([n, np.vstack([np.eye(3), -np.eye(3)]) + g.uniform(-0.09, 0.09, (6, 3))])      # never flat on the grid: it would crack
+    n /= np.linalg.norm(n, axis=1)[:, None]
+    h = np.concatenate([g.uniform(0.74, 0.92, faces), np.full(6, 0.95)])
+
+    def d(p):
+        return np.max(((p - c) / r) @ n.T - h, axis=1) * r.min()
+    d.box = (c - r, c + r)
+    return d
+
+
 def blend(a, b, k):
     """Smooth union: two lumps pressed together, `k` wide at the seam."""
     h = np.clip(0.5 + 0.5 * (b - a) / k, 0, 1)

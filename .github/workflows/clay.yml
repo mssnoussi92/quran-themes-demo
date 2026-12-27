@@ -74,6 +74,8 @@ jobs:
           uv pip install -q -p /tmp/clay/bin/python -r tools/clay/requirements.txt
           /tmp/clay/bin/python -c "import bpy; print(bpy.app.version_string)"
       - run: /tmp/clay/bin/python tools/clay/shots.py "$CLIP" --out frames --share "$SHARE" --percent "$PERCENT" --samples "$SAMPLES"
+      - if: matrix.share == 1
+        run: /tmp/clay/bin/python tools/clay/shots.py "$CLIP" --out frames --order      # what the video plays, loops included
       - uses: actions/upload-artifact@v7
         with:
           name: frames-${{ matrix.share }}
@@ -98,7 +100,7 @@ jobs:
         run: |
           F=$(uv run -q --with imageio-ffmpeg==0.8.1 python3 -c "import imageio_ffmpeg as f; print(f.get_ffmpeg_exe())")
           ls frames | wc -l
-          "$F" -v error -y -framerate 12 -i frames/%04d.jpg -r 30 -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p "clay-$CLIP.mp4"
+          "$F" -v error -y -f concat -i frames/order.txt -vf "fps=30,tpad=stop_mode=clone:stop_duration=2" -c:v libx264 -crf 14 -preset slow -pix_fmt yuv420p "clay-$CLIP.mp4"
       - uses: actions/upload-artifact@v7
         with:
           name: clay-${{ needs.plan.outputs.clip }}

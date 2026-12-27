@@ -293,7 +293,7 @@ def test_one_hadith_outside_the_collections_is_allowed_alone_on_the_owner_s_word
     """2026-12-27, the bee of « أعطى كل شيء خلقه » (his choice: « Oui, ce hadith seulement »): content/policy.yaml names this one
     hadith, by its id. Any other of the same book stays refused, its scholar's grade is still asked, and it is never read."""
     sid = "hadith.jami.5846"
-    assert copy.rules("--trial", "nahla", "--draft").returncode == 0 and validate(copy).returncode == 0
+    assert copy.rules("--film", "khalq", "--draft").returncode == 0 and validate(copy).returncode == 0
     policy = copy.load("content/policy.yaml")
     assert "jami" not in policy["hadith"]["collections"] and list(policy["hadith"]["exceptions"]) == [sid]
 
@@ -302,12 +302,12 @@ def test_one_hadith_outside_the_collections_is_allowed_alone_on_the_owner_s_word
     entry = next(e for e in entries if e["id"] == sid)
     entry["origin"]["grades"][0]["grade"] = "Daif"
     copy.dump(path, entries)
-    refused(copy.rules("--trial", "nahla", "--draft"), f"{sid}: Al-Albani grades it « Daif », outside content/policy.yaml")
+    refused(copy.rules("--film", "khalq", "--draft"), f"{sid}: Al-Albani grades it « Daif », outside content/policy.yaml")
 
     entry["origin"]["grades"][0]["grade"] = "Hasan"
     entries.append({**entry, "id": "hadith.jami.5847", "ref": {"collection": "jami", "number": 5847}})
     copy.dump(path, entries)
-    assert "hadith.jami.5847]: collection 'jami' is outside content/policy.yaml" in validate(copy).stdout.replace("] ", "]: ")
+    assert "hadith.jami.5847]: collection 'jami' is outside content/policy.yaml" in validate(copy).stdout
 
     copy.dump(path, entries[:-1])
     spec = copy.load("content/trial/nahla.yaml")
@@ -315,7 +315,7 @@ def test_one_hadith_outside_the_collections_is_allowed_alone_on_the_owner_s_word
     for s in spec["segments"]:
         s.pop("card", None), s.pop("on_card", None)
     copy.dump("content/trial/nahla.yaml", spec)
-    refused(copy.rules("--trial", "nahla", "--draft"), f"reading {sid}: a hadith of hadith.exceptions (content/policy.yaml) is shown on a card, never read")
+    refused(copy.rules("--film", "khalq", "--draft"), f"reading {sid}: a hadith of hadith.exceptions (content/policy.yaml) is shown on a card, never read")
 
 
 def test_the_voice_tells_a_report_and_never_reads_it(copy):
