@@ -1,0 +1,104 @@
+# « معاك 5 ثواني », quiz 8 de la Page (content/trial/quiz.yaml ; script : docs/scripts/quiz.md, « Short 8 ») : le sens d'un
+# mot. « أُمَّةٍ » de 12:45 (« وَادَّكَرَ بَعْدَ أُمَّةٍ ») n'est ni un peuple ni un imam : c'est une durée (al-Muyassar : « بعد
+# مدة » ; as-Sa'di : « بعد مدة من السنين »). Les deux autres choix sont de vrais sens du même mot dans le Coran : un groupe de
+# gens en 28:23 (al-Muyassar), un imam en 16:120 (as-Sa'di). Demandé par le propriétaire le 2026-12-27 pour Instagram, le
+# lundi 28 décembre (le film du jour n'y va pas), avec l'explication « dans le style d'une vidéo bien vue » : la rue de
+# « فيه ناس كده » (en tête sur Facebook, Instagram et YouTube, n = 6), « الجار » et « الحاج » du pilote avec leurs voix
+# validées, et la scène des saisons de l'épisode 3 (l'attente au café) pour « une longue durée ». Le cupbearer de Yusuf et
+# Yusuf ne sont pas dessinés : le sketch est une scène type d'aujourd'hui, annoncée par « زي كده ». Script écrit par la
+# session le 2026-12-27.
+id: umma
+# « Je valide le script » du propriétaire (2026-12-27, question à choix nommant le script tel qu'envoyé en aperçu : la
+# question, les trois choix, la récitation de 12:45, les répliques de sens et leurs références, le sketch, la fin). Ni la
+# voix, ni la vidéo, ni les textes à coller. Inscrit sur sa parole.
+script_validated: { by: mssnoussi92, on: 2026-12-27 }
+# « Je valide tout » du propriétaire (2026-12-27, question à choix nommant la vidéo telle qu'envoyée, workflow `film`, run
+# 52177560240, 0:55 : montage, sketch de la rue, ambiance ; les trois voix, Algieba, Algenib et Charon ; la couverture avec son
+# titre, run 52178791369 ; la légende Instagram de l'aperçu ; les 7 sources, 12:45, 28:23, 16:120 et quatre passages de tafsir).
+# Inscrit sur sa parole.
+validated: { by: mssnoussi92, on: 2026-12-27, what: [voice, montage, cover, publish, ambience] }
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # les voix de « الجار » et « الحاج » : celles du pilote, validées par lui
+text: 181-trial-umma
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  J: { text: 182-trial-umma-jar, who: jar }
+  G: { text: 183-trial-umma-hagg, who: hagg }
+pace: { gap: 0.22 }
+# la rue dessinée couvre le cadre (Nas.tsx) ; le clip n'est que sous elle, comme dans « جاي حالًا!! »
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 60, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: ask, title: "«أمّة» في سورة يوسف؟", tag: "معاك 5 ثواني", focus: 1000 }
+quiz:
+  head: { verse: quran.12.45, from: 7, to: 7 }        # « أُمَّةٍ », écrit en or au-dessus de la question
+  choices:
+    - { ar: "جماعة من الناس", en: "a group of people" }
+    - { ar: "إمام وقدوة", en: "a leader to follow" }
+    - { ar: "مدة من الزمن", en: "a period of time", right: true }
+publish:
+  title: { en: "\"Ummah\" in Surat Yusuf?", ar: "«أمّة» في سورة يوسف؟" }
+  part: 8
+  hashtags: ["#سورة_يوسف", "#معاني_الكلمات"]
+  hook:      # légende courte d'Instagram ; proposée par la session, validée par le propriétaire le 2026-12-27 (« je valide tout »)
+    ar: "«أمّة» في سورة يوسف… لا شعب ولا إمام. معاك 5 ثواني."
+    en: "\"Ummah\" in Surat Yusuf… neither a people nor a leader. You have 5 seconds."
+    validated: 2026-12-27
+  description:
+    en: "\"Ummah\" in Surat Yusuf (12:45) is neither a people nor a leader: al-Muyassar and as-Sa'di read it as a period of time. The man who was freed from prison remembered Yusuf after years. Elsewhere in the Quran the same word means a group of people (28:23) and a leader (16:120)."
+    ar: "«أمّة» في سورة يوسف (يوسف 45) مش شعب ولا إمام: معناها مدة من الزمن… اللي نجا من السجن افتكر يوسف بعد سنين. ونفس الكلمة في القرآن جت بمعنى جماعة من الناس (القصص 23) وبمعنى إمام (النحل 120)."
+segments:
+  - narration: ask
+    silent: true
+    hold: 6.8
+    scene: ask      # Première image : la question en or. Le café, le soir, voilé : « الجار » et « الحاج » se grattent la tête.
+    sfx: [[count, 0], [impact, 5.0]]
+    lines:
+      - ar: "في سورة يوسف… يعني إيه؟"
+        en: "In Surat Yusuf… what does it mean?"
+  - verse: quran.12.45
+    scene: listen
+  - narration: meaning
+    scene: meaning
+    sources: [tafsir.muyassar.12.45, tafsir.saadi.12.45]
+    lines:
+      - ar: "«أُمّة» هنا… معناها: مدة من الزمن."
+        en: "\"Ummah\" here… means: a period of time."
+  - narration: years
+    scene: meaning
+    sources: [tafsir.saadi.12.45]
+    lines:
+      - ar: "الراجل اللي نجا من السجن… افتكر يوسف بعد سنين."
+        en: "The man who was saved from prison… remembered Yusuf after years."
+  - narration: like
+    scene: meaning
+    lines:
+      - ar: "يعني مدة طويلة… زي كده:"
+        en: "A long time, that is… like this:"
+  - narration: j1
+    voice: J
+    scene: hour      # Le café, en plein jour : le thé a refroidi, une mouche se pose sur le verre.
+    sfx: [[fly, -0.15]]
+    lines:
+      - ar: "قال: جاي حالًا!"
+        en: "“Coming right away,” he said!"
+  - pause: 2.6
+    scene: seasons      # Les feuilles tombent, puis la neige ; une toile d'araignée ; sa barbe pousse (la scène de l'épisode 3).
+    sfx: [[clock, -0.2], [whoosh, 1.1]]
+  - narration: g1
+    voice: G
+    scene: beard      # « الحاج », à la table d'à côté, sans lever les yeux.
+    lines:
+      - ar: "حالًا دي… بقالها سنين يا ابني."
+        en: "That “right away”… has been years, son."
+  - narration: also
+    scene: lesson
+    sources: [quran.28.23, tafsir.muyassar.28.23, quran.16.120, tafsir.saadi.16.120]      # les deux versets, leurs numéros écrits, jamais dits
+    lines:
+      - ar: "ونفس الكلمة في القرآن… جت بمعنى جماعة من الناس… وبمعنى إمام."
+        en: "And the same word in the Quran… came to mean a group of people… and a leader."
+  - narration: close
+    scene: close
+    lines:
+      - ar: "فيه كلمة في القرآن كنت فاكر معناها حاجة… وطلعت حاجة تانية؟"
+        en: "Is there a word in the Quran you thought meant one thing… and it turned out to mean another?"
+      - ar: "ولسه فيه أسئلة… تابعنا."
+        en: "And there are more questions… follow us."

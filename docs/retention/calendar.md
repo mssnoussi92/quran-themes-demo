@@ -158,6 +158,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | sam. 26 déc. | « كلمة من القرآن » 1 : الكنود (100:1-8) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
 | dim. 27 déc. | « بس ربنا قال » 8 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 8 » |
 | lun. 28 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
+| lun. 28 déc. | « معاك 5 ثواني » 8 : «أمّة» في سورة يوسف؟ (12:45) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 8 » |
 | mar. 29 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
 | mer. 30 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
 | jeu. 31 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |

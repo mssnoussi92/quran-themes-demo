@@ -3094,3 +3094,59 @@
   validated_by: mssnoussi92
   notes: "les avis (anges : Ibn Abbas, Mujahid… ; Compagnons ; lecteurs), Ibn Jarir : le juste, les anges ; « السفير » ; al-Bukhari : comme l'envoyé qui réconcilie (معاك 5 ثواني, safara, proposé le 2026-12-20)"
   text_ar: "وقوله ( بأيدي سفرة ) قال ابن عباس ومجاهد والضحاك وابن زيد هي الملائكة . وقال وهب بن منبه هم أصحاب محمد صلى الله عليه وسلم وقال قتادة هم القراء وقال ابن جريج عن ابن عباس السفرة بالنبطية القراء\nوقال ابن جرير الصحيح أن السفرة الملائكة والسفرة يعني بين الله وبين خلقه ومنه يقال : السفير الذي يسعى بين الناس في الصلح والخير كما قال الشاعر :\nوما أدع السفارة بين قومي وما أمشي بغش إن مشيت\nوقال البخاري سفرة الملائكة . سفرت أصلحت بينهم وجعلت الملائكة إذا نزلت بوحي الله وتأديته كالسفير الذي يصلح بين القوم ."
+- id: tafsir.muyassar.12.45
+  type: tafsir
+  ref: {edition: muyassar, surah: 12, ayah: 45}
+  url: https://quran.com/12:45/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/12:45
+    edition: Tafsir Muyassar
+    verses: ["12:45"]
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وتذكر بعد مدة ما نسي من أمر يوسف » : أمة, une durée (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: 'وقال الذي نجا من القتل من صاحبَي يوسف في السجن وتذكر بعد مدة ما نسي من أمر يوسف: أنا أخبركم بتأويل هذه الرؤيا، فابعثوني إلى يوسف لآتيكم بتفسيرها.'
+- id: tafsir.saadi.12.45
+  type: tafsir
+  ref: {edition: saadi, surah: 12, ayah: 45}
+  url: https://quran.com/12:45/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/12:45
+    edition: السعدي Al-Sa'di
+    verses: ["12:45"]
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وادكر بعد أمة… بعد مدة من السنين » : celui des deux jeunes gens qui fut sauvé se souvient de Yusuf après des années (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: '{ وَقَالَ الَّذِي نَجَا مِنْهُمَا } أي: من الفتيين، وهو: الذي رأى أنه يعصر خمرا، وهو الذي أوصاه يوسف أن يذكره عند ربه { وَادَّكَرَ بَعْدَ أُمَّةٍ } أي: وتذكر يوسف، وما جرى له في تعبيره لرؤياهما، وما وصاه به، وعلم أنه كفيل بتعبير هذه الرؤيا بعد مدة من السنين فقال: { أَنَا أُنَبِّئُكُمْ بِتَأْوِيلِهِ فَأَرْسِلُونِ } إلى يوسف لأسأله عنها.'
+- id: tafsir.muyassar.28.23
+  type: tafsir
+  ref: {edition: muyassar, surah: 28, ayah: 23}
+  url: https://quran.com/28:23/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/28:23
+    edition: Tafsir Muyassar
+    verses: ["28:23"]
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وجد عليه جماعة من الناس » : أمة, un groupe de gens (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: 'ولما وصل ماء «مدين» وجد عليه جماعة من الناس يسقون مواشيهم، ووجد من دون تلك الجماعة امرأتين منفردتين عن الناس، تحبسان غنمهما عن الماء; لعجزهما وضعفهما عن مزاحمة الرجال، وتنتظران حتى تَصْدُر عنه مواشي الناس، ثم تسقيان ماشيتهما، فلما رآهما موسى -عليه السلام- رقَّ لهما، ثم قال: ما شأنكما؟ قالتا: لا نستطيع مزاحمة الرجال، ولا نسقي حتى يسقي الناس، وأبونا شيخ كبير، لا يستطيع أن يسقي ماشيته؛ لضعفه وكبره.'
+- id: tafsir.saadi.16.120
+  type: tafsir
+  ref: {edition: saadi, surah: 16, ayah: 120}
+  url: https://quran.com/16:120/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/16:120
+    edition: السعدي Al-Sa'di
+    verses: ["16:120"]
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« إن إبراهيم كان أمة أي: إماما جامعا لخصال الخير » : أمة, un imam (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: 'يخبر تعالى عما فضل به خليله إبراهيم عليه الصلاة والسلام، وخصه به من الفضائل العالية والمناقب الكاملة فقال: { إِنَّ إِبْرَاهِيمَ كَانَ أُمَّةً } أي: إماما جامعا لخصال الخير هاديا مهتديا. { قَانِتًا لِلَّهِ } أي: مديما لطاعة ربه مخلصا له الدين، { حَنِيفًا } مقبلا على الله بالمحبة، والإنابة والعبودية معرضا عمن سواه. { وَلَمْ يَكُ مِنَ الْمُشْرِكِينَ } في قوله وعمله، وجميع أحواله لأنه إمام الموحدين الحنفاء.'

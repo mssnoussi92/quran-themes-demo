@@ -638,3 +638,54 @@ lui. Aucun ange n'est figuré, ni les pages qu'ils tiennent : le texte et la ré
   *Do you think there's another word in the Quran… whose meaning isn't what we say today?* · la question ouverte
 - ولسه فيه أسئلة… تابعنا.  
   *And there are more questions… follow us.* · aucun quiz suivant n'est prévu : la phrase générique
+
+## Short 8 · `umma` · «أمّة» في سورة يوسف؟ · "Ummah" in Surat Yusuf?
+
+**Script validé par le propriétaire le 2026-12-27** (question à choix : « Je valide le script », sur l'aperçu ci-dessous, tel
+quel). Demandé par lui le même soir pour Instagram, le lundi 28 décembre (le film du jour, « سؤال صعب », n'y va pas), avec une
+condition : « être sûr qu'elle prend le style d'une vidéo qui a été bien vue dans l'explication ». La série la plus vue à 48 h
+depuis le 19 novembre est « فيه ناس كده » sur les trois plateformes (n = 6 : Facebook 512 vues contre environ 200 pour les
+autres, Instagram 1 526, YouTube 742) : l'explication se joue dans sa rue, avec « الجار » et « الحاج » du pilote et leurs voix
+validées (Algenib, Charon), et la scène des saisons de « جاي حالًا!! » pour « une longue durée ». Le quiz 7, sur la nuit générée,
+avait fait 4 vues sur Instagram. Écrit par la session ; sens vérifiés le 2026-12-27 dans al-Muyassar et as-Sa'di (quran.ai, puis
+le registre). Environ **0:50** : 6,8 s de question, 11,8 s de récitation (12:45 entier, Tawfiq As-Sayegh, coupe du 2026-12-27),
+la voix et le sketch.
+
+**Pourquoi ce mot** : « أمّة » se lit d'abord « un peuple » ; dans 12:45, « وَادَّكَرَ بَعْدَ أُمَّةٍ », c'est une durée
+(al-Muyassar : « وتذكر بعد مدة » ; as-Sa'di : « بعد مدة من السنين »). Les deux mauvais choix sont de vrais sens du même mot dans
+le Coran : un groupe de gens en 28:23 (al-Muyassar : « جماعة من الناس »), un imam en 16:120 (as-Sa'di : « إماما جامعا لخصال
+الخير ») ; la narration le dit, leurs numéros écrits, jamais dits.
+
+**L'image** : la rue de « فيه ناس كده », le café. La question, le verset et le sens sur le café voilé ; le sketch en pleine
+lumière. Ni l'échanson de 12:45 ni Yusuf ne sont dessinés : le sketch est une scène type d'aujourd'hui, annoncée par « زي كده ».
+
+**Muet · `ask`** (première image ; 5 s de compteur ; aucune voix ; « الجار » et « الحاج » se grattent la tête)
+- Écrit : « أُمَّةٍ » (12:45, en or, du registre) · « في سورة يوسف… يعني إيه؟ »  
+  *In Surat Yusuf… what does it mean?*
+- Les trois choix : **جماعة من الناس** · **إمام وقدوة** · **مدة من الزمن**  
+  *a group of people · a leader to follow · a period of time*
+
+**verset 12:45, récité entier** (le mot en or quand il est récité)
+
+**narration · `meaning`** (la référence écrite sous chaque réplique)
+- «أُمّة» هنا… معناها: مدة من الزمن.  
+  *"Ummah" here… means: a period of time.* · al-Muyassar et as-Sa'di sur 12:45
+- الراجل اللي نجا من السجن… افتكر يوسف بعد سنين.  
+  *The man who was saved from prison… remembered Yusuf after years.* · as-Sa'di sur 12:45
+- يعني مدة طويلة… زي كده:  
+  *A long time, that is… like this:*
+
+**sketch · `hour`, `seasons`, `beard`** (en pleine lumière)
+- « الجار », le thé froid, une mouche sur le verre : قال: جاي حالًا!  
+  *"Coming right away," he said!*
+- Les feuilles tombent, puis la neige ; une toile d'araignée ; sa barbe pousse (2,6 s, sans voix).
+- « الحاج », à la table d'à côté, sans lever les yeux : حالًا دي… بقالها سنين يا ابني.  
+  *That "right away"… has been years, son.*
+
+**narration · `lesson`, `close`**
+- ونفس الكلمة في القرآن… جت بمعنى جماعة من الناس… وبمعنى إمام.  
+  *And the same word in the Quran… came to mean a group of people… and a leader.* · al-Muyassar sur 28:23, as-Sa'di sur 16:120
+- فيه كلمة في القرآن كنت فاكر معناها حاجة… وطلعت حاجة تانية؟  
+  *Is there a word in the Quran you thought meant one thing… and it turned out to mean another?* · la question ouverte
+- ولسه فيه أسئلة… تابعنا.  
+  *And there are more questions… follow us.*

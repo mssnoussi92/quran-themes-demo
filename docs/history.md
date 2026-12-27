@@ -2192,3 +2192,18 @@ animaux d'abord, un essai côte à côte (le même plan de 5 s en vraie 3D, Thre
 modeler animé en calques). **Pas lancé, à sa demande** : choix et styles enregistrés, l'essai prêt
 (`content/sets/khalq.yaml`, la fiche de `docs/themes.md`), il donne le go.
 
+
+### 2026-12-27 · Quiz 8 « «أمّة» في سورة يوسف؟ » : le quiz expliqué par un sketch de la rue
+
+Sa demande après la revue du 27 (« Prépare quelque chose pour Instagram pour demain » ; le film « سؤال صعب » du lundi 28
+n'y va pas) : une vidéo neuve de « معاك 5 ثواني », plutôt qu'un short validé de la réserve (« الصاحب ساحب » 1 était recommandé).
+Sa condition : l'explication « dans le style d'une vidéo qui a été bien vue ». Mesuré : « فيه ناس كده » est la série la plus vue
+à 48 h sur les trois plateformes (n = 6 : Facebook 512 vues contre environ 200, Instagram 1 526, YouTube 742) ; le quiz 7, sur la
+nuit générée, avait fait 4 vues sur Instagram. Le quiz se pose donc comme les autres (muet, cinq secondes), puis se joue dans la
+rue de la série (`UMMA_SCENES` de `Nas.tsx`) : le café voilé sous la question, le verset et le sens ; « الجار » et « الحاج » du
+pilote avec leurs voix validées ; la scène des saisons de « جاي حالًا!! » pour « une longue durée ». Le mot : « أُمَّةٍ » de 12:45
+(al-Muyassar, as-Sa'di : une durée) ; les deux mauvais choix sont de vrais sens du même mot (28:23, 16:120 : leurs numéros écrits,
+jamais dits, `sources` de type `ayah`). **Script validé par lui le 2026-12-27** (« Je valide le script ») ; trois voix (narrateur,
+« الجار », « الحاج » : trois requêtes), coupe de 12:45 (11,76 s), rendu par le workflow `film` (run 52177560240 : 0:55,
+−16,4 LUFS, vu sur planches) ; la couverture d'un dessin de la rue écrit son propre titre (Cover.tsx), refaite au run suivant. **Tout validé par lui le 2026-12-27** (« Je valide tout » : la vidéo, les trois voix, la couverture, la légende Instagram,
+les 7 sources). Au calendrier le lundi 28 décembre, Instagram seul, à 16 h (`calendar.md`, fichiers `page-quiz`).
