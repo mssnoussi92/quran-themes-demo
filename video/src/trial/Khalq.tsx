@@ -27,7 +27,7 @@ const Veil: React.FC<{ k: number; id: string }> = ({ k, id }) =>
 const Nahla: Drawn = ({ show, recited = 0, titled, alone }) => (
   <>
     {(titled || alone) && show("street") > 0.5 ? (
-      <SketchTitle x={540} y={420} lines={[{ text: "إنت نحلة", size: 138 }, { text: "ولا دبّانة؟!", band: true, size: 138 }]} />
+      <SketchTitle x={540} y={446} lines={[{ text: "إنت نحلة", size: 138 }, { text: "ولا دبّانة؟!", band: true, size: 138 }]} />
     ) : null}
     <Veil k={titled ? 0 : recited} id="khalq-veil" />
   </>

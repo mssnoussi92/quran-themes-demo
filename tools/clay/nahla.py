@@ -247,13 +247,13 @@ def wall(m):
                 cell(m, (r * 1.74 * (q + (w % 2) * 0.5), 1.2, 7.9 - r * 1.51 * w), r, 0.42)
 
 
-HOLES = ((0, 4), (-1, 5), (0, 6), (1, 5))
+HOLES = ((-1, 4), (0, 4), (-1, 5), (0, 6))
 
 
 # --- the scenes ---------------------------------------------------------------------------------------------------
 def view(push=0.0):
     """The street as the title found it."""
-    C.camera((0, -13.8 + push, 3.0), (0, 0, 3.0), lens=52, focus=(0, -1.0, 3), fstop=1.6)
+    C.camera((0, -13.8 + push, 3.35), (0, 0, 3.35), lens=52, focus=(0, -1.0, 3), fstop=1.6)
 
 
 def p_street(T, b, m):
@@ -286,15 +286,15 @@ def p_dive(T, b, m):
     t = T - START["dive"]
     view()
     smell(m, T, 1 - ease(t, 0.35, 0.6))
-    go = ease(t, 0.02, 0.50)
-    if t < 0.60:                                                   # then it is inside: the lid of rubbish jumps
-        put(B.fly(b, look=(-0.1, -0.5), lid=0.05, tilt=-6, mouth_kind="grin", flap=flap(T)),
-            (-1.72 - 0.28 * go, -0.2 + 1.5 * go, 3.37 - 2.6 * go + 1.25 * math.sin(go * math.pi)), (11 + 62 * go, -6, -14 + 20 * go), 1 + 0.16 * math.sin(go * math.pi))
-    for n in range(4):                                             # what flies out as it lands
-        d = t - 0.52
+    go = ease(t, 0.02, 0.46)
+    kick = math.sin(t * 34) * (t > 0.46)                           # inside: only its back and its legs are out
+    put(B.fly(b, look=(-0.1, -0.5), lid=0.05, tilt=-6, mouth_kind="grin", flap=flap(T)),
+        (-1.72 - 0.30 * go, -0.2 + 2.2 * go, 3.37 - 1.92 * go + 1.15 * math.sin(go * math.pi) + 0.05 * kick), (11 + 84 * go, 7 * kick, -14 + 14 * go), 1 + 0.16 * math.sin(go * math.pi))
+    for n in range(5):                                             # what flies out as it lands
+        d = t - 0.42
         if d > 0:
-            x, z = -2.0 + (n - 1.5) * 0.9 * d * 1.8, 1.2 + (3.6 + 0.5 * (n % 2)) * d - 8.5 * d * d
-            C.model("bit", [(C.ellipsoid((x, 1.0, z), (0.13, 0.10, 0.09)), 0.01)], m[("peel", "fish", "leaf", "rose")[n]], step=0.03)
+            x, z = -2.0 + (n - 2) * 1.5 * d * 1.5, 1.3 + (5.2 + 0.7 * (n % 2)) * d - 9.0 * d * d
+            put(C.model("bit", [(C.ellipsoid((0, 0, 0), (0.24, 0.12, 0.15)), 0.01)], m[("peel", "fish", "leaf", "rose", "peel")[n]], step=0.03), (x, 0.7, z), (0, 400 * d + 50 * n, 0))
     put(B.bee(b, look=(-0.38, -0.30), lid=0.42 - 0.38 * ease(t, 0.45, 0.6), tilt=8 - 16 * ease(t, 0.45, 0.6), mouth_kind="flat" if t < 0.5 else "oh", flap=flap(T + 0.09)), (1.32, -0.5, 3.5), (-10, 5, -18))
 
 
@@ -329,8 +329,8 @@ def p_over(T, b, m):
         (x, 0.2, 4.15 + 0.35 * down + 0.08 * math.sin(T * 8)), (-2 + 8 * down, 12, 42 - 22 * down))
 
 
-def close():
-    C.camera((0, -11.5, 3.1), (0, 0, 2.95), lens=54, focus=(-0.3, -0.7, 3), fstop=1.6)
+def close(up=0.0, lens=52):
+    C.camera((0, -11.5, 3.1 + up), (0, 0, 2.95 + up), lens=lens, focus=(-0.3, -0.7, 3), fstop=1.6)
 
 
 def on_rose(T, b, look=(-0.30, -0.02), lid=0.12, mouth="smile"):
@@ -358,7 +358,7 @@ def p_petal(T, b, m):
     us = ease(T, but + 1.15, but + 1.35)                           # it looks at us: did you see that?
     nod = 0.06 * math.sin((T - nice) * 14) * (1 - found)
     f = B.fly(b, look=(0.42 - 0.46 * us, 0.18 - 0.22 * found), lid=0.26 + 0.22 * us, tilt=-6 + 14 * us, mouth_kind=voice(T, "flat" if us else "oh"), flap=flap(T, 14))
-    at = mix((-3.4, -0.9, 3.7), mix((-1.62, -0.9, 3.55), (-1.52, -0.9, 2.72), found), come)
+    at = mix((-3.4, -0.9, 3.7), mix((-1.48, -0.9, 3.55), (-1.36, -0.9, 2.72), found), come)
     put(f, (at[0], at[1], at[2] + nod), (-3, 6 * found, 30 - 22 * us), 1, 0.98)
     glass(m, b, mix((at[0] + 0.96, -1.75, at[2] + 0.42 + nod), (at[0] + 0.50, -2.0, at[2] + 0.30), found), 1.0, (0.34 - 0.36 * us, 0.10 - 0.05 * found))
     blink = 0.98 if but + 0.7 < T < but + 0.86 else 0.12
@@ -370,12 +370,12 @@ def p_honey(T, b, m):
     close()
     down = ease(t, 0.0, 0.62)
     f = B.fly(b, look=(0.30, -0.22 - 0.10 * down), lid=0.26 - 0.24 * ease(t, 0.55, 0.7), tilt=0, mouth_kind="flat" if t < 0.6 else "oh", flap=flap(T, 14))
-    put(f, (-1.62, -0.9, 2.75 + 0.05 * math.sin(T * 7)), (4, 0, 24), 1, 0.98)
+    put(f, (-1.42, -0.9, 2.75 + 0.05 * math.sin(T * 7)), (4, 0, 24), 1, 0.98)
     z = 3.6 + (0.50 - 3.6) * down
-    jar(m, (0.35, -0.75, z), 0.95)
+    jar(m, (0.45, -0.75, z), 0.95)
     us = ease(t, 0.75, 0.95)
     put(B.bee(b, look=(-0.10 * (1 - us), -0.40 * (1 - us)), lid=0.98 if 1.15 < t < 1.30 else 0.12, mouth_kind="smile", flap=flap(T)),
-        (0.35 + 0.70 * us, -0.55, z + 1.95 + 0.25 * us), (8 - 10 * us, 0, -8 - 6 * us), 1 - 0.08 * bump(t, 0.66, 0.07), 0.88)
+        (0.45 + 0.62 * us, -0.55, z + 1.95 + 0.25 * us), (8 - 10 * us, 0, -8 - 6 * us), 1 - 0.08 * bump(t, 0.66, 0.07), 0.88)
 
 
 def twig_top(x, sag=0.15, z=1.75, x0=3.4):
@@ -383,8 +383,8 @@ def twig_top(x, sag=0.15, z=1.75, x0=3.4):
     return z + 0.35 * math.sin(s * 2.2) - sag * s * s
 
 
-def twig_view(push=0.0, x=0.0):
-    C.camera((x, -12.8 + push, 3.0), (x, 0, 2.95), lens=55, focus=(-0.6, -0.8, 2.7), fstop=1.1 + 0.3 * (push > 0))
+def twig_view(push=0.0, x=0.0, up=0.0):
+    C.camera((x, -12.8 + push, 3.0 + up), (x, 0, 2.95 + up), lens=55, focus=(-0.6, -0.8, 2.7), fstop=1.1 + 0.3 * (push > 0))
 
 
 def p_crack(T, b, m):
@@ -396,29 +396,39 @@ def p_crack(T, b, m):
     slow = ease(T, hit + 0.1, snap)
     sag = 0.15 + (0.55 * ease(T, hit, hit + 0.12) + 0.10 * math.sin((T - hit) * 20) * math.exp(-(T - hit) * 4) + 0.62 * slow if T >= hit else 0)
     drop = max(0.0, T - fall - 0.05) / 0.62
-    S.twig(m, sag=sag, z=1.75, broken=0.0 if T < snap else 0.03 + min(1.05, drop))
-    y = 5.9 + (twig_top(-0.75, sag) + 0.62 - 5.9) * land - 7.6 * drop ** 2
     knows = T >= snap
+    S.twig(m, sag=sag, z=1.75, broken=0.17 + min(1.05, drop) if knows else 0.0)
+    y = 5.9 + (twig_top(-0.75, sag) + 0.62 - 5.9) * land - 0.42 * knows - 7.6 * drop ** 2
+    chip = T - snap
+    if 0 <= chip < 0.42:
+        for n in range(5):
+            put(C.model("chip", [(C.capsule((-0.10, 0, 0), (0.10, 0, 0), 0.045, 0.02), 0.01)], m["twig"], step=0.02),
+                (0.40 + (n - 2) * 0.32 * (0.4 + 5 * chip), -0.35, twig_top(0.40, sag) + 0.15 + (3.4 + 0.8 * (n % 2)) * chip - 9 * chip ** 2), (0, 500 * chip + 70 * n, 0))
     no = math.sin((T - guilty) * 15) * ease(T, guilty, guilty + 0.08) * (1 - ease(T, guilty + 0.85, guilty + 1.0))
     if drop < 1.15:
         f = B.fly(b, look=(0.02, 0.0) if knows else (0.05, -0.05), lid=0.0 if knows else 0.30 + 0.32 * ease(T, say, say + 0.4), tilt=14 if knows else 4,
                   mouth_kind=voice(T, "oh" if knows else "smile"), flap=flap(T) if T < hit or drop > 0 else 0)
-        put(f, (-0.75, -0.05, y + 0.10 * bump(T, snap + 0.06, 0.05)), (-6 + 8 * drop, 6 * slow - 10 * min(1.0, drop), -14 + 20 * no),
+        put(f, (-0.75, -0.05, y + 0.12 * bump(T, snap + 0.12, 0.05)), (-6 + 8 * drop, 6 * slow - 10 * min(1.0, drop), -14 + 20 * no),
             1 - 0.24 * bump(T, hit + 0.05, 0.09) - 0.07 * slow * (not knows) + 0.16 * min(1.0, drop), 1.08)
 
 
-def p_hold(T, b, m):
+def p_hold(T, b, m, up=0.0):
     t = T - START["hold"]
     hit = 0.85
     d = max(0.0, t - hit)
     sway = 0.13 * math.sin(d * 9.0) * math.exp(-d * 2.6)
-    twig_view()
+    twig_view(up=up)
     S.twig(m, sag=0.15 + 0.16 * ease(t, hit, hit + 0.3) + sway, z=1.75)
     k = ease(t, 0.0, hit)
     top = 2.62 - 0.05 * ease(t, hit, hit + 0.3) - 0.45 * sway
     us = ease(t, 1.25, 1.45)
     q = B.bee(b, look=(-0.10, -0.36 + 0.34 * us), lid=0.98 if 1.70 <= t < 1.88 else 0.12, mouth_kind="smile", flap=flap(T) if t < hit + 0.1 else 0)
     put(q, (1.9 - 2.75 * k, -0.02, 5.4 + (top - 5.4) * k + 0.14 * math.sin(t * 8) * (1 - k)), (-4, 10 * (1 - k), -20 + 4 * us), 1 - 0.05 * bump(t, hit + 0.06, 0.09))
+
+
+def p_again(T, b, m):
+    """The same landing under the last words of the card: lower in the frame, the hadith is above."""
+    p_hold(T, b, m, up=0.95)
 
 
 def p_gold(T, b, m):
@@ -440,7 +450,7 @@ def p_sky(T, b, m):
     long = WORD[7] - 0.25 - START["homes"]
     warm(1)
     C.camera((0, -13.4, 3.4), (0, 0, 3.4), lens=52, focus=(0, 0, 3.4), fstop=2.2)
-    x = -3.6 + 4.6 * ease(t, 0, long * 0.8) + 3.4 * ease(t, long * 0.8, long + 0.2)
+    x = -2.7 + 3.6 * min(1.0, t / (long * 0.86)) + 3.0 * ease(t, long * 0.80, long + 0.45)
     put(B.bee(b, look=(0.26, 0.14), lid=0.12, mouth_kind="smile", flap=flap(T)), (x, 0, 1.75 + 0.30 * math.sin(t * 2.3) + 0.4 * ease(t, 0, long)), (-5, 7 * math.cos(t * 2.3), 34), 1, 0.92)
 
 
@@ -473,7 +483,7 @@ HANGING = ((0, 0), (-1, 0), (1, 0), (0, 1), (-1, 1), (0, 2), (-1, 2), (1, 2), (0
 def p_trellis(T, b, m):
     a = WORD[11] - 0.05
     warm(1)
-    C.camera((0, -11.8 + 0.5 * ease(T, a, a + 4), 3.2), (0, 0, 3.0), lens=52, focus=(0, 0.6, 3.4), fstop=2.2)
+    C.camera((0, -11.8 + 0.4 * ease(T, a, a + 4), 4.1), (0, 0, 3.95), lens=52, focus=(0, 0.6, 3.4), fstop=2.2)
     cells(m, (-0.35, 1.0, 4.45), 0.34, HANGING, T, a + 0.1, 0.27)
     done = ease(T, a + 3.3, a + 3.6)
     q = builder(T, b, (1.18, -0.4, 3.3), 1, a) if done < 0.5 else put(B.bee(b, look=(-0.05, 0), lid=0.12, mouth_kind="smile", flap=flap(T)), (1.15, -0.4, 3.25 + 0.05 * math.sin(T * 9)), (-3, -3, -18), 1, 0.74)
@@ -492,7 +502,7 @@ def p_comb(T, b, m):
         pop = ease(T, t, t + 0.17) * (1 + 0.15 * bump(T, t + 0.15, 0.07))
         if pop > 0.02:
             cell(m, (r * 1.74 * (q + (w % 2) * 0.5), 1.2, 7.9 - r * 1.51 * w), r, 0.42, pop)
-    spots = [(1.55, 4.6)] + [(r * 1.74 * (q + (w % 2) * 0.5) + 0.55, 7.9 - r * 1.51 * w + 0.15) for q, w in HOLES]
+    spots = [(1.55, 4.6)] + [(r * 1.74 * (q + (w % 2) * 0.5) + 0.72, 7.9 - r * 1.51 * w + 0.10) for q, w in HOLES]
     now, was = spots[k + 1], spots[max(0, k)]
     move = ease(T, left[k] - 0.35, left[k]) if k >= 0 else 0
     x, z = mix(was, now, move) if k >= 0 else spots[0]
@@ -502,7 +512,7 @@ def p_comb(T, b, m):
 def p_drink(T, b, m):
     """« لو أكلت… بتاكل طيّب » : on the good flower."""
     warm(0.6)
-    close()
+    close(1.8)                                                     # low in the frame: the hadith is written above
     sip = max(0.0, math.sin(T * 2 * math.pi / LOOPS["drink"] * FPS))
     put(B.bee(b, look=(-0.02, -0.42), lid=0.34 + 0.2 * sip, mouth_kind="smile", flap=5 * sip), (1.0, -0.75, 4.05 - 0.10 * sip), (16 + 6 * sip, 0, -10), 1 - 0.03 * sip, 0.92)
 
@@ -510,10 +520,10 @@ def p_drink(T, b, m):
 def p_give(T, b, m):
     """« ولو طلّعت… بتطلّع طيّب » : her honey."""
     warm(0.6)
-    close()
+    close(-0.4)
     beat = math.sin(T * 2 * math.pi / LOOPS["give"] * FPS)
-    jar(m, (-0.55, -0.95, 0.50), 1.25)
-    put(B.bee(b, look=(-0.30, -0.24), lid=0.14, mouth_kind="smile", flap=flap(T)), (0.95, -0.8, 2.55 + 0.06 * beat), (0, 0, -26), 1, 0.95)
+    jar(m, (-0.75, 0.0, 0.50), 1.12)
+    put(B.bee(b, look=(-0.30, -0.24), lid=0.14, mouth_kind="smile", flap=flap(T)), (0.80, -0.2, 1.95 + 0.06 * beat), (0, 0, -26), 1, 0.92)
 
 
 def sprout(m, T, first, x=0.35, sag=0.31):
@@ -591,12 +601,12 @@ def p_wait(T, b, m):
     for q, w in HOLES:
         cell(m, (r * 1.74 * (q + (w % 2) * 0.5), 1.2, 7.9 - r * 1.51 * w), r, 0.42)
     k = math.sin(T * 2 * math.pi / LOOPS["wait"] * FPS)
-    put(B.bee(b, look=(-0.05, 0.0), lid=0.12, mouth_kind="smile", flap=flap(T)), (1.0, -0.5, 5.35 + 0.05 * k), (-2, 0, -14), 1, 0.62)
+    put(B.bee(b, look=(-0.05, 0.0), lid=0.12, mouth_kind="smile", flap=flap(T)), (0.70, -0.5, 2.42 + 0.05 * k), (-2, 0, -14), 1, 0.66)
 
 
 SHOTS = {"street": (street, p_street), "sniff": (street, p_sniff), "dive": (street, p_dive), "bin": (street, p_bin), "over": (street, p_over),
          "petal": (sill, p_petal), "honey": (sill, p_honey), "drink": (sill, p_drink), "give": (sill, p_give),
-         "crack": (branch, p_crack), "hold": (branch, p_hold), "gold": (branch, p_gold), "leaf": (branch, p_leaf),
+         "crack": (branch, p_crack), "hold": (branch, p_hold), "again": (branch, p_again), "gold": (branch, p_gold), "leaf": (branch, p_leaf),
          "tiptoe": (branch, p_tiptoe), "trying": (branch, p_trying), "both": (branch, p_both),
          "sky": (hills, p_sky), "mountain": (mountain, p_mountain), "tree": (tree, p_tree), "trellis": (trellis, p_trellis),
          "comb": (wall, p_comb), "wait": (wall, p_wait)}
@@ -613,7 +623,7 @@ def plan():
 
 def pictures():
     """For each picture of the short: (shot, its second). A loop names the same seconds again; « again » is the landing of
-    the scene « hold », played once more under the last words of the card (« ما بتكسرهوش »), then held."""
+    the scene « hold », seen again from higher under the last words of the card (« ما بتكسرهوش »), then held."""
     marks, out = plan(), []
     for i in range(math.ceil(TIME["seconds"] * FPS)):
         T = i / FPS
@@ -623,6 +633,6 @@ def pictures():
             T = (since % LOOPS[shot]) / FPS
         elif shot == "again":
             first, last = math.ceil(START["hold"] * FPS - 1e-6), math.ceil(START["gold"] * FPS - 1e-6) - 1
-            shot, T = "hold", min(first + since, last) / FPS
+            T = min(first + since, last) / FPS
         out.append((shot, round(T, 4)))
     return out
