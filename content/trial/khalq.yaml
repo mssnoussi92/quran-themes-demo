@@ -1,0 +1,17 @@
+# « أعطى كل شيء خلقه » (docs/themes.md ; demande du propriétaire, 2026-12-21) : une créature, ce qu'elle a reçu. En argile et en
+# vraie 3D (Blender, tools/clay : son choix du 2026-12-27, « Blender, vraie 3D »). Épisode 1, un pilote : l'abeille (son
+# choix du même jour) ; l'éléphant sans sa trompe est l'épisode 2.
+id: khalq
+files: khalq                     # début du nom des vidéos : khalq-short-<n>-<id>.mp4
+title: { ar: "أعطى كل شيء خلقه", en: "He Gave Everything Its Form" }      # le nom arabe : son choix du 2026-12-21 (de 20:50) ; le nom anglais, d'après la traduction du registre : proposé, à valider avec les textes
+shorts: [nahla]
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-khalq.md
+  series: { en: "He Gave Everything Its Form", ar: "أعطى كل شيء خلقه" }
+  hashtags: ["#أعطى_كل_شيء_خلقه", "#سورة_النحل"]
+  narration: { D: "Voices: AI-generated (Gemini TTS, Egyptian Arabic): the fly and the narrator · صوت الدبّانة وصوت الراوي مولَّدان بالذكاء الاصطناعي", X: "No voice yet: draft · مسودة بدون صوت" }
+  lines:
+    ai_voice: "🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices"
+    ai_voice_facebook: "🎙️ أصوات بالذكاء الاصطناعي · AI voices"

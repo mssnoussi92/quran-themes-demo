@@ -17,6 +17,7 @@ import bpy  # noqa: E402
 
 import bee as B  # noqa: E402
 import clay as C  # noqa: E402
+import nahla  # noqa: E402
 import street as S  # noqa: E402
 
 FPS = 12
@@ -120,9 +121,23 @@ SHOTS = {"street": (street_set, street_pose), "crack": (twig_set, crack_pose), "
 CLIPS = {"test": [("street", 34), ("crack", 28), ("hold", 30)]}
 
 
+EPISODES = {"nahla": nahla}      # a whole short, posed on the times of its voices (one module each)
+
+
 def frames(clip):
-    """[(shot, frame inside the shot)] in order."""
+    """[(shot, frame inside the shot)] to draw, each once; of an episode: (shot, second of the short), in the order of
+    the shots, so that a runner rebuilds its set as rarely as possible."""
+    if clip in EPISODES:
+        return list(dict.fromkeys(EPISODES[clip].pictures()))
     return [(s, i) for s, n in CLIPS[clip] for i in range(n)]
+
+
+def order(clip):
+    """The drawn frame each picture of the video plays (a loop plays its frames again)."""
+    if clip in EPISODES:
+        drawn = {f: n for n, f in enumerate(frames(clip))}
+        return [drawn[f] for f in EPISODES[clip].pictures()]
+    return list(range(len(frames(clip))))
 
 
 def draw(clip, numbers, out: Path, percent=100, samples=12, threads=0):
@@ -131,21 +146,24 @@ def draw(clip, numbers, out: Path, percent=100, samples=12, threads=0):
     for n in numbers:
         start = time.time()
         shot, i = todo[n]
-        if shot != now:                                           # a new set: the old one is thrown away
+        kit = EPISODES[clip].SHOTS if clip in EPISODES else SHOTS
+        if now is None or kit[shot][0] is not now:                # a new set: the old one is thrown away
             C.clear()
             s = C.studio(samples=samples, percent=percent, sky="#d8eeff", fill=0.5)
             if threads:
                 s.render.threads_mode, s.render.threads = "FIXED", threads
             b, m = B.materials(), S.mats()
-            SHOTS[shot][0](m)
+            kit[shot][0](m)
             light()
-            kept, now = set(bpy.data.objects), shot
+            kept, now = set(bpy.data.objects), kit[shot][0]
         for o in [o for o in bpy.data.objects if o not in kept]:
             data = o.data
             bpy.data.objects.remove(o)
             if data is not None and data.users == 0 and isinstance(data, bpy.types.Mesh):
                 bpy.data.meshes.remove(data)
-        SHOTS[shot][1](i, b, m)
+        if clip in EPISODES:
+            EPISODES[clip].warm(0)
+        kit[shot][1](i, b, m)
         s = bpy.context.scene
         s.render.image_settings.file_format = "JPEG"
         s.render.image_settings.quality = 95
@@ -156,8 +174,9 @@ def draw(clip, numbers, out: Path, percent=100, samples=12, threads=0):
 
 if __name__ == "__main__":
     a = argparse.ArgumentParser(description=__doc__.split("\n")[0])
-    a.add_argument("clip", choices=CLIPS)
+    a.add_argument("clip", choices=[*CLIPS, *EPISODES])
     a.add_argument("--out", type=Path, required=True)
+    a.add_argument("--order", action="store_true", help="draw nothing: write the list of pictures ffmpeg joins (--out: the frames' folder)")
     a.add_argument("--frames", default="", help="0-11, or 3,17,40; empty: every frame")
     a.add_argument("--share", default="", help="k/n: the k-th of n shares of the clip (1-based), in one piece")
     a.add_argument("--percent", type=int, default=100)
@@ -165,6 +184,10 @@ if __name__ == "__main__":
     a.add_argument("--threads", type=int, default=0)
     o = a.parse_args()
     every = list(range(len(frames(o.clip))))
+    if o.order:
+        lines = [f"file '{n:04d}.jpg'\nduration {1 / FPS:.6f}\n" for n in order(o.clip)]
+        (o.out / "order.txt").write_text("ffconcat version 1.0\n" + "".join(lines))
+        sys.exit(print(f"{len(lines)} pictures, {len(every)} drawn"))
     if o.share:
         k, n = map(int, o.share.split("/"))
         every = every[(k - 1) * len(every) // n:k * len(every) // n]

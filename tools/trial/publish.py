@@ -114,6 +114,8 @@ def rests_on(kind: str, sid: str, fiqh_ids: list[str] | None = None) -> str:
         return f"• {ref['author']}, {ref['title']}, {ref['publication']}, {ref['year']} · {e['url']}"
     if kind == "report":
         letter = chr(96 + ref["narration"]) if ref.get("narration") else ""
+        if registry.exception(sid):
+            return f"• {registry.exception(sid)['cited']} (told in the narration's own words) · {e['url']}"
         return f"• {registry.COLLECTIONS[ref['collection']]} {ref['number']}{letter} (told in the narration's own words) · {e['url']}"
     policy = yaml.safe_load((ROOT / "content" / "policy.yaml").read_text(encoding="utf-8")) or {}
     if kind == "fiqh":

@@ -12,6 +12,22 @@ hadith:
       # Refusés : tout jugement de faiblesse, le jugement sur la chaîne seule (Sahih Isnaad,
       # Hasan Isnaad, Hasan Sahih Isnaad) et les paroles d'un Compagnon ou d'un Successeur
       # (Sahih Muquf, Sahih Isnaad Mauquf, Maqtu...).
+  # Un hadith hors de ces recueils, un par un, sur la parole du propriétaire pour ce hadith-là : le recueil reste hors
+  # politique, tout autre hadith qui en vient est refusé. Il se montre en carte et son sens est dit par le narrateur ;
+  # jamais lu par la voix. Texte et jugement lus sur turath.io par tools/sources/fetch.py ; pas de traduction publiée par
+  # une API : la carte n'a que l'arabe, l'anglais est celui de la réplique du narrateur. `shown` : ce que l'écran écrit.
+  exceptions:
+    # L'abeille (« أعطى كل شيء خلقه », épisode 1). Décision du propriétaire, 2026-12-27 (question à choix) : « Oui, ce hadith
+    # seulement », avec « رواه البيهقي · حسّنه الألباني » écrit à l'écran. Al-Bayhaqi, Shu'ab al-Iman, de Abdullah ibn Amr ;
+    # Al-Albani : hasan (Sahih al-Jami' 5846, as-Silsila as-Sahiha 2288) ; as-Suyuti l'avait noté faible, et la phrase
+    # courte (« ne mange que du bon ») est plus sûre comme parole de Abdullah ibn Amr : docs/scripts/khalq.md.
+    hadith.jami.5846:
+      turath: { book: 21659, page: 10785 }
+      by: Al-Albani
+      accept: [Hasan]
+      shown: { ar: "رواه البيهقي · حسّنه الألباني", en: "Al-Bayhaqi · graded hasan by al-Albani" }
+      cited: "Al-Bayhaqi, Shu'ab al-Iman, from Abdullah ibn Amr · graded hasan by al-Albani (Sahih al-Jami' as-Saghir 5846)"
+      decided: { by: mssnoussi92, on: 2026-12-27 }
 # Tafsir (décision du propriétaire, 2026-11-11, « Ok go avec tes recommandations », pour la série « un verset et son
 # récit ») : trois tafsirs, puis al-Qurtubi pour le fiqh (2026-11-17). Un passage de tafsir n'est ni lu ni affiché : c'est ce sur quoi repose une réplique de sens
 # (`sources:` d'un segment de narration) ; son nom s'écrit à l'écran pendant la réplique et dans la description. Son

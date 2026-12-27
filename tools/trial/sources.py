@@ -62,11 +62,18 @@ def entry(sid: str) -> dict:
         sys.exit(f"error: {sid} is not in the registry (content/sources/)")
     if found.get("status") == "excluded":
         sys.exit(f"error: {sid} is excluded from the registry")
-    if not found.get("text_ar") or not found.get("text_en"):
+    if not found.get("text_ar") or not (found.get("text_en") or exception(sid)):
         sys.exit(f"error: {sid} has no text: uv run --with ruamel.yaml tools/sources/fetch.py --only {sid}")
     if found.get("status") != "validated" and f"source {sid}" not in proposed:
         proposed.append(f"source {sid}")
     return found
+
+
+def exception(sid: str) -> dict | None:
+    """A hadith outside the collections, allowed alone on the owner's word (content/policy.yaml, hadith.exceptions): how the
+    screen names it (`shown`) and the description cites it (`cited`). It has no published English: the narrator says its sense."""
+    policy = yaml.safe_load((ROOT / "content" / "policy.yaml").read_text(encoding="utf-8")) or {}
+    return ((policy.get("hadith") or {}).get("exceptions") or {}).get(sid)
 
 
 def entry_of(sid: str) -> dict:
@@ -117,6 +124,11 @@ def described(sid: str, part: str | None = None) -> dict:
                 "display_fr": e.get("text_fr"), "translator_fr": origin.get("translator_fr")}
     if e["type"] != "hadith":
         sys.exit(f"error: {sid}: a source of type « {e['type']} » cannot be shown")
+    alone = exception(sid)
+    if alone:      # its scholar's grade is said in `shown` itself; no reading, no translation of its own
+        return {"type": "hadith", "id": sid, "reference": alone["shown"]["ar"], "reference_en": alone["shown"]["en"],
+                "display_ar": clean(e.get("excerpt_ar") or e["text_ar"]), "display_en": "", "translator": None, "url": e.get("url"),
+                "recording": None, "grade_note": None}
     name = COLLECTIONS.get(ref["collection"])
     if not name:
         sys.exit(f"error: {sid}: no display name for the collection « {ref['collection']} »")
@@ -289,6 +301,9 @@ def references(ids: list[str], digits: str | None = None, grades: bool = False) 
             if not origin.get("surah_ar") or not origin.get("surah_en"):
                 sys.exit(f"error: {sid}: no surah name in the registry (tools/sources/fetch.py)")
             told.setdefault((origin["surah_ar"], origin["surah_en"], ref["surah"]), []).append(ref["ayah"])
+        elif e["type"] == "hadith" and exception(sid):
+            shown = exception(sid)["shown"]
+            reports.append((shown["ar"].removeprefix("رواه "), shown["en"]))
         elif e["type"] == "hadith":
             ar, en = REPORTED_BY[ref["collection"]]
             letter = chr(96 + ref["narration"]) if ref.get("narration") else ""

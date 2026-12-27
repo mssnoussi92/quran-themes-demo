@@ -47,6 +47,7 @@ import urllib.request
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+CLAY = "clay-clips"      # the draft release where the workflow clay keeps the pictures drawn by Blender
 AGENT = {"User-Agent": "Mozilla/5.0 (video tool)"}
 # A tag that names a person: the clip is not looked at (the model shows nobody).
 PEOPLE = {"man", "woman", "people", "person", "girl", "boy", "child", "children", "couple", "family", "human", "hiker",
@@ -247,6 +248,11 @@ def main() -> None:
     clip = (spec.get("clip") if args.trial else ((spec.get("pictures") or {}).get(args.picture) or {}).get("clip")) or {}
     if args.trial and clip.get("source") == "generated":        # no network, no key
         return generated(clip, out=args.out)
+    if args.trial and clip.get("source") == "clay":
+        # Drawn by Blender on the runners (tools/clay, workflow clay), as long as the short: kept in the draft release CLAY.
+        run(sys.executable, str(ROOT / "tools" / "trial" / "release.py"), CLAY, "--out", str(args.out.parent), f"clay-{clip['clip']}.mp4")
+        args.out.parent.joinpath(f"clay-{clip['clip']}.mp4").replace(args.out)
+        return print(f"{args.out}: {seconds_of(args.out):.2f} s, clay; nothing to credit")
     if clip.get("source") != "pixabay" or not clip.get("id"):
         sys.exit("error: no Pixabay clip id in the short" if args.trial else f"error: the film has no picture « {args.picture} » with a Pixabay clip")
     fetch(int(clip["id"]), args.out, clip.get("take") or {})

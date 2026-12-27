@@ -166,7 +166,7 @@ export const Clip: React.FC<{ src: string; clipSeconds: number; picture: Picture
             playbackRate={rate}
             style={{
               position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: picture.position ?? "50% 50%",
-              filter: `blur(1.5px) brightness(${picture.brightness ?? 0.8}) saturate(1.1)`,
+              filter: `${picture.sharp ? "" : "blur(1.5px) "}brightness(${picture.brightness ?? 0.8}) saturate(1.1)`,
               opacity: i === 0 ? 1 : interpolate(frame - i * step, [0, cross], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             }}
           />
@@ -1219,7 +1219,10 @@ const ReadingWhole: React.FC<{ seg: Reading; t: number; layout: Layout; told?: N
   const brief = seg.text.replace(/[^\u0621-\u064A]/g, "").length <= 24;
   // An English version tells the card in the narrator's words (`on_card`): his French subtitle, phrase by phrase as the
   // voice says it, written small under the card's English (the owner, 2026-12-03: « Ajouter la ligne française »).
-  const french = told ? toldFrench(told, t) : null;
+  // A hadith with no published English (content/policy.yaml, hadith.exceptions): the line under the card is the narrator's
+  // own, as he says it, at the size of a subtitle; never a translation of the card written here.
+  const ours = told && !seg.en ? toldFrench(told, t) : null;
+  const french = told && seg.en ? toldFrench(told, t) : null;
   return (
     <div style={{ opacity: show }}>
       <div style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: 30, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
@@ -1229,7 +1232,7 @@ const ReadingWhole: React.FC<{ seg: Reading; t: number; layout: Layout; told?: N
         « {seg.text} »
       </div>
       <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
-        <English text={cue} />
+        <English text={ours ?? cue ?? ""} />
         {french ? (
           <div lang="fr" style={{ marginTop: 16, fontSize: Math.round(layout.sub.size * 0.8), lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
             <English text={french} />

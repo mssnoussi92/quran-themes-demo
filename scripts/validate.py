@@ -76,6 +76,7 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
     validator = Draft202012Validator(json.loads((ROOT / "schemas/source.schema.json").read_text()))
     allowed = set(policy.get("hadith", {}).get("collections", []))
     graded = policy.get("hadith", {}).get("graded", {})
+    alone = policy.get("hadith", {}).get("exceptions") or {}      # one hadith at a time, on the owner's word for that one
     tafsirs = set((policy.get("tafsir") or {}).get("editions") or {})
     fiqhs = set((policy.get("fiqh") or {}).get("editions") or {})
     registry: dict[str, dict] = {}
@@ -99,9 +100,9 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
             if "excerpt_ar" in src:
                 if src["type"] != "hadith":
                     report.error(where, "excerpt_ar is only for a hadith")
-                elif tidy(src["excerpt_ar"]) not in tidy(prophet_words(src.get("text_ar") or "")):
+                elif tidy(src["excerpt_ar"]) not in tidy(src.get("text_ar") or "" if sid in alone else prophet_words(src.get("text_ar") or "")):
                     report.error(where, "excerpt_ar is not a passage of the Prophet's words in text_ar")
-                if "excerpt_en" not in src:
+                if "excerpt_en" not in src and sid not in alone:
                     report.error(where, "excerpt_ar needs excerpt_en, its English")
             # Texts come from an API (tools/sources/fetch.py writes origin), never typed by hand.
             if (src.get("text_ar") or src.get("text_en")) and "origin" not in src:
@@ -140,11 +141,15 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
                 suffix = chr(ord("a") + ref["narration"] - 1) if "narration" in ref else ""
                 if sid != f"hadith.{ref['collection']}.{ref['number']}{suffix}":
                     report.error(where, "id does not match ref")
-                if ref["collection"] not in allowed and src["status"] != "excluded":
+                if sid not in alone and "text_en" not in (src.get("origin") or {}) and src.get("text_ar"):
+                    report.error(where, "a hadith needs its English text and origin.text_en (tools/sources/fetch.py)")
+                if ref["collection"] not in allowed and sid not in alone and src["status"] != "excluded":
                     report.error(where, f"collection '{ref['collection']}' is outside content/policy.yaml; status must be excluded")
                 if src.get("grade") in ("daif", "mawdu") and src["status"] != "excluded":
                     report.error(where, f"grade '{src['grade']}' cannot be quoted; status must be excluded")
-                rule = graded.get(ref["collection"])
+                if sid in alone and "recording" in src:
+                    report.error(where, "a hadith of hadith.exceptions is shown on a card, never read")
+                rule = alone.get(sid) or graded.get(ref["collection"])
                 if rule and src["status"] != "excluded":
                     check_grade(src, rule, where, report)
                 check_recording(src, where, report)

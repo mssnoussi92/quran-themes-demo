@@ -145,6 +145,8 @@ def card_line(seg: dict, sources: dict, pace: dict | None = None) -> tuple[str, 
             sys.exit(f"error: {sid} has no part « {part} » in the registry")
     state = "" if src.get("status") == "validated" else " · **source proposée, à valider**"
     ref = f"{src['ref']['collection'].capitalize()} {src['ref']['number']}" + ("abcdefgh"[src["ref"]["narration"] - 1] if src["ref"].get("narration") else "")
+    if src["ref"]["collection"] == "jami":      # the one hadith of hadith.exceptions (content/policy.yaml)
+        ref = f"Al-Bayhaqi, Sahih al-Jami' {src['ref']['number']} ({src['graded_by']} : {src['grade']})"
     text = src.get("excerpt_ar") or src["text_ar"]
     seconds = card_seconds(text, seg.get("hold"), pace)
     ours = " · ".join(f"« {x} »" for x in (seg.get("label"), seg.get("count")) if x)

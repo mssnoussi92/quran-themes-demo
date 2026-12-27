@@ -186,9 +186,9 @@
         {
           "if": { "properties": { "type": { "const": "hadith" } } },
           "then": {
+            "description": "origin.text_en is asked by validate.py, except of a hadith of content/policy.yaml, hadith.exceptions (no API publishes its translation)",
             "required": ["grade", "graded_by"],
             "properties": {
-              "origin": { "required": ["text_en"] },
               "id": { "pattern": "^hadith\\.[a-z]+\\.[0-9]+[a-z]?$" },
               "ref": {
                 "type": "object",

@@ -286,8 +286,20 @@ def letter(narration: int | None) -> str:
     return "" if narration is None else chr(ord("a") + narration - 1)
 
 
+def clean_book_hadith(text: str) -> tuple[str, str]:
+    """A page of « al-Jami' as-Saghir wa Ziyadatuh » on turath.io (one hadith a page): the words of the hadith, without its
+    number nor its source mark, and what follows « [حكم الألباني] »."""
+    plain_text = html.unescape(re.sub(r"<[^>]+>", "", text))
+    body, sep, ruling = plain_text.partition("[حكم الألباني]")
+    words = re.sub(r"^\s*[٠-٩]+\s*-\s*", "", body).split("\n")[0].strip()
+    if not sep or not words:
+        raise FetchError("a page without a hadith and its ruling")
+    return words, " ".join(ruling.split())
+
+
 class Hadith:
-    def __init__(self, refresh: bool):
+    def __init__(self, refresh: bool, exceptions: dict | None = None):
+        self.exceptions = exceptions or {}      # content/policy.yaml, hadith.exceptions: one hadith at a time, by its id
         self.refresh = refresh
         self._info = None
         self._editions = None
@@ -340,7 +352,23 @@ class Hadith:
             raise FetchError(f"{url}: empty text")
         return text, url
 
+    def fetch_alone(self, sid: str, number: int) -> dict:
+        """A hadith of hadith.exceptions: its words and al-Albani's ruling, from its page on turath.io. No API publishes its
+        translation, so it has none (never one typed here)."""
+        book, page = self.exceptions[sid]["turath"]["book"], self.exceptions[sid]["turath"]["page"]
+        url = f"{TURATH_API}/page?book_id={book}&pg={page}&ver=3"
+        words, ruling = clean_book_hadith(get_json(url).get("text") or "")
+        if str(number).translate(str.maketrans("0123456789", "٠١٢٣٤٥٦٧٨٩")) not in ruling:
+            raise FetchError(f"{url}: the ruling does not name number {number}: {ruling}")
+        grade = next((en for ar, en in (("(صحيح)", "Sahih"), ("(حسن)", "Hasan"), ("(ضعيف)", "Daif"), ("(موضوع)", "Mawdu")) if ruling.startswith(ar)), None)
+        if grade is None:
+            raise FetchError(f"{url}: a ruling not known: {ruling}")
+        return {"text_ar": words, "url": f"https://app.turath.io/book/{book}?page={page}",
+                "origin": {"api": "turath.io", "text_ar": url, "book": book, "page_ids": [page], "grades": [{"name": "Al-Albani", "grade": grade}]}}
+
     def fetch(self, src) -> dict:
+        if src["id"] in self.exceptions:
+            return self.fetch_alone(src["id"], src["ref"]["number"])
         ref = src["ref"]
         collection, number, narration = ref["collection"], ref["number"], ref.get("narration")
         h = self.resolve(collection, number, narration)
@@ -423,7 +451,7 @@ def main() -> int:
     policy = YAML(typ="safe").load((ROOT / "content" / "policy.yaml").read_text(encoding="utf-8")) or {}
     default_translation = policy.get("quran", {}).get("translation", "sahih-international")
     translation_fr = policy.get("quran", {}).get("translation_fr")
-    quran, hadith = Quran(args.refresh), Hadith(args.refresh)
+    quran, hadith = Quran(args.refresh), Hadith(args.refresh, (policy.get("hadith") or {}).get("exceptions"))
     tafsir = Tafsir((policy.get("tafsir") or {}).get("editions") or {})
     fiqh = Fiqh((policy.get("fiqh") or {}).get("editions") or {}, args.refresh)
     y = yaml_rt()

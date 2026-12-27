@@ -71,9 +71,15 @@ def wing(parent, root, length, width, angle, lift, mat, yaw=0.0):
 
 
 def mouth(parent, at, width, kind, mats):
-    """smile, grin (open), flat, oh"""
+    """smile, grin (open), flat, oh; a number from 0 to 1: how open it is on this frame (the level of its own voice)"""
     out = []
-    if kind in ("smile", "flat", "sad"):
+    if not isinstance(kind, str):
+        h, w = width * (0.07 + 0.50 * kind), width * (0.50 - 0.12 * kind)
+        out.append(C.model("mouth", [(C.ellipsoid((at[0], at[1], at[2] - h * 0.35), (w, 0.07, h)), 0.01)], mats["dark"], step=0.014))
+        if kind > 0.25:
+            t = C.ellipsoid((at[0], at[1] - 0.045, at[2] - h * 1.0), (w * 0.62, 0.05, h * 0.28))
+            out.append(C.model("tongue", [(t, 0.01)], mats["tongue"], step=0.014))
+    elif kind in ("smile", "flat", "sad"):
         k = {"smile": -0.32, "flat": 0.0, "sad": 0.28}[kind]
         pts = [(at[0] + width * s, at[1] + abs(s) ** 2 * width * 0.55, at[2] - k * width * (4 * s * s - 0.5)) for s in np.linspace(-0.5, 0.5, 9)]
         out.append(C.model("mouth", [(C.tube(pts, [0.028] * 9), 0.01)], mats["black"], step=0.014))
