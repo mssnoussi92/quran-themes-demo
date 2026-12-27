@@ -1756,6 +1756,15 @@ deux : `reference/khalq-styles-analysis.md`. Sa question ensuite : « pourquoi o
    mais enregistre les choix et les styles et sois prêt pour que je te donne le go pour commencer » (2026-12-21). Tout
    est prêt (ci-dessous) ; rien ne part avant son go.
 
+**Son go (2026-12-27)** : « Let's try to create a 3d pilote », en partant de nos chiffres pour le script, l'accroche et
+la légende ; et sa proposition : l'abeille, avec le hadith qui en fait l'image du croyant.
+- **La vraie 3D passe par Blender, pas par Three.js** : `bpy` 5.3.1 est un paquet Python gratuit, son moteur Cycles rend
+  sur processeur, et l'argile y est crédible dès le premier essai. « Des jours d'outillage » (dit le 21) était faux :
+  une soirée pour deux personnages et une rue (`tools/clay/`, workflow `clay`). Animé à 12 images par seconde, comme une
+  vraie pâte à modeler, donc 720 images par minute au lieu de 1 800.
+- **Le pilote proposé est l'abeille** (`nahla`, 16:68 seul, 12,2 s), l'éléphant ensuite : script, chiffres, origine du
+  hadith et légendes dans `docs/scripts/khalq.md`. Rien n'est validé à cette date.
+
 **Un épisode (forme proposée, à écrire avec le skill `write-hook` ; ≈ 1 min)** :
 1. 0 à 3 s : l'animal **sans** ce qu'il a reçu, qui échoue (l'éléphant sans trompe, l'eau en bas, la nourriture en
    haut) ; la question écrite.

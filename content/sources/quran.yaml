@@ -5597,3 +5597,22 @@
   text_ar: إِنَّ إِبْرَٰهِيمَ كَانَ أُمَّةً قَانِتًا لِّلَّهِ حَنِيفًا وَلَمْ يَكُ مِنَ ٱلْمُشْرِكِينَ
   text_en: Indeed, Abraham was a [comprehensive] leader, devoutly obedient to Allāh, inclining toward truth, and he was not of those who associate others with Allāh.
   text_fr: Abraham était un guide (Ummah) parfait . Il était soumis à Allah, voué exclusivement à Lui et il n’était point du nombre des polythéistes.
+- id: quran.16.68
+  type: ayah
+  ref: {surah: 16, ayah: 68}
+  url: https://quran.com/16/68
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=16:68
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=16:68
+    translator: Saheeh International
+    surah_ar: النحل
+    surah_en: An-Nahl
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=16:68
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-27'
+  status: proposed
+  notes: "« وأوحى ربك إلى النحل » : l'abeille guidée ; récité entier (أعطى كل شيء خلقه, nahla, proposé le 2026-12-27)"
+  text_ar: وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ ٱتَّخِذِى مِنَ ٱلْجِبَالِ بُيُوتًا وَمِنَ ٱلشَّجَرِ وَمِمَّا يَعْرِشُونَ
+  text_en: And your Lord inspired to the bee, "Take for yourself among the mountains, houses [i.e., hives], and among the trees and [in] that which they construct.
+  text_fr: '[Et voilà] ce que ton Seigneur révéla aux abeilles : "Prenez des demeures dans les montagnes, les arbres, et les treillages que [les hommes] font.'
