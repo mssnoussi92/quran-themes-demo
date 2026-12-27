@@ -1763,7 +1763,11 @@ la légende ; et sa proposition : l'abeille, avec le hadith qui en fait l'image 
   une soirée pour deux personnages et une rue (`tools/clay/`, workflow `clay`). Animé à 12 images par seconde, comme une
   vraie pâte à modeler, donc 720 images par minute au lieu de 1 800.
 - **Le pilote proposé est l'abeille** (`nahla`, 16:68 seul, 12,2 s), l'éléphant ensuite : script, chiffres, origine du
-  hadith et légendes dans `docs/scripts/khalq.md`. Rien n'est validé à cette date.
+  hadith et légendes dans `docs/scripts/khalq.md`.
+- **Ses choix le même soir** (questions à choix) : « Blender, vraie 3D » ; « L'abeille » d'abord, l'éléphant sans sa trompe
+  est l'épisode 2 ; « Oui, ce hadith seulement » (al-Bayhaqi, *Sahih al-Jami'* 5846, `hadith.exceptions` de
+  `content/policy.yaml` ; « رواه البيهقي · حسّنه الألباني » écrit sur la carte) ; « Je valide le script « نحلة » ». L'essai en
+  faux 3D (FLUX) est donc abandonné pour cette série.
 
 **Un épisode (forme proposée, à écrire avec le skill `write-hook` ; ≈ 1 min)** :
 1. 0 à 3 s : l'animal **sans** ce qu'il a reçu, qui échoue (l'éléphant sans trompe, l'eau en bas, la nourriture en
@@ -1794,8 +1798,8 @@ script. Coût : trois requêtes de voix, deux animaux nouveaux à dessiner (des 
 - **Ce qu'on lui montre** : les deux plans de 5 s, leurs planches, le temps par image de A et de B (FLUX), ce que
   chacun sait animer ; puis une question à choix (A, B, ou le vrai animal filmé avec nos dessins dessus).
 
-**Pas encore décidé** : le rendu (après l'essai), la place au calendrier (le stock finit le 26 janvier ; la production
-d'après se décide à la revue du 3 janvier), les animaux du pilote (proposés, pas choisis).
+**Pas encore décidé** : la place au calendrier (le stock finit le 26 janvier ; la production
+d'après se décide à la revue du 3 janvier).
 
 ## Faits (ancien circuit)
 

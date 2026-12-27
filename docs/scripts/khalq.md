@@ -5,8 +5,10 @@
 peut aussi une bonne idée ».
 
 **État : script validé par lui le 2026-12-27** (questions à choix : « Je valide le script « نحلة » », « Blender, vraie 3D »,
-« L'abeille », et pour le hadith « Oui, ce hadith seulement »). Restent les deux voix, l'animation, le rendu, puis sa
-validation de la vidéo.
+« L'abeille », et pour le hadith « Oui, ce hadith seulement »). Les deux voix sont faites (narrateur `Algieba`, mouche
+`Zubenelgenubi`, proposée) ; les plans en argile sont calés dessus (`tools/clay/nahla.py`). **Durée mesurée : 1:12.** Le
+sketch finit à 24 s, le verset va de 29,0 à 41,4 s. Reste sa validation de la vidéo, de la voix de la mouche, des textes,
+de la couverture et des trois sources.
 
 ## Ce que disent nos chiffres, et ce que le script en fait
 
@@ -79,6 +81,17 @@ al-Bayhaqi (*Shu'ab al-Iman*). Il n'est **ni dans al-Bukhari, ni dans Muslim, ni
 | as-Suyuti | faible (son signe dans *al-Jami' as-Saghir* 8134) | *at-Tanwir*, 9/536 |
 | al-Haythami | ses rapporteurs sont ceux du Sahih, sauf Abu Sabra, « jugé fiable » | cité par *Fayd al-Qadir*, 5/514 |
 | al-Arna'ut | la version d'Ahmad (6872) : chaîne faible, « صحيح لغيره » par ses appuis | *Musnad Ahmad*, éd. ar-Risala, 11/458-459 |
+
+**Dans le livre d'al-Bayhaqi lui-même** (relu le 2026-12-27, éd. ar-Rushd 5381 à 5383 ; éd. Zaghlul 5765 et 5766) :
+
+- le mot y est « عود **شجر** لم تكسره » (une branche d'arbre), pas « عود نخر » (une branche pourrie). « نخر » est le
+  mot de *Sahih al-Jami'* 5846, donc du texte que la carte montre et cite. Le narrateur dit « عود ضعيف », le sens de « نخر » ;
+- la version 5381 est une parole d'Abdullah ibn Amr, sans remonter au Prophète ﷺ, et le livre la dit « المحفوظ » (la
+  mieux conservée) ; 5383 remonte au Prophète ﷺ, sa chaîne est jugée « حسن » par l'éditeur ; celle de 5382 est faible.
+
+La carte écrit donc le jugement d'un savant nommé, « رواه البيهقي · حسّنه الألباني », jamais « حديث صحيح ». Le texte vient
+de turath.io (livre 21659, page 10785), par `tools/sources/fetch.py` ; aucune traduction anglaise publiée n'est dans nos
+API : la carte ne montre que l'arabe, l'anglais dessous est celui du narrateur.
 
 **La version d'Ahmad ne remplace pas la sienne** : « ووقعت فلم تكسر ولم تفسد » y est vocalisé au passif dans l'édition
 ar-Risala (elle n'est pas cassée, elle ne se gâte pas). « Elle ne casse pas la branche » n'est dit clairement que par

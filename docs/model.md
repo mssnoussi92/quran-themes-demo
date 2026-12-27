@@ -78,7 +78,7 @@ video/out/                     (ignoré) rendus
 | --- | --- |
 | `id` | son nom, celui du fichier ; c'est aussi la clé de son dessin (`PICTURES` de `Trial.tsx`, `WIDE` de `Film.tsx`) |
 | `handle` | la signature (`@quran_words_daily`) ; celle de TikTok vient de `content/publish.yaml` (`handles`) |
-| `clip` | le clip filmé : `source: pixabay`, `id`, `author`, `page` ; `take`, ce qu'on en garde (`from`, `seconds` : le passage qui sert ; `height` : un 4K réduit ; `pingpong: true` : le passage à l'endroit puis à l'envers, un ciel qui boucle sans saut ; `slow: 5` : cinq fois plus lent, images fondues, pour ce qui n'arrive qu'une fois, un soleil qui se couche sur tout le short, avec `rate: 1`), appliqué par `tools/trial/clip.py` ; et comment il se pose dans le cadre 9:16 : `position` (recadrage), `shift` (px, vers le bas ou le haut, pour laisser sa place au texte), `brightness`, `veil` (la part du voile sombre posé en haut derrière le texte, 1 par défaut ; moins pour une scène de plein jour, dont le ciel doit rester un ciel de jour), `ground` (couleur derrière), `horizon` (hauteur de l'horizon : l'image grandit lentement autour), `rate` (vitesse, 0,85 par défaut) ; `landscape` : les mêmes réglages pour le 16:9 du film, et `side` (le côté du dessin, le texte prend l'autre) |
+| `clip` | `source: clay` : la vidéo en argile faite pour ce short (`tools/clay/`, « La 3D en argile » plus bas), avec `clip` (son nom), `sharp: true` (sans le flou des fonds) et `rate: 1` ; sinon le clip filmé : `source: pixabay`, `id`, `author`, `page` ; `take`, ce qu'on en garde (`from`, `seconds` : le passage qui sert ; `height` : un 4K réduit ; `pingpong: true` : le passage à l'endroit puis à l'envers, un ciel qui boucle sans saut ; `slow: 5` : cinq fois plus lent, images fondues, pour ce qui n'arrive qu'une fois, un soleil qui se couche sur tout le short, avec `rate: 1`), appliqué par `tools/trial/clip.py` ; et comment il se pose dans le cadre 9:16 : `position` (recadrage), `shift` (px, vers le bas ou le haut, pour laisser sa place au texte), `brightness`, `veil` (la part du voile sombre posé en haut derrière le texte, 1 par défaut ; moins pour une scène de plein jour, dont le ciel doit rester un ciel de jour), `ground` (couleur derrière), `horizon` (hauteur de l'horizon : l'image grandit lentement autour), `rate` (vitesse, 0,85 par défaut) ; `landscape` : les mêmes réglages pour le 16:9 du film, et `side` (le côté du dessin, le texte prend l'autre) |
 | `ambience` | l'enregistrement sous la narration : `source: bigsoundbank`, `id`, `title`, `author`, `licence`, `page`, `from` et `seconds` (l'extrait bouclé), `level` (LUFS de la nappe) |
 | `verses` | seulement dans le premier film : l'ancien épisode préparé d'où viennent ses versets ; un fichier sans `verses` lit le registre (`tools/trial/sources.py`) |
 | `voices` | les voix connues : `D` (Gemini, Algieba), `V` (VoiceTut, secours), `X` (brouillon muet) |
@@ -531,6 +531,15 @@ uv run --with pyyaml python3 tools/trial/publish.py --film <film>
 `ambience`, `from_run`) refait les étapes de préparation et de rendu ci-dessus, une vidéo par job, et livre une
 release brouillon `<files>-candidate` (secret `PIXABAY_API_KEY` ; `uv run --with pyyaml python3 tools/trial/videos.py
 --film <film>` montre ce qu'il rendrait ; voir « Ce que les outils ne font pas encore », point 3).
+
+## La 3D en argile (« أعطى كل شيء خلقه », choix du propriétaire, 2026-12-27)
+
+Une seule vidéo muette, aussi longue que le short, prend la place du clip filmé : Blender la dessine image par image
+(`tools/clay/`, 12 par seconde, comme une vraie pâte à modeler), **posée sur les temps des voix déjà faites**
+(`tools/clay/timeline.py`). Remotion n'écrit dessus que le titre, les sous-titres, le verset et la carte, sous un voile
+(`video/src/trial/Khalq.tsx`). Environ 74 s par image à 1080×1920 sur un serveur de GitHub : une heure à quatorze pour
+une minute, jamais à l'heure d'une publication. Marche à suivre : `tools/clay/README.md`. Les règles du dessin restent :
+aucun personnage d'un texte, rien de l'invisible ; pendant « وأوحى ربك », l'abeille est seule dans le ciel.
 
 ## Réglages (ce que le propriétaire a validé)
 

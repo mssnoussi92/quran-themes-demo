@@ -19,6 +19,7 @@ pauses:      # posée à la main, lue sur l'enveloppe de la prise : la mouche en
   185-trial-nahla-fly: { 11: [17.00, 17.20] }
 pace: { gap: 0.22 }
 clip: { source: clay, clip: nahla, rate: 1, position: "50% 50%", shift: 0, brightness: 1, sharp: true, ground: "#e9cf9f", horizon: 960, veil: 0 }      # la vidéo en argile, toute la durée du short
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue des sketches ; rien sous le verset
 cover: { scene: street, title: "إنت نحلة ولا دبّانة؟!", tag: "أعطى كل شيء خلقه · 1" }
 publish:      # proposés par la session, à valider par lui avec la vidéo
   title: { ar: "إنت نحلة ولا دبّانة؟!", en: "Are you a bee or a fly?!" }
