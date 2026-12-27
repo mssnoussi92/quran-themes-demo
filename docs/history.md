@@ -2207,3 +2207,17 @@ jamais dits, `sources` de type `ayah`). **Script validé par lui le 2026-12-27**
 « الجار », « الحاج » : trois requêtes), coupe de 12:45 (11,76 s), rendu par le workflow `film` (run 52177560240 : 0:55,
 −16,4 LUFS, vu sur planches) ; la couverture d'un dessin de la rue écrit son propre titre (Cover.tsx), refaite au run suivant. **Tout validé par lui le 2026-12-27** (« Je valide tout » : la vidéo, les trois voix, la couverture, la légende Instagram,
 les 7 sources). Au calendrier le lundi 28 décembre, Instagram seul, à 16 h (`calendar.md`, fichiers `page-quiz`).
+
+### 2026-12-27 · « إنت نحلة ولا دبّانة؟! », le pilote en 3D (« أعطى كل شيء خلقه », épisode 1)
+
+Son go : « Let's try to create a 3d pilote and take in our mind the statics we alrzady have », puis l'abeille et son hadith.
+**Les chiffres d'abord** (`dataset.json`, 46 vidéos ; détail et limites dans `docs/scripts/khalq.md`) : rester 3 s va avec les
+vues (0,76), les partages aussi (0,81), un personnage au problème visible et un gros titre retiennent 50 à 70 % ; d'où la mouche
+qui parle, l'abeille muette, le titre en question sur soi, le sketch fini à 24 s et l'appel à envoyer en compliment.
+**Ses choix** (questions à choix) : « Blender, vraie 3D », « L'abeille », « Oui, ce hadith seulement », « Je valide le script
+« نحلة » ». **La 3D** : `bpy` 5.3.1, gratuit, Cycles sur processeur ; deux personnages, sept décors et 22 plans en argile
+(`tools/clay/`), posés sur les temps des deux voix ; un brouillon entier à 25 % en six minutes sur GitHub, regardé sur planches,
+puis la pleine taille. **Corrigé sur le brouillon** : la mouche passait devant la poubelle au lieu d'y plonger, la branche
+cassait sans que cela se voie, l'abeille sortait du cadre deux fois et passait sous le texte de la carte. **Le hadith** : un
+seul, admis par son id (`hadith.exceptions`), jamais lu, le jugement d'al-Albani exigé par les tests ; dans le livre d'al-Bayhaqi
+lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, à lui dire).
