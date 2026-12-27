@@ -5537,3 +5537,60 @@
   text_ar: قَالُوا۟ ٱطَّيَّرْنَا بِكَ وَبِمَن مَّعَكَ ۚ قَالَ طَـٰٓئِرُكُمْ عِندَ ٱللَّهِ ۖ بَلْ أَنتُمْ قَوْمٌ تُفْتَنُونَ
   text_en: They said, "We consider you a bad omen, you and those with you." He said, "Your omen [i.e., fate] is with Allāh. Rather, you are a people being tested."
   text_fr: 'Ils dirent : "Nous voyons en toi et en ceux qui sont avec toi. des porteurs de malheur." Il dit : "Votre sort dépend d’Allah. Mais vous êtes plutôt des gens qu’on soumet à la tentation.'
+- id: quran.12.45
+  type: ayah
+  ref: {surah: 12, ayah: 45}
+  url: https://quran.com/12/45
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=12:45
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=12:45
+    translator: Saheeh International
+    surah_ar: يوسف
+    surah_en: Yusuf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:45
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-27'
+  status: proposed
+  notes: "معاك 5 ثواني, quiz « أمة » (umma) de la Page : « بعد أمة », après une durée ; script validé le 2026-12-27"
+  text_ar: وَقَالَ ٱلَّذِى نَجَا مِنْهُمَا وَٱدَّكَرَ بَعْدَ أُمَّةٍ أَنَا۠ أُنَبِّئُكُم بِتَأْوِيلِهِۦ فَأَرْسِلُونِ
+  text_en: But the one who was freed and remembered after a time said, "I will inform you of its interpretation, so send me forth."
+  text_fr: 'Or, celui des deux qui avait été délivré et qui, après quelque temps se rappela, dit: “Je vous en donnerai l’interprétation. Envoyez-moi donc !”'
+- id: quran.28.23
+  type: ayah
+  ref: {surah: 28, ayah: 23}
+  url: https://quran.com/28/23
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=28:23
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=28:23
+    translator: Saheeh International
+    surah_ar: القصص
+    surah_en: Al-Qasas
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=28:23
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-27'
+  status: proposed
+  notes: "« أمة من الناس » : un groupe de gens ; son numéro écrit sous une réplique, jamais récité ni dit (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: وَلَمَّا وَرَدَ مَآءَ مَدْيَنَ وَجَدَ عَلَيْهِ أُمَّةً مِّنَ ٱلنَّاسِ يَسْقُونَ وَوَجَدَ مِن دُونِهِمُ ٱمْرَأَتَيْنِ تَذُودَانِ ۖ قَالَ مَا خَطْبُكُمَا ۖ قَالَتَا لَا نَسْقِى حَتَّىٰ يُصْدِرَ ٱلرِّعَآءُ ۖ وَأَبُونَا شَيْخٌ كَبِيرٌ
+  text_en: And when he came to the water [i.e., well] of Madyan, he found there a crowd of people watering [their flocks], and he found aside from them two women holding back [their flocks]. He said, "What is your circumstance?" They said, "We do not water until the shepherds dispatch [their flocks]; and our father is an old man."
+  text_fr: 'Et quand il fut arrivé au point d’eau de Madyan, il y trouva un attroupement de gens abreuvant [leur bêtes] et il trouva aussi deux femmes se tenant à l’écart et retenant [leurs bêtes]. Il dit : "Que voulez-vous ?" Elles dirent : "Nous n’abreuverons que quand les bergers seront partis; et notre père est fort âgé."'
+- id: quran.16.120
+  type: ayah
+  ref: {surah: 16, ayah: 120}
+  url: https://quran.com/16/120
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=16:120
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=16:120
+    translator: Saheeh International
+    surah_ar: النحل
+    surah_en: An-Nahl
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=16:120
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-27'
+  status: proposed
+  notes: "« إن إبراهيم كان أمة » : un imam ; son numéro écrit sous une réplique, jamais récité ni dit (معاك 5 ثواني, umma, proposé le 2026-12-27)"
+  text_ar: إِنَّ إِبْرَٰهِيمَ كَانَ أُمَّةً قَانِتًا لِّلَّهِ حَنِيفًا وَلَمْ يَكُ مِنَ ٱلْمُشْرِكِينَ
+  text_en: Indeed, Abraham was a [comprehensive] leader, devoutly obedient to Allāh, inclining toward truth, and he was not of those who associate others with Allāh.
+  text_fr: Abraham était un guide (Ummah) parfait . Il était soumis à Allah, voué exclusivement à Lui et il n’était point du nombre des polythéistes.

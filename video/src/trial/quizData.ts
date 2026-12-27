@@ -450,6 +450,44 @@ export const QUIZ = {
   ],
   "both": false
  },
+ "umma": {
+  "head": {
+   "id": "quran.12.45",
+   "surah": 12,
+   "ayah": 45,
+   "name": "يوسف",
+   "name_en": "Yusuf",
+   "first": 7,
+   "last": 7,
+   "words": [
+    "أُمَّةٍ"
+   ]
+  },
+  "choices": [
+   {
+    "ar": "جماعة من الناس",
+    "en": "a group of people",
+    "right": false,
+    "icon": null,
+    "note": null
+   },
+   {
+    "ar": "إمام وقدوة",
+    "en": "a leader to follow",
+    "right": false,
+    "icon": null,
+    "note": null
+   },
+   {
+    "ar": "مدة من الزمن",
+    "en": "a period of time",
+    "right": true,
+    "icon": null,
+    "note": null
+   }
+  ],
+  "both": false
+ },
  "qitr": {
   "head": {
    "id": "quran.18.96",

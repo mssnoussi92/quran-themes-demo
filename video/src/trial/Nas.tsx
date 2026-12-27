@@ -4026,8 +4026,68 @@ const NAHS_SCENES: Record<string, Scene> = {
   } },
 };
 
-export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES) };
+// « معاك 5 ثواني » 8, the quiz « أمّة » (content/trial/umma.yaml; owner, 2026-12-27: the explanation « dans le style d'une
+// vidéo bien vue », the street of this series): the question, the verse and the lines of meaning over the café, veiled (the
+// quiz's gold word and its pills are read on a dark ground, like a hadith's card on a sketch); the example in full light,
+// a scene type of today and nobody of Yusuf's story: الجار waits (« قال: جاي حالًا! »), the seasons of « جاي حالًا!! » pass,
+// الحاج does not look up (« حالًا دي… بقالها سنين يا ابني. »).
+const UMMA_VEIL = (frame: Frame) => <rect width={frame.w} height={frame.h} fill="#070b1e" opacity={0.74} />;
+const ummaCafe = (mood: "puzzled" | "calm" | "joy", veiled = true): Scene => ({
+  set: "street", back: street(B_VIEW, () => ({ win: 1 })), over: veiled ? UMMA_VEIL : undefined, draw: (_u, t) => {
+    const puzzled = mood === "puzzled";
+    return (
+      <AtTable
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={puzzled ? SCRATCH : holds([-60, -200], jSat([300, 1128]))} look={JAR} t={t}
+          face={puzzled ? look(JF.wary, 0.6, -0.6) : look(mood === "joy" ? FACES.joy : SERENE, 0.7, 0)}
+          right={puzzled ? null : <g transform="translate(0 -6)"><Cup t={t} tint={1} s={2.1} /></g>} />}
+        g={<Hagg x={GX} y={STANDS} face={puzzled ? look(JF.wary, -0.6, -0.6) : look(SERENE, -0.6, 0)} t={t} sip={puzzled ? 0 : 0.3} />}
+        b={null}
+        on={puzzled ? <Waits t={t} /> : null}
+      />
+    );
+  },
+});
+const UMMA_SCENES: Record<string, Scene> = {
+  ask: ummaCafe("puzzled"),
+  listen: ummaCafe("puzzled", false),      // the verse's own veil (Takhayyal's sketch) is over it
+  meaning: ummaCafe("calm"),
+  // « قال: جاي حالًا! »: the tea has gone cold, a fly lands on the glass (the hour of « جاي حالًا!! »)
+  hour: { set: "street", back: street(B_VIEW, () => ({ win: 1, zoom: J_ZOOM })), draw: (u, t, _at, _cover, _film, talk) => {
+    const land = ease(u, 0.2, 0.75);
+    const fly: Pt = [T_CUP[0] + 14 + Math.cos(u * 15) * 90 * (1 - land), GLASS_Y - 124 - Math.abs(Math.sin(u * 10)) * 110 * (1 - land)];
+    return (
+      <AtTable zoom={J_ZOOM}
+        j={<Hany x={JX} y={SITS} s={B_S} half pose={holds(WRIST, T_EAR)} look={JAR} t={t} left={<Watch />} right={AT_EAR}
+          face={look(JF.fedup, 0.3, 0, talk("jar"))} />}
+        b={null}
+        on={<><Waits t={t} cold /><g transform={`translate(${fly[0]} ${fly[1]})`}><Fly t={t} still={land >= 1} /></g></>}
+      />
+    );
+  } },
+  seasons: GAYY_SCENES.seasons,
+  // الحاج, at the next table, without looking up; a sip once he has said it
+  beard: { set: "street", back: street(B_VIEW, () => ({ win: 1 })), draw: (_u, t, at, _cover, _film, talk) => (
+    <AtTable
+      j={<Hany x={JX} y={SITS} s={B_S} half pose={holds(WRIST, T_EAR)} look={bearded(1)} t={t} left={<Watch />} right={AT_EAR} face={look(JF.fedup, 0.9, 0.1)} />}
+      g={<Hagg x={GX} y={STANDS} face={look(DEADPAN, -0.2, 0.8, talk("hagg"))} t={t} sip={ease(at(0), 2.4, 2.8) * 0.9} />}
+      b={null}
+      on={<>
+        <Waits t={t} cold snow={1} />
+        <g transform={`translate(${T_CUP[0] + 14} ${GLASS_Y - 154})`}><Fly t={t} still /></g>
+        <SnowCap at={J_HEAD} k={1} />
+        <Cobweb k={1} t={t} />
+      </>}
+    />
+  ) },
+  lesson: ummaCafe("calm"),
+  close: ummaCafe("joy"),
+};
+
+export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES), umma: sketch(UMMA_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */
-export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa, nahs: TAKHAYYAL_LAYOUTS.tharwa };
+export const NAS_LAYOUTS: Record<string, LayoutOverride> = { hasud: TAKHAYYAL_LAYOUTS.tharwa, hishari: TAKHAYYAL_LAYOUTS.tharwa, bakhil: TAKHAYYAL_LAYOUTS.tharwa, manfukh: TAKHAYYAL_LAYOUTS.tharwa, gayy: TAKHAYYAL_LAYOUTS.tharwa, wishshen: TAKHAYYAL_LAYOUTS.tharwa, nahs: TAKHAYYAL_LAYOUTS.tharwa,
+  // the quiz « أمّة »: the quiz's places (the question under its gold word, the pills, the countdown), and after the verse
+  // every line a low subtitle in the heavy outlined face of the sketches, under الجار and الحاج
+  umma: { top: 600, size: 76, height: 200, sub: { top: 1490 }, credit: { top: 1700, size: 26 }, caption: { top: 1430, size: 60, sub: 1610, face: "sketch" } } };
 export const NAS_NAMED: Record<string, [string, string]> = { hasud: ["فيه ناس كده", "1"], hishari: ["فيه ناس كده", "2"], bakhil: ["فيه ناس كده", "4"], manfukh: ["فيه ناس كده", "5"], gayy: ["فيه ناس كده", "3"], wishshen: ["فيه ناس كده", "6"], nahs: ["فيه ناس كده", "7"] };
