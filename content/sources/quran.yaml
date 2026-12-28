@@ -5703,7 +5703,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=7:31
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ » ; récité entier, il commence par la tenue de la prière (فيه ناس كده 8, ramadan, proposé le 2026-12-28)"
   text_ar: ۞ يَـٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ
   text_en: O children of Adam, take your adornment [i.e., wear your clothing] at every masjid, and eat and drink, but be not excessive. Indeed, He likes not those who commit excess.
@@ -5722,7 +5723,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=15:99
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "La constance, toute la vie ; adressé d'abord au Prophète ﷺ ; récité entier (الكوتش ولعة 4, safha, proposé le 2026-12-28)"
   text_ar: وَٱعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ ٱلْيَقِينُ
   text_en: And worship your Lord until there comes to you the certainty [i.e., death].

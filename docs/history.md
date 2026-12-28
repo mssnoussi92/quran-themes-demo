@@ -2310,3 +2310,5 @@ est gardée, la prise coupée à 4,95 s, sans autre requête. Dessins : `video/s
 refusait un extrait qui ne commence pas aux paroles du Prophète ﷺ : `asked: true` au registre le permet, avec son test.
 **Changé en le dessinant** : à côté de 15:99 (« حتى يأتيك اليقين », la mort), une borne de pierre au bord du chemin se lisait
 comme une tombe : c'est un panneau de bois en flèche.
+**Tout validé par lui le même jour** (deux questions à choix : « Je valide tout « رمضان داخل » », « Je valide tout l'épisode 4 » :
+vidéos, voix, couvertures, textes et leurs six sources). Au calendrier : le dimanche 7 et le jeudi 11 février, à 16:00.

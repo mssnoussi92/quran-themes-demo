@@ -1,8 +1,8 @@
 # « الكوتش ولعة » 4 · la page manquée (2026-12-28)
 
 **Sa demande (2026-12-28)** : « Fait 1 et 3 », la 3 étant un « الكوتش ولعة » du ramadan. **État : script validé par lui le
-2026-12-28** (question à choix : « Je valide le script « فاتتك صفحة » (Recommandé) »), sa date aussi : « Jeudi 11 février » ; en
-production.
+2026-12-28** (question à choix : « Je valide le script « فاتتك صفحة » (Recommandé) »), sa date aussi : « Jeudi 11 février » ;
+**tout validé le même jour** (« Je valide tout l'épisode 4 » : la vidéo, la voix, la couverture, les textes, ses trois sources).
 
 **L'idée a changé depuis la question** (dit à lui) : elle parlait d'un programme de « 3 ختمات » en une semaine. Rire de celui
 qui lit beaucoup le Coran est risqué, et ce n'est pas le vrai mal. Le vrai mal est « tout ou rien » : une page manquée, et on

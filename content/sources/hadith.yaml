@@ -2732,7 +2732,8 @@
     - {name: Bashar Awad Maarouf, grade: Hasan Sahih}
     - {name: Zubair Ali Zai, grade: Sahih}
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Le ventre et les trois tiers : la carte montrée en entier, son sens dit par le narrateur, sans la phrase du milieu (فيه ناس كده 8, ramadan, proposé le 2026-12-28)"
   excerpt_ar: "مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ"
   excerpt_en: "The human does not fill any container that is worse than his stomach. It is sufficient for the son of Adam to eat what will support his back. If this is not possible, then a third for food, a third for drink, and third for his breath"
@@ -2752,7 +2753,8 @@
     book: 81
     hadith_in_book: 54
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Les œuvres les plus aimées : les plus constantes, même peu ; la carte montrée, son sens dit par le narrateur (الكوتش ولعة 4, safha, proposé le 2026-12-28)"
   asked: true
   excerpt_ar: "سُئِلَ النَّبِيُّ صلى الله عليه وسلم أَىُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ قَالَ \" أَدْوَمُهَا وَإِنْ قَلَّ \". وَقَالَ \" اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ \""

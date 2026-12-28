@@ -8,6 +8,7 @@
 # - Le « كوتش » n'est ni à l'écran ni nommé de la carte à la fin du sens.
 id: safha
 script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « فاتتك صفحة » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 4 » (la vidéo de 1:13, la voix, la couverture, les textes, ses trois sources)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 193-trial-safha
@@ -18,10 +19,11 @@ publish:
   title: { ar: "فاتتك صفحة… يبقى رمضان ضاع؟!", en: "You missed one page… so Ramadan is ruined?!" }
   part: 4
   hashtags: ["#رمضان", "#سورة_الحجر"]
-  hook:      # légende courte ; proposée par la session, à valider par lui
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
     ar: "فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه."
     en: "Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did."
-  description:      # YouTube ; proposée par la session, à valider par lui
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
     ar: "هاني قرر يختم القرآن في رمضان… وتالت يوم فاتته صفحة، فسأل «خبير» على الموبايل: يا كل حاجة يا ولا حاجة! حكاية متخيّلة، والنبي ﷺ قال إن أحب الأعمال لربنا اللي بيستمر، حتى لو قليل (صحيح البخاري 6465)، ومعاها الآية 99 من سورة الحجر."
     en: "Hany decided to finish the Quran in Ramadan… and on day three he missed a page, so he asked an “expert” on his phone: all or nothing! The story is made up; the Prophet ﷺ said the deeds Allah loves most are the most constant, even if few (Sahih al-Bukhari 6465), with verse 99 of Surah al-Hijr."
 segments:

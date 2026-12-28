@@ -339,7 +339,11 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   planifiées ? ») : « الصاحب ساحب » du 1er au 3 février, **« ذكر وحكايته »** (`dhikr` : un dhikr et le récit de son hadith, trois
   shorts validés le 2026-11-19) du 4 au 6, **les adhkar à lire** (`adhkar` : trois vidéos sans voix, validées le 2026-11-18) du
   8 au 10, quand le ramadan commence (vers le 8 février 2027) ; les quiz 4 à 6 les lundis 4, 11 et 18 janvier. **Le stock finit
-  le mercredi 10 février** ; rien n'est encore produit pour le reste du ramadan.
+  le jeudi 11 février** (les deux vidéos du ramadan, juste après) ; le reste du ramadan se décide à la revue du 3 janvier.
+- **Deux vidéos du ramadan** (sa demande, 2026-12-28 : « je vais bien produire pour le 7 », « Fait 1 et 3 ») : « رمضان داخل!! »
+  (`ramadan`, « فيه ناس كده » 8, « المخزّن », Tirmidhi 2380 et 7:31, 1:24) **le dimanche 7 février**, et « فاتتك صفحة… يبقى رمضان
+  ضاع؟! » (`safha`, « الكوتش ولعة » 4, Bukhari 6465 et 15:99, 1:13) **le jeudi 11** ; **tout validé par lui le même jour**
+  (scripts, vidéos, voix `Alnilam` de « المخزّن », textes, six sources ; `docs/scripts/nas-8.md`, `coach-4.md`).
 - **Une série de satire racontée, « الكوتش ولعة »** (« Coach Spark » ; sa demande d'un autre style et son choix « A · La
   satire racontée », 2026-12-28) : un conteur seul, un « expert » du téléphone qui met le feu à une histoire banale, le mot dit
   en jaune (`video/src/trial/Coach.tsx`, `docs/scripts/coach.md`). **L'épisode 1, « شاف رسالتك… وما ردّش؟! » (`seen`, 17:53,
