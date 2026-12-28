@@ -28,6 +28,10 @@
           "type": "string",
           "minLength": 1
         },
+        "asked": {
+          "description": "For a hadith whose words answer a question put to the Prophet (« which deeds are loved most by Allah? », Bukhari 6465) and mean nothing without it: excerpt_ar starts at the question instead of the first quotation mark. Copied from text_ar, without its chain of transmission (validate.py)",
+          "const": true
+        },
         "excerpt_en": {
           "description": "Passage of text_en shown as the English subtitle (copied from it, never typed: validate.py checks it is part of text_en)",
           "type": "string",

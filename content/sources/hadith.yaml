@@ -2713,3 +2713,51 @@
   excerpt_en: "The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it"
   text_ar: حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، أَخْبَرَنَا سُفْيَانُ، عَنِ الأَعْمَشِ، عَنْ أَبِي حَازِمٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ‏.‏
   text_en: Narrated Abu Huraira:The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it
+- id: hadith.tirmidhi.2380
+  type: hadith
+  ref: {collection: tirmidhi, number: 2380}
+  grade: sahih
+  graded_by: al-Albani
+  url: https://sunnah.com/tirmidhi:2380
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-tirmidhi/2380.json
+    text_en: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-tirmidhi/2380.json
+    translator: Unknown
+    book: 36
+    hadith_in_book: 77
+    grades:
+    - {name: Ahmad Muhammad Shakir, grade: Sahih}
+    - {name: Al-Albani, grade: Sahih}
+    - {name: Bashar Awad Maarouf, grade: Hasan Sahih}
+    - {name: Zubair Ali Zai, grade: Sahih}
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "Le ventre et les trois tiers : la carte montrée en entier, son sens dit par le narrateur, sans la phrase du milieu (فيه ناس كده 8, ramadan, proposé le 2026-12-28)"
+  excerpt_ar: "مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ"
+  excerpt_en: "The human does not fill any container that is worse than his stomach. It is sufficient for the son of Adam to eat what will support his back. If this is not possible, then a third for food, a third for drink, and third for his breath"
+  text_ar: حَدَّثَنَا سُوَيْدُ بْنُ نَصْرٍ، أَخْبَرَنَا عَبْدُ اللَّهِ بْنُ الْمُبَارَكِ، أَخْبَرَنَا إِسْمَاعِيلُ بْنُ عَيَّاشٍ، حَدَّثَنِي أَبُو سَلَمَةَ الْحِمْصِيُّ، وَحَبِيبُ بْنُ صَالِحٍ، عَنْ يَحْيَى بْنِ جَابِرٍ الطَّائِيِّ، عَنْ مِقْدَامِ بْنِ مَعْدِيكَرِبَ، قَالَ سَمِعْتُ رَسُولَ اللَّهِ صلى الله عليه وسلم يَقُولُ ‏ "‏ مَا مَلأَ آدَمِيٌّ وِعَاءً شَرًّا مِنْ بَطْنٍ بِحَسْبِ ابْنِ آدَمَ أُكُلاَتٌ يُقِمْنَ صُلْبَهُ فَإِنْ كَانَ لاَ مَحَالَةَ فَثُلُثٌ لِطَعَامِهِ وَثُلُثٌ لِشَرَابِهِ وَثُلُثٌ لِنَفَسِهِ ‏"‏ ‏.‏ حَدَّثَنَا الْحَسَنُ بْنُ عَرَفَةَ، حَدَّثَنَا إِسْمَاعِيلُ بْنُ عَيَّاشٍ، نَحْوَهُ ‏.‏ وَقَالَ الْمِقْدَامُ بْنُ مَعْدِيكَرِبَ عَنِ النَّبِيِّ صلى الله عليه وسلم وَلَمْ يَذْكُرْ فِيهِ سَمِعْتُ النَّبِيَّ صلى الله عليه وسلم ‏.‏ قَالَ أَبُو عِيسَى هَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ ‏.‏
+  text_en: "Miqdam bin Ma'dikarib said:\"I heard the Messenger of Allah (S.a.w) saying: 'The human does not fill any container that is worse than his stomach. It is sufficient for the son of Adam to eat what will support his back. If this is not possible, then a third for food, a third for drink, and third for his breath"
+- id: hadith.bukhari.6465
+  type: hadith
+  ref: {collection: bukhari, number: 6465}
+  grade: sahih
+  graded_by: Sahih al-Bukhari
+  url: https://sunnah.com/bukhari:6465
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/6465.json
+    text_en: https://raw.githubusercontent.com/fawazahmed0/hadith-api/1/editions/eng-bukhari/6465.json
+    translator: Muhsin Khan
+    book: 81
+    hadith_in_book: 54
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "Les œuvres les plus aimées : les plus constantes, même peu ; la carte montrée, son sens dit par le narrateur (الكوتش ولعة 4, safha, proposé le 2026-12-28)"
+  asked: true
+  excerpt_ar: "سُئِلَ النَّبِيُّ صلى الله عليه وسلم أَىُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ قَالَ \" أَدْوَمُهَا وَإِنْ قَلَّ \". وَقَالَ \" اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ \""
+  excerpt_en: "The Prophet (ﷺ) was asked, \"What deeds are loved most by Allah?\" He said, \"The most regular constant deeds even though they may be few.\" He added, 'Don't take upon yourselves, except the deeds which are within your ability"
+  text_ar: حَدَّثَنِي مُحَمَّدُ بْنُ عَرْعَرَةَ، حَدَّثَنَا شُعْبَةُ، عَنْ سَعْدِ بْنِ إِبْرَاهِيمَ، عَنْ أَبِي سَلَمَةَ، عَنْ عَائِشَةَ ـ رضى الله عنها ـ أَنَّهَا قَالَتْ سُئِلَ النَّبِيُّ صلى الله عليه وسلم أَىُّ الأَعْمَالِ أَحَبُّ إِلَى اللَّهِ قَالَ ‏"‏ أَدْوَمُهَا وَإِنْ قَلَّ ‏"‏‏.‏ وَقَالَ ‏"‏ اكْلَفُوا مِنَ الأَعْمَالِ مَا تُطِيقُونَ ‏"‏‏.‏
+  text_en: Narrated `Aisha:The Prophet (ﷺ) was asked, "What deeds are loved most by Allah?" He said, "The most regular constant deeds even though they may be few." He added, 'Don't take upon yourselves, except the deeds which are within your ability

@@ -20,7 +20,7 @@ shorts) est dans l'historique git ; il l'a trouvée à revoir.
 | mardi, mercredi, jeudi | ses trois shorts, un par jour, sur les quatre plateformes |
 | vendredi | « آية وحكايتها » : un épisode |
 | samedi | « سنريهم آياتنا » : un épisode |
-| dimanche | « بس ربنا قال », le bonhomme, les 6, 13, 20 et 27 décembre (Facebook, Instagram, YouTube) ; « فيه ناس كده » 7 le 3 janvier, « فاهمينها غلط » les 10, 17, 24 et 31 janvier ; sinon rien : le jour pour rattraper un retard sans casser la grille |
+| dimanche | « بس ربنا قال », le bonhomme, les 6, 13, 20 et 27 décembre (Facebook, Instagram, YouTube) ; « فيه ناس كده » 7 le 3 janvier, « فاهمينها غلط » les 10, 17, 24 et 31 janvier, « فيه ناس كده » 8 le 7 février ; sinon rien : le jour pour rattraper un retard sans casser la grille |
 
 Pourquoi :
 
@@ -202,9 +202,17 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | jeu. 4 févr. | « ذكر وحكايته » 1 : عقرب لدغته بالليل… والرد جملة واحدة (Muslim 2709) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 1 » |
 | ven. 5 févr. | « ذكر وحكايته » 2 : طلب منه يقول حاجة… وهو مش عارف يقول إيه (Tirmidhi 3575) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 2 » |
 | sam. 6 févr. | « ذكر وحكايته » 3 : الأغنيا سبقونا!… (Muslim 595) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 3 » |
+| dim. 7 févr. | « فيه ناس كده » 8 : رمضان داخل!! (المخزّن ; Tirmidhi 2380, 7:31) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 8 » |
 | lun. 8 févr. | Les adhkar à lire, sans voix, 1 : أذكار بعد الصلاة (le ramadan commence vers ce jour) | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 1 » |
 | mar. 9 févr. | Les adhkar à lire, sans voix, 2 : أذكار الصباح | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 2 » |
 | mer. 10 févr. | Les adhkar à lire, sans voix, 3 : أذكار المساء (2:285-286) | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 3 » |
+| jeu. 11 févr. | « الكوتش ولعة » 4 : فاتتك صفحة… يبقى رمضان ضاع؟! (Bukhari 6465, 15:99) | Facebook, Instagram, YouTube | release `coach-candidate` | `publication-coach.md` : « Short 4 » |
+
+**Deux vidéos du ramadan, à 16:00 : « رمضان داخل!! » le dimanche 7 février, « الكوتش ولعة » 4 le jeudi 11** (décision du
+propriétaire, 2026-12-28 : « je vais bien produire pour le 7 », puis, à la question à choix, « Fait 1 et 3 » et « Jeudi 11
+février ») : la première est une scène de la veille du ramadan (attendu le lundi 8, selon l'annonce : elle ne vaut plus rien
+après), la seconde suppose que le mois a commencé (« تالت يوم فاتته صفحة »). Facebook, Instagram et YouTube. Le stock finit
+le jeudi 11 février ; le reste du ramadan se décide à la revue du 3 janvier (son choix).
 
 **L'abeille le 2 janvier, « الكوتش ولعة » les 9, 15 et 22, à 16:00** (décision du propriétaire, 2026-12-28, question à choix :
 « Les 2, 9, 15 et 22 janvier », la recommandation de la session) : une vidéo d'un style neuf par semaine environ, pour que
@@ -218,7 +226,7 @@ de la session chaque fois : « Les 9, du 1er au 10 février » et « Oui, sur In
 
 - **« الصاحب ساحب »** du 1er au 3 février, **« ذكر وحكايته »** du 4 au 6 (chacun annonce le suivant : trois jours de suite), puis
   **les adhkar à lire** du 8 au 10 : le ramadan commence vers le 8 février 2027 (le jour exact dépend de l'annonce). Le
-  dimanche 7 est libre. Facebook, Instagram et YouTube. Le stock finit le mercredi 10 février.
+  dimanche 7 était libre (« رمضان داخل!! » depuis, plus haut). Facebook, Instagram et YouTube.
 - **Les quiz « معاك 5 ثواني » 4, 5 et 6 sur Instagram, les lundis 4, 11 et 18 janvier**, où le film n'y va pas. Ils étaient
   réservés à la page test (« jamais sur la Page », son choix du 2026-11-18, le temps de l'essai ; conclu le 2026-11-29) : elle les
   a publiés les 18, 19 et 20 novembre, la Page jamais. Chacun annonce le suivant, dans cet ordre.

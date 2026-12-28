@@ -4091,6 +4091,8 @@ const UMMA_SCENES: Record<string, Scene> = {
 
 // What the told satire draws again (« الكوتش ولعة », Coach.tsx).
 export { Sofa, SeatedLegs, Thought, slam };
+// What the eighth episode draws again (« رمضان داخل!! », NasRamadan.tsx): the street, its people, their hands.
+export { street, Hagg, JAR, SELLER, WORKER, HF, SERENE, RAISED, look, holds, reach, LongArm, STANDS, SITS, T_FAR, T_NEAR, KERB, HAGG_AT };
 
 export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES), umma: sketch(UMMA_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who

@@ -2297,3 +2297,18 @@ changer dans « سجود السهو » ni dans « ذكر وحكايته » 1. La
 ses vues pour une vidéo de dix-huit jours. Un short de plus d'une minute revendiqué est bloqué partout par YouTube : le seul
 encore à sortir avec cette sourate est `dathur` (57:21), le 6 février. **Le dimanche 7 février** : il veut une vidéo ce jour-là, la
 veille du ramadan (attendu le lundi 8, selon l'annonce) ; le reste du ramadan se décide avec lui à la revue du 3 janvier.
+
+**Les deux vidéos du ramadan, produites le même jour (2026-12-28)** : trois idées proposées, sa réponse : « Fait 1 et 3 ». La
+première est « رمضان داخل!! » (`ramadan`, « فيه ناس كده » 8, Tirmidhi 2380 et 7:31), la troisième « فاتتك صفحة… يبقى رمضان ضاع؟! »
+(`safha`, « الكوتش ولعة » 4, Bukhari 6465 et 15:99). **Scripts validés par lui** (deux questions à choix : « Je valide le script
+« رمضان داخل » », « Je valide le script « فاتتك صفحة » ») et la date du second : « Jeudi 11 février ». Cinq requêtes de voix
+(textes 189 à 193 ; une voix nouvelle, `Alnilam`, pour « المخزّن »). **La prise de « الجار » répétait « علبة تمر »** : la première fois
+est gardée, la prise coupée à 4,95 s, sans autre requête. Dessins : `video/src/trial/NasRamadan.tsx` et
+`video/src/trial/CoachPage.tsx` (deux fichiers à part, qui prennent la rue et les personnages de `Nas.tsx` et de
+`Coach.tsx`) ; rendus par le workflow `film` (1:24 et 1:13), aux brouillons `nas-candidate` et `coach-candidate`.
+**Un hadith dont la question compte** : Bukhari 6465 commence par « سُئِلَ النبي ﷺ أيّ الأعمال أحبّ إلى الله » ; `scripts/validate.py`
+refusait un extrait qui ne commence pas aux paroles du Prophète ﷺ : `asked: true` au registre le permet, avec son test.
+**Changé en le dessinant** : à côté de 15:99 (« حتى يأتيك اليقين », la mort), une borne de pierre au bord du chemin se lisait
+comme une tombe : c'est un panneau de bois en flèche.
+**Tout validé par lui le même jour** (deux questions à choix : « Je valide tout « رمضان داخل » », « Je valide tout l'épisode 4 » :
+vidéos, voix, couvertures, textes et leurs six sources). Au calendrier : le dimanche 7 et le jeudi 11 février, à 16:00.

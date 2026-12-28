@@ -5689,3 +5689,43 @@
   text_ar: وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
   text_en: And those who say, "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous."
   text_fr: 'et ceux qui disent : “Notre Seigneur! Donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux !”'
+- id: quran.7.31
+  type: ayah
+  ref: {surah: 7, ayah: 31}
+  url: https://quran.com/7/31
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=7:31
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=7:31
+    translator: Saheeh International
+    surah_ar: الأعراف
+    surah_en: Al-A'raf
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=7:31
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ » ; récité entier, il commence par la tenue de la prière (فيه ناس كده 8, ramadan, proposé le 2026-12-28)"
+  text_ar: ۞ يَـٰبَنِىٓ ءَادَمَ خُذُوا۟ زِينَتَكُمْ عِندَ كُلِّ مَسْجِدٍ وَكُلُوا۟ وَٱشْرَبُوا۟ وَلَا تُسْرِفُوٓا۟ ۚ إِنَّهُۥ لَا يُحِبُّ ٱلْمُسْرِفِينَ
+  text_en: O children of Adam, take your adornment [i.e., wear your clothing] at every masjid, and eat and drink, but be not excessive. Indeed, He likes not those who commit excess.
+  text_fr: Ô enfants d’Adam ! Portez votre parure (vos habits) dans chaque lieu de prière ! Et mangez et buvez; et ne commettez pas d’excès, car Il [Allah] n’aime pas ceux qui commettent des excès .
+- id: quran.15.99
+  type: ayah
+  ref: {surah: 15, ayah: 99}
+  url: https://quran.com/15/99
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=15:99
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=15:99
+    translator: Saheeh International
+    surah_ar: الحجر
+    surah_en: Al-Hijr
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=15:99
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "La constance, toute la vie ; adressé d'abord au Prophète ﷺ ; récité entier (الكوتش ولعة 4, safha, proposé le 2026-12-28)"
+  text_ar: وَٱعْبُدْ رَبَّكَ حَتَّىٰ يَأْتِيَكَ ٱلْيَقِينُ
+  text_en: And worship your Lord until there comes to you the certainty [i.e., death].
+  text_fr: Et adore ton Seigneur jusqu’à ce que te vienne la certitude (la mort).

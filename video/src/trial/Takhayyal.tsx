@@ -547,7 +547,7 @@ const Car: React.FC<{ x: number; y: number; s?: number; fire?: number; t?: numbe
 );
 
 /** The alarm clock: two bells, a face that shows the hour, legs; `ring`: it shakes and rings. */
-const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; scared?: boolean; asleep?: boolean }> = ({ s = 1, hour = "6:00", ring = 0, t = 0, scared, asleep }) => (
+const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; scared?: boolean; asleep?: boolean; size?: number }> = ({ s = 1, hour = "6:00", ring = 0, t = 0, scared, asleep, size }) => (
   <g transform={`scale(${s}) rotate(${Math.sin(t * 40) * 5 * ring})`}>
     <path d="M -70 86 L -96 128 M 70 86 L 96 128" stroke={INK} strokeWidth={16} strokeLinecap="round" />
     <path d="M -108 -70 A 60 60 0 0 1 -22 -122 Z" fill="#e3262d" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
@@ -563,7 +563,7 @@ const Alarm: React.FC<{ s?: number; hour?: string; ring?: number; t?: number; sc
     ) : asleep ? (
       <path d="M -46 -22 q 16 14 32 0 M 14 -22 q 16 14 32 0" stroke={INK} strokeWidth={7} strokeLinecap="round" fill="none" />
     ) : null}
-    <text y={scared || asleep ? 56 : 24} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={scared || asleep ? 46 : 64} fill={INK} style={{ direction: "ltr" }}>{hour}</text>
+    <text y={scared || asleep ? 56 : 24} textAnchor="middle" fontFamily={SKETCH} fontWeight={900} fontSize={size ?? (scared || asleep ? 46 : 64)} fill={INK} style={{ direction: "ltr" }}>{hour}</text>
   </g>
 );
 
@@ -749,7 +749,7 @@ export const TakhayyalStyleWide: React.FC<Omit<TakhayyalStyleProps, "shot">> = (
     </AbsoluteFill>
   );
 };
-export { Zzz, Ringing };
+export { Zzz, Ringing, Alarm };
 // What another series drawn in this style needs (« واضرب لهم مثلًا », Amthal.tsx): the engine, its props, its measures.
 export { sketch, toward, Pop, pop, ease, Marks, Tag, POSE, P, lerp, rnd, Phone, Bed, Window, FloorRug, RolledRug, F, FILM, WIDE_K, WIDE_TOP, InFilm, Alone, INK, YELLOW, RED, SKETCH };
 export type { Scene, Cam, Frame };

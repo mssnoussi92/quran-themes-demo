@@ -1,0 +1,124 @@
+# « الكوتش ولعة » 4 (docs/scripts/coach-4.md) : une page manquée au troisième jour du ramadan, un « expert » du tout ou rien, et l'ami
+# qui lit une page par jour ; Bukhari 6465 et 15:99. Demandé par le propriétaire le 2026-12-28, script validé par lui le même jour
+# (question à choix), sa date aussi : le jeudi 11 février.
+# - On ne rit jamais de celui qui lit beaucoup le Coran : le ridicule est « tout ou rien ».
+# - Le mushaf n'est jamais à l'écran avec le « كوتش » ni avec son allumette ; ce qu'il brûle est un calendrier.
+# - Le hadith en carte, son sens dit par le narrateur, au discours indirect. Le sens du verset repose sur al-Muyassar (« مدة حياتك حتى
+#   يأتيك اليقين، وهو الموت ») ; « مش آخر يوم في رمضان » est de nous. Le verset s'adresse d'abord au Prophète ﷺ.
+# - Le « كوتش » n'est ni à l'écran ni nommé de la carte à la fin du sens.
+id: safha
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « فاتتك صفحة » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 4 » (la vidéo de 1:13, la voix, la couverture, les textes, ses trois sources)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 193-trial-safha
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 90, level: -38 }
+cover: { scene: hook, title: "فاتتك صفحة… يبقى رمضان ضاع؟!", tag: "الكوتش ولعة · 4", focus: 1000 }
+publish:
+  title: { ar: "فاتتك صفحة… يبقى رمضان ضاع؟!", en: "You missed one page… so Ramadan is ruined?!" }
+  part: 4
+  hashtags: ["#رمضان", "#سورة_الحجر"]
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
+    ar: "فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه."
+    en: "Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did."
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
+    ar: "هاني قرر يختم القرآن في رمضان… وتالت يوم فاتته صفحة، فسأل «خبير» على الموبايل: يا كل حاجة يا ولا حاجة! حكاية متخيّلة، والنبي ﷺ قال إن أحب الأعمال لربنا اللي بيستمر، حتى لو قليل (صحيح البخاري 6465)، ومعاها الآية 99 من سورة الحجر."
+    en: "Hany decided to finish the Quran in Ramadan… and on day three he missed a page, so he asked an “expert” on his phone: all or nothing! The story is made up; the Prophet ﷺ said the deeds Allah loves most are the most constant, even if few (Sahih al-Bukhari 6465), with verse 99 of Surah al-Hijr."
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[impact, "phrase 2", -4]]
+    lines:
+      - ar: "هاني قرر يختم القرآن في رمضان… وتالت يوم… فاتته صفحة!"
+        en: "Hany decided to finish the Quran in Ramadan… and on day three… he missed a page!"
+  - narration: coach
+    scene: coach
+    sfx: [[cork, "phrase 1", -4], [swish, "phrase 2"]]
+    lines:
+      - ar: "فتح الموبايل يعوّضها… طلعله الكوتش وِلعة: خبير رمضان!"
+        en: "He looked for a way to make it up… and got Coach Spark: Ramadan expert!"
+  - narration: one
+    scene: one
+    sfx: [[switch, "phrase 1"]]
+    lines:
+      - ar: "قاله: صفحة واحدة؟… يبقى فاصل شحن!"
+        en: "He said: one page?… Your battery is dead!"
+  - narration: two
+    scene: two
+    sfx: [[flap, "phrase 1"]]
+    lines:
+      - ar: "صفحتين؟… يبقى رمضان كله ضاع!"
+        en: "Two pages?… The whole of Ramadan is ruined!"
+  - narration: three
+    scene: three
+    sfx: [[alarm, "phrase 1", -4]]
+    lines:
+      - ar: "عايز تعوّض؟… ما تنامش لحد العيد!"
+        en: "Want to catch up?… No sleep until Eid!"
+  - narration: kunafa
+    scene: kunafa
+    sfx: [[shutter, "phrase 1"], [impact, "phrase 2"]]
+    lines:
+      - ar: "وهاني افتكر: امبارح أكل كنافة مرتين… كانت علامة!"
+        en: "And Hany remembered: yesterday he had kunafa twice… it was a sign!"
+  - narration: all
+    scene: all
+    sfx: [[flame, "phrase 2"]]
+    lines:
+      - ar: "الكوتش قاله: يا كل حاجة… يا ولا حاجة!"
+        en: "Coach Spark said: all… or nothing!"
+  - pause: 2.2
+    scene: night      # dix réveils, six cafés, les yeux tenus par des allumettes ; il s'endort debout
+    sfx: [[ticks, 0.0], [snore, 1.45]]
+  - narration: onenight
+    scene: onenight
+    lines:
+      - ar: "هاني عمل كل حاجة… ليلة واحدة."
+        en: "Hany did it all… for one night."
+  - narration: nothing
+    scene: nothing
+    lines:
+      - ar: "وبعدها… ولا حاجة."
+        en: "And after that… nothing."
+  - narration: sameh
+    scene: sameh
+    lines:
+      - ar: "وصاحبه سامح؟… صفحة كل يوم… بعد الفجر."
+        en: "And his friend Sameh?… One page a day… after Fajr."
+  - card: hadith.bukhari.6465
+    scene: lamp
+  - narration: prophet
+    scene: lamp
+    on_card: true
+    sources: [hadith.bukhari.6465]
+    lines:
+      - ar: "الحكاية دي من خيالنا… بس سألوا النبي ﷺ عن أحب الأعمال لربنا… فقال اللي بيستمر… حتى لو قليل. ونعمل اللي نقدر عليه."
+        en: "This story is made up… but they asked the Prophet ﷺ which deeds Allah loves most… he said the most constant… even if few. And to do what we are able to."
+  - narration: until
+    scene: lamp
+    lines:
+      - ar: "طب نستمر… لحد إمتى؟"
+        en: "And keep going… until when?"
+  - verse: quran.15.99
+    scene: dawn
+  - narration: meaning
+    scene: path
+    sources: [tafsir.muyassar.15.99]
+    lines:
+      - ar: "يعني لحد آخر يوم في عمرك… مش آخر يوم في رمضان."
+        en: "Meaning: until the last day of your life… not the last day of Ramadan."
+  - narration: page
+    scene: page
+    lines:
+      - ar: "تاني يوم… هاني فتح المصحف: صفحة واحدة."
+        en: "The next day… Hany opened the Quran: one page."
+  - pause: 1.8
+    scene: buzz       # « صفحة واحدة بس؟!! » ; il retourne le téléphone et pose son thé dessus (le mushaf est refermé et rangé avant)
+    sfx: [[phone-vibrate, 0.12], [clink, 1.25]]
+  - narration: share
+    scene: share
+    lines:
+      - ar: "ابعتها للي فاتته صفحة… ولسه الشهر ما خلصش."
+        en: "Send this to whoever missed a page… the month isn't over yet."

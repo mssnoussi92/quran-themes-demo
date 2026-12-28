@@ -254,3 +254,88 @@ Ambience: BigSoundBank (Joseph Sardin)
 ```text
 #الزواج #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الفرقان
 ```
+
+## Short 4 · You missed one page… so Ramadan is ruined?! · فاتتك صفحة… يبقى رمضان ضاع؟!
+
+`coach-short-4-safha.mp4`, signée `@quran_words_daily` · 1:12 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `coach-short-4-safha-cover.jpg`
+
+**Facebook · Titre**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟!
+You missed one page… so Ramadan is ruined?!
+```
+
+**Facebook · Description**
+
+```text
+فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه.
+Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did.
+
+🎙️ صوت بالذكاء الاصطناعي · AI voice
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة
+```
+
+**Instagram · Titre**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟!
+You missed one page… so Ramadan is ruined?!
+```
+
+**Instagram · Description**
+
+```text
+فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه.
+Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الحجر
+```
+
+**YouTube · Titre (74/100)**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟! · You missed one page… so Ramadan is ruined?!
+```
+
+**YouTube · Description**
+
+```text
+هاني قرر يختم القرآن في رمضان… وتالت يوم فاتته صفحة، فسأل «خبير» على الموبايل: يا كل حاجة يا ولا حاجة! حكاية متخيّلة، والنبي ﷺ قال إن أحب الأعمال لربنا اللي بيستمر، حتى لو قليل (صحيح البخاري 6465)، ومعاها الآية 99 من سورة الحجر.
+
+Hany decided to finish the Quran in Ramadan… and on day three he missed a page, so he asked an “expert” on his phone: all or nothing! The story is made up; the Prophet ﷺ said the deeds Allah loves most are the most constant, even if few (Sahih al-Bukhari 6465), with verse 99 of Surah al-Hijr.
+
+الكوتش ولعة · 4 · Coach Spark · 4
+
+صوت الراوي مولَّد بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic)
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Sahih al-Bukhari 6465 · https://sunnah.com/bukhari:6465
+• Surah Al-Hijr (15:99) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/15/99
+• Meaning after Al-Tafsir al-Muyassar (15:99) · https://quran.com/15:99/tafsirs/ar-tafsir-muyassar
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الحجر
+```

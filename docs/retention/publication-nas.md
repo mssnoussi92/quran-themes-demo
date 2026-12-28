@@ -1,6 +1,6 @@
 # Some People · فيه ناس كده : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06 et le 2026-12-07 et le 2026-12-08** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-08**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-05 et le 2026-12-06 et le 2026-12-07 et le 2026-12-08 et le 2026-12-28** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-28**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · The envier is here!! · الحسود وصل!!
 
@@ -600,4 +600,89 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #التوكل #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_النمل
+```
+
+## Short 8 · Ramadan's Coming!! · رمضان داخل!!
+
+`nas-short-8-ramadan.mp4`, signée `@quran_words_daily` · 1:23 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `nas-short-8-ramadan-cover.jpg`
+
+**Facebook · Titre**
+
+```text
+رمضان داخل!!
+Ramadan's Coming!!
+```
+
+**Facebook · Description**
+
+```text
+تلات عربيات، تلاتين كيلو مكرونة… وآخر علبة تمر في المحل! ده شهر صيام… ولا شهر أكل؟
+Three trolleys, thirty kilos of pasta… and the last box of dates in the shop! Is it a month of fasting… or of eating?
+
+🎙️ أصوات بالذكاء الاصطناعي · AI voices
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#رمضان #القرآن_الكريم #فيه_ناس_كده
+```
+
+**Instagram · Titre**
+
+```text
+رمضان داخل!!
+Ramadan's Coming!!
+```
+
+**Instagram · Description**
+
+```text
+تلات عربيات، تلاتين كيلو مكرونة… وآخر علبة تمر في المحل! ده شهر صيام… ولا شهر أكل؟
+Three trolleys, thirty kilos of pasta… and the last box of dates in the shop! Is it a month of fasting… or of eating?
+
+🎙️ أصوات مولَّدة بالذكاء الاصطناعي · AI-generated voices
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_الأعراف
+```
+
+**YouTube · Titre (33/100)**
+
+```text
+رمضان داخل!! · Ramadan's Coming!!
+```
+
+**YouTube · Description**
+
+```text
+رمضان داخل… وفيه حد فاكرها حرب: تلات عربيات أكل، وآخر علبة تمر في المحل! بنهزّر، بس النبي ﷺ قال إن أوحش وعاء بيملاه ابن آدم هو بطنه (جامع الترمذي 2380، صححه الألباني). والآية 31 من سورة الأعراف بتقول: كلوا واشربوا… من غير إسراف.
+
+Ramadan is coming… and someone thinks it's a war: three trolleys of food, and the last box of dates in the shop! A joke, but the Prophet ﷺ said that no one fills a container worse than his stomach (Jami' at-Tirmidhi 2380, Al-Albani: Sahih). And verse 31 of Surah al-A'raf says: eat and drink… without excess.
+
+فيه ناس كده · 8 · Some People · 8
+
+أصوات الشخصيات والراوي مولَّدة بالذكاء الاصطناعي · Voices: AI-generated (Gemini TTS, Egyptian Arabic): the characters and the narrator
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Jami' at-Tirmidhi 2380 · Al-Albani: Sahih · https://sunnah.com/tirmidhi:2380
+• Surah Al-A'raf (7:31) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/7/31
+• Meaning after Al-Tafsir al-Muyassar (7:31) · https://quran.com/7:31/tafsirs/ar-tafsir-muyassar
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #فيه_ناس_كده #Quran #سورة_الأعراف
 ```
