@@ -31,6 +31,16 @@ sounds:
   crowd-gasp: { recipe: crowd_gasp, says: "a crowd gasping in surprise", lufs: -22, take: [0.1, 1.0], fade: 0.3, for: "the people who see it" }
   glass: { design: glass/break, says: "a glass breaking", lufs: -18, for: "a screen that breaks" }
   ticks: { design: clock/mechanical, events: 4, dur: 3.6, says: "a clock ticking", lufs: -26, for: "an hour that passes: four ticks, one every 0.9 s" }
+  door-knock:
+    recipe:
+      name: door_knock_three
+      says: knuckles knocking on a wooden door
+      space: dry
+      layers: [{ sound: door/knock, events: { count: 3, gap: 0.22 } }]
+    says: "knuckles knocking on a wooden door"
+    lufs: -18
+    for: "somebody is at the door: three knocks, 0.22 s apart (« الكوتش ولعة » 1); one alone is heard as an impact"
+  door-open: { design: door/opening, says: "a door opening, its handle and latch", lufs: -22, take: [0.0, 1.0], fade: 0.2, for: "the front door opens" }
   alarm:
     recipe:
       name: alarm_clock

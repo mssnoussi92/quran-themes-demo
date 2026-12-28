@@ -4089,6 +4089,9 @@ const UMMA_SCENES: Record<string, Scene> = {
   close: ummaCafe("joy"),
 };
 
+// What the told satire draws again (« الكوتش ولعة », Coach.tsx).
+export { Sofa, SeatedLegs, Thought, slam };
+
 export const NAS_PICTURES: Record<string, Drawn> = { hasud: sketch(HASUD_SCENES), hishari: sketch(HISHARI_SCENES), bakhil: sketch(BAKHIL_SCENES), manfukh: sketch(MANFUKH_SCENES), gayy: sketch(GAYY_SCENES), wishshen: sketch(WISHSHEN_SCENES), nahs: sketch(NAHS_SCENES), umma: sketch(UMMA_SCENES) };
 /** The texts of a sketch: every line is a subtitle under the floor, heavy and outlined, whoever says it (the one who
  * speaks is the one whose mouth moves); the last line, the call to share, keeps the top of the frame. */

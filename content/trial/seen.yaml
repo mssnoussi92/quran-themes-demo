@@ -5,6 +5,7 @@
 #   العداوة ») ; al-Qurtubi donne d'autres lectures du verset et préfère celle-ci (« وهذا أحسن »).
 # - Le « كوتش » n'est pas à l'écran pendant le verset ni la réplique de sens : personne n'est comparé au diable.
 # - Le sketch et « وسامح اختار أحسن كلمة » sont de nous ; le narrateur le dit avant le verset (« الحكاية دي من خيالنا »).
+# - Le message de هاني est du propriétaire (2026-12-28) : « عندي مشكلة… ومحتاجلك » ; écrit à l'écran (Coach.tsx), jamais dit.
 # - « وِلعة » porte sa voyelle dans la réplique, pour la voix (une allumette, du feu).
 id: seen
 script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « شاف رسالتك » »
@@ -33,27 +34,31 @@ segments:
         en: "Hany texted his friend Sameh… he saw it… and didn't reply!"
   - narration: coach
     scene: coach
-    sfx: [[swish, "phrase 2"]]
+    sfx: [[cork, "phrase 1"], [swish, "phrase 2"]]
     lines:
       - ar: "فتح الموبايل يدوّر على حل… طلعله الكوتش وِلعة: خبير علاقات!"
         en: "He looked for help on his phone… and got Coach Spark: relationship expert!"
   - narration: one
     scene: one
+    sfx: [[flame, "phrase 2"]]
     lines:
       - ar: "قاله: اتأخر دقيقة؟… يبقى مش فارق معاه!"
         en: "He said: one minute late?… He doesn't care about you!"
   - narration: two
     scene: two
+    sfx: [[flame, "phrase 1"]]
     lines:
       - ar: "دقيقتين؟… يبقى نسي اسمك!"
         en: "Two minutes?… He forgot your name!"
   - narration: five
     scene: five
+    sfx: [[swish, "phrase 2"]]
     lines:
       - ar: "خمس دقايق؟… يبقى بيمثّل عليك… من أولى ابتدائي!"
         en: "Five minutes?… He's been faking it… since first grade!"
   - narration: pizza
     scene: pizza
+    sfx: [[pop, "phrase 0"], [impact, "phrase 2"]]
     lines:
       - ar: "وهاني افتكر: سامح أكل آخر حتة بيتزا… كانت علامة!"
         en: "And Hany remembered: Sameh ate the last slice of pizza… it was a sign!"
@@ -64,13 +69,16 @@ segments:
         en: "Coach Spark said: send him something that hurts."
   - pause: 2.0
     scene: send
+    sfx: [[click, 1.18], [swish, 1.24]]
   - narration: knock
     scene: knock
+    sfx: [[door-knock, "phrase 1 -0.46"]]      # trois coups, dans le silence avant « الباب خبط »
     lines:
       - ar: "وفي نفس الثانية… الباب خبط."
         en: "And at that very second… a knock at the door."
   - narration: coming
     scene: coming
+    sfx: [[door-open, 0.05], [gasp, 0.35]]
     lines:
       - ar: "سامح ما ردّش… عشان كان جاي."
         en: "Sameh didn't reply… because he was on his way."
@@ -97,7 +105,7 @@ segments:
         en: "And Sameh chose the best word: “The food's getting cold!”"
   - pause: 1.8
     scene: bribe
-    sfx: [[phone-vibrate, 0.15]]
+    sfx: [[phone-vibrate, 0.15], [switch, 1.38]]
   - narration: share
     scene: share
     lines:

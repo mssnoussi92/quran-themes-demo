@@ -78,3 +78,9 @@ refused:
     where: narration
     instead: "« يا رب… », cut the same way"
     why: "he asked for the change (2026-12-03: « إلهي… à changer et je valide le reste ») without a reason, and chose « يا رب… » among three; our reading: the word that opens a curse in Egyptian is too heavy for a sketch, where « يا رب… » lets the viewer finish the line"
+  - id: missed-you
+    # « وحشتني… تيجي نتعشّى؟ » : the message a friend sends a friend in `seen` (« الكوتش ولعة » 1), written on the
+    # phone only, never said. Changed at his request (2026-12-28), while the pictures were drawn.
+    patterns: ["وحشتني"]
+    instead: "« عندي مشكلة… ومحتاجلك »"
+    why: "his words (2026-12-28: « il semble que une relation amoureuse, plutôt عندي مشكلة ومحتاجلك »): « I miss you, dinner? » between two friends reads as a couple; a friend's message asks for a friend"

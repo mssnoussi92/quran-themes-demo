@@ -21,7 +21,7 @@ Une voix, une requête : le narrateur (`Algieba`), en conteur. هاني est le h
 
 | Temps | Image | Voix · sous-titre |
 | --- | --- | --- |
-| 0:00 | **Première image** : le titre en gros. هاني sur son canapé, le soir, les yeux collés au téléphone ; la bulle « وحشتني… تيجي نتعشّى؟ » et ses deux coches bleues. | « هاني بعت لصاحبه سامح رسالة… شافها… وما ردّش! » · *Hani texted his friend Sameh… he saw it… and didn't reply!* |
+| 0:00 | **Première image** : le titre en gros. هاني sur son canapé, le soir, les yeux collés au téléphone ; la conversation « سامح صاحبي », la bulle « عندي مشكلة… ومحتاجلك » et ses deux coches bleues. | « هاني بعت لصاحبه سامح رسالة… شافها… وما ردّش! » · *Hani texted his friend Sameh… he saw it… and didn't reply!* |
 | 0:05 | Il fait défiler. Rayons orange : le « كوتش » sort de l'écran, une allumette à la main, « خبير علاقات » dessous. | « فتح الموبايل يدوّر على حل… طلعله الكوتش ولعة: خبير علاقات! » · *He looked for help on his phone… and got Coach Spark: relationship expert!* |
 | 0:10 | Slogan rouge. Une vieille photo des deux amis ; un coin prend feu. | « قاله: اتأخر دقيقة؟… يبقى مش فارق معاه! » · *He said: one minute late?… He doesn't care about you!* |
 | 0:14 | Fond violet, le feu gagne. | « دقيقتين؟… يبقى نسي اسمك! » · *Two minutes?… He forgot your name!* |
@@ -38,6 +38,10 @@ Une voix, une requête : le narrateur (`Algieba`), en conteur. هاني est le h
 | 1:05 | سامح lève les sacs. | « وسامح اختار أحسن كلمة: «الأكل هيبرد!» » · *And Sameh chose the best word: "The food's getting cold!"* |
 | 1:09 | Ils mangent. Le téléphone se rallume : « ده بيرشيك بالكفتة!! ». هاني le retourne, sans regarder. | *(sans un mot)* |
 | 1:12 | Les deux nous regardent ; un seul morceau de pizza reste, سامح le pousse vers هاني. | « ابعتها لصاحبك اللي بيشوف… وما بيردّش. » · *Send this to the friend who reads… and never replies.* |
+
+**Le message de هاني changé par lui, le 2026-12-28**, pendant les dessins : « وحشتني… تيجي نتعشّى؟ » faisait penser à une
+relation amoureuse ; il donne « عندي مشكلة… ومحتاجلك ». Écrit à l'écran seulement : la voix ne change pas. Le contact
+s'appelle « سامح صاحبي » dans la conversation, pour que l'amitié se lise dès la première image.
 
 ## Sur quoi repose chaque réplique
 
