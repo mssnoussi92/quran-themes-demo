@@ -3557,7 +3557,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=34:14
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« ما دلهم على موته إلا دابة الأرض… » : « معاك 5 ثواني », short 4 (dabba) ; le mot de la question, récité en entier"
 
   text_ar: فَلَمَّا قَضَيْنَا عَلَيْهِ ٱلْمَوْتَ مَا دَلَّهُمْ عَلَىٰ مَوْتِهِۦٓ إِلَّا دَآبَّةُ ٱلْأَرْضِ تَأْكُلُ مِنسَأَتَهُۥ ۖ فَلَمَّا خَرَّ تَبَيَّنَتِ ٱلْجِنُّ أَن لَّوْ كَانُوا۟ يَعْلَمُونَ ٱلْغَيْبَ مَا لَبِثُوا۟ فِى ٱلْعَذَابِ ٱلْمُهِينِ
@@ -3577,7 +3578,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=12:83
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« …فصبر جميل عسى الله أن يأتيني بهم جميعا » : « معاك 5 ثواني », short 5 (sabr) ; la suite à deviner, récité en entier"
 
   text_ar: قَالَ بَلْ سَوَّلَتْ لَكُمْ أَنفُسُكُمْ أَمْرًا ۖ فَصَبْرٌ جَمِيلٌ ۖ عَسَى ٱللَّهُ أَن يَأْتِيَنِى بِهِمْ جَمِيعًا ۚ إِنَّهُۥ هُوَ ٱلْعَلِيمُ ٱلْحَكِيمُ
@@ -3639,7 +3641,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=27:22
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« أحطت بما لم تحط به », dit par la huppe à Soulayman : « معاك 5 ثواني », short 6 (hudhud) ; la phrase de la question, récité en entier"
   text_ar: فَمَكَثَ غَيْرَ بَعِيدٍ فَقَالَ أَحَطتُ بِمَا لَمْ تُحِطْ بِهِۦ وَجِئْتُكَ مِن سَبَإٍۭ بِنَبَإٍ يَقِينٍ
   text_en: But he [i.e., the hoopoe] stayed not long and said, "I have encompassed [in knowledge] that which you have not encompassed, and I have come to you from Sheba with certain news.
@@ -3659,7 +3662,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=27:27
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« سننظر أصدقت أم كنت من الكاذبين » : Soulayman vérifie la nouvelle de la huppe (« معاك 5 ثواني », short 6, hudhud) ; récité après 27:22"
   text_ar: ۞ قَالَ سَنَنظُرُ أَصَدَقْتَ أَمْ كُنتَ مِنَ ٱلْكَـٰذِبِينَ
   text_en: '[Solomon] said, "We will see whether you were truthful or were of the liars.'
@@ -3758,7 +3762,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=112:1
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Ikhlas 112:1 (« ذكر وحكايته », short qul : la sourate entière, l'une des trois du hadith Tirmidhi 3575)"
   text_ar: قُلْ هُوَ ٱللَّهُ أَحَدٌ
   text_en: Say, "He is Allāh, [who is] One,
@@ -3777,7 +3782,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=112:2
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Ikhlas 112:2 (« ذكر وحكايته », short qul : la sourate entière, l'une des trois du hadith Tirmidhi 3575)"
   text_ar: ٱللَّهُ ٱلصَّمَدُ
   text_en: Allāh, the Eternal Refuge.
@@ -3796,7 +3802,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=112:3
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Ikhlas 112:3 (« ذكر وحكايته », short qul : la sourate entière, l'une des trois du hadith Tirmidhi 3575)"
   text_ar: لَمْ يَلِدْ وَلَمْ يُولَدْ
   text_en: He neither begets nor is born,
@@ -3815,7 +3822,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=112:4
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Ikhlas 112:4 (« ذكر وحكايته », short qul : la sourate entière, l'une des trois du hadith Tirmidhi 3575)"
   text_ar: وَلَمْ يَكُن لَّهُۥ كُفُوًا أَحَدٌۢ
   text_en: Nor is there to Him any equivalent."
@@ -3934,7 +3942,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=114:1
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "An-Nas 114:1 (« ذكر وحكايته », short qul : la sourate entière (Tirmidhi 3575))"
   text_ar: قُلْ أَعُوذُ بِرَبِّ ٱلنَّاسِ
   text_en: Say, "I seek refuge in the Lord of mankind,
@@ -3953,7 +3962,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=114:2
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "An-Nas 114:2 (« ذكر وحكايته », short qul : la sourate entière (Tirmidhi 3575))"
   text_ar: مَلِكِ ٱلنَّاسِ
   text_en: The Sovereign of mankind,
@@ -3972,7 +3982,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=114:3
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "An-Nas 114:3 (« ذكر وحكايته », short qul : la sourate entière (Tirmidhi 3575))"
   text_ar: إِلَـٰهِ ٱلنَّاسِ
   text_en: The God of mankind,
@@ -4031,7 +4042,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=57:21
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Hadid 57:21 (« ذكر وحكايته », short dathur : « سابقوا إلى مغفرة… ذلك فضل الله يؤتيه من يشاء », la phrase que le Prophète ﷺ dit aux pauvres (Muslim 595) ferme ce verset de la course)"
   text_ar: سَابِقُوٓا۟ إِلَىٰ مَغْفِرَةٍ مِّن رَّبِّكُمْ وَجَنَّةٍ عَرْضُهَا كَعَرْضِ ٱلسَّمَآءِ وَٱلْأَرْضِ أُعِدَّتْ لِلَّذِينَ ءَامَنُوا۟ بِٱللَّهِ وَرُسُلِهِۦ ۚ ذَٰلِكَ فَضْلُ ٱللَّهِ يُؤْتِيهِ مَن يَشَآءُ ۚ وَٱللَّهُ ذُو ٱلْفَضْلِ ٱلْعَظِيمِ
   text_en: Race [i.e., compete] toward forgiveness from your Lord and a Garden whose width is like the width of the heavens and earth, prepared for those who believed in Allāh and His messengers. That is the bounty of Allāh which He gives to whom He wills, and Allāh is the possessor of great bounty.
@@ -4050,7 +4062,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=2:285
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-11-29'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Al-Baqarah 2:285 (adhkar à lire, le soir : les deux derniers versets d'al-Baqara, Bukhari 5009, récités ; choix du propriétaire, 2026-11-17)"
   text_ar: ءَامَنَ ٱلرَّسُولُ بِمَآ أُنزِلَ إِلَيْهِ مِن رَّبِّهِۦ وَٱلْمُؤْمِنُونَ ۚ كُلٌّ ءَامَنَ بِٱللَّهِ وَمَلَـٰٓئِكَتِهِۦ وَكُتُبِهِۦ وَرُسُلِهِۦ لَا نُفَرِّقُ بَيْنَ أَحَدٍ مِّن رُّسُلِهِۦ ۚ وَقَالُوا۟ سَمِعْنَا وَأَطَعْنَا ۖ غُفْرَانَكَ رَبَّنَا وَإِلَيْكَ ٱلْمَصِيرُ
   text_en: The Messenger has believed in what was revealed to him from his Lord, and [so have] the believers. All of them have believed in Allāh and His angels and His books and His messengers, [saying], "We make no distinction between any of His messengers." And they say, "We hear and we obey. [We seek] Your forgiveness, our Lord, and to You is the [final] destination."

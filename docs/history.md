@@ -2286,3 +2286,7 @@ lire) et trois quiz (4 à 6) n'étaient sortis que sur la page test. Le short 3 
 il est publié depuis le 15 novembre, à la main. **Ses deux choix** (questions à choix) : « Les 9, du 1er au 10 février » et « Oui,
 sur Instagram seul » pour les quiz, les lundis 4, 11 et 18 janvier. Il avait fait retirer ces quiz de sa page le 2026-12-06, parce
 que la Page ne les publiait pas : elle les publie, ils y reviennent (`page_too` de `quiz.yaml`, lu par `gallery.py`).
+**29 sources validées par lui le même jour** (question à choix : « Je valide les 29 sources ») : celles que ces vidéos, déjà
+validées, avaient encore « proposées » au registre (Tirmidhi 3575 et sa lecture, 13 versets, 15 passages de tafsir). **La
+revendication YouTube du 10 décembre** : il regarde « Voir les options » et envoie une capture ; la même voix (Ryadussalihin.org) est
+dans le film du 4 janvier, les shorts des 6 et 8 janvier et ceux des 4 et 6 février.
