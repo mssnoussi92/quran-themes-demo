@@ -3150,3 +3150,72 @@
   validated_by: mssnoussi92
   notes: "« إن إبراهيم كان أمة أي: إماما جامعا لخصال الخير » : أمة, un imam (معاك 5 ثواني, umma, proposé le 2026-12-27)"
   text_ar: 'يخبر تعالى عما فضل به خليله إبراهيم عليه الصلاة والسلام، وخصه به من الفضائل العالية والمناقب الكاملة فقال: { إِنَّ إِبْرَاهِيمَ كَانَ أُمَّةً } أي: إماما جامعا لخصال الخير هاديا مهتديا. { قَانِتًا لِلَّهِ } أي: مديما لطاعة ربه مخلصا له الدين، { حَنِيفًا } مقبلا على الله بالمحبة، والإنابة والعبودية معرضا عمن سواه. { وَلَمْ يَكُ مِنَ الْمُشْرِكِينَ } في قوله وعمله، وجميع أحواله لأنه إمام الموحدين الحنفاء.'
+- id: tafsir.saadi.16.68
+  type: tafsir
+  ref: {edition: saadi, surah: 16, ayah: 68}
+  url: https://quran.com/16:68/tafsirs/ar-tafseer-al-saddi
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/91/by_ayah/16:68
+    edition: السعدي Al-Sa'di
+    verses: ["16:68"]
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« هذه النحلة الصغيرة، التي هداها الله… بيوتها التي أصلحتها بتعليم الله لها » (16:68-69) : c'est lui qui lui apprend à bâtir (أعطى كل شيء خلقه, nahla, proposé le 2026-12-27)"
+  text_ar: تفسير الآيتين 68 و69 :ـ في خلق هذه النحلة الصغيرة، التي هداها الله هذه الهداية العجيبة، ويسر لها المراعي، ثم الرجوع إلى بيوتها التي أصلحتها بتعليم الله لها، وهدايته لها ثم يخرج من بطونها هذا العسل اللذيذ مختلف الألوان بحسب اختلاف أرضها ومراعيها، فيه شفاء للناس من أمراض عديدة. فهذا دليل على كمال عناية الله تعالى، وتمام لطفه بعباده، وأنه الذي لا ينبغي أن يحب غيره ويدعي سواه.
+- id: tafsir.muyassar.16.68
+  type: tafsir
+  ref: {edition: muyassar, surah: 16, ayah: 68}
+  url: https://quran.com/16:68/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/16:68
+    edition: Tafsir Muyassar
+    verses: ["16:68"]
+    retrieved: '2026-12-27'
+  status: proposed
+  notes: "« وألهم ربك… النحل بأن اجعلي لك بيوتًا في الجبال، وفي الشجر » : أوحى, ici, inspirer (أعطى كل شيء خلقه, nahla, proposé le 2026-12-27)"
+  text_ar: وألْهَمَ ربك -أيها النبي- النحل بأن اجعلي لك بيوتًا في الجبال، وفي الشجر، وفيما يبني الناس من البيوت والسُّقُف.
+- id: tafsir.muyassar.17.53
+  type: tafsir
+  ref: {edition: muyassar, surah: 17, ayah: 53}
+  url: https://quran.com/17:53/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/17:53
+    edition: Tafsir Muyassar
+    verses: ["17:53"]
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة » (الكوتش ولعة, seen, proposé le 2026-12-28)"
+  text_ar: وقل لعبادي المؤمنين يقولوا في تخاطبهم وتحاورهم الكلام الحسن الطيب؛ فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة والفساد والخصام. إن الشيطان كان للإنسان عدوًا ظاهر العداوة.
+- id: tafsir.muyassar.30.21
+  type: tafsir
+  ref: {edition: muyassar, surah: 30, ayah: 21}
+  url: https://quran.com/30:21/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/30:21
+    edition: Tafsir Muyassar
+    verses: ["30:21"]
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« وجعل بين المرأة وزوجها محبة وشفقة » (الكوتش ولعة 2, mafish, proposé le 2026-12-28)"
+  text_ar: ومن آياته الدالة على عظمته وكمال قدرته أن خلق لأجلكم من جنسكم -أيها الرجال- أزواجًا; لتطمئن نفوسكم إليها وتسكن، وجعل بين المرأة وزوجها محبة وشفقة، إن في خلق الله ذلك لآيات دالة على قدرة الله ووحدانيته لقوم يتفكرون، ويتدبرون.
+- id: tafsir.muyassar.25.74
+  type: tafsir
+  ref: {edition: muyassar, surah: 25, ayah: 74}
+  url: https://quran.com/25:74/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/25:74
+    edition: Tafsir Muyassar
+    verses: ["25:74"]
+    retrieved: '2026-12-28'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "« ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا » (الكوتش ولعة 3, malh, proposé le 2026-12-28)"
+  text_ar: 'والذين يسألون الله تعالى قائلين: ربنا هب لنا مِن أزواجنا وذريَّاتنا ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا، واجعلنا قدوة يُقتدى بنا في الخير.'

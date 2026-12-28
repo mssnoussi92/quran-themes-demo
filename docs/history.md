@@ -2207,3 +2207,71 @@ jamais dits, `sources` de type `ayah`). **Script validé par lui le 2026-12-27**
 « الجار », « الحاج » : trois requêtes), coupe de 12:45 (11,76 s), rendu par le workflow `film` (run 52177560240 : 0:55,
 −16,4 LUFS, vu sur planches) ; la couverture d'un dessin de la rue écrit son propre titre (Cover.tsx), refaite au run suivant. **Tout validé par lui le 2026-12-27** (« Je valide tout » : la vidéo, les trois voix, la couverture, la légende Instagram,
 les 7 sources). Au calendrier le lundi 28 décembre, Instagram seul, à 16 h (`calendar.md`, fichiers `page-quiz`).
+
+### 2026-12-27 · « إنت نحلة ولا دبّانة؟! », le pilote en 3D (« أعطى كل شيء خلقه », épisode 1)
+
+Son go : « Let's try to create a 3d pilote and take in our mind the statics we alrzady have », puis l'abeille et son hadith.
+**Les chiffres d'abord** (`dataset.json`, 46 vidéos ; détail et limites dans `docs/scripts/khalq.md`) : rester 3 s va avec les
+vues (0,76), les partages aussi (0,81), un personnage au problème visible et un gros titre retiennent 50 à 70 % ; d'où la mouche
+qui parle, l'abeille muette, le titre en question sur soi, le sketch fini à 24 s et l'appel à envoyer en compliment.
+**Ses choix** (questions à choix) : « Blender, vraie 3D », « L'abeille », « Oui, ce hadith seulement », « Je valide le script
+« نحلة » ». **La 3D** : `bpy` 5.3.1, gratuit, Cycles sur processeur ; deux personnages, sept décors et 22 plans en argile
+(`tools/clay/`), posés sur les temps des deux voix ; un brouillon entier à 25 % en six minutes sur GitHub, regardé sur planches,
+puis la pleine taille. **Corrigé sur le brouillon** : la mouche passait devant la poubelle au lieu d'y plonger, la branche
+cassait sans que cela se voie, l'abeille sortait du cadre deux fois et passait sous le texte de la carte. **Le hadith** : un
+seul, admis par son id (`hadith.exceptions`), jamais lu, le jugement d'al-Albani exigé par les tests ; dans le livre d'al-Bayhaqi
+lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, dit à lui le 28).
+**Rendu final le 2026-12-28** : 766 images de Blender en pleine taille (workflow `clay`, dix parts), montage dans la session
+(1:12, −16,7 LUFS), la carte du hadith remontée au-dessus des ailes (`cardRoom`) ; la bande muette se lit dans le run qui l'a
+dessinée (`clip.run`, gardée 7 jours), pour que le workflow `film` mette la vidéo finie dans `khalq-candidate`.
+
+### 2026-12-28 · « الكوتش ولعة » 1, « شاف رسالتك… وما ردّش؟! » : la satire racontée
+
+Sa demande pendant le rendu de l'abeille : une vidéo d'un autre style, après avoir revu les styles déjà discutés. **Ses choix**
+(questions à choix) : « A · La satire racontée », « Je valide le script « شاف رسالتك » », le nom « الكوتش ولعة ». Une seule requête de
+voix (`186-trial-seen`), 17:53 par Tawfiq As-Sayegh (16,2 s), dix-sept scènes dessinées dans `Coach.tsx` sur les bonshommes de
+« تخيّل لو… ». **Sa correction pendant les dessins** : « وحشتني… تيجي نتعشّى؟ » fait penser à une relation amoureuse → « عندي
+مشكلة… ومحتاجلك » (écrit à l'écran, la voix ne change pas) ; inscrit dans `content/wording.yaml`. **Sous-titre mot à mot**
+(`caption.words`). **Deux bruitages de plus** (`door-knock`, `door-open`) : un coup seul s'entendait comme un choc, trois
+coups comme « on frappe à la porte » (modèle d'écoute, « strong »).
+
+### 2026-12-28 · Les yeux doublés des bonshommes : la cause trouvée et corrigée
+
+Vu sur le premier rendu de « شاف رسالتك » : un œil de l'image d'avant restait sous le nouveau. Dans le visage partagé des
+sketches (`Takhayyal.tsx`), l'œil et le sourcil d'un même côté portaient la même clé React ; quand un sourcil apparaissait,
+l'ancien œil n'était pas retiré. **Les images fixes ne le montrent jamais** (chacune part d'une page neuve) : le défaut est
+passé sur toutes les planches depuis le 3 décembre. Clés séparées, un test (`tests/test_face_keys.py`), et un outil,
+`tools/trial/same.py`, qui liste ce qui diffère entre une vidéo validée et sa version refaite. **Touchées et déjà
+publiées** (laissées telles quelles) : « تخيّل لو… » 1 au moins, par moments. **À venir** : le quiz 8 (0:19-0:31 et 0:39-0:55,
+sous le voile) et « يوم نحس!! » (0:25-0:27 et 0:39-0:42) refaits ; rien d'autre n'y change, même son ; à remplacer sur sa parole.
+
+### 2026-12-28 · « الكوتش ولعة » 1 validé, et deux épisodes sur le couple
+
+**L'épisode 1 : tout validé par lui** (« Je valide tout l'épisode 1 » : la vidéo de 1:12, la voix, la couverture, le titre,
+l'accroche, la description, le nom anglais « Coach Spark », ses deux sources).
+
+**Sa demande après l'avoir vu** : « un autre vidéo ou 2 comme celui là, la علاقة بين الأزواج ». Deux sujets de tous les jours,
+sans menace ni rupture : le « مفيش » qui cache une journée dure (30:21) et le plat qui manque de sel (Bukhari 5409, 25:74).
+**Ses choix** (questions à choix) : une femme anonyme se dessine, voilée et en robe longue (« A · Dessinée, voilée », sur
+images ; la première dessinée ici, règle ajoutée à `CLAUDE.md`), « Je valide le script « مفيش » », « Je valide le script
+« ملح » ». **Bukhari 5409 est la description du Compagnon**, pas une parole du Prophète ﷺ : champ `described_by` au registre,
+et un test qui refuse de la montrer comme sa parole. **Deux requêtes de voix** ; « مالِك » au féminin et « إيدَك » au masculin
+vérifiés à la mesure des voyelles, l'écran ne les vocalisant pas. **Vingt-huit scènes** (`video/src/trial/CoachPair.tsx`) :
+le canapé qui s'allonge et gèle, puis se rapproche pendant le verset ; la montagne de sel. Vu au premier regard : منى debout
+avait un pantalon sous sa robe (corps commun aux bonshommes), `Dress` le couvre.
+
+**Avant l'envoi, le même jour** : les deux débuts bougent dès la première image (une poussée lente, le geste qui demande), plus
+aucune bulle vide, le visage de منى dégagé, les bruitages baissés là où ils saturaient (0,0 dBFS → −1,0). Rendus par le workflow
+`film` (1:23 et 1:17, release brouillon `coach-candidate`).
+
+### 2026-12-28 · L'abeille et les deux épisodes du couple validés ; quatre dates en janvier
+
+**Ses réponses** (quatre questions à choix) : « Je valide tout l'abeille » (la vidéo de 1:12, la voix de la mouche et sa dernière
+réplique, « أنا بحاول أهو… », écrite pour être chuchotée et dite à voix haute, la couverture, les textes, le nom anglais « He Gave
+Everything Its Form », ses trois sources), « Je valide tout l'épisode 2 », « Je valide tout l'épisode 3 », et « Les 2, 9, 15 et
+22 janvier » : l'abeille le 2, « الكوتش ولعة » 1, 2 et 3 les 9, 15 et 22, à la place de shorts sur clip filmé ou à dessin
+simple ; huit changent de date et remplissent la fin janvier (`docs/retention/calendar.md`). Huit sources validées.
+
+**Les yeux doublés** (question à choix, avec les images avant et après) : « Remplacer les deux ». Le quiz 8 et « يوم نحس!! »
+corrigés remplacent les fichiers publics le jour même (`page-files quiz nas` ; seuls leurs fichiers diffèrent des anciens), le
+quiz avant sa publication de 16 h.

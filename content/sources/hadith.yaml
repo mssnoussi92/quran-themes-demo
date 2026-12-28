@@ -2669,3 +2669,45 @@
   excerpt_en: At-Tiyarah is from Shirk
   text_ar: حَدَّثَنَا مُحَمَّدُ بْنُ بَشَّارٍ، حَدَّثَنَا عَبْدُ الرَّحْمَنِ بْنُ مَهْدِيٍّ، حَدَّثَنَا سُفْيَانُ، عَنْ سَلَمَةَ بْنِ كُهَيْلٍ، عَنْ عِيسَى بْنِ عَاصِمٍ، عَنْ زِرٍّ، عَنْ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ، قَالَ قَالَ رَسُولُ اللَّهِ صلى الله عليه وسلم ‏"‏ الطِّيَرَةُ مِنَ الشِّرْكِ ‏"‏ ‏.‏ وَمَا مِنَّا إِلاَّ وَلَكِنَّ اللَّهَ يُذْهِبُهُ بِالتَّوَكُّلِ ‏.‏ قَالَ أَبُو عِيسَى وَفِي الْبَابِ عَنْ أَبِي هُرَيْرَةَ وَحَابِسٍ التَّمِيمِيِّ وَعَائِشَةَ وَابْنِ عُمَرَ وَسَعْدٍ ‏.‏ وَهَذَا حَدِيثٌ حَسَنٌ صَحِيحٌ لاَ نَعْرِفُهُ إِلاَّ مِنْ حَدِيثِ سَلَمَةَ بْنِ كُهَيْلٍ وَرَوَى شُعْبَةُ أَيْضًا عَنْ سَلَمَةَ هَذَا الْحَدِيثَ ‏.‏ قَالَ سَمِعْتُ مُحَمَّدَ بْنَ إِسْمَاعِيلَ يَقُولُ كَانَ سُلَيْمَانُ بْنُ حَرْبٍ يَقُولُ فِي هَذَا الْحَدِيثِ ‏"‏ وَمَا مِنَّا إِلاَّ وَلَكِنَّ اللَّهَ يُذْهِبُهُ بِالتَّوَكُّلِ ‏"‏ ‏.‏ قَالَ سُلَيْمَانُ هَذَا عِنْدِي قَوْلُ عَبْدِ اللَّهِ بْنِ مَسْعُودٍ وَمَا مِنَّا‏.‏
   text_en: "Narrated 'Abdullah bin Mas'ud: That the Messenger of Allah (ﷺ) said: \"At-Tiyarah is from Shirk, and none among us (it influences) except that Allah will remove it with Tawakkul (reliance).\" [Abu 'Eisa said:] I heard Muhammad bin Isma'il saying: \"Sulaiman bin Harb used to say about this Hadith: 'And none among us (it influences) except that Allah will remove it with Tawakkul (reliance)' - Sulaiman would say: 'To me, this is a saying of 'Abdullah bin Mas'ud.'\" There are narrations on this topic from Sa'd, Abu Hurairah, Habis At-Tamimi, 'Aishah and Ibn 'Umar. This Hadith is Hasan Sahih, we do not know of it except as a narration of Salamah bin Khuail. Shu'bah also reported this Hadith from Salamah"
+- id: hadith.jami.5846
+  type: hadith
+  ref: {collection: jami, number: 5846}
+  grade: hasan
+  graded_by: Al-Albani
+  url: https://app.turath.io/book/21659?page=10785
+  origin:
+    api: turath.io
+    text_ar: https://api.turath.io/page?book_id=21659&pg=10785&ver=3
+    book: 21659
+    page_ids:
+    - 10785
+    grades:
+    - {name: Al-Albani, grade: Hasan}
+    retrieved: '2026-12-27'
+  status: validated
+  validated_by: mssnoussi92
+  notes: "L'abeille (« أعطى كل شيء خلقه », épisode 1) : montré en carte, son sens dit par le narrateur. Hors des recueils de la politique : exception pour ce seul hadith, décision du propriétaire du 2026-12-27 (content/policy.yaml, hadith.exceptions). Al-Bayhaqi, Shu'ab al-Iman (Zaghlul 5766, ar-Rushd 5382-5383, « عود شجر » au lieu de « عود نخر »), de Abdullah ibn Amr ; Ahmad 6872 en version longue. Étude : docs/scripts/khalq.md."
+  excerpt_ar: مَثَلُ المُؤْمِنِ مَثَلُ النَّحْلَةِ إِنْ أَكَلَتْ أَكَلَتْ طَيِّبًا وَإِنْ وَضَعَتْ وَضَعَتْ طَيِّبًا وَإِنْ وَقَعَتْ عَلَى عُودٍ نَخِرٍ لمْ تَكْسِرْهُ
+  text_ar: مَثَلُ المُؤْمِنِ مَثَلُ النَّحْلَةِ إِنْ أَكَلَتْ أَكَلَتْ طَيِّبًا وَإِنْ وَضَعَتْ وَضَعَتْ طَيِّبًا وَإِنْ وَقَعَتْ عَلَى عُودٍ نَخِرٍ لمْ تَكْسِرْهُ وَمَثَلُ المُؤْمِنِ مَثَلُ سَبِيكَةِ الذَّهَبِ إِنْ نَفَخْتَ عَلَيْهَا احْمَرَّتْ وَإِنْ وَزِنَتْ لَمْ تَنْقُصْ
+- id: hadith.bukhari.5409
+  type: hadith
+  ref: {collection: bukhari, number: 5409}
+  grade: sahih
+  graded_by: Sahih al-Bukhari
+  url: https://sunnah.com/bukhari:5409
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/5409.json
+    text_en: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/5409.json
+    translator: Muhsin Khan
+    book: 70
+    hadith_in_book: 37
+    retrieved: '2026-12-28'
+  described_by: Abu Huraira
+  status: validated
+  validated_by: mssnoussi92
+  notes: "Il n'a jamais critiqué un plat : la carte montrée, son sens dit par le narrateur (الكوتش ولعة 3, malh, proposé le 2026-12-28) ; aussi Bukhari 3563, Muslim 2064"
+  excerpt_ar: "مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ"
+  excerpt_en: "The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it"
+  text_ar: حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، أَخْبَرَنَا سُفْيَانُ، عَنِ الأَعْمَشِ، عَنْ أَبِي حَازِمٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ‏.‏
+  text_en: Narrated Abu Huraira:The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it

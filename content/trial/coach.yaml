@@ -1,0 +1,16 @@
+# « الكوتش ولعة » (docs/scripts/coach.md ; fiche : docs/themes.md) : la satire racontée. Un conteur seul raconte comment un faux
+# expert des réseaux met le feu à une histoire banale ; puis le Coran, récité, répond. Style choisi par le propriétaire le
+# 2026-12-28 (question à choix : « A · La satire racontée », d'après le reel du mari qui ronfle, reference/khalq-styles-analysis.md, B) ;
+# le nom de la série aussi, même soir (« « الكوتش ولعة » »). Épisode 1, un pilote : `seen` ; 2 et 3, le couple.
+id: coach
+files: coach                     # début du nom des vidéos : coach-short-<n>-<id>.mp4
+validated: { by: mssnoussi92, on: 2026-12-28, what: [title, publish] }      # « Je valide tout l'épisode 1 » : le nom anglais, et ce que les textes de la série ont en commun ; chaque épisode porte sa propre validation
+title: { ar: "الكوتش ولعة", en: "Coach Spark" }      # le nom anglais : dit avec le nom arabe dans la question du 2026-12-28 ; validé par lui le 2026-12-28 avec l'épisode 1
+shorts: [seen, mafish, malh]
+handle: "@quran_words_daily"
+platforms: [facebook, instagram, youtube]
+publish:
+  out: docs/retention/publication-coach.md
+  series: { en: "Coach Spark", ar: "الكوتش ولعة" }
+  hashtags: ["#الكوتش_ولعة", "#سورة_الإسراء"]
+  narration: { D: "Narration: AI-generated voice (Gemini TTS, Egyptian Arabic) · صوت الراوي مولَّد بالذكاء الاصطناعي", X: "No voice yet: draft · مسودة بدون صوت" }

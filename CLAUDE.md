@@ -43,8 +43,8 @@ Le propriétaire est développeur, il échange en français. Réponds en frança
 
 - **Une citation n'existe que par son id.** Aucun texte de verset ou de hadith n'est tapé à la main. Les textes viennent du registre `content/sources/`, lui-même rempli depuis une API (quran.com, hadith-api), jamais depuis la mémoire d'un modèle.
 - **Jamais de synthèse vocale sur le Coran.** Un verset est récité par un vrai récitateur. La voix de synthèse lit seulement la narration ; un hadith est lu par une vraie voix (`recording` du registre). **Exception, pour TikTok et toute version en anglais** (son choix, 2026-11-29) : le sens d'un hadith est dit par le narrateur, au discours indirect, sa référence et son texte anglais publié à l'écran ; seuls les versets restent récités en arabe (`docs/tiktok.md`).
-- **Jamais de personnage pour un prophète, un Compagnon ou une personne connue.** Une personne anonyme (une scène type, le spectateur) peut être une silhouette ou un bonhomme (propriétaire, 2026-11-15 : « ma règle, surtout les prophètes et les personnes connues ; une silhouette ou un stickman pour les inconnus, j'autorise »), **avec un visage simple quand il faut montrer la différence** (yeux, sourcils, bouche : la colère, le sourire ; propriétaire, 2026-11-19 : « j'autorise les visages pour les inconnus, et si nécessaire pour montrer la différence »), sans visage sinon ; les gens d'un récit du Coran ou d'un hadith, des personnes réelles, restent non dessinés. **Les gens d'une parabole** (propriétaire, 2026-12-03 : « go with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show the moral » ; lu ainsi par la session) : quand le texte dit lui-même que c'est un exemple (« مثل… كمثل قوم »), des bonshommes sobres au visage simple, qui font ce que le texte dit, sans gag inventé sur eux ; la morale se joue à part, aujourd'hui, par un bonhomme expressif.
-- **Politique des hadiths** (`content/policy.yaml`) : Sahih al-Bukhari, Sahih Muslim et Jami' at-Tirmidhi. Un hadith de Tirmidhi n'est cité que si **al-Albani** le juge sahih ou hasan (jugements recopiés de hadith-api) ; son jugement s'affiche sous la référence. Tout autre recueil : demande au propriétaire avant d'élargir. **Tafsir** (propriétaire, 2026-11-11) : al-Muyassar, as-Sa'di, Ibn Kathir, et **al-Qurtubi pour le fiqh** (2026-11-17 : « ne te limite pas au Coran, il faut voir le tafsir et le fiqh si besoin pour plus de contexte ») : un statut, ses conditions ou la divergence des écoles reposent sur lui ; par id du registre ; un passage de tafsir n'est ni lu ni affiché, une réplique de sens repose dessus et son nom s'écrit. Un récit de révélation ne se raconte que s'il est dans les recueils de cette politique.
+- **Jamais de personnage pour un prophète, un Compagnon ou une personne connue.** Une personne anonyme (une scène type, le spectateur) peut être une silhouette ou un bonhomme (propriétaire, 2026-11-15 : « ma règle, surtout les prophètes et les personnes connues ; une silhouette ou un stickman pour les inconnus, j'autorise »), **avec un visage simple quand il faut montrer la différence** (yeux, sourcils, bouche : la colère, le sourire ; propriétaire, 2026-11-19 : « j'autorise les visages pour les inconnus, et si nécessaire pour montrer la différence »), sans visage sinon ; les gens d'un récit du Coran ou d'un hadith, des personnes réelles, restent non dessinés. **Une femme anonyme** se dessine voilée, en robe longue, avec le même visage simple (son choix sur images, 2026-12-28 : « A · Dessinée, voilée »). **Les gens d'une parabole** (propriétaire, 2026-12-03 : « go with one for the story but when we say a lesson or moral we can do animation with expressive figure and some gag to show the moral » ; lu ainsi par la session) : quand le texte dit lui-même que c'est un exemple (« مثل… كمثل قوم »), des bonshommes sobres au visage simple, qui font ce que le texte dit, sans gag inventé sur eux ; la morale se joue à part, aujourd'hui, par un bonhomme expressif.
+- **Politique des hadiths** (`content/policy.yaml`) : Sahih al-Bukhari, Sahih Muslim et Jami' at-Tirmidhi. Un hadith de Tirmidhi n'est cité que si **al-Albani** le juge sahih ou hasan (jugements recopiés de hadith-api) ; son jugement s'affiche sous la référence. Tout autre recueil : demande au propriétaire avant d'élargir ; **un seul hadith est admis hors de ces recueils**, l'abeille d'al-Bayhaqi (`hadith.jami.5846`, « حسّنه الألباني » écrit sur la carte ; sa décision du 2026-12-27 : « Oui, ce hadith seulement »). **Tafsir** (propriétaire, 2026-11-11) : al-Muyassar, as-Sa'di, Ibn Kathir, et **al-Qurtubi pour le fiqh** (2026-11-17 : « ne te limite pas au Coran, il faut voir le tafsir et le fiqh si besoin pour plus de contexte ») : un statut, ses conditions ou la divergence des écoles reposent sur lui ; par id du registre ; un passage de tafsir n'est ni lu ni affiché, une réplique de sens repose dessus et son nom s'écrit. Un récit de révélation ne se raconte que s'il est dans les recueils de cette politique.
 - **Jamais l'invisible figuré.** Ni le paradis, ni l'enfer, ni le Jour du Jugement, ni les anges ne sont dessinés ni générés en image : le texte et la récitation seulement.
 
 `tools/trial/rules.py` refuse ce qu'un code peut voir de ces règles dans les fichiers (une citation hors registre ou hors politique, la voix qui dirait un verset), et un signe qu'aucune police du projet ne sait dessiner. Les dessins et la première image se vérifient à l'œil, à chaque script et à chaque image.
@@ -83,7 +83,8 @@ tools/trial/             script.py (le script en une page, à valider), rules.py
                          regarder, préparer un clip), sources.py (une source du registre, prête à jouer), prepare.py (un short ;
                          --film : le film, film.py), ambience.py (la nappe ; --mix sous une vidéo rendue), check.py (contrôle
                          d'un rendu sur ses planches d'images), splice.py (quelques secondes re-rendues et raccordées, le
-                         reste copié), videos.py (les vidéos d'un film, pour le workflow), publish.py (textes à coller),
+                         reste copié), videos.py (les vidéos d'un film, pour le workflow), same.py (ce qui diffère entre une vidéo validée et sa version refaite),
+                         publish.py (textes à coller),
                          gallery.py (la page où le propriétaire revoit tout et copie les textes), stills.cjs et sheet.py
                          (beaucoup d'images d'un seul paquet, leurs planches), release.py (les fichiers d'une release,
                          brouillons compris), reels_reads.py (ce que quran-reels lira d'un texte de publication)
@@ -288,8 +289,8 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   inchangé » ; shorts rendus de nouveau), et **ses textes, avec « قصة يوسف: » en tête des titres YouTube des shorts**
   (`youtube_title` ; Facebook et Instagram gardent le titre court). **Tout est donc validé, et au calendrier** (son choix
   du même jour : « Yusuf 11 janv., paraboles 18 janv. ») : Yusuf, le film le lundi 11 janvier et ses shorts du 12 au 14 ;
-  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (15, 16, 22 et
-  23, 25, 26 janvier) : le stock finit le mardi 26 janvier (fiches : `docs/themes.md`) ; sur `main` (PR #120), fichiers
+  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (du 16 au 29
+  janvier depuis le 2026-12-28) : le stock finit le dimanche 31 janvier (fiches : `docs/themes.md`) ; sur `main` (PR #120), fichiers
   publics (`page-yusuf`, `page-yusuf-9x16`, `page-amthal`, `page-amthal-9x16`), sur sa page.
 - **Une série de sketches dialogués, « فيه ناس كده », en production** (sa demande, 2026-12-04 : « une série animée funny
   comme cela, par exemple sur الحسد », d'après un sketch filmé qu'il a envoyé ; `reference/hasad-sketch-analysis.md`) : une
@@ -325,12 +326,23 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   sur sa page** (le 6 : l'épisode 5 une fois les quiz 4 à 6 retirés, à sa demande ; les shorts du matin publiés en sortent
   depuis le 2026-12-08, `calendar-matin.md` lu par `gallery.py`) (fiche : `docs/themes.md` ;
   `docs/history.md`).
-- **Une série en préparation, « أعطى كل شيء خلقه »** (sa demande, 2026-12-21, d'après un reel d'éléphant en pâte à
+- **Une série en 3D, « أعطى كل شيء خلقه », en production** (sa demande, 2026-12-21, d'après un reel d'éléphant en pâte à
   modeler : `reference/khalq-styles-analysis.md`) : une créature privée de ce qu'elle a reçu, puis problème → réponse
   avec des chiffres sourcés, le verset 20:50 et son sens (as-Sa'di). Ses choix : ce nom (plutôt que « ولله في خلقه
-  شؤون », un dicton), les animaux d'abord, **un essai côte à côte avant le rendu** (le même plan de 5 s en vraie 3D,
-  Three.js, et en faux 3D, FLUX en pâte à modeler animé en calques). **Prêt, pas lancé : il donne le go**
-  (`content/sets/khalq.yaml`, fiche dans `docs/themes.md`).
+  شؤون », un dicton), les animaux d'abord. **Son go le 2026-12-27**, et ses choix : la vraie 3D par Blender, en argile
+  (`tools/clay/`, workflow `clay`, 12 images par seconde), l'abeille d'abord (« إنت نحلة ولا دبّانة؟! », `nahla`, 16:68 et
+  le hadith de l'abeille), l'éléphant ensuite ; **script validé le même jour** (`docs/scripts/khalq.md`, avec les chiffres
+  d'audience sur lesquels il repose) ; **l'épisode 1 (1:12), tout validé par lui le 2026-12-28** (« Je valide tout l'abeille » : la vidéo, la
+  voix de la mouche, les textes, le nom anglais « He Gave Everything Its Form », ses trois sources) ; **au calendrier le samedi
+  2 janvier** ; fichiers publics `page-khalq` (fiche : `docs/themes.md`).
+- **Une série de satire racontée, « الكوتش ولعة »** (« Coach Spark » ; sa demande d'un autre style et son choix « A · La
+  satire racontée », 2026-12-28) : un conteur seul, un « expert » du téléphone qui met le feu à une histoire banale, le mot dit
+  en jaune (`video/src/trial/Coach.tsx`, `docs/scripts/coach.md`). **L'épisode 1, « شاف رسالتك… وما ردّش؟! » (`seen`, 17:53,
+  1:12), tout validé par lui le 2026-12-28** (« Je valide tout l'épisode 1 »). **Deux épisodes sur le
+  couple** (sa demande, même jour) : « مراتك قالت «مفيش»؟! » (`mafish`, 30:21) et « الأكل ناقص ملح؟! » (`malh`, Bukhari 5409,
+  25:74), 1:23 et 1:17 (`docs/scripts/coach-2-3.md`), **tout validé par lui le même jour** (« Je valide tout l'épisode 2 », « … 3 »).
+  **Au calendrier les samedi 9, vendredi 15 et vendredi 22 janvier** (son choix : « Les 2, 9, 15 et 22 janvier » ; « بص تاني »,
+  « خريطة كلمة » et « كلمة من القرآن » 2 et 3 remplissent la fin janvier) ; fichiers publics `page-coach` (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

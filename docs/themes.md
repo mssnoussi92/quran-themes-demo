@@ -1724,7 +1724,7 @@ ses quatorze scènes dans la rue du pilote et dans un décor nouveau (le salon d
 brouillon muet de 1:18 vérifié sur planches. Ce que l'image précise par rapport au script validé est écrit à la fin de
 `docs/scripts/nas-2-5.md` (« notes de production »). Restent ses quatre voix, le rendu et ses validations.
 
-## Série en préparation : « أعطى كل شيء خلقه », une créature et ce que Dieu lui a donné (idée du propriétaire, 2026-12-21)
+## Série en production : « أعطى كل شيء خلقه », une créature et ce que Dieu lui a donné (idée du propriétaire, 2026-12-21)
 
 **Sa demande (2026-12-21)** : deux reels Facebook enregistrés (l'éléphant en pâte à modeler de « سر الخلقة », 86 277
 j'aime ; le mari qui ronfle de « ASAP », 13 211 j'aime) et « Analyse ces 2 styles de vidéo et essaye de l'adapter pour
@@ -1756,6 +1756,22 @@ deux : `reference/khalq-styles-analysis.md`. Sa question ensuite : « pourquoi o
    mais enregistre les choix et les styles et sois prêt pour que je te donne le go pour commencer » (2026-12-21). Tout
    est prêt (ci-dessous) ; rien ne part avant son go.
 
+**Son go (2026-12-27)** : « Let's try to create a 3d pilote », en partant de nos chiffres pour le script, l'accroche et
+la légende ; et sa proposition : l'abeille, avec le hadith qui en fait l'image du croyant.
+- **La vraie 3D passe par Blender, pas par Three.js** : `bpy` 5.3.1 est un paquet Python gratuit, son moteur Cycles rend
+  sur processeur, et l'argile y est crédible dès le premier essai. « Des jours d'outillage » (dit le 21) était faux :
+  une soirée pour deux personnages et une rue (`tools/clay/`, workflow `clay`). Animé à 12 images par seconde, comme une
+  vraie pâte à modeler, donc 720 images par minute au lieu de 1 800.
+- **Le pilote proposé est l'abeille** (`nahla`, 16:68 seul, 12,2 s), l'éléphant ensuite : script, chiffres, origine du
+  hadith et légendes dans `docs/scripts/khalq.md`.
+- **Ses choix le même soir** (questions à choix) : « Blender, vraie 3D » ; « L'abeille » d'abord, l'éléphant sans sa trompe
+  est l'épisode 2 ; « Oui, ce hadith seulement » (al-Bayhaqi, *Sahih al-Jami'* 5846, `hadith.exceptions` de
+  `content/policy.yaml` ; « رواه البيهقي · حسّنه الألباني » écrit sur la carte) ; « Je valide le script « نحلة » ». L'essai en
+  faux 3D (FLUX) est donc abandonné pour cette série.
+- **Épisode 1, l'abeille (1:12), tout validé par lui le 2026-12-28** (question à choix : « Je valide tout l'abeille » : la vidéo,
+  la voix de la mouche `Zubenelgenubi`, sa dernière réplique dite à voix haute et non chuchotée, la couverture, les textes, le
+  nom anglais « He Gave Everything Its Form », ses trois sources). Au calendrier le samedi 2 janvier à 16 h.
+
 **Un épisode (forme proposée, à écrire avec le skill `write-hook` ; ≈ 1 min)** :
 1. 0 à 3 s : l'animal **sans** ce qu'il a reçu, qui échoue (l'éléphant sans trompe, l'eau en bas, la nourriture en
    haut) ; la question écrite.
@@ -1785,8 +1801,8 @@ script. Coût : trois requêtes de voix, deux animaux nouveaux à dessiner (des 
 - **Ce qu'on lui montre** : les deux plans de 5 s, leurs planches, le temps par image de A et de B (FLUX), ce que
   chacun sait animer ; puis une question à choix (A, B, ou le vrai animal filmé avec nos dessins dessus).
 
-**Pas encore décidé** : le rendu (après l'essai), la place au calendrier (le stock finit le 26 janvier ; la production
-d'après se décide à la revue du 3 janvier), les animaux du pilote (proposés, pas choisis).
+**Pas encore décidé** : la place au calendrier (le stock finit le 26 janvier ; la production
+d'après se décide à la revue du 3 janvier).
 
 ## Faits (ancien circuit)
 
@@ -2227,3 +2243,27 @@ douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé
   un mât d'antenne qui faisait une croix effacé du ciel), la boîte fixée au mur peint.
 - **Sa date** : les dimanches 10, 17, 24 et 31 janvier à 16 h, sur Facebook, Instagram et YouTube (son choix à la revue du
   2026-12-20 : « Ép. 7 le 3, Ghalat ensuite », après « فيه ناس كده » 7 le 3 janvier).
+
+## Série en production : « الكوتش ولعة » · *Coach Spark*, la satire racontée (son choix, 2026-12-28)
+
+**Sa demande** : « Entre temps je veux préparer une vidéo d'autre style, voir d'abord les styles déjà discutés ». Dix-huit
+styles montrés sur une planche ; **son choix** : « A · La satire racontée », né du reel « le mari qui ronfle »
+(`reference/khalq-styles-analysis.md`, B) : on en prend la forme (un conteur, des rayons, un slogan énorme, le mot dit en
+jaune), jamais le script.
+
+- **L'idée** : un « expert » du téléphone met le feu à une relation qui allait bien ; le verset dit quoi faire à la place.
+  Un personnage qui revient, un malentendu par épisode.
+- **Épisode 1, « شاف رسالتك… وما ردّش؟! »** (`seen`, 17:53, al-Muyassar) : script et nom validés le 2026-12-28 ; sa
+  correction du même jour : le message de هاني est « عندي مشكلة… ومحتاجلك » (« وحشتني » se lisait comme une histoire
+  d'amour). `docs/scripts/coach.md`. **Tout validé par lui le 2026-12-28** (1:12) ; au calendrier le samedi 9 janvier.
+- **Épisodes 2 et 3, le couple** (sa demande, 2026-12-28 : « un autre vidéo ou 2 comme celui-là, la علاقة بين الأزواج ») :
+  « مراتك قالت «مفيش»؟! » (`mafish`, 30:21) et « الأكل ناقص ملح؟! » (`malh`, Bukhari 5409 et 25:74) ; scripts
+  validés par lui le même jour (`docs/scripts/coach-2-3.md`), et la femme dessinée et voilée, son choix sur images. **Tout validé par lui le 2026-12-28**
+  (1:23 et 1:17 : vidéos, voix, couvertures, textes, sources) ; au calendrier les vendredis 15 et 22 janvier.
+- **Ce que la série change** : une seule voix (une requête par épisode, contre quatre pour « فيه ناس كده »), le sous-titre
+  mot à mot, le sketch avant le verset (42 s) et le retour du sketch après (10 s).
+- **Garde-fous** : le « كوتش » n'est ni à l'écran ni nommé pendant le verset et son sens ; ses conseils sont rapportés
+  (« قاله: ») ; un métier n'est jamais visé ; « الحكاية دي من خيالنا » est dit avant le verset.
+- **À mesurer** : la part qui reste 3 s sur Instagram et les partages, contre « فيه ناس كده » (67 % à 3 s, 9 vidéos).
+- **Si elle marche**, des malentendus du même genre, à lui proposer : un « vu » de groupe, une photo où l'on manque, un
+  « d'accord. » avec un point (49:12, « اجتنبوا كثيرًا من الظن »).

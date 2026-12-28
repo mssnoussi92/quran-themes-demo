@@ -37,6 +37,9 @@ import { HOOKS_LAYOUTS, HOOKS_PICTURES } from "./Hooks";
 import { GHALAT_LAYOUTS, GHALAT_PICTURES } from "./Ghalat";
 import { TAKHAYYAL_LAYOUTS, TAKHAYYAL_PICTURES } from "./Takhayyal";
 import { AMTHAL_LAYOUTS, AMTHAL_NAMED, AMTHAL_PICTURES } from "./Amthal";
+import { COACH_LAYOUTS, COACH_NAMED, COACH_PICTURES } from "./Coach";
+import { COACHPAIR_LAYOUTS, COACHPAIR_NAMED, COACHPAIR_PICTURES } from "./CoachPair";
+import { KHALQ_LAYOUTS, KHALQ_NAMED, KHALQ_PICTURES } from "./Khalq";
 import { NAS_LAYOUTS, NAS_NAMED, NAS_PICTURES } from "./Nas";
 import { YUSUF_LAYOUTS, YUSUF_NAMED, YUSUF_PICTURES } from "./Yusuf";
 
@@ -105,8 +108,9 @@ type Segment = Narration | Verse | Reading | Pause | Opening;
 /** How the filmed clip sits in the frame: where it is cropped, how far down (or up) it is moved to leave the
  * text its place, how dark, the colour behind it, where its horizon is (the picture grows around it). */
 /** `veil`: how much of the dark veil behind the text is laid over the top of the clip (1 when not said; less for a
- * picture in full daylight, whose sky must stay a day sky). */
-export type Picture = { position?: string; shift?: number; brightness?: number; ground?: string; horizon?: number; rate?: number; veil?: number };
+ * picture in full daylight, whose sky must stay a day sky). `sharp`: no blur (a clay video is the picture itself, not a
+ * background; tools/clay). */
+export type Picture = { position?: string; shift?: number; brightness?: number; ground?: string; horizon?: number; rate?: number; veil?: number; sharp?: boolean };
 export type TrialData = {
   trial: string; voice: string; voice_name: string; handle: string; handles?: Record<string, string>;
   /** The language said and written large, and the one of the subtitles: Egyptian Arabic and English unless the file
@@ -166,7 +170,7 @@ export const Clip: React.FC<{ src: string; clipSeconds: number; picture: Picture
             playbackRate={rate}
             style={{
               position: "absolute", inset: 0, width: "100%", height: "100%", objectFit: "cover", objectPosition: picture.position ?? "50% 50%",
-              filter: `blur(1.5px) brightness(${picture.brightness ?? 0.8}) saturate(1.1)`,
+              filter: `${picture.sharp ? "" : "blur(1.5px) "}brightness(${picture.brightness ?? 0.8}) saturate(1.1)`,
               opacity: i === 0 ? 1 : interpolate(frame - i * step, [0, cross], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" }),
             }}
           />
@@ -534,7 +538,7 @@ export const PICTURES: Record<string, Drawn> = {
   ...HAYYIN_PICTURES,
   ...DHIKR_PICTURES,
   ...QUIZ_PICTURES,
-  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES, ...NAS_PICTURES,
+  ...SAHW_PICTURES, ...BONHOMME_PICTURES, ...HOOKS_PICTURES, ...GHALAT_PICTURES, ...TAKHAYYAL_PICTURES, ...AMTHAL_PICTURES, ...YUSUF_PICTURES, ...NAS_PICTURES, ...KHALQ_PICTURES, ...COACH_PICTURES, ...COACHPAIR_PICTURES,
   ...SAHIB_PICTURES,
 };
 
@@ -630,7 +634,7 @@ export const NAMED: Record<string, [string, string]> = {
   ghina: ["بس ربنا قال", "2"], kabad: ["بس ربنا قال", "3"], huzn: ["بس ربنا قال", "4"], tabayyun: ["بس ربنا قال", "5"],
   juhr: ["والنبي ﷺ علّمنا", "1"], istikhara: ["والنبي ﷺ علّمنا", "2"],
   // « واضرب لهم مثلًا », the parables played (2026-12-03)
-  ...AMTHAL_NAMED, ...NAS_NAMED,
+  ...AMTHAL_NAMED, ...NAS_NAMED, ...KHALQ_NAMED, ...COACH_NAMED, ...COACHPAIR_NAMED,
   ...YUSUF_NAMED,
 };
 
@@ -680,6 +684,9 @@ export type Layout = {
      * frame carries its own title); `face: "sketch"`: the heavy face of the sketch titles, white with a dark outline, over
      * a bright set with no veil; the page's name and the series' name are outlined the same way. */
     always?: boolean; face?: "sketch";
+    /** The told satire (« الكوتش ولعة », 2026-12-28): one phrase at a time, on one row, the word being said in yellow. The
+     * take gives the second of a phrase, not of a word: a word's time is its share of the phrase's letters. */
+    words?: boolean;
     /** The film of the sketches (16:9): the subtitle, its English and its reference are one block that sits this far
      * from the bottom of the frame and grows upward (one row when the line fits, two for the few long ones), so that a
      * short line does not leave an empty row over its English; `top` and `sub` are not read then. */
@@ -710,7 +717,7 @@ const AYAH_CAPTION: LayoutOverride = { caption: { top: 1392, size: 56, sub: 1584
 const WEST_CAPTION: LayoutOverride = { caption: { top: 1474, size: 52, sub: 1640 } };
 export const LAYOUTS: Record<string, LayoutOverride> = { duha: AYAH_CAPTION, hope: AYAH_CAPTION, forgive: AYAH_CAPTION,
   caravan: AYAH_CAPTION, west: WEST_CAPTION, tribute: AYAH_CAPTION, barrier: AYAH_CAPTION, refuge: AYAH_CAPTION, sunpath: AYAH_CAPTION, awake: AYAH_CAPTION,
-  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS, ...NAS_LAYOUTS,
+  kanud: AYAH_CAPTION, stone: AYAH_CAPTION, haluu: AYAH_CAPTION, ...SIGNS_LAYOUTS, ...COUNT_LAYOUTS, ...FARQ_LAYOUTS, ...MAP_LAYOUTS, ...SUAL_LAYOUTS, ...QUIZ_LAYOUTS, ...DHIKR_LAYOUTS, ...SAHW_LAYOUTS, ...SAHIB_LAYOUTS, ...BONHOMME_LAYOUTS, ...HOOKS_LAYOUTS, ...GHALAT_LAYOUTS, ...TAKHAYYAL_LAYOUTS, ...AMTHAL_LAYOUTS, ...YUSUF_LAYOUTS, ...NAS_LAYOUTS, ...KHALQ_LAYOUTS, ...COACH_LAYOUTS, ...COACHPAIR_LAYOUTS,
   // « خريطة كلمة » and « لاحظت الفرق؟ » keep their own layouts; their narration after the verse becomes a subtitle too (the
   // audit of 2026-11-20), its tafsir reference under it, lower than their verse credit.
   ...Object.fromEntries(["qalb", "nur", "sadr"].map((id) => [id, { ...MAP_LAYOUTS[id], caption: { top: 1385, size: 54, sub: 1545, credit: 1690 } }])),
@@ -820,6 +827,34 @@ export const NarrationText: React.FC<{ seg: Narration; t: number; last: boolean;
   if (caption) {
     // A subtitle: the phrases on one row after the other, each as the voice reaches it, the last one in gold.
     const sketch = caption.face === "sketch";
+    if (caption.words) {
+      const n = Math.max(0, line.phrases.filter((p) => p.start - 0.1 <= local).length - 1);
+      const { text, start } = line.phrases[n];
+      const stop = n + 1 < line.phrases.length ? line.phrases[n + 1].start - 0.3 : Math.min(line.end ?? seg.seconds, seg.seconds - 0.25);
+      const tokens = text.split(" ");
+      const letters = tokens.map((w) => w.replace(/[^\p{L}]/gu, "").length + 1);
+      const reach = Math.max(0, (local - start) / Math.max(0.2, stop - start)) * letters.reduce((a, b) => a + b, 0);
+      let upTo = 0;
+      const now = tokens.findIndex((_, i) => (upTo += letters[i]) > reach);
+      const size = Math.min(caption.size, Math.floor((layout.width - layout.left - layout.right) * 0.96 / (0.53 * text.length)));
+      const k = spring({ frame: Math.round((local - start + 0.1) * fps), fps, config: { damping: 14 }, durationInFrames: 9 });
+      return (
+        <>
+          <div dir={said.dir} lang={said.lang} style={{ position: "absolute", top: caption.top, left: layout.left, right: layout.right, textAlign: "center", whiteSpace: "nowrap", opacity: show, transform: `scale(${0.86 + 0.14 * k})`, fontFamily: SKETCH_FACE, fontWeight: 900, fontSize: size, lineHeight: 1.45, textShadow: ring(8) }}>
+            {tokens.map((w, i) => <span key={i} style={{ color: i === (now < 0 ? tokens.length - 1 : now) ? "#ffd81f" : "#fff" }}>{w}{i < tokens.length - 1 ? " " : ""}</span>)}
+          </div>
+          <div lang="en" style={{ position: "absolute", top: caption.sub, left: layout.sub.left, right: layout.sub.right, textAlign: "center", opacity: show, fontFamily: ENGLISH, fontStyle: "italic", fontSize: 38, lineHeight: 1.35, color: "#fff", textShadow: ring(4), textWrap: "balance" }}>
+            <English text={line.en} />
+          </div>
+          {seg.refs ? (
+            <div style={{ position: "absolute", top: caption.credit ?? layout.credit.top, left: layout.left, right: layout.right, textAlign: "center", fontSize: layout.credit.size, color: "#fff", textShadow: ring(3), opacity: show }}>
+              <span dir="rtl" lang="ar" style={{ fontFamily: FONT.arabic, fontSize: layout.credit.size * 1.15 }}>{seg.refs.ar}</span>
+              <span style={{ fontFamily: FONT.latin }}>{`  ·  ${seg.refs.en}`}</span>
+            </div>
+          ) : null}
+        </>
+      );
+    }
     const small = Math.round(captionSize(line.phrases.map((p) => p.text).join(" "), layout, caption.size, sketch && !latin ? 0.5 : 0.41, sketch && !latin ? 0.54 : undefined) * said.scale);
     return (
       <>
@@ -1219,7 +1254,10 @@ const ReadingWhole: React.FC<{ seg: Reading; t: number; layout: Layout; told?: N
   const brief = seg.text.replace(/[^\u0621-\u064A]/g, "").length <= 24;
   // An English version tells the card in the narrator's words (`on_card`): his French subtitle, phrase by phrase as the
   // voice says it, written small under the card's English (the owner, 2026-12-03: « Ajouter la ligne française »).
-  const french = told ? toldFrench(told, t) : null;
+  // A hadith with no published English (content/policy.yaml, hadith.exceptions): the line under the card is the narrator's
+  // own, as he says it, at the size of a subtitle; never a translation of the card written here.
+  const ours = told && !seg.en ? toldFrench(told, t) : null;
+  const french = told && seg.en ? toldFrench(told, t) : null;
   return (
     <div style={{ opacity: show }}>
       <div style={{ position: "absolute", top: layout.verseTop, left: layout.left, right: layout.right, textAlign: "center", fontFamily: FONT.latin, fontSize: 30, color: "rgba(255,255,255,.72)", textShadow: SHADOW }}>
@@ -1229,7 +1267,7 @@ const ReadingWhole: React.FC<{ seg: Reading; t: number; layout: Layout; told?: N
         « {seg.text} »
       </div>
       <div lang="en" style={{ position: "absolute", top: layout.sub.top, left: layout.sub.left, right: layout.sub.right, textAlign: "center", fontFamily: ENGLISH, fontStyle: "italic", fontSize: layout.sub.size, lineHeight: 1.4, color: "rgba(255,255,255,.92)", textShadow: SHADOW, textWrap: "balance" }}>
-        <English text={cue} />
+        <English text={ours ?? cue ?? ""} />
         {french ? (
           <div lang="fr" style={{ marginTop: 16, fontSize: Math.round(layout.sub.size * 0.8), lineHeight: 1.3, color: "rgba(255,255,255,.86)" }}>
             <English text={french} />
@@ -1396,7 +1434,7 @@ export const Trial: React.FC<TrialProps> = ({ data, platform, cast }) => {
       ) : current.kind === "verse" ? (
         <VerseText seg={current} t={t} layout={layout} lang={lang} />
       ) : current.kind === "reading" ? (
-        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && lang !== "ar" ? latest : undefined} />
+        <ReadingText seg={current} t={t} layout={layout} told={latest !== current && latest.kind === "narration" && (lang !== "ar" || (current.kind === "reading" && !current.en)) ? latest : undefined} />
       ) : null}
       <div style={{ position: "absolute", top: 250, right: 90, fontFamily: FONT.latin, fontWeight: 600, fontSize: 30, color: sketch ? "#fff" : GOLD, opacity: sketch ? 1 : 0.9, textShadow: sketch ? ring(4) : SHADOW }}>
         {handle}

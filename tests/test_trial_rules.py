@@ -289,6 +289,43 @@ def test_a_report_outside_the_hadith_policy_is_refused(copy):
     refused(copy.rules("--film", "ayah", "--draft"), "source hadith.bukhari.936: collection « wahidi » is outside content/policy.yaml")
 
 
+def test_one_hadith_outside_the_collections_is_allowed_alone_on_the_owner_s_word(copy):
+    """2026-12-27, the bee of « أعطى كل شيء خلقه » (his choice: « Oui, ce hadith seulement »): content/policy.yaml names this one
+    hadith, by its id. Any other of the same book stays refused, its scholar's grade is still asked, and it is never read."""
+    sid = "hadith.jami.5846"
+    assert copy.rules("--film", "khalq", "--draft").returncode == 0 and validate(copy).returncode == 0
+    policy = copy.load("content/policy.yaml")
+    assert "jami" not in policy["hadith"]["collections"] and list(policy["hadith"]["exceptions"]) == [sid]
+
+    path = "content/sources/hadith.yaml"
+    entries = copy.load(path)
+    entry = next(e for e in entries if e["id"] == sid)
+    entry["origin"]["grades"][0]["grade"] = "Daif"
+    copy.dump(path, entries)
+    refused(copy.rules("--film", "khalq", "--draft"), f"{sid}: Al-Albani grades it « Daif », outside content/policy.yaml")
+
+    entry["origin"]["grades"][0]["grade"] = "Hasan"
+    entries.append({**entry, "id": "hadith.jami.5847", "ref": {"collection": "jami", "number": 5847}})
+    copy.dump(path, entries)
+    assert "hadith.jami.5847]: collection 'jami' is outside content/policy.yaml" in validate(copy).stdout
+
+    entries = entries[:-1]
+    assert entry["status"] == "validated" and "text_en" not in entry          # no API publishes its translation: this one alone
+    other = next(e for e in entries if e["id"] == "hadith.bukhari.5409")
+    english = other.pop("text_en")
+    copy.dump(path, entries)
+    assert "hadith.bukhari.5409]: a validated hadith needs text_en" in validate(copy).stdout
+
+    other["text_en"] = english
+    copy.dump(path, entries)
+    spec = copy.load("content/trial/nahla.yaml")
+    next(s for s in spec["segments"] if "card" in s)["reading"] = sid
+    for s in spec["segments"]:
+        s.pop("card", None), s.pop("on_card", None)
+    copy.dump("content/trial/nahla.yaml", spec)
+    refused(copy.rules("--film", "khalq", "--draft"), f"reading {sid}: a hadith of hadith.exceptions (content/policy.yaml) is shown on a card, never read")
+
+
 def test_the_voice_tells_a_report_and_never_reads_it(copy):
     """Four words in a row of the report a narration rests on are refused; what every line says of the Prophet ﷺ
     (the blessing after his name) is in the report too and is not a quotation."""

@@ -287,7 +287,9 @@ class Checker:
         if src.get("type") != want:
             self.out.error(file, f"{kind} {sid} is a source of type « {src.get('type')} », a {kind} needs type « {want} »")
             return None
-        if not src.get("text_ar") or not src.get("text_en"):
+        # A hadith of hadith.exceptions (content/policy.yaml) has no published English: the narrator's line gives it.
+        alone = sid in ((self.repo.policy.get("hadith") or {}).get("exceptions") or {})
+        if not src.get("text_ar") or not (src.get("text_en") or alone):
             self.out.error(file, f"{kind} {sid} has no text in the registry (tools/sources/fetch.py)")
             return None
         if src.get("status") != "validated" and f"source {sid}" not in self.unvalidated:
@@ -308,12 +310,12 @@ class Checker:
                 self.out.error(file, f"verse {sid} has no cut in the reciter's file (content/recitations/)")
             self.glyphs(file, src["text_ar"], "quran", f"verse {sid}")
         elif kind == "card":                       # shown only, never read: no recording to find
-            self.in_policy(file, sid, src)
+            self.in_policy(file, sid, src, "card")
             self.glyphs(file, src.get("excerpt_ar") or src["text_ar"], "arabic", f"card {sid}" + (f" part {part}" if part else ""))
         else:
             self.hadith(file, sid, src, part)
             self.glyphs(file, src.get("excerpt_ar") or src["text_ar"], "arabic", f"reading {sid}" + (f" part {part}" if part else ""))
-        self.glyphs(file, src.get("excerpt_en") or src["text_en"], "latin", f"{kind} {sid}, its translation")
+        self.glyphs(file, src.get("excerpt_en") or src.get("text_en"), "latin", f"{kind} {sid}, its translation")
         return src
 
     def passage(self, file: str, ids, upto=None) -> set[str]:
@@ -361,10 +363,14 @@ class Checker:
         """A hadith of a collection of the policy, with the grade the policy asks of that collection."""
         policy = (self.repo.policy.get("hadith") or {})
         ref = src["ref"]
-        if ref["collection"] not in (policy.get("collections") or []):
+        alone = (policy.get("exceptions") or {}).get(sid)      # this one hadith, on the owner's word; its collection stays out
+        if alone and kind == "reading":
+            self.out.error(file, f"{kind} {sid}: a hadith of hadith.exceptions (content/policy.yaml) is shown on a card, never read")
+            return False
+        if not alone and ref["collection"] not in (policy.get("collections") or []):
             self.out.error(file, f"{kind} {sid}: collection « {ref['collection']} » is outside content/policy.yaml")
             return False
-        rule = (policy.get("graded") or {}).get(ref["collection"])
+        rule = alone or (policy.get("graded") or {}).get(ref["collection"])
         if rule:      # as scripts/validate.py check_grade: the grade of this scholar, in origin.grades, must be accepted
             by = rule["by"]
             grades = [g["grade"] for g in (src.get("origin") or {}).get("grades", []) if g["name"].lower() == by.lower()]
@@ -644,6 +650,8 @@ class Checker:
         else:
             if get(spec, "clip.source") == "generated":       # synthesized by tools/trial/clip.py: no author, no page
                 self.required(file, spec, ["clip.kind", "clip.seconds"])
+            elif get(spec, "clip.source") == "clay":          # our own pictures, drawn by Blender (tools/clay): no author, no page
+                self.required(file, spec, ["clip.clip"])
             else:
                 self.required(file, spec, ["clip.source", "clip.id", "clip.author", "clip.page"])
         segments = spec.get("segments") or []

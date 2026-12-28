@@ -44,13 +44,32 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
+import zipfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+REPO = "mssnoussi92/quran-themes-demo"
 AGENT = {"User-Agent": "Mozilla/5.0 (video tool)"}
 # A tag that names a person: the clip is not looked at (the model shows nobody).
 PEOPLE = {"man", "woman", "people", "person", "girl", "boy", "child", "children", "couple", "family", "human", "hiker",
           "tourist", "model", "portrait", "face", "hands", "crowd", "pedestrian", "astronaut", "silhouette of a man"}
+
+
+def clay(clip: dict, out: Path) -> None:
+    """The silent video of a short in clay, from the run of the workflow clay that drew it (`clip.run`; GitHub keeps it 7 days:
+    after that, the workflow draws it again from tools/clay, and the file names the new run)."""
+    name = f"clay-{clip['clip']}"
+    found = subprocess.run(["gh", "api", f"repos/{REPO}/actions/runs/{clip['run']}/artifacts?per_page=100", "--jq",
+                            f'[.artifacts[] | select(.name == "{name}" and (.expired | not)) | .id] | first // ""'], capture_output=True, text=True)
+    if found.returncode or not found.stdout.strip():
+        sys.exit(f"error: no {name} left in the run {clip['run']} (kept 7 days): {found.stderr.strip() or 'draw it again, workflow clay'}")
+    out.parent.mkdir(parents=True, exist_ok=True)
+    packed = out.with_suffix(".zip")
+    with packed.open("wb") as file:
+        subprocess.run(["gh", "api", f"repos/{REPO}/actions/artifacts/{found.stdout.strip()}/zip"], stdout=file, check=True)
+    with zipfile.ZipFile(packed) as archive:
+        out.write_bytes(archive.read(f"{name}.mp4"))
+    packed.unlink()
 
 
 def api(**params) -> dict:
@@ -247,6 +266,10 @@ def main() -> None:
     clip = (spec.get("clip") if args.trial else ((spec.get("pictures") or {}).get(args.picture) or {}).get("clip")) or {}
     if args.trial and clip.get("source") == "generated":        # no network, no key
         return generated(clip, out=args.out)
+    if args.trial and clip.get("source") == "clay":
+        # Drawn by Blender on the runners (tools/clay, workflow clay), as long as the short.
+        clay(clip, args.out)
+        return print(f"{args.out}: {seconds_of(args.out):.2f} s, clay; nothing to credit")
     if clip.get("source") != "pixabay" or not clip.get("id"):
         sys.exit("error: no Pixabay clip id in the short" if args.trial else f"error: the film has no picture « {args.picture} » with a Pixabay clip")
     fetch(int(clip["id"]), args.out, clip.get("take") or {})

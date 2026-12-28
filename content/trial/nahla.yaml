@@ -1,0 +1,140 @@
+# Série « أعطى كل شيء خلقه », épisode 1 (pilote) : « إنت نحلة ولا دبّانة؟! » (docs/scripts/khalq.md : les chiffres derrière le script,
+# l'étude du hadith ; fiche : docs/themes.md). Demande du propriétaire, 2026-12-27.
+# Script validé par lui le 2026-12-27 (question à choix : « Je valide le script « نحلة » »), avec ses autres choix du même
+# soir : la vraie 3D par Blender, l'abeille d'abord, et ce hadith seul hors de nos recueils (content/policy.yaml,
+# hadith.exceptions), « رواه البيهقي · حسّنه الألباني » écrit sur la carte.
+# - Le sketch est le nôtre (gags, répliques, la mouche) : exagéré exprès, que le narrateur dit tel dès sa première parole
+#   (« بنهزّر… »). L'abeille n'a pas de voix : elle ne dit rien d'un bout à l'autre.
+# - Une question sur soi, jamais une insulte (49:11) : « الدبّانة اتخلقت كده… إنت بتختار ».
+# - L'image est une seule vidéo, rendue image par image par Blender au minutage de ces voix (tools/clay/nahla.py,
+#   workflow clay) : `scene` y nomme ses plans, rien n'est dessiné par-dessus que le titre et le voile du verset.
+id: nahla
+script_validated: { by: mssnoussi92, on: 2026-12-27 }      # question à choix du 2026-12-27 : « Je valide le script « نحلة » (Recommandé) »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'abeille » (la vidéo de 1:12, la voix de la mouche et sa dernière réplique dite à voix haute, la couverture, le titre, l'accroche, la description YouTube, le nom anglais « He Gave Everything Its Form », ses trois sources)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", Z: "Gemini 3.8 Flash TTS, Zubenelgenubi", X: "draft, no voice yet" }      # la voix de la mouche : proposée par la session, validée par lui sur la vidéo le 2026-12-28
+text: 184-trial-nahla
+speakers:
+  Z: { text: 185-trial-nahla-fly, who: fly }
+pauses:      # posée à la main, lue sur l'enveloppe de la prise : la mouche enchaîne ses deux dernières répliques en 0,2 s
+  185-trial-nahla-fly: { 11: [17.00, 17.20] }
+pace: { gap: 0.22 }
+clip: { source: clay, clip: nahla, run: 52191583014, rate: 1, position: "50% 50%", shift: 0, brightness: 1, sharp: true, ground: "#e9cf9f", horizon: 960, veil: 0 }      # la vidéo en argile, toute la durée du short
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue des sketches ; rien sous le verset
+cover: { scene: street, title: "إنت نحلة ولا دبّانة؟!", tag: "أعطى كل شيء خلقه · 1" }
+publish:      # proposés par la session, validés par lui le 2026-12-28
+  title: { ar: "إنت نحلة ولا دبّانة؟!", en: "Are you a bee or a fly?!" }
+  part: 1
+  hashtags: ["#النحل"]
+  hook:
+    ar: "نفس الشارع ونفس الورد: واحدة لقت الزبالة، وواحدة عملت عسل. وإنت، بتدوّر على إيه؟"
+    en: "Same street, same flowers: one found the garbage, one made honey. And you, what do you look for?"
+    validated: 2026-12-28
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "نفس الشارع ونفس الورد: الدبّانة لقت الزبالة، والنحلة عملت عسل! بنهزّر، بس النحلة ربنا ذكرها في القرآن (سورة النحل، الآية 68)، والنبي ﷺ شبّه المؤمن بيها: بتاكل طيّب، وبتطلّع طيّب، ولو وقفت على عود ضعيف ما بتكسرهوش (رواه البيهقي، وحسّنه الألباني). الدبّانة اتخلقت كده… إنت بتختار."
+    en: "Same street, same flowers: the fly found the garbage, the bee made honey! A joke, but God mentions the bee in the Quran (Surah an-Nahl, verse 68), and the Prophet ﷺ likened the believer to her: she eats what is good, gives what is good, and when she lands on a weak twig she does not break it (al-Bayhaqi, graded hasan by al-Albani). The fly was made that way… you choose."
+segments:
+  - narration: f1
+    voice: Z
+    scene: street      # Première image : le titre en gros. La rue en argile, la mouche et l'abeille face à nous ; la poubelle à gauche, le pot de fleurs à droite.
+    sfx: [[fly, 0.0]]
+    lines:
+      - ar: "يا سلام على الشارع ده!… كله ورد!"
+        en: "What a street!… Flowers everywhere!"
+  - narration: f2
+    voice: Z
+    scene: sniff      # La mouche renifle, ses yeux s'ouvrent.
+    lines:
+      - ar: "بس استنّي… إيه الريحة الحلوة دي؟!"
+        en: "But wait… what's that lovely smell?!"
+  - pause: 0.7
+    scene: dive      # Elle plonge dans la poubelle, tête la première.
+    sfx: [[swish, 0.0], [plop, 0.45]]
+  - narration: f3
+    voice: Z
+    scene: bin      # Elle ressort, une peau de banane sur la tête, ravie.
+    lines:
+      - ar: "زبالة!… يا بختي!"
+        en: "Garbage!… Lucky me!"
+  - pause: 1.3
+    scene: over      # L'abeille passe au-dessus de la poubelle sans s'arrêter, et sort vers les fleurs.
+    sfx: [[fly, 0.1]]
+  - narration: f4
+    voice: Z
+    scene: petal      # L'abeille est posée sur la rose. La mouche inspecte la même fleur à la loupe et trouve le seul pétale abîmé.
+    lines:
+      - ar: "حلوة… بس فيها ورقة ناشفة!"
+        en: "Nice… but this petal is dry!"
+  - pause: 1.4
+    scene: honey      # L'abeille pose un petit pot de miel.
+    sfx: [[clink, 0.55]]
+  - narration: f5
+    voice: Z
+    scene: sit      # La mouche s'affale sur une branche sèche : elle plie.
+    lines:
+      - ar: "أقعد أستريّح شوية…"
+        en: "Let me rest a bit…"
+  - pause: 0.6
+    scene: snap      # Crac. Elle nous regarde.
+    sfx: [[split, 0.08]]
+  - narration: f6
+    voice: Z
+    scene: guilty
+    lines:
+      - ar: "أنا ما لمستوش!"
+        en: "I didn't touch it!"
+  - pause: 0.7
+    scene: fall      # Et elle tombe avec.
+    sfx: [[swish, 0.0], [thud, 0.5]]
+  - pause: 2.3
+    scene: hold      # L'abeille se pose sur la même branche, entière : elle bouge à peine. L'abeille cligne des yeux.
+    sfx: [[fly, 0.0]]
+  - narration: open
+    scene: gold      # La rue se calme, la lumière devient dorée.
+    lines:
+      - ar: "بنهزّر… بس النحلة دي… ربنا ذكرها في القرآن."
+        en: "We're joking… but this bee… God mentions her in the Quran."
+  - verse: quran.16.68
+    scene: homes      # L'abeille bâtit ses alvéoles : dans la montagne, dans l'arbre, sous la treille, au mot récité.
+  - narration: meaning
+    scene: comb      # Les alvéoles, de près.
+    sources: [tafsir.saadi.16.68]
+    lines:
+      - ar: "يعني ربنا هو اللي علّم النحلة الصغيرة دي… تبني بيتها فين."
+        en: "It means God himself taught this tiny bee… where to build her home."
+  - card: hadith.jami.5846
+    scene: card
+  - narration: believer
+    scene: card
+    on_card: true
+    sources: [hadith.jami.5846]
+    lines:
+      - ar: "والنبي ﷺ شبّه المؤمن بيها:"
+        en: "And the Prophet ﷺ likened the believer to her:"
+      - ar: "لو أكلت… بتاكل طيّب،"
+        en: "if she eats, she eats what is good;"
+      - ar: "ولو طلّعت… بتطلّع طيّب،"
+        en: "if she gives, she gives what is good;"
+      - ar: "ولو وقفت على عود ضعيف… ما بتكسرهوش."
+        en: "and if she lands on a weak twig… she does not break it."
+  - narration: people
+    scene: leaf      # La branche de l'abeille : une feuille verte y pousse.
+    lines:
+      - ar: "وفيه ناس حواليك… عود ضعيف النهارده."
+        en: "And some people around you… are a weak twig today."
+  - narration: choice
+    scene: tiptoe      # La mouche, sur la pointe des pattes, essaie de se poser sans rien casser.
+    lines:
+      - ar: "الدبّانة اتخلقت كده… إنت بتختار."
+        en: "The fly was made that way… you choose."
+  - narration: f7
+    voice: Z
+    scene: trying      # La branche tient. Elle retient son souffle.
+    lines:
+      - ar: "أنا بحاول أهو…"
+        en: "See, I'm trying…"
+  - narration: close
+    scene: both      # Les deux sur la même branche.
+    lines:
+      - ar: "ابعتها لحد نحلة في حياتك."
+        en: "Send this to a bee in your life."

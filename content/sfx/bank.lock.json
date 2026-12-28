@@ -868,6 +868,127 @@
     "real": 0.84
    }
   },
+  "door-knock": {
+   "says": "knuckles knocking on a wooden door",
+   "recipe": {
+    "name": "door_knock_three",
+    "says": "knuckles knocking on a wooden door",
+    "space": "dry",
+    "layers": [
+     {
+      "sound": "door/knock",
+      "events": {
+       "count": 3,
+       "gap": 0.22
+      }
+     }
+    ]
+   },
+   "designs": [
+    "door/knock"
+   ],
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "wood",
+    "real"
+   ],
+   "seconds": 0.75,
+   "peak_dbfs": -5.1,
+   "lufs": -18,
+   "sha256": "617f0a2dbb5dffa1949864346ace633bad24deb582a6d7b3a52fc0f19d29540d",
+   "recordings": [
+    {
+     "design": "door/knock",
+     "from": [
+      {
+       "title": "Door",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/door-s0015.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Door",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/door-s0015.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Door Knock",
+       "author": "Timmeh515",
+       "page": "https://freesound.org/people/Timmeh515/sounds/413270/",
+       "licence": "CC0 1.0 (public domain)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Door Knock",
+       "author": "Timmeh515",
+       "page": "https://freesound.org/people/Timmeh515/sounds/413270/",
+       "licence": "CC0 1.0 (public domain)",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "knuckles knocking on a wooden door",
+    "verdict": "strong",
+    "z": 3.6,
+    "first": "a door slam",
+    "real": 0.98
+   }
+  },
+  "door-open": {
+   "says": "a door opening, its handle and latch",
+   "design": "door/opening",
+   "seed": 0,
+   "earshot": "7a7f7c5c70d4a763a1eca4b3666af7c77e313f97",
+   "tags": [
+    "real"
+   ],
+   "seconds": 1.0,
+   "peak_dbfs": -1.1,
+   "lufs": -22,
+   "sha256": "7a34b8fa37d7e76b83b3ad7d2db50cd61832dd8718e7ccfe9352ebded1a473ae",
+   "recordings": [
+    {
+     "design": "door/opening",
+     "played": "recording 2 of 3",
+     "from": [
+      {
+       "title": "Door, opening #1",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/door-opening-1-s2428.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Apartment door, opening #4",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/apartment-door-opening-4-s2419.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      },
+      {
+       "title": "Apartment door, opening #3",
+       "author": "BigSoundBank (bigsoundbank.com)",
+       "page": "https://bigsoundbank.com/apartment-door-opening-3-s2418.html",
+       "licence": "CC0 1.0 (bigsoundbank.com/licenses.html; sound page: \"CC0 (public domain): Free and royalty-free\")",
+       "licence_url": "https://creativecommons.org/publicdomain/zero/1.0/"
+      }
+     ]
+    }
+   ],
+   "heard": {
+    "as": "a door opening, its handle and latch",
+    "verdict": "strong",
+    "z": 3.5,
+    "first": "a body falling on the ground",
+    "real": 0.95
+   }
+  },
   "alarm": {
    "says": "an alarm clock ringing",
    "recipe": {

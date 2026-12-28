@@ -1,0 +1,113 @@
+# « الكوتش ولعة » 3 (docs/scripts/coach-2-3.md) : il a dit « ناقص ملح », elle a demandé à un « expert » ; Bukhari 5409 et 25:74.
+# Demandé par le propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script validé par lui
+# le même jour (question à choix) ; منى dessinée et voilée, son choix du même jour.
+# - Le hadith en carte, son sens dit par le narrateur (son choix du 2026-12-04 pour « فيه ناس كده »). An-Nawawi, sur Muslim 2064,
+#   donne « قليل الملح » parmi les exemples de critique d'un plat : la remarque de كريم est donc bien celle dont parle le hadith.
+# - Le sens du verset repose sur al-Muyassar (« ما تقر به أعيننا، وفيه أنسنا وسرورنا »).
+# - Le « كوتش » n'est ni à l'écran ni nommé de la carte à la fin du sens. À la fin, c'est كريم qui cuisine.
+id: malh
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « ملح » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 3 » (la vidéo de 1:17, la voix, la couverture, le titre, l'accroche, la description YouTube, ses trois sources)
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 188-trial-malh
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 90, level: -38 }
+cover: { scene: hook, title: "الأكل ناقص ملح؟!", tag: "الكوتش ولعة · 3", focus: 1000 }
+publish:
+  title: { ar: "الأكل ناقص ملح؟!", en: "“It needs salt”?!" }
+  part: 3
+  hashtags: ["#الزواج", "#سورة_الفرقان"]
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
+    ar: "جوزها قالها الأكل ناقص ملح… فسألت «خبير» على الموبايل. شوفوا عملت إيه."
+    en: "Her husband said the food needed salt… so she asked an “expert” on her phone. See what she did."
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
+    ar: "كريم قال لمراته الأكل ناقص ملح… فسألت «خبير» على الموبايل، ونصحها تحطّ الملح كله! حكاية متخيّلة، والنبي ﷺ عمره ما عاب أكل (صحيح البخاري 5409)، ودعوة لكل بيت من سورة الفرقان (25:74)."
+    en: "Karim told his wife the food needed salt… so she asked an “expert” on her phone, who told her to pour in all the salt! The story is made up; the Prophet ﷺ never criticised food (Sahih al-Bukhari 5409), and a prayer for every home from Surah Al-Furqan (25:74)."
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[clink, -0.35], [impact, "phrase 1"]]
+    lines:
+      - ar: "منى طبخت ساعتين… وكريم قالها: ناقص ملح!"
+        en: "Mona cooked for two hours… and Karim said: it needs salt!"
+  - narration: coach
+    scene: coach
+    sfx: [[cork, "phrase 1", -4], [swish, "phrase 2"]]
+    lines:
+      - ar: "فتحت الموبايل… طلعلها الكوتش وِلعة: خبير ملح وعلاقات!"
+        en: "She opened her phone… and got Coach Spark: salt and relationship expert!"
+  - narration: one
+    scene: one
+    sfx: [[pop, "phrase 1"], [hit, "phrase 2", -5]]
+    lines:
+      - ar: "قالها: ناقص ملح؟… يبقى بيقارنك بأمه!"
+        en: "He said: needs salt?… He's comparing you to his mother!"
+  - narration: two
+    scene: two
+    sfx: [[pop, 0.05], [plop, "phrase 1 +0.45"]]
+    lines:
+      - ar: "طلب لمونة؟… يبقى حياته معاكي مالهاش طعم!"
+        en: "He asked for a lemon?… So life with you has no taste!"
+  - narration: cake
+    scene: cake
+    sfx: [[shutter, "phrase 1"], [pop, "phrase 2"], [impact, "phrase 3"]]
+    lines:
+      - ar: "ومنى افتكرت: يوم الفرح… أكل حتة تورتة واحدة… كانت علامة!"
+        en: "And Mona remembered: at the wedding… he ate one slice of cake… it was a sign!"
+  - narration: advice
+    scene: advice
+    sfx: [[pop, "phrase 1"], [hit, "phrase 2", -5]]
+    lines:
+      - ar: "الكوتش قالها: عايز ملح؟… ادّيله الملح كله!"
+        en: "Coach Spark said: he wants salt?… Give him ALL the salt!"
+  - pause: 2.2
+    scene: pour
+    sfx: [[hiss, 0.25], [swish, 1.36], [pop, 1.52]]      # le sel coule, le sac s'envole, le drapeau au sommet
+  - narration: eats
+    scene: eats
+    sfx: [[stir, 0.1], [pop, "phrase 2"]]
+    lines:
+      - ar: "كريم خلّص الطبق كله… وقالها: تسلم إيدك."
+        en: "Karim finished the whole plate… and said: bless your hands."
+  - pause: 1.8
+    scene: tastes
+    sfx: [[clink, 0.3], [hit, 0.62], [gasp, 0.72]]
+  - card: hadith.bukhari.5409
+    scene: turn
+  - narration: prophet
+    scene: turn
+    on_card: true
+    sources: [hadith.bukhari.5409]
+    lines:
+      - ar: "الحكاية دي من خيالنا… بس النبي ﷺ عمره ما عاب أكل: لو اشتهاه أكله… ولو ما حبّوش سابه."
+        en: "This story is made up… but the Prophet ﷺ never criticised food: if he liked it, he ate it… if not, he left it."
+  - narration: dua
+    scene: table
+    lines:
+      - ar: "وفي القرآن دعوة… لكل بيت."
+        en: "And in the Quran there is a prayer… for every home."
+  - verse: quran.25.74
+    scene: table
+  - narration: meaning
+    scene: table
+    sfx: [[clink, "phrase 1"]]
+    sources: [tafsir.muyassar.25.74]
+    lines:
+      - ar: "يعني أهل بيتك… يبقوا أنسك وفرحتك."
+        en: "Meaning: may the people of your home… be your comfort and your joy."
+  - narration: karim
+    scene: karim
+    sfx: [[thud, "phrase 1 +0.4", -5], [pop, "phrase 3"]]      # le plat, comme une pierre
+    lines:
+      - ar: "تاني يوم… كريم هو اللي طبخ. ومنى قالتله: تسلم إيدك."
+        en: "The next day… Karim did the cooking. And Mona said: bless your hands."
+  - pause: 1.8
+    scene: burnt
+    sfx: [[phone-vibrate, 0.12], [click, 1.2]]
+  - narration: share
+    scene: share
+    lines:
+      - ar: "ابعتها لحد الأكل عنده… دايمًا ناقص حاجة."
+        en: "Send this to someone whose food… is always missing something."

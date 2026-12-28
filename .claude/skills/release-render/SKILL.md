@@ -105,6 +105,8 @@ last second. **Open every sheet** and look for:
   translation of three rows cut by the bottom edge: seen on the sheet, nowhere else);
 - a verse on its scene, the recited word in gold, its reference and the recitation credit;
 - the right signature on each version; the page's name large under the last line of a short;
+- **a face or an object drawn twice** (old eyes left under the new ones, 2026-12-28): a still cannot show it, each one
+  starts from an empty page; look at the frames of the render itself, close to the faces;
 - in the film: the chapter at the top left, both reminders (never over a verse or a hadith), the
   hadith's reader named, the calm picture at the end;
 - a picture that did not change where the script changes scene.
@@ -150,6 +152,10 @@ python3 tools/trial/splice.py video/out/<video>.mp4 --bundle <scratchpad>/bundle
 - It renders: one at a time, nothing heavy beside it. The first film's seven videos (a sign in a
   subtitle, eleven stretches) took forty minutes instead of two hours and a half (2026-11-11).
 - If the lengths or the sound change, this is not the tool: render the whole video.
+
+**A validated video rendered again whole** after a fix of its drawing: `uv run --with numpy python3 tools/trial/same.py
+<validated>.mp4 <new>.mp4` lists the only stretches that differ; send him that list and a before / after picture, and
+replace the public file (`page-files`) once he has said yes.
 
 ## 6. Covers, thumbnail, texts
 
