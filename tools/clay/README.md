@@ -29,4 +29,6 @@ The full size is rendered by the workflow `clay`, which shares the frames betwee
 3. The module `<id>.py` (sets, poses, `plan`, `pictures`), its line in `EPISODES`, one frame a shot at 25 % on a sheet.
 4. `ask.json` with `"percent": 25, "samples": 6`: the whole short in small, in ten minutes, to judge the movement. Then
    `100` and `12`. A loop (`LOOPS`) is drawn once and played again: the pictures behind a card cost nothing twice.
-5. The video goes to the draft release `clay-clips` as `clay-<id>.mp4`; `tools/trial/clip.py --trial <id>` takes it from there.
+5. The run keeps the video 7 days (artifact `clay-<id>`): write its number in the short (`clip.run`), `tools/trial/clip.py
+   --trial <id>` takes it from there, and so does the workflow `film`, which puts the finished short in the draft release
+   `khalq-candidate`. After 7 days the clip is drawn again (the short, once in its release, does not need it).

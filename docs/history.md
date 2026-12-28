@@ -2222,8 +2222,8 @@ cassait sans que cela se voie, l'abeille sortait du cadre deux fois et passait s
 seul, admis par son id (`hadith.exceptions`), jamais lu, le jugement d'al-Albani exigé par les tests ; dans le livre d'al-Bayhaqi
 lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, dit à lui le 28).
 **Rendu final le 2026-12-28** : 766 images de Blender en pleine taille (workflow `clay`, dix parts), montage dans la session
-(1:12, −16,7 LUFS), la carte du hadith remontée au-dessus des ailes (`cardRoom`) ; bande muette gardée dans la release
-brouillon `clay-clips`, vidéo et couverture dans `khalq-candidate`.
+(1:12, −16,7 LUFS), la carte du hadith remontée au-dessus des ailes (`cardRoom`) ; la bande muette se lit dans le run qui l'a
+dessinée (`clip.run`, gardée 7 jours), pour que le workflow `film` mette la vidéo finie dans `khalq-candidate`.
 
 ### 2026-12-28 · « الكوتش ولعة » 1, « شاف رسالتك… وما ردّش؟! » : la satire racontée
 

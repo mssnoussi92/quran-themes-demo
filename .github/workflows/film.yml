@@ -84,6 +84,7 @@ jobs:
     timeout-minutes: 120
     permissions:
       contents: read
+      actions: read      # the clip of a short in clay, kept by the run of the workflow clay that drew it (clip.py)
     outputs:
       videos: ${{ steps.matrix.outputs.videos }}
       stills: ${{ steps.matrix.outputs.stills }}
@@ -217,6 +218,7 @@ jobs:
         if: ${{ steps.light.outputs.light != 'true' }}
         env:
           PIXABAY_API_KEY: ${{ secrets.PIXABAY_API_KEY }}
+          GH_TOKEN: ${{ github.token }}
         run: |
           flags=()
           if [ "$AMBIENCE" != true ]; then flags+=(--no-ambience); fi
