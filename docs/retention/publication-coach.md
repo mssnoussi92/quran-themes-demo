@@ -1,6 +1,6 @@
 # Coach Spark · الكوتش ولعة : textes de publication
 
-Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-28** ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-28**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
+Pour chaque short, les textes à copier : sur Facebook et Instagram, la légende courte en trois textes, le titre, l'accroche avec la ligne de la voix IA, les hashtags ; sur YouTube, quatre textes, le titre, la description, les crédits (les sources citées, le clip, l'ambiance) et les hashtags, collés dans la même description. Titres et descriptions **validés par le propriétaire le 2026-12-28** ; une vidéo qui ne l'est pas encore le dit dans sa section ; les sources, les crédits, les durées, les chapitres et les hashtags de la page sont calculés (`tools/trial/publish.py`, à relancer après tout changement). Légendes courtes de Facebook et Instagram (titre, accroche et voix IA, hashtags) **validées par le propriétaire le 2026-12-28**. Fichiers : ceux envoyés dans la conversation et dans la release brouillon du workflow `film`, l'ambiance sonore sous la narration comprise, validée elle aussi.
 
 ## Short 1 · He saw your message… and didn't reply?! · شاف رسالتك… وما ردّش؟!
 
@@ -253,4 +253,91 @@ Ambience: BigSoundBank (Joseph Sardin)
 
 ```text
 #الزواج #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الفرقان
+```
+
+## Short 4 · You missed one page… so Ramadan is ruined?! · فاتتك صفحة… يبقى رمضان ضاع؟!
+
+`coach-short-4-safha.mp4`, signée `@quran_words_daily` · 1:12 · 9:16 · Facebook, Instagram, YouTube Shorts · couverture : `coach-short-4-safha-cover.jpg`
+
+Texte **proposé par la session, pas encore validé par le propriétaire** : quran-reels n'en publie rien.
+
+**Facebook · Titre**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟!
+You missed one page… so Ramadan is ruined?!
+```
+
+**Facebook · Description**
+
+```text
+فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه.
+Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did.
+
+🎙️ صوت بالذكاء الاصطناعي · AI voice
+```
+
+**Facebook · Hashtags (3)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة
+```
+
+**Instagram · Titre**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟!
+You missed one page… so Ramadan is ruined?!
+```
+
+**Instagram · Description**
+
+```text
+فاتتك صفحة في رمضان؟ قبل ما تقول «ضاع»… شوف هاني عمل إيه.
+Missed a page in Ramadan? Before you say “it's ruined”… see what Hany did.
+
+🎙️ صوت مولَّد بالذكاء الاصطناعي · AI-generated voice
+```
+
+**Instagram · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الحجر
+```
+
+**YouTube · Titre (74/100)**
+
+```text
+فاتتك صفحة… يبقى رمضان ضاع؟! · You missed one page… so Ramadan is ruined?!
+```
+
+**YouTube · Description**
+
+```text
+هاني قرر يختم القرآن في رمضان… وتالت يوم فاتته صفحة، فسأل «خبير» على الموبايل: يا كل حاجة يا ولا حاجة! حكاية متخيّلة، والنبي ﷺ قال إن أحب الأعمال لربنا اللي بيستمر، حتى لو قليل (صحيح البخاري 6465)، ومعاها الآية 99 من سورة الحجر.
+
+Hany decided to finish the Quran in Ramadan… and on day three he missed a page, so he asked an “expert” on his phone: all or nothing! The story is made up; the Prophet ﷺ said the deeds Allah loves most are the most constant, even if few (Sahih al-Bukhari 6465), with verse 99 of Surah al-Hijr.
+
+الكوتش ولعة · 4 · Coach Spark · 4
+
+صوت الراوي مولَّد بالذكاء الاصطناعي · AI-generated voice (Gemini TTS, Egyptian Arabic)
+
+@quran_words_daily
+```
+
+**YouTube · Crédits**
+
+```text
+Quoted:
+• Sahih al-Bukhari 6465 · https://sunnah.com/bukhari:6465
+• Surah Al-Hijr (15:99) · Recitation: Tawfiq As-Sayegh · Translation: Saheeh International · https://quran.com/15/99
+• Meaning after Al-Tafsir al-Muyassar (15:99) · https://quran.com/15:99/tafsirs/ar-tafsir-muyassar
+
+Ambience: BigSoundBank (Joseph Sardin)
+```
+
+**YouTube · Hashtags (5)**
+
+```text
+#رمضان #القرآن_الكريم #الكوتش_ولعة #Quran #سورة_الحجر
 ```

@@ -5,7 +5,7 @@ selon l'annonce). Trois idées proposées, sa réponse : « Fait 1 et 3 » ; cel
 (`coach-4.md`). **État : script validé par lui le
 2026-12-28** (question à choix : « Je valide le script « رمضان داخل » (Recommandé) ») ; en production.
 
-## `ramadan` · « رمضان داخل!! » · *Ramadan's Coming!!* (≈ 1:20 : le sketch 39 s, la partie sourcée 41 s)
+## `ramadan` · « رمضان داخل!! » · *Ramadan's Coming!!* (1:24 rendu, ≈ 1:20 annoncé : le sketch 39 s, la partie sourcée 41 s)
 
 Celui qui prépare le ramadan comme un siège : une casserole sur la tête en guise de casque, un chariot, puis trois. Il prend même
 la dernière boîte de dattes du voisin.

@@ -330,7 +330,7 @@ const SAFHA: Record<string, Scene> = {
         {out ? [-1, 1].map((q) => { const k = Math.min(1, (u - 1.4) / 0.4); return <g key={q} transform={`translate(${540 + q * (70 + 150 * k)} ${840 - 90 * Math.sin(k * Math.PI) + 540 * k * k}) rotate(${q * 420 * k})`}><path d="M 0 -60 L 0 60" stroke={INK} strokeWidth={18} strokeLinecap="round" /><path d="M 0 -56 L 0 58" stroke="#f0cf9a" strokeWidth={8} strokeLinecap="round" /><circle cy={-64} r={12} fill={RED} stroke={INK} strokeWidth={6} /></g>; }) : null}
         <g transform="translate(286 1392)"><Alarm s={0.62} hour="4:15" t={t} /></g>
         {[[760, 1420], [848, 1404], [936, 1424], [806, 1318]].map(([x, y], i) => <Mug key={i} x={x} y={y} s={0.82} t={i ? undefined : t} />)}
-        {out ? <Zzz x={700} y={760} /> : <Marks x={540} y={850} r={236} n={7} from={-170} span={160} />}
+        {out ? <g transform="translate(826 668) scale(0.62)"><Zzz x={0} y={0} /></g> : <Marks x={540} y={850} r={236} n={7} from={-170} span={160} />}
         <rect width={W} height={H} fill="#0d1440" opacity={0.2 * nod} />
       </>
     );

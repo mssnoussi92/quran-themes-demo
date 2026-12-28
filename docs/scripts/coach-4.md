@@ -8,7 +8,7 @@ production.
 qui lit beaucoup le Coran est risqué, et ce n'est pas le vrai mal. Le vrai mal est « tout ou rien » : une page manquée, et on
 abandonne le mois.
 
-## `safha` · « فاتتك صفحة… يبقى رمضان ضاع؟! » · *You Missed One Page… So Ramadan Is Ruined?!* (≈ 1:14)
+## `safha` · « فاتتك صفحة… يبقى رمضان ضاع؟! » · *You Missed One Page… So Ramadan Is Ruined?!* (1:13 rendu, ≈ 1:14 annoncé)
 
 هاني et سامح, les deux amis de l'épisode 1.
 
