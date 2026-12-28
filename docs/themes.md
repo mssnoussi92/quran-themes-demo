@@ -1005,7 +1005,7 @@ a demandé que 27:27 (Soulayman vérifie, 8 s) soit récité au short 6, puisqu'
 devient nuit, 2119 l'aube rose, 16139 les dunes), 27:27 récité au short 6, les trois accroches.
 
 **Les six avec voix** (2026-11-18) : six requêtes, rendu (run 44270232504 : 0:37, 0:48, 1:23, 0:59, 0:58, 1:01) ; **tout
-validé par lui** : voix, couvertures, ambiances, puis les textes à coller (`docs/retention/publication-quiz.md`). **Placés plus tard** (son choix) : en réserve, décidés à la revue après les chiffres du 23 novembre.
+validé par lui** : voix, couvertures, ambiances, puis les textes à coller (`docs/retention/publication-quiz.md`). **Placés plus tard** (son choix) : en réserve, décidés à la revue après les chiffres du 23 novembre. Les quiz 4 à 6, réservés à la page test jusqu'à la fin de son essai (29 novembre), **vont sur l'Instagram de la Page les lundis 4, 11 et 18 janvier** (son choix, 2026-12-28).
 
 ## Série proposée : les adhkar du matin, du soir et d'après la prière (2026-11-17)
 
@@ -1219,8 +1219,8 @@ la première ligne d'un verset porte un signe de pause. **Validée par lui le 20
 la vidéo du soir »). Textes : `docs/retention/publication-adhkar.md` ; la ligne « 🎙️ AI-generated voice » n'y est plus
 (ces vidéos n'ont pas de voix ; `publish.py` ne la met que sous un short où la voix parle) ; les descriptions disent
 « من أحاديث صحيحة وحسنة » (Tirmidhi 3534, 3388 et 3575 sont hasan). **Titres et descriptions YouTube validés par lui le
-2026-11-18** (« Je valide les textes YouTube ») ; fichiers publics par `page-files` (`page-adhkar`). Reste leur date au
-calendrier (sa décision : plus tard).
+2026-11-18** (« Je valide les textes YouTube ») ; fichiers publics par `page-files` (`page-adhkar`). **Au
+calendrier les 8, 9 et 10 février**, au début du ramadan (son choix, 2026-12-28).
 
 ## Série : « وتحسبونه هيّنًا » (ghiba, namima, riya' ; idée du propriétaire, 2026-11-17)
 
@@ -1334,7 +1334,7 @@ Les trois shorts font donc environ 1:20 à 1:35.
 **Production (2026-11-19)** : rendus par le workflow `film` (voix X, sans voix : runs 44541437483 et 44545396270, release
 brouillon `sahib-candidate`), 1:25, 1:34, 1:39, envoyés avec leurs couvertures. **Validés par lui le même jour** (questions
 à choix) : les titres, descriptions et accroches (`docs/retention/publication-sahib.md`), les trois versets et le Muyassar
-sur chacun, puis les trois hadiths. **En réserve, placés à la revue** avec les mesures de « بص تاني » (son choix). Ses
+sur chacun, puis les trois hadiths. En réserve d'abord, **au calendrier du 1er au 3 février** (son choix, 2026-12-28). Ses
 corrections : les coupes des lectures (13 et 2444 commençaient par le « قال » du lecteur et la fin de son « وسلم » : recoupées
 à 22,80 s et 10,62 s) et une affiche plus parlante (« فرصة شغل », une mallette) ; rendus de nouveau (run 44551065589 ;
 1:25, 1:33, 1:38). **Tout validé par lui le 2026-11-19** (« Je valide les trois » : vidéos, lectures recoupées, bruitages,

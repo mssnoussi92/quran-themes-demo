@@ -139,8 +139,9 @@ def delivered_shorts(there: list[bool], per: int) -> list[bool] | None:
 
 
 def other_page(film: dict, ids: list[str], here: list[bool]) -> list[int]:
-    """The places of the delivered shorts a series gives another page only (`elsewhere: { <page>: [<short>, …] }`)."""
-    given = {name for names in (film.get("elsewhere") or {}).values() for name in names or []}
+    """The places of the delivered shorts a series gives another page only (`elsewhere: { <page>: [<short>, …] }`), a
+    short the Page publishes as well left out of them (`page_too: [<short>, …]`)."""
+    given = {name for names in (film.get("elsewhere") or {}).values() for name in names or []} - set(film.get("page_too") or [])
     return [k for k, (name, there) in enumerate(zip(ids, here)) if there and name in given]
 
 
@@ -193,9 +194,9 @@ def film_data(film_id: str, folder: Path, out: Path, release: str | None, tall: 
         late = [k for k, there in enumerate(here) if not there]
         if late:
             print(f"  {film_id}: {', '.join(shorts[k]['id'] for k in late)} not delivered yet, left off the page", flush=True)
-        # A short the series gives another page only (`elsewhere`: the quizzes 4 to 6, published on the test page on
-        # Meta in November 2026, which never go to the Page) is not his to publish from here: left off the page too,
-        # with its media (the owner, 2026-12-06, asked about those three: « u can delete the quiz from the page »).
+        # A short the series gives another page only (`elsewhere`: the quizzes 4 to 6 went to the test page on Meta in
+        # November 2026, and to it alone until the Page got them too, `page_too`, 2026-12-28) is not his to publish from
+        # here: left off the page too, with its media (the owner, 2026-12-06: « u can delete the quiz from the page »).
         away = other_page(film, [s["id"] for s in shorts], here)
         if away:
             print(f"  {film_id}: {', '.join(shorts[k]['id'] for k in away)} published on another page only, left off the page", flush=True)

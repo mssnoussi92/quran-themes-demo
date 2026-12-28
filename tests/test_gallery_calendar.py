@@ -160,11 +160,24 @@ def test_a_series_delivered_out_of_order_keeps_the_shorts_that_are_there():
 
 
 def test_a_short_given_to_another_page_only_is_left_off_the_owner_s_page(tmp_path, monkeypatch):
-    """The quizzes 4 to 6 went to the test page on Meta (`elsewhere` of quiz.yaml) and never go to the Page: they
-    stayed on the owner's page of videos to publish until he had them taken off (2026-12-06), with their media."""
+    """The quizzes 4 to 6 went to the test page on Meta (`elsewhere` of quiz.yaml) and, until 28 December 2026, never to
+    the Page: they stayed on the owner's page of videos to publish until he had them taken off (2026-12-06), with their
+    media. Read here from a copy of the series as it was then, without `page_too`."""
     import videos
+    trial = tmp_path / "trial"
+    trial.mkdir()
+    for f in gallery.TRIAL.glob("*.yaml"):
+        text = f.read_text(encoding="utf-8")
+        if f.stem == "quiz":
+            assert "\npage_too:" in text
+            text = "\n".join(line for line in text.split("\n") if not line.startswith("page_too:"))
+        (trial / f.name).write_text(text, encoding="utf-8")
+    monkeypatch.setattr(gallery, "TRIAL", trial)
+    monkeypatch.setattr(videos, "TRIAL", trial)
     assert gallery.other_page({"elsewhere": {"ma3ak": ["d", "e"]}}, ["a", "d", "e"], [True, True, False]) == [1]
     assert gallery.other_page({}, ["a", "d"], [True, True]) == []
+    # a short the Page publishes as well (`page_too`) stays
+    assert gallery.other_page({"elsewhere": {"ma3ak": ["d", "e"]}, "page_too": ["d"]}, ["a", "d", "e"], [True] * 3) == [2]
     monkeypatch.setattr(gallery, "preview", lambda src, dest, *a, **k: dest.write_bytes(b""))
     monkeypatch.setattr(gallery, "still", lambda *a, **k: None)
     monkeypatch.setattr(gallery, "seconds", lambda path: 50.0)
@@ -184,6 +197,12 @@ def test_a_short_given_to_another_page_only_is_left_off_the_owner_s_page(tmp_pat
                                                   "quiz-short-7-safara.mp4", "quiz-short-8-umma.mp4"]
     assert sorted(f.name for f in media.iterdir()) == ["quiz-short-1.mp4", "quiz-short-2.mp4", "quiz-short-3.mp4", "quiz-short-7.mp4",
                                                        "quiz-short-8.mp4"]
+
+
+def test_the_quizzes_of_the_test_page_are_on_the_owner_s_page_now_that_the_page_publishes_them():
+    """« Oui, sur Instagram seul » (the owner, 2026-12-28): the quizzes 4 to 6 on the Page's Instagram, 4, 11 and 18 January."""
+    film = gallery.yaml.safe_load((gallery.TRIAL / "quiz.yaml").read_text(encoding="utf-8"))
+    assert gallery.other_page(film, film["shorts"], [True] * len(film["shorts"])) == []
 
 
 def test_the_texts_of_a_series_are_matched_by_the_number_they_are_published_under():
