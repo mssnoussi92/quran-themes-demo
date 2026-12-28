@@ -34,6 +34,7 @@ jobs:
       clip: ${{ steps.p.outputs.clip }}
       shares: ${{ steps.p.outputs.shares }}
       total: ${{ steps.p.outputs.total }}
+      whole: ${{ steps.p.outputs.whole }}
       percent: ${{ steps.p.outputs.percent }}
       samples: ${{ steps.p.outputs.samples }}
     steps:
@@ -47,8 +48,10 @@ jobs:
           a = json.loads(os.environ["ASKED"] or "null") or {}
           a = a if a.get("clip") else json.load(open("tools/clay/ask.json"))
           clip, n = str(a["clip"]), int(a.get("shares", 14))
-          assert re.fullmatch(r"[a-z0-9-]+", clip) and 1 <= n <= 16
-          print(f"clip={clip}\ntotal={n}\nshares={json.dumps(list(range(1, n + 1)))}")
+          only = [int(k) for k in a.get("only", [])]       # some shares again, drawn and not joined: {"shares": 56, "only": [53, 54]}
+          shares = only or list(range(1, n + 1))
+          assert re.fullmatch(r"[a-z0-9-]+", clip) and len(shares) <= 16 and all(1 <= k <= n for k in shares)
+          print(f"clip={clip}\ntotal={n}\nshares={json.dumps(shares)}\nwhole={json.dumps(not only)}")
           print(f"percent={int(a.get('percent', 100))}\nsamples={int(a.get('samples', 12))}")
           PY
 
@@ -77,6 +80,7 @@ jobs:
       - if: matrix.share == 1
         run: /tmp/clay/bin/python tools/clay/shots.py "$CLIP" --out frames --order      # what the video plays, loops included
       - uses: actions/upload-artifact@v7
+        if: always()      # a share stopped by the time limit keeps the pictures it has drawn
         with:
           name: frames-${{ matrix.share }}
           path: frames
@@ -84,6 +88,7 @@ jobs:
 
   join:
     needs: [plan, draw]
+    if: needs.plan.outputs.whole == 'true'
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
