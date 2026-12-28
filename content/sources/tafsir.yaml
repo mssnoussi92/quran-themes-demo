@@ -3176,3 +3176,16 @@
   status: proposed
   notes: "« وألهم ربك… النحل بأن اجعلي لك بيوتًا في الجبال، وفي الشجر » : أوحى, ici, inspirer (أعطى كل شيء خلقه, nahla, proposé le 2026-12-27)"
   text_ar: وألْهَمَ ربك -أيها النبي- النحل بأن اجعلي لك بيوتًا في الجبال، وفي الشجر، وفيما يبني الناس من البيوت والسُّقُف.
+- id: tafsir.muyassar.17.53
+  type: tafsir
+  ref: {edition: muyassar, surah: 17, ayah: 53}
+  url: https://quran.com/17:53/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/17:53
+    edition: Tafsir Muyassar
+    verses: ["17:53"]
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "« فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة » (الكوتش ولعة, seen, proposé le 2026-12-28)"
+  text_ar: وقل لعبادي المؤمنين يقولوا في تخاطبهم وتحاورهم الكلام الحسن الطيب؛ فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة والفساد والخصام. إن الشيطان كان للإنسان عدوًا ظاهر العداوة.

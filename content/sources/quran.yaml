@@ -5616,3 +5616,21 @@
   text_ar: وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ ٱتَّخِذِى مِنَ ٱلْجِبَالِ بُيُوتًا وَمِنَ ٱلشَّجَرِ وَمِمَّا يَعْرِشُونَ
   text_en: And your Lord inspired to the bee, "Take for yourself among the mountains, houses [i.e., hives], and among the trees and [in] that which they construct.
   text_fr: '[Et voilà] ce que ton Seigneur révéla aux abeilles : "Prenez des demeures dans les montagnes, les arbres, et les treillages que [les hommes] font.'
+- id: quran.17.53
+  type: ayah
+  ref: {surah: 17, ayah: 53}
+  url: https://quran.com/17/53
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=17:53
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=17:53
+    translator: Saheeh International
+    surah_ar: الإسراء
+    surah_en: Al-Isra
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=17:53
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-28'
+  status: proposed
+  text_ar: وَقُل لِّعِبَادِى يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ ٱلشَّيْطَـٰنَ يَنزَغُ بَيْنَهُمْ ۚ إِنَّ ٱلشَّيْطَـٰنَ كَانَ لِلْإِنسَـٰنِ عَدُوًّا مُّبِينًا
+  text_en: And tell My servants to say that which is best. Indeed, Satan induces [dissension] among them. Indeed Satan is ever, to mankind, a clear enemy.
+  text_fr: Et dis à Mes serviteurs d’exprimer les meilleures paroles, car le Diable (Satan) sème la discorde parmi eux. Le Diable (Satan) est certes, pour l’homme, un ennemi déclaré.

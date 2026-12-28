@@ -5,7 +5,7 @@ discutés ». Planche des styles envoyée (8 publiés, 7 prêts, 3 discutés et 
 « A · La satire racontée ». Le style vient du reel « le mari qui ronfle » (`reference/khalq-styles-analysis.md`, B) : un
 conteur seul, des fonds en rayons de soleil, un slogan énorme, un mot en jaune à la fois. Le script est le nôtre.
 
-**État : script proposé, à valider par lui.** Aucune voix avant.
+**État : script validé par lui le 2026-12-28** (questions à choix : « Je valide le script « شاف رسالتك » », et le nom de la série, « « الكوتش ولعة » »). Reste : la voix, les dessins, le rendu, sa validation de la vidéo et des textes.
 
 ## Pourquoi ce style
 

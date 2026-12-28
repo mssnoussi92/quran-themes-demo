@@ -1,0 +1,105 @@
+# « الكوتش ولعة » 1 (docs/scripts/coach.md) : un message lu et pas de réponse, un « expert » du téléphone qui met le feu, et l'ami
+# qui était déjà en route avec le dîner ; 17:53. Script validé par le propriétaire le 2026-12-28 (question à choix).
+# - Un conteur seul (sa voix rapporte le « كوتش » : « قاله: »), des rayons, un slogan énorme, le mot dit en jaune.
+# - Le sens repose sur al-Muyassar (« يقولوا في تخاطبهم وتحاورهم الكلام الحسن الطيب؛ فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم
+#   العداوة ») ; al-Qurtubi donne d'autres lectures du verset et préfère celle-ci (« وهذا أحسن »).
+# - Le « كوتش » n'est pas à l'écran pendant le verset ni la réplique de sens : personne n'est comparé au diable.
+# - Le sketch et « وسامح اختار أحسن كلمة » sont de nous ; le narrateur le dit avant le verset (« الحكاية دي من خيالنا »).
+# - « وِلعة » porte sa voyelle dans la réplique, pour la voix (une allumette, du feu).
+id: seen
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « شاف رسالتك » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 186-trial-seen
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 90, level: -38 }
+cover: { scene: hook, title: "شاف رسالتك… وما ردّش؟!", tag: "الكوتش ولعة · 1", focus: 1000 }
+publish:
+  title: { ar: "شاف رسالتك… وما ردّش؟!", en: "He saw your message… and didn't reply?!" }
+  part: 1
+  hashtags: ["#الصداقة", "#سورة_الإسراء"]
+  hook:      # légende courte ; proposée par la session, à valider avec la vidéo
+    ar: "صاحبك شاف رسالتك وما ردّش؟ قبل ما تزعل منه… شوف هاني عمل إيه."
+    en: "Your friend saw your message and didn't reply? Before you get upset… see what Hany did."
+  description:      # YouTube ; proposée par la session, à valider avec la vidéo
+    ar: "هاني بعت لصاحبه رسالة، شافها وما ردّش… فسأل «خبير علاقات» على الموبايل. حكاية متخيّلة، والتحذير من سورة الإسراء (17:53): أحسن كلمة، عشان الشيطان ما يدخلش بينّا."
+    en: "Hany's friend read his message and didn't reply… so Hany asked a “relationship expert” on his phone. The story is made up; the warning is from Surah Al-Israa (17:53): choose the best word, so Satan does not come between us."
+segments:
+  - narration: hook
+    scene: hook
+    sfx: [[phone-vibrate, -0.45]]
+    lines:
+      - ar: "هاني بعت لصاحبه سامح رسالة… شافها… وما ردّش!"
+        en: "Hany texted his friend Sameh… he saw it… and didn't reply!"
+  - narration: coach
+    scene: coach
+    sfx: [[swish, "phrase 2"]]
+    lines:
+      - ar: "فتح الموبايل يدوّر على حل… طلعله الكوتش وِلعة: خبير علاقات!"
+        en: "He looked for help on his phone… and got Coach Spark: relationship expert!"
+  - narration: one
+    scene: one
+    lines:
+      - ar: "قاله: اتأخر دقيقة؟… يبقى مش فارق معاه!"
+        en: "He said: one minute late?… He doesn't care about you!"
+  - narration: two
+    scene: two
+    lines:
+      - ar: "دقيقتين؟… يبقى نسي اسمك!"
+        en: "Two minutes?… He forgot your name!"
+  - narration: five
+    scene: five
+    lines:
+      - ar: "خمس دقايق؟… يبقى بيمثّل عليك… من أولى ابتدائي!"
+        en: "Five minutes?… He's been faking it… since first grade!"
+  - narration: pizza
+    scene: pizza
+    lines:
+      - ar: "وهاني افتكر: سامح أكل آخر حتة بيتزا… كانت علامة!"
+        en: "And Hany remembered: Sameh ate the last slice of pizza… it was a sign!"
+  - narration: hurt
+    scene: hurt
+    lines:
+      - ar: "الكوتش قاله: ابعتله كلمة توجعه."
+        en: "Coach Spark said: send him something that hurts."
+  - pause: 2.0
+    scene: send
+  - narration: knock
+    scene: knock
+    lines:
+      - ar: "وفي نفس الثانية… الباب خبط."
+        en: "And at that very second… a knock at the door."
+  - narration: coming
+    scene: coming
+    lines:
+      - ar: "سامح ما ردّش… عشان كان جاي."
+        en: "Sameh didn't reply… because he was on his way."
+  - pause: 2.2
+    scene: reads
+    sfx: [[phone-vibrate, 0.2]]
+  - narration: turn
+    scene: turn
+    lines:
+      - ar: "الحكاية دي من خيالنا… بس التحذير من القرآن."
+        en: "This story is made up… but the warning is from the Quran."
+  - verse: quran.17.53
+    scene: crack
+  - narration: meaning
+    scene: mend
+    sources: [tafsir.muyassar.17.53]
+    lines:
+      - ar: "يعني نختار أحسن كلمة… عشان الشيطان ما يدخلش بينّا."
+        en: "It means: choose the best word… so Satan doesn't come between us."
+  - narration: food
+    scene: food
+    lines:
+      - ar: "وسامح اختار أحسن كلمة: «الأكل هيبرد!»"
+        en: "And Sameh chose the best word: “The food's getting cold!”"
+  - pause: 1.8
+    scene: bribe
+    sfx: [[phone-vibrate, 0.15]]
+  - narration: share
+    scene: share
+    lines:
+      - ar: "ابعتها لصاحبك اللي بيشوف… وما بيردّش."
+        en: "Send this to the friend who reads… and never replies."
