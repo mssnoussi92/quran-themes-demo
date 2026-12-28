@@ -2275,3 +2275,7 @@ simple ; huit changent de date et remplissent la fin janvier (`docs/retention/ca
 **Les yeux doublés** (question à choix, avec les images avant et après) : « Remplacer les deux ». Le quiz 8 et « يوم نحس!! »
 corrigés remplacent les fichiers publics le jour même (`page-files quiz nas` ; seuls leurs fichiers diffèrent des anciens), le
 quiz avant sa publication de 16 h.
+
+**Fusionné et public le même jour** (PR #138, `page-files khalq coach`) ; la page « Films et shorts à publier » refaite : l'abeille,
+les trois « الكوتش ولعة » et le quiz 8 y entrent, ce qui est sorti du 21 au 27 décembre en sort. **Vu avant la fusion** : `clay.yml`
+partait sur tout push qui porte `tools/clay/ask.json`, donc la fusion aurait relancé un rendu 3D entier ; `main` en est exclu.
