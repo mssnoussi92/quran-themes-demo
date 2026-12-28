@@ -2290,3 +2290,10 @@ que la Page ne les publiait pas : elle les publie, ils y reviennent (`page_too` 
 validées, avaient encore « proposées » au registre (Tirmidhi 3575 et sa lecture, 13 versets, 15 passages de tafsir). **La
 revendication YouTube du 10 décembre** : il regarde « Voir les options » et envoie une capture ; la même voix (Ryadussalihin.org) est
 dans le film du 4 janvier, les shorts des 6 et 8 janvier et ceux des 4 et 6 février.
+
+**La revendication du 10 décembre, sa réponse (2026-12-28)** : « La revendication porte sur sourat Hadid et j'ai muter cette
+partie ». C'est donc la récitation (57:22 par Tawfiq As-Sayegh, short 3 de « مخيّر ولا مسيّر؟ »), pas la voix du hadith : rien à
+changer dans « سجود السهو » ni dans « ذكر وحكايته » 1. La vidéo reste ainsi, le verset affiché sans le son : la refaire perdrait
+ses vues pour une vidéo de dix-huit jours. Un short de plus d'une minute revendiqué est bloqué partout par YouTube : le seul
+encore à sortir avec cette sourate est `dathur` (57:21), le 6 février. **Le dimanche 7 février** : il veut une vidéo ce jour-là, la
+veille du ramadan (attendu le lundi 8, selon l'annonce) ; le reste du ramadan se décide avec lui à la revue du 3 janvier.
