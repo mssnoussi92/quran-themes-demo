@@ -26,43 +26,52 @@ publish:
 segments:
   - narration: hook
     scene: hook
+    sfx: [[clink, -0.35], [impact, "phrase 1"]]
     lines:
       - ar: "منى طبخت ساعتين… وكريم قالها: ناقص ملح!"
         en: "Mona cooked for two hours… and Karim said: it needs salt!"
   - narration: coach
     scene: coach
+    sfx: [[cork, "phrase 1", -4], [swish, "phrase 2"]]
     lines:
       - ar: "فتحت الموبايل… طلعلها الكوتش وِلعة: خبير ملح وعلاقات!"
         en: "She opened her phone… and got Coach Spark: salt and relationship expert!"
   - narration: one
     scene: one
+    sfx: [[pop, "phrase 1"], [hit, "phrase 2", -5]]
     lines:
       - ar: "قالها: ناقص ملح؟… يبقى بيقارنك بأمه!"
         en: "He said: needs salt?… He's comparing you to his mother!"
   - narration: two
     scene: two
+    sfx: [[pop, 0.05], [plop, "phrase 1 +0.45"]]
     lines:
       - ar: "طلب لمونة؟… يبقى حياته معاكي مالهاش طعم!"
         en: "He asked for a lemon?… So life with you has no taste!"
   - narration: cake
     scene: cake
+    sfx: [[shutter, "phrase 1"], [pop, "phrase 2"], [impact, "phrase 3"]]
     lines:
       - ar: "ومنى افتكرت: يوم الفرح… أكل حتة تورتة واحدة… كانت علامة!"
         en: "And Mona remembered: at the wedding… he ate one slice of cake… it was a sign!"
   - narration: advice
     scene: advice
+    sfx: [[pop, "phrase 1"], [hit, "phrase 2", -5]]
     lines:
       - ar: "الكوتش قالها: عايز ملح؟… ادّيله الملح كله!"
         en: "Coach Spark said: he wants salt?… Give him ALL the salt!"
   - pause: 2.2
     scene: pour
+    sfx: [[hiss, 0.25], [swish, 1.36], [pop, 1.52]]      # le sel coule, le sac s'envole, le drapeau au sommet
   - narration: eats
     scene: eats
+    sfx: [[stir, 0.1], [pop, "phrase 2"]]
     lines:
       - ar: "كريم خلّص الطبق كله… وقالها: تسلم إيدك."
         en: "Karim finished the whole plate… and said: bless your hands."
   - pause: 1.8
     scene: tastes
+    sfx: [[clink, 0.3], [hit, 0.62], [gasp, 0.72]]
   - card: hadith.bukhari.5409
     scene: turn
   - narration: prophet
@@ -81,17 +90,20 @@ segments:
     scene: table
   - narration: meaning
     scene: table
+    sfx: [[clink, "phrase 1"]]
     sources: [tafsir.muyassar.25.74]
     lines:
       - ar: "يعني أهل بيتك… يبقوا أنسك وفرحتك."
         en: "Meaning: may the people of your home… be your comfort and your joy."
   - narration: karim
     scene: karim
+    sfx: [[thud, "phrase 1 +0.4", -5], [pop, "phrase 3"]]      # le plat, comme une pierre
     lines:
       - ar: "تاني يوم… كريم هو اللي طبخ. ومنى قالتله: تسلم إيدك."
         en: "The next day… Karim did the cooking. And Mona said: bless your hands."
   - pause: 1.8
     scene: burnt
+    sfx: [[phone-vibrate, 0.12], [click, 1.2]]
   - narration: share
     scene: share
     lines:

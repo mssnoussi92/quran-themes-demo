@@ -25,48 +25,58 @@ publish:
 segments:
   - narration: hook
     scene: hook
+    sfx: [[pop, -0.35], [impact, "phrase 1"]]
     lines:
       - ar: "كريم سأل مراته مالك؟… قالتله مفيش!"
         en: "Karim asked his wife: what's wrong?… She said: nothing!"
   - narration: coach
     scene: coach
+    sfx: [[cork, "phrase 1", -4], [swish, "phrase 2"]]
     lines:
       - ar: "فتح الموبايل يدوّر على حل… طلعله الكوتش وِلعة: خبير «مفيش»!"
         en: "He looked for help on his phone… and got Coach Spark: expert in “nothing”!"
   - narration: one
     scene: one
+    sfx: [[hit, "phrase 2", -10]]      # le coffre-fort tombe
     lines:
       - ar: "قاله: مفيش واحدة؟… يبقى مخبية حاجة!"
         en: "He said: one “nothing”?… She's hiding something!"
   - narration: two
     scene: two
+    sfx: [[pops, 0.35], [thud, "phrase 1 +0.7"]]      # la valise se remplit, puis claque
     lines:
       - ar: "مفيش مرتين؟… يبقى بتحضّر شنطتها!"
         en: "Two “nothings”?… She's packing her bag!"
   - narration: smile
     scene: smile
+    sfx: [[gasp, "phrase 1 -0.4"], [swish, "phrase 2"]]
     lines:
       - ar: "مفيش… وابتسمت؟… اجري!"
         en: "“Nothing”… with a smile?… RUN!"
   - narration: mahshi
     scene: mahshi
+    sfx: [[pop, "phrase 1"], [wheel, "phrase 2"]]
     lines:
       - ar: "وكريم افتكر: امبارح عملتله محشي… كان محشي الوداع!"
         en: "And Karim remembered: last night she made him mahshi… it was the farewell mahshi!"
   - narration: advice
     scene: advice
+    sfx: [[swish, "phrase 1"], [flame, "phrase 2"]]
     lines:
       - ar: "الكوتش قاله: اتقل… وما تسألهاش تاني."
         en: "Coach Spark said: play it cool… and don't ask her again."
   - pause: 2.2
     scene: sofa
+    sfx: [[stretch, 0.3], [stretch, 0.75], [split, 1.25]]      # le canapé s'allonge, puis gèle
   - narration: truth
     scene: truth
+    sfx: [[pop, "phrase 1 -0.1"], [pop, "phrase 1 +0.1"], [pop, "phrase 1 +0.3"], [pop, "phrase 2"]]
     lines:
       - ar: "ومنى؟… يومها كان صعب… ومستنياه يسأل مرة كمان."
         en: "And Mona?… She'd had a hard day… and was waiting for him to ask once more."
   - narration: turn
     scene: turn
+    sfx: [[switch, 0.2]]
     lines:
       - ar: "الحكاية دي من خيالنا… بس اسمع ربنا قال إيه عن الجواز."
         en: "This story is made up… but hear what Allah says about marriage."
@@ -74,17 +84,20 @@ segments:
     scene: warm
   - narration: meaning
     scene: warm
+    sfx: [[clink, "phrase 1 +0.3"]]
     sources: [tafsir.muyassar.30.21]
     lines:
       - ar: "يعني حب… وشفقة: تحسّوا ببعض… من غير كلام."
         en: "Meaning love… and compassion: feeling for each other… without a word."
   - narration: again
     scene: again
+    sfx: [[pop, "phrase 1"]]
     lines:
       - ar: "وكريم سأل مرة كمان: «مالك؟»"
         en: "And Karim asked once more: “What's wrong?”"
   - pause: 2.4
     scene: talks
+    sfx: [[whoosh, 0.05], [pops, 0.5]]
   - narration: share
     scene: share
     lines:

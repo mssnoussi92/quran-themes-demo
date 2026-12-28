@@ -34,5 +34,5 @@ const Nahla: Drawn = ({ show, recited = 0, titled, alone }) => (
 );
 
 export const KHALQ_PICTURES: Record<string, Drawn> = { nahla: Nahla };
-export const KHALQ_LAYOUTS: Record<string, LayoutOverride> = { nahla: TAKHAYYAL_LAYOUTS.tharwa };
+export const KHALQ_LAYOUTS: Record<string, LayoutOverride> = { nahla: { ...TAKHAYYAL_LAYOUTS.tharwa, cardRoom: 570 } };      // the card ends above the bee's wings
 export const KHALQ_NAMED: Record<string, [string, string]> = { nahla: ["أعطى كل شيء خلقه", "1"] };

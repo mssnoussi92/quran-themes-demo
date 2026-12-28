@@ -19,7 +19,7 @@ const rad = (a: number) => (a * Math.PI) / 180;
 // ------------------------------------------------------------------------------------------------- behind the figures
 
 /** Flat rays in two tones over the whole frame, turning slowly around (cx, cy). */
-const Sun: React.FC<{ a: string; b: string; t: number; cx?: number; cy?: number }> = ({ a, b, t, cx = 540, cy = 960 }) => (
+export const Sun: React.FC<{ a: string; b: string; t: number; cx?: number; cy?: number }> = ({ a, b, t, cx = 540, cy = 960 }) => (
   <g>
     <rect x={-60} y={-60} width={W + 120} height={H + 120} fill={a} />
     <g transform={`rotate(${t * 7} ${cx} ${cy})`}>
@@ -90,7 +90,7 @@ const SAMEH: Look = { shirt: "#ff7a2f", shorts: "#3a62b8", shoes: "#ffffff", hai
 const KID: Look = { shirt: "#f6e2b3", shorts: "#2f4a8f", shoes: "#3b3f4a" };
 
 /** الكوتش: a purple blazer, a slick quiff, a headset with its microphone, white teeth. */
-const QUIFF = (
+export const QUIFF = (
   <g>
     <path d="M -150 -70 Q -176 -190 -60 -196 Q 40 -262 150 -196 Q 178 -140 146 -78 Q 116 -132 52 -124 Q -70 -112 -110 -120 Q -138 -108 -150 -70 Z" fill="#2b1c17" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
     <path d="M -58 -172 Q 30 -214 118 -176" stroke="#6b4a3c" strokeWidth={9} fill="none" strokeLinecap="round" />
@@ -99,31 +99,31 @@ const QUIFF = (
     <path d="M -176 48 Q -170 132 -84 126" stroke={INK} strokeWidth={13} fill="none" strokeLinecap="round" /><ellipse cx={-76} cy={126} rx={24} ry={16} fill="#2a2f3a" stroke={INK} strokeWidth={7} />
   </g>
 );
-const COACH: Look = { shirt: "#7b3fd0", shorts: "#2b2440", shoes: "#14121c", hair: "none", long: true, over: QUIFF };
+export const COACH: Look = { shirt: "#7b3fd0", shorts: "#2b2440", shoes: "#14121c", hair: "none", long: true, over: QUIFF };
 /** The white shirt between his lapels and a yellow tie, in the figure's own units from his feet. */
-const LAPELS = (
+export const LAPELS = (
   <g>
     <path d="M -26 -402 L 0 -272 L 26 -402 Z" fill="#fff" stroke={INK} strokeWidth={7} strokeLinejoin="round" />
     <path d="M -9 -396 L 9 -396 L 14 -310 L 0 -286 L -14 -310 Z" fill={YELLOW} stroke={INK} strokeWidth={5} strokeLinejoin="round" />
   </g>
 );
-const SLY: FaceSpec = { eyes: "half", brows: "one", mouth: "grin" };
+export const SLY: FaceSpec = { eyes: "half", brows: "one", mouth: "grin" };
 
 /** A flame that dances, its foot at (0, 0), `s` 1 = 230 high. */
-const Flame: React.FC<{ x: number; y: number; s: number; t: number; i?: number }> = ({ x, y, s, t, i = 0 }) => s <= 0.02 ? null : (
+export const Flame: React.FC<{ x: number; y: number; s: number; t: number; i?: number }> = ({ x, y, s, t, i = 0 }) => s <= 0.02 ? null : (
   <g transform={`translate(${x} ${y}) rotate(${Math.sin(t * 7 + i * 2.1) * 5}) scale(${s} ${s * (1 + Math.sin(t * 11 + i * 1.7) * 0.13)})`}>
     <path d="M 0 -230 Q 56 -150 44 -96 Q 84 -122 78 -56 Q 76 6 0 10 Q -76 6 -78 -56 Q -84 -114 -40 -90 Q -52 -158 0 -230 Z" fill="#ff5a1f" stroke={INK} strokeWidth={9 / Math.max(0.5, s)} strokeLinejoin="round" />
     <path d="M 0 -138 Q 34 -88 28 -56 Q 44 -62 42 -32 Q 38 -4 0 -2 Q -38 -4 -42 -32 Q -44 -68 -22 -58 Q -28 -98 0 -138 Z" fill={YELLOW} />
   </g>
 );
 /** His match, held at its foot: the stick, the head, its flame. */
-const Match: React.FC<{ t: number; r?: number; s?: number }> = ({ t, r = 14, s = 1 }) => (
+export const Match: React.FC<{ t: number; r?: number; s?: number }> = ({ t, r = 14, s = 1 }) => (
   <g transform={`rotate(${r}) scale(${s})`}>
     <path d="M 0 16 L 0 -128" stroke={INK} strokeWidth={22} strokeLinecap="round" /><path d="M 0 16 L 0 -124" stroke="#f0cf9a" strokeWidth={10} strokeLinecap="round" />
     <Flame x={0} y={-122} s={0.46} t={t} /><circle cx={0} cy={-132} r={13} fill={RED} stroke={INK} strokeWidth={6} />
   </g>
 );
-const RAISED = P([-50, -96], [74, 98], [-10, 4], [12, -4], 0, -4);
+export const RAISED = P([-50, -96], [74, 98], [-10, 4], [12, -4], 0, -4);
 
 // --------------------------------------------------------------------------------------------------------- the things
 
@@ -156,7 +156,7 @@ const Contact: React.FC<{ x: number; y: number; w: number; t: number }> = ({ x, 
     <text x={w / 2 - 118} y={18} textAnchor="start" fontFamily={SKETCH} fontWeight={900} fontSize={52} fill="#fff" style={{ direction: "rtl" }}>سامح صاحبي</text>
   </g>
 );
-const HandPhone: React.FC<{ on?: number }> = ({ on = 1 }) => (
+export const HandPhone: React.FC<{ on?: number }> = ({ on = 1 }) => (
   <g transform="rotate(-8)">
     <rect x={-44} y={-140} width={88} height={160} rx={16} fill="#22242c" stroke={INK} strokeWidth={8} /><rect x={-33} y={-126} width={66} height={124} rx={8} fill="#2f3340" />
     <g opacity={on}><rect x={-33} y={-126} width={66} height={124} rx={8} fill="#e9fff0" /><rect x={-24} y={-112} width={42} height={24} rx={8} fill="#8fe08a" /><rect x={-14} y={-76} width={38} height={22} rx={8} fill="#cfd6e2" /></g>
@@ -213,7 +213,7 @@ const Photo: React.FC<{ x: number; y: number; t: number; burnt: number; lost?: b
 };
 
 /** What the coach claims, in the title's letters: a yellow line and a red band, popping as the voice says it. */
-const Slogan: React.FC<{ k: number; lines: { text: string; band?: boolean; size?: number }[]; y?: number; size?: number }> = ({ k, lines, y = 474, size = 146 }) => (
+export const Slogan: React.FC<{ k: number; lines: { text: string; band?: boolean; size?: number }[]; y?: number; size?: number }> = ({ k, lines, y = 474, size = 146 }) => (
   <Pop x={540} y={y + 60} k={k}><SketchTitle x={540} y={y} lines={lines} size={size} /></Pop>
 );
 /** How late the answer is, on a stopwatch. */
@@ -259,27 +259,8 @@ const OnSofa: React.FC<{ face: FaceSpec; t: number; on?: number; pose?: typeof P
   );
 };
 
-// --------------------------------------------------------------------------------------------- « شاف رسالتك… » (17:53)
-
-const APART = { hany: 236, sameh: 846 };
-const SAG = P([-14, 6], [14, -6], [-8, 2], [8, -2], 0, 8);
-const SEEN: Record<string, Scene> = {
-  hook: { set: "", still: 1, back: (_f, _u, t) => <Room t={t} bare />, draw: (_u, t, at, cover) => {
-    const [saw, none] = [at(1), at(2)];
-    const beat = saw > 0 && saw < 0.5 ? 0.5 * Math.sin((saw / 0.5) * Math.PI) : 0;
-    return (
-      <>
-        <OnSofa t={t} face={none > 0 && !cover ? { ...FACES.sad, look: [0.75, -0.1] } : { ...FACES.shock, look: [0.75, -0.1] }} />
-        <Marks x={330} y={856} r={186} n={4} from={-176} span={62} />
-        <Pop x={760} y={920} k={1 + 0.02 * Math.sin(t * 5)}>
-          <Contact x={760} y={756} w={540} t={t} />
-          <Message x={760} y={982} w={520} lines={["عندي مشكلة…", "ومحتاجلك"]} en="I've got a problem… I need you" size={72} read bump={beat} />
-        </Pop>
-        {cover ? null : <SketchTitle x={540} y={478} lines={[{ text: "شاف رسالتك…", size: 116 }, { text: "وما ردّش؟!", band: true, size: 130 }]} />}
-      </>
-    );
-  } },
-  coach: { set: "", still: 3.4, back: sun("#ff9a1f", "#ffb84a"), draw: (u, t, at) => {
+/** He looks for help on his phone, and the « expert » comes out of it: `label`, what he is an expert in. */
+export const coachScene = (label: string, size = 100): Scene => ({ set: "", still: 3.4, back: sun("#ff9a1f", "#ffb84a"), draw: (u, t, at) => {
     const out = at(1);                                                     // « طلعله الكوتش وِلعة »
     const k = pop(u, u - out, 0.45);
     const scroll = Math.max(0, Math.min(u, u - out)) * 620;
@@ -312,10 +293,32 @@ const SEEN: Record<string, Scene> = {
           {out < 0 ? [-1, 1].map((s) => <g key={s}><path d={`M ${s * 250} 420 L ${s * 232} 130`} stroke={INK} strokeWidth={74} strokeLinecap="round" /><path d={`M ${s * 250} 420 L ${s * 232} 130`} stroke="#fff" strokeWidth={54} strokeLinecap="round" /></g>) : null}
         </g>
         <Slogan k={pop(u, u - out + 0.35)} y={468} lines={[{ text: "الكوتش وِلعة", size: 132 }]} />
-        <Pop x={540} y={1300} k={pop(u, u - at(2))} r={0}><SketchTitle x={540} y={1300} lines={[{ text: "خبير علاقات!", band: true, size: 100 }]} /></Pop>
+        <Pop x={540} y={1300} k={pop(u, u - at(2))} r={0}><SketchTitle x={540} y={1300} lines={[{ text: label, band: true, size }]} /></Pop>
+      </>
+    );
+  } });
+
+// --------------------------------------------------------------------------------------------- « شاف رسالتك… » (17:53)
+
+const APART = { hany: 236, sameh: 846 };
+const SAG = P([-14, 6], [14, -6], [-8, 2], [8, -2], 0, 8);
+const SEEN: Record<string, Scene> = {
+  hook: { set: "", still: 1, back: (_f, _u, t) => <Room t={t} bare />, draw: (_u, t, at, cover) => {
+    const [saw, none] = [at(1), at(2)];
+    const beat = saw > 0 && saw < 0.5 ? 0.5 * Math.sin((saw / 0.5) * Math.PI) : 0;
+    return (
+      <>
+        <OnSofa t={t} face={none > 0 && !cover ? { ...FACES.sad, look: [0.75, -0.1] } : { ...FACES.shock, look: [0.75, -0.1] }} />
+        <Marks x={330} y={856} r={186} n={4} from={-176} span={62} />
+        <Pop x={760} y={920} k={1 + 0.02 * Math.sin(t * 5)}>
+          <Contact x={760} y={756} w={540} t={t} />
+          <Message x={760} y={982} w={520} lines={["عندي مشكلة…", "ومحتاجلك"]} en="I've got a problem… I need you" size={72} read bump={beat} />
+        </Pop>
+        {cover ? null : <SketchTitle x={540} y={478} lines={[{ text: "شاف رسالتك…", size: 116 }, { text: "وما ردّش؟!", band: true, size: 130 }]} />}
       </>
     );
   } },
+  coach: coachScene("خبير علاقات!"),
   one: { set: "", still: 2.8, back: sun("#e3322f", "#f2524a"), draw: (u, t, at) => {
     const late = at(2);
     return (

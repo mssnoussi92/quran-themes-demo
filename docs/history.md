@@ -2220,7 +2220,10 @@ qui parle, l'abeille muette, le titre en question sur soi, le sketch fini à 24 
 puis la pleine taille. **Corrigé sur le brouillon** : la mouche passait devant la poubelle au lieu d'y plonger, la branche
 cassait sans que cela se voie, l'abeille sortait du cadre deux fois et passait sous le texte de la carte. **Le hadith** : un
 seul, admis par son id (`hadith.exceptions`), jamais lu, le jugement d'al-Albani exigé par les tests ; dans le livre d'al-Bayhaqi
-lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, à lui dire).
+lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, dit à lui le 28).
+**Rendu final le 2026-12-28** : 766 images de Blender en pleine taille (workflow `clay`, dix parts), montage dans la session
+(1:12, −16,7 LUFS), la carte du hadith remontée au-dessus des ailes (`cardRoom`) ; bande muette gardée dans la release
+brouillon `clay-clips`, vidéo et couverture dans `khalq-candidate`.
 
 ### 2026-12-28 · « الكوتش ولعة » 1, « شاف رسالتك… وما ردّش؟! » : la satire racontée
 
@@ -2241,3 +2244,18 @@ passé sur toutes les planches depuis le 3 décembre. Clés séparées, un test 
 `tools/trial/same.py`, qui liste ce qui diffère entre une vidéo validée et sa version refaite. **Touchées et déjà
 publiées** (laissées telles quelles) : « تخيّل لو… » 1 au moins, par moments. **À venir** : le quiz 8 (0:19-0:31 et 0:39-0:55,
 sous le voile) et « يوم نحس!! » (0:25-0:27 et 0:39-0:42) refaits ; rien d'autre n'y change, même son ; à remplacer sur sa parole.
+
+### 2026-12-28 · « الكوتش ولعة » 1 validé, et deux épisodes sur le couple
+
+**L'épisode 1 : tout validé par lui** (« Je valide tout l'épisode 1 » : la vidéo de 1:12, la voix, la couverture, le titre,
+l'accroche, la description, le nom anglais « Coach Spark », ses deux sources).
+
+**Sa demande après l'avoir vu** : « un autre vidéo ou 2 comme celui là, la علاقة بين الأزواج ». Deux sujets de tous les jours,
+sans menace ni rupture : le « مفيش » qui cache une journée dure (30:21) et le plat qui manque de sel (Bukhari 5409, 25:74).
+**Ses choix** (questions à choix) : une femme anonyme se dessine, voilée et en robe longue (« A · Dessinée, voilée », sur
+images ; la première dessinée ici, règle ajoutée à `CLAUDE.md`), « Je valide le script « مفيش » », « Je valide le script
+« ملح » ». **Bukhari 5409 est la description du Compagnon**, pas une parole du Prophète ﷺ : champ `described_by` au registre,
+et un test qui refuse de la montrer comme sa parole. **Deux requêtes de voix** ; « مالِك » au féminin et « إيدَك » au masculin
+vérifiés à la mesure des voyelles, l'écran ne les vocalisant pas. **Vingt-huit scènes** (`video/src/trial/CoachPair.tsx`) :
+le canapé qui s'allonge et gèle, puis se rapproche pendant le verset ; la montagne de sel. Vu au premier regard : منى debout
+avait un pantalon sous sa robe (corps commun aux bonshommes), `Dress` le couvre.
