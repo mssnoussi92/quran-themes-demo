@@ -27,7 +27,7 @@ publish:
 segments:
   - narration: hook
     scene: hook
-    sfx: [[impact, "phrase 2"]]
+    sfx: [[impact, "phrase 2", -4]]
     lines:
       - ar: "هاني قرر يختم القرآن في رمضان… وتالت يوم… فاتته صفحة!"
         en: "Hany decided to finish the Quran in Ramadan… and on day three… he missed a page!"

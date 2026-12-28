@@ -85,8 +85,8 @@ const CURLS = (
   </g>
 );
 /** هاني as in « تخيّل لو… », in long trousers: he is seated in half of the scenes. */
-const HANY: Look = { ...LOOKS.hany, long: true };
-const SAMEH: Look = { shirt: "#ff7a2f", shorts: "#3a62b8", shoes: "#ffffff", hair: "none", long: true, over: CURLS };
+export const HANY: Look = { ...LOOKS.hany, long: true };
+export const SAMEH: Look = { shirt: "#ff7a2f", shorts: "#3a62b8", shoes: "#ffffff", hair: "none", long: true, over: CURLS };
 const KID: Look = { shirt: "#f6e2b3", shorts: "#2f4a8f", shoes: "#3b3f4a" };
 
 /** الكوتش: a purple blazer, a slick quiff, a headset with its microphone, white teeth. */
