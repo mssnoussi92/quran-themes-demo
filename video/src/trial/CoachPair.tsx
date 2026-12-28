@@ -222,7 +222,7 @@ const MAFISH: Record<string, Scene> = {
       <>
         <Push u={u} x={540} y={1100} still={cover}><Two t={t} him={{ face: said ? { ...FACES.shock, look: [0.8, 0] } : { eyes: "open", brows: "worried", mouth: "flat", look: [0.9, 0], open: at(0) > 0.9 && !cover ? 0.25 + 0.25 * Math.sin(t * 13) : 0 }, pose: P([-16, 10], [66 + wave, 60 + wave], [-8, 2], [8, -2], 6 + wave * 0.2, 6) }} her={{ face: { ...LOW, look: u > 0.8 && !said ? [0.95, -0.2] : LOW.look, open: said && at(1) < 0.8 && !cover ? 0.3 : 0 }, pose: FOLDED }} /></Push>
         {said ? <Marks x={330} y={856} r={186} n={4} from={-176} span={62} /> : null}
-        <Nothing x={900} y={706} k={cover ? 1 : pop(at(1), 0)} to={[800, 850]} size={72} />
+        <Nothing x={916} y={676} k={cover ? 1 : pop(at(1), 0)} to={[872, 768]} size={68} />
         {cover ? null : TITLE_2}
       </>
     );
