@@ -83,7 +83,8 @@ tools/trial/             script.py (le script en une page, à valider), rules.py
                          regarder, préparer un clip), sources.py (une source du registre, prête à jouer), prepare.py (un short ;
                          --film : le film, film.py), ambience.py (la nappe ; --mix sous une vidéo rendue), check.py (contrôle
                          d'un rendu sur ses planches d'images), splice.py (quelques secondes re-rendues et raccordées, le
-                         reste copié), videos.py (les vidéos d'un film, pour le workflow), publish.py (textes à coller),
+                         reste copié), videos.py (les vidéos d'un film, pour le workflow), same.py (ce qui diffère entre une vidéo validée et sa version refaite),
+                         publish.py (textes à coller),
                          gallery.py (la page où le propriétaire revoit tout et copie les textes), stills.cjs et sheet.py
                          (beaucoup d'images d'un seul paquet, leurs planches), release.py (les fichiers d'une release,
                          brouillons compris), reels_reads.py (ce que quran-reels lira d'un texte de publication)

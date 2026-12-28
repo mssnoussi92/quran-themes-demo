@@ -2231,3 +2231,13 @@ voix (`186-trial-seen`), 17:53 par Tawfiq As-Sayegh (16,2 s), dix-sept scènes d
 مشكلة… ومحتاجلك » (écrit à l'écran, la voix ne change pas) ; inscrit dans `content/wording.yaml`. **Sous-titre mot à mot**
 (`caption.words`). **Deux bruitages de plus** (`door-knock`, `door-open`) : un coup seul s'entendait comme un choc, trois
 coups comme « on frappe à la porte » (modèle d'écoute, « strong »).
+
+### 2026-12-28 · Les yeux doublés des bonshommes : la cause trouvée et corrigée
+
+Vu sur le premier rendu de « شاف رسالتك » : un œil de l'image d'avant restait sous le nouveau. Dans le visage partagé des
+sketches (`Takhayyal.tsx`), l'œil et le sourcil d'un même côté portaient la même clé React ; quand un sourcil apparaissait,
+l'ancien œil n'était pas retiré. **Les images fixes ne le montrent jamais** (chacune part d'une page neuve) : le défaut est
+passé sur toutes les planches depuis le 3 décembre. Clés séparées, un test (`tests/test_face_keys.py`), et un outil,
+`tools/trial/same.py`, qui liste ce qui diffère entre une vidéo validée et sa version refaite. **Touchées et déjà
+publiées** (laissées telles quelles) : « تخيّل لو… » 1 au moins, par moments. **À venir** : le quiz 8 (0:19-0:31 et 0:39-0:55,
+sous le voile) et « يوم نحس!! » (0:25-0:27 et 0:39-0:42) refaits ; rien d'autre n'y change, même son ; à remplacer sur sa parole.
