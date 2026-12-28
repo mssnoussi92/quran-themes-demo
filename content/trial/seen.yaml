@@ -9,6 +9,7 @@
 # - « وِلعة » porte sa voyelle dans la réplique, pour la voix (une allumette, du feu).
 id: seen
 script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « شاف رسالتك » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 1 » (la vidéo de 1:12, la voix, la couverture, le titre, la légende, la description YouTube, le nom anglais « Coach Spark », ses deux sources)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 186-trial-seen
@@ -19,10 +20,11 @@ publish:
   title: { ar: "شاف رسالتك… وما ردّش؟!", en: "He saw your message… and didn't reply?!" }
   part: 1
   hashtags: ["#الصداقة", "#سورة_الإسراء"]
-  hook:      # légende courte ; proposée par la session, à valider avec la vidéo
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
     ar: "صاحبك شاف رسالتك وما ردّش؟ قبل ما تزعل منه… شوف هاني عمل إيه."
     en: "Your friend saw your message and didn't reply? Before you get upset… see what Hany did."
-  description:      # YouTube ; proposée par la session, à valider avec la vidéo
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
     ar: "هاني بعت لصاحبه رسالة، شافها وما ردّش… فسأل «خبير علاقات» على الموبايل. حكاية متخيّلة، والتحذير من سورة الإسراء (17:53): أحسن كلمة، عشان الشيطان ما يدخلش بينّا."
     en: "Hany's friend read his message and didn't reply… so Hany asked a “relationship expert” on his phone. The story is made up; the warning is from Surah Al-Isra (17:53): choose the best word, so Satan does not come between us."
 segments:

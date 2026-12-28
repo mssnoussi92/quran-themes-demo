@@ -1,8 +1,9 @@
 # « الكوتش ولعة » 2 et 3 · le couple (2026-12-28)
 
 **Sa demande (2026-12-28)**, après la vidéo de l'épisode 1 : « Très bien, je veux préparer un autre vidéo ou 2 comme celui-là,
-la علاقة بين الأزواج ». **État : scripts à valider**, un par un ; et une décision avant tout dessin : la femme montrée ou non
-(aucune femme n'a été dessinée dans ce dépôt).
+la علاقة بين الأزواج ». **État : les deux scripts validés par lui
+le 2026-12-28** (questions à choix), et منى **dessinée et voilée** (« A · Dessinée, voilée »), la première femme dessinée dans ce
+dépôt ; « jamais montrée » lui a été proposé en images à côté. Voix et dessins en cours.
 
 Un couple d'aujourd'hui, inventé : كريم et منى. Le même « expert » du téléphone. **Un épisode chacun** : lui demande conseil dans le
 2, elle dans le 3. Aucun des deux n'est ridicule ; celui qui se trompe, c'est le conseil.

@@ -1,10 +1,12 @@
 # « الكوتش ولعة » 3 (docs/scripts/coach-2-3.md) : il a dit « ناقص ملح », elle a demandé à un « expert » ; Bukhari 5409 et 25:74.
-# Demandé par le propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script à valider.
+# Demandé par le propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script validé par lui
+# le même jour (question à choix) ; منى dessinée et voilée, son choix du même jour.
 # - Le hadith en carte, son sens dit par le narrateur (son choix du 2026-12-04 pour « فيه ناس كده »). An-Nawawi, sur Muslim 2064,
 #   donne « قليل الملح » parmi les exemples de critique d'un plat : la remarque de كريم est donc bien celle dont parle le hadith.
 # - Le sens du verset repose sur al-Muyassar (« ما تقر به أعيننا، وفيه أنسنا وسرورنا »).
 # - Le « كوتش » n'est ni à l'écran ni nommé de la carte à la fin du sens. À la fin, c'est كريم qui cuisine.
 id: malh
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « ملح » »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 188-trial-malh

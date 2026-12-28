@@ -1,9 +1,11 @@
 # « الكوتش ولعة » 2 (docs/scripts/coach-2-3.md) : elle a dit « مفيش », il a demandé à un « expert » ; 30:21. Demandé par le
-# propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script à valider.
+# propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script validé par lui
+# le même jour (question à choix) ; منى dessinée et voilée, son choix du même jour.
 # - Le sens repose sur al-Muyassar (« محبة وشفقة ») ; « تحسّوا ببعض… من غير كلام » explique « شفقة » et est de nous.
 # - Le « كوتش » n'est ni à l'écran ni nommé de la réplique d'avant le verset à la fin de son sens.
 # - Ni divorce, ni seconde épouse, ni moquerie de l'un des deux : celui qui se trompe, c'est le conseil.
 id: mafish
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « مفيش » »
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 187-trial-mafish
