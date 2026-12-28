@@ -91,19 +91,19 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
     switch (face.eyes) {
       case "shades":
         return (
-          <g key={side}>
+          <g key={`eye${side}`}>
             {side === -1 ? <path d={`M ${-ex + 40} ${ey - 6} L ${ex - 40} ${ey - 6} M ${-ex - 58} ${ey - 8} L ${-R + 6} ${ey - 26} M ${ex + 58} ${ey - 8} L ${R - 6} ${ey - 26}`} stroke={INK} strokeWidth={10} strokeLinecap="round" /> : null}
             <path d={`M ${cx - 58} ${ey - 30} L ${cx + 58} ${ey - 30} Q ${cx + 60} ${ey + 44} ${cx} ${ey + 46} Q ${cx - 60} ${ey + 44} ${cx - 58} ${ey - 30} Z`} fill="#20222b" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
             <path d={`M ${cx - 34} ${ey - 14} L ${cx - 10} ${ey + 22}`} stroke="#8fd3ff" strokeWidth={9} strokeLinecap="round" />
           </g>
         );
       case "closed":
-        return <path key={side} d={`M ${cx - 40} ${ey + 8} Q ${cx} ${ey + 34} ${cx + 40} ${ey + 8}`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />;
+        return <path key={`eye${side}`} d={`M ${cx - 40} ${ey + 8} Q ${cx} ${ey + 34} ${cx + 40} ${ey + 8}`} stroke={INK} strokeWidth={10} fill="none" strokeLinecap="round" />;
       case "happy":
-        return <path key={side} d={`M ${cx - 42} ${ey + 14} Q ${cx} ${ey - 44} ${cx + 42} ${ey + 14}`} stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" />;
+        return <path key={`eye${side}`} d={`M ${cx - 42} ${ey + 14} Q ${cx} ${ey - 44} ${cx + 42} ${ey + 14}`} stroke={INK} strokeWidth={11} fill="none" strokeLinecap="round" />;
       case "squint":
         return (
-          <g key={side}>
+          <g key={`eye${side}`}>
             <path d={`M ${cx - 48} ${ey - 6} L ${cx + 48} ${ey - 6 + side * -22} L ${cx + 44} ${ey + 34} Q ${cx} ${ey + 46} ${cx - 44} ${ey + 30} Z`} fill="#fff" stroke={INK} strokeWidth={8} strokeLinejoin="round" />
             <circle cx={cx + lx * 14 - side * 6} cy={ey + 16 + ly * 8} r={12} fill={INK} />
           </g>
@@ -111,7 +111,7 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
       default: {
         const lid = face.eyes === "half";
         return (
-          <g key={side}>
+          <g key={`eye${side}`}>
             <ellipse cx={cx} cy={ey} rx={rx} ry={ry} fill="#fff" stroke={INK} strokeWidth={8} />
             {face.veins ? (
               <g stroke="#e0444d" strokeWidth={3.5} fill="none" strokeLinecap="round">
@@ -142,7 +142,7 @@ export const BigHead: React.FC<{ face: FaceSpec; hair?: "spikes" | "tuft" | "non
       worried: `M ${inner} ${browY - 14} L ${outer} ${browY + 22}`,
       one: side === 1 ? `M ${inner} ${browY - 4} Q ${side * ex} ${browY - 34} ${outer} ${browY - 6}` : `M ${inner} ${browY + 26} L ${outer} ${browY + 14}`,
     }[face.brows];
-    return d ? <path key={side} d={d} stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" /> : null;
+    return d ? <path key={`brow${side}`} d={d} stroke={INK} strokeWidth={14} fill="none" strokeLinecap="round" /> : null;
   };
   const my = 84;
   let mouth: React.ReactNode;

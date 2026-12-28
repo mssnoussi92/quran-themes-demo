@@ -332,6 +332,11 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   (`tools/clay/`, workflow `clay`, 12 images par seconde), l'abeille d'abord (« إنت نحلة ولا دبّانة؟! », `nahla`, 16:68 et
   le hadith de l'abeille), l'éléphant ensuite ; **script validé le même jour** (`docs/scripts/khalq.md`, avec les chiffres
   d'audience sur lesquels il repose), voix faites, en production (fiche : `docs/themes.md`).
+- **Une série de satire racontée, « الكوتش ولعة », en production** (« Coach Spark » ; sa demande d'un autre style et son choix « A · La
+  satire racontée », 2026-12-28) : un conteur seul, un « expert » du téléphone qui met le feu à une amitié, le mot dit en jaune ;
+  épisode 1, « شاف رسالتك… وما ردّش؟! » (`seen`, 17:53) : **script et nom validés par lui le 2026-12-28**, sa correction du message
+  faite (« عندي مشكلة… ومحتاجلك »), voix, dessins (`video/src/trial/Coach.tsx`) et rendu faits ; vidéo et textes à valider
+  (`docs/scripts/coach.md` ; fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

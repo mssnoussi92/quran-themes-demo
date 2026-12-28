@@ -2240,3 +2240,23 @@ douce de celle-ci) a ses premiers chiffres à partir du 7 décembre. Recommandé
   un mât d'antenne qui faisait une croix effacé du ciel), la boîte fixée au mur peint.
 - **Sa date** : les dimanches 10, 17, 24 et 31 janvier à 16 h, sur Facebook, Instagram et YouTube (son choix à la revue du
   2026-12-20 : « Ép. 7 le 3, Ghalat ensuite », après « فيه ناس كده » 7 le 3 janvier).
+
+## Série en production : « الكوتش ولعة » · *Coach Spark*, la satire racontée (son choix, 2026-12-28)
+
+**Sa demande** : « Entre temps je veux préparer une vidéo d'autre style, voir d'abord les styles déjà discutés ». Dix-huit
+styles montrés sur une planche ; **son choix** : « A · La satire racontée », né du reel « le mari qui ronfle »
+(`reference/khalq-styles-analysis.md`, B) : on en prend la forme (un conteur, des rayons, un slogan énorme, le mot dit en
+jaune), jamais le script.
+
+- **L'idée** : un « expert » du téléphone met le feu à une relation qui allait bien ; le verset dit quoi faire à la place.
+  Un personnage qui revient, un malentendu par épisode.
+- **Épisode 1, « شاف رسالتك… وما ردّش؟! »** (`seen`, 17:53, al-Muyassar) : script et nom validés le 2026-12-28 ; sa
+  correction du même jour : le message de هاني est « عندي مشكلة… ومحتاجلك » (« وحشتني » se lisait comme une histoire
+  d'amour). `docs/scripts/coach.md`.
+- **Ce que la série change** : une seule voix (une requête par épisode, contre quatre pour « فيه ناس كده »), le sous-titre
+  mot à mot, le sketch avant le verset (42 s) et le retour du sketch après (10 s).
+- **Garde-fous** : le « كوتش » n'est ni à l'écran ni nommé pendant le verset et son sens ; ses conseils sont rapportés
+  (« قاله: ») ; un métier n'est jamais visé ; « الحكاية دي من خيالنا » est dit avant le verset.
+- **À mesurer** : la part qui reste 3 s sur Instagram et les partages, contre « فيه ناس كده » (67 % à 3 s, 9 vidéos).
+- **Si elle marche**, des malentendus du même genre, à lui proposer : un « vu » de groupe, une photo où l'on manque, un
+  « d'accord. » avec un point (49:12, « اجتنبوا كثيرًا من الظن »).

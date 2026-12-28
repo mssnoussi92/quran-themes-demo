@@ -302,6 +302,10 @@ style) : ce qui s'ajoute au short, et sert à toute série qui en aurait besoin.
   **Une carte de hadith posée sur un sketch** voile l'image comme une récitation (`reciting(…, cards)` de `Trial.tsx`) :
   ses décors sont clairs, la carte ne s'y lirait pas. Ce qui tombe se dessine après ce sur quoi cela tombe (la pancarte
   après le trottoir) et à côté des jambes d'un personnage, jamais derrière : sinon son bruit n'a pas d'image.
+  **Mot à mot** (« الكوتش ولعة », 2026-12-28) : `caption: { …, words: true }` : une phrase à la fois, sur une ligne, le mot
+  dit en jaune (son temps : sa part des lettres de la phrase, la voix n'a pas de temps par mot). Les scènes du conteur sont
+  dans `video/src/trial/Coach.tsx` (rayons `Sun`, conversation `Message`/`Contact`, photo qui brûle `Photo`, slogan `Slogan`,
+  fissure `Crack`, redessinée par-dessus le voile du verset).
 - `OVERLAYS` et `LAYOUTS` de `video/src/trial/Trial.tsx` : ce qu'un short dessine au-dessus du voile sans bouger
   (le badge de la série, la frise des dates) et où ses textes se placent ; les dessins, photos et frises de la série
   sont dans `video/src/trial/Signs.tsx`. `verseGap` (50 par défaut) : de la référence d'un verset à son texte ; Amiri

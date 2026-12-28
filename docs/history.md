@@ -2221,3 +2221,13 @@ puis la pleine taille. **Corrigé sur le brouillon** : la mouche passait devant 
 cassait sans que cela se voie, l'abeille sortait du cadre deux fois et passait sous le texte de la carte. **Le hadith** : un
 seul, admis par son id (`hadith.exceptions`), jamais lu, le jugement d'al-Albani exigé par les tests ; dans le livre d'al-Bayhaqi
 lui-même, le mot est « عود شجر » et une version est la parole du Compagnon (écrit dans la fiche, à lui dire).
+
+### 2026-12-28 · « الكوتش ولعة » 1, « شاف رسالتك… وما ردّش؟! » : la satire racontée
+
+Sa demande pendant le rendu de l'abeille : une vidéo d'un autre style, après avoir revu les styles déjà discutés. **Ses choix**
+(questions à choix) : « A · La satire racontée », « Je valide le script « شاف رسالتك » », le nom « الكوتش ولعة ». Une seule requête de
+voix (`186-trial-seen`), 17:53 par Tawfiq As-Sayegh (16,2 s), dix-sept scènes dessinées dans `Coach.tsx` sur les bonshommes de
+« تخيّل لو… ». **Sa correction pendant les dessins** : « وحشتني… تيجي نتعشّى؟ » fait penser à une relation amoureuse → « عندي
+مشكلة… ومحتاجلك » (écrit à l'écran, la voix ne change pas) ; inscrit dans `content/wording.yaml`. **Sous-titre mot à mot**
+(`caption.words`). **Deux bruitages de plus** (`door-knock`, `door-open`) : un coup seul s'entendait comme un choc, trois
+coups comme « on frappe à la porte » (modèle d'écoute, « strong »).

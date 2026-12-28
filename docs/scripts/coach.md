@@ -5,7 +5,7 @@ discutés ». Planche des styles envoyée (8 publiés, 7 prêts, 3 discutés et 
 « A · La satire racontée ». Le style vient du reel « le mari qui ronfle » (`reference/khalq-styles-analysis.md`, B) : un
 conteur seul, des fonds en rayons de soleil, un slogan énorme, un mot en jaune à la fois. Le script est le nôtre.
 
-**État : script validé par lui le 2026-12-28** (questions à choix : « Je valide le script « شاف رسالتك » », et le nom de la série, « « الكوتش ولعة » »). Reste : la voix, les dessins, le rendu, sa validation de la vidéo et des textes.
+**État : script validé par lui le 2026-12-28** (questions à choix : « Je valide le script « شاف رسالتك » », et le nom de la série, « « الكوتش ولعة » »). Voix, récitation, dessins (`video/src/trial/Coach.tsx`) et rendu faits le même jour (1:12). Reste : sa validation de la vidéo, de la couverture et des textes, puis sa date.
 
 ## Pourquoi ce style
 
@@ -26,7 +26,7 @@ Une voix, une requête : le narrateur (`Algieba`), en conteur. هاني est le h
 | 0:10 | Slogan rouge. Une vieille photo des deux amis ; un coin prend feu. | « قاله: اتأخر دقيقة؟… يبقى مش فارق معاه! » · *He said: one minute late?… He doesn't care about you!* |
 | 0:14 | Fond violet, le feu gagne. | « دقيقتين؟… يبقى نسي اسمك! » · *Two minutes?… He forgot your name!* |
 | 0:16 | Fond rouge ; les deux en uniforme d'école, un masque de théâtre sur سامح. | « خمس دقايق؟… يبقى بيمثّل عليك… من أولى ابتدائي! » · *Five minutes?… He's been faking it… since first grade!* |
-| 0:21 | Souvenir : سامح croque la dernière part de pizza ; هاني en enquêteur, loupe et fil rouge. | « وهاني افتكر: سامح أكل آخر حتة بيتزا… كانت علامة! » · *And Hani remembered: Sameh ate the last slice of pizza… it was a sign!* |
+| 0:21 | Souvenir : سامح croque la dernière part de pizza ; هاني en enquêteur, loupe et fil rouge. | « وهاني افتكر: سامح أكل آخر حتة بيتزا… كانت علامة! » · *And Hany remembered: Sameh ate the last slice of pizza… it was a sign!* |
 | 0:26 | L'allumette éclaire le clavier. | « الكوتش قاله: ابعتله كلمة توجعه. » · *Coach Spark said: send him something that hurts.* |
 | 0:29 | Il écrit « عمرك ما كنت صاحبي. » et appuie. *Envoyé.* | *(sans un mot)* |
 | 0:31 | *Toc toc toc.* Il se fige. | « وفي نفس الثانية… الباب خبط. » · *And at that very second… a knock at the door.* |
@@ -64,4 +64,4 @@ Les récits de révélation qu'al-Qurtubi rapporte sur 17:53 ne sont pas dans no
 ## Légende proposée (à valider avec la vidéo)
 
 « صاحبك شاف رسالتك وما ردّش؟ قبل ما تزعل منه… شوف هاني عمل إيه. » · *Your friend saw your message and didn't reply? Before you
-get upset… see what Hani did.*
+get upset… see what Hany did.*
