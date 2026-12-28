@@ -2279,3 +2279,10 @@ quiz avant sa publication de 16 h.
 **Fusionné et public le même jour** (PR #138, `page-files khalq coach`) ; la page « Films et shorts à publier » refaite : l'abeille,
 les trois « الكوتش ولعة » et le quiz 8 y entrent, ce qui est sorti du 21 au 27 décembre en sort. **Vu avant la fusion** : `clay.yml`
 partait sur tout push qui porte `tools/clay/ask.json`, donc la fusion aurait relancé un rendu 3D entier ; `main` en est exclu.
+
+**« Est-ce qu'on a des séries produites mais pas planifiées ? »** (sa question, le même jour) : tout ce qui est validé comparé aux
+quatre calendriers et à ce que quran-reels a publié. Neuf vidéos n'avaient aucune date (« الصاحب ساحب », « ذكر وحكايته », les adhkar à
+lire) et trois quiz (4 à 6) n'étaient sortis que sur la page test. Le short 3 de Moussa et al-Khadir paraît sans date dans ce relevé :
+il est publié depuis le 15 novembre, à la main. **Ses deux choix** (questions à choix) : « Les 9, du 1er au 10 février » et « Oui,
+sur Instagram seul » pour les quiz, les lundis 4, 11 et 18 janvier. Il avait fait retirer ces quiz de sa page le 2026-12-06, parce
+que la Page ne les publiait pas : elle les publie, ils y reviennent (`page_too` de `quiz.yaml`, lu par `gallery.py`).

@@ -166,6 +166,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | sam. 2 janv. | « أعطى كل شيء خلقه » 1 : إنت نحلة ولا دبّانة؟! (l'abeille en argile, 16:68) | Facebook, Instagram, YouTube | release `khalq-candidate` | `publication-khalq.md` : « Short 1 » |
 | dim. 3 janv. | « فيه ناس كده » 7 : يوم نحس!! (المتشائم) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 7 » |
 | lun. 4 janv. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
+| lun. 4 janv. | « معاك 5 ثواني » 4 : «دابة الأرض» في سورة سبأ؟ (34:14) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 4 » |
 | mar. 5 janv. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
 | mer. 6 janv. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |
 | jeu. 7 janv. | « إزاي أعملها؟ » 3 : قمت من غير ما تقعد للتشهد؟ (le « comment faire », 33:21) | les quatre | release `sahw-candidate` | « Short 3 » |
@@ -173,6 +174,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | sam. 9 janv. | « الكوتش ولعة » 1 : شاف رسالتك… وما ردّش؟! (17:53) | Facebook, Instagram, YouTube | release `coach-candidate` | `publication-coach.md` : « Short 1 » |
 | dim. 10 janv. | « فاهمينها غلط » 1 : القوي هو اللي بيكسب الخناقة؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 1 » |
 | lun. 11 janv. | « تلات قمصان » : le film « قصة سيدنا يوسف في 3 قمصان » (12:4, 12:18, 12:26-28, 12:84, 12:93-96, 12:100 ; Bukhari 3390) | YouTube (16:9) ; Facebook (vertical) | releases `yusuf-candidate`, `yusuf-9x16-candidate` | `publication-yusuf.md` : « Le film » ; `publication-yusuf-9x16.md` |
+| lun. 11 janv. | « معاك 5 ثواني » 5 : «فصبر جميل»… المرة التانية؟ (12:83) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 5 » |
 | mar. 12 janv. | « تلات قمصان », short 1 : قميص عليه دم… ومفيهوش قطع واحد (12:18) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 1 » |
 | mer. 13 janv. | « تلات قمصان », short 2 : قميص مقطوع من ورا… برّأ نبي (12:26-28) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 2 » |
 | jeu. 14 janv. | « تلات قمصان », short 3 : أب شمّ ريحة ابنه… من 8 أيام سفر (12:94-96) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 3 » |
@@ -180,6 +182,7 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | sam. 16 janv. | « بص تاني » 1 : كل حاجة ضلمت فجأة؟ (94:5-6), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 1 » |
 | dim. 17 janv. | « فاهمينها غلط » 2 : اللي يسأل عليّا أسأل عليه؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 2 » |
 | lun. 18 janv. | « واضرب لهم مثلًا » : le film « 3 أمثال ضربها النبي ﷺ… عنك إنت » (Bukhari 2493, 6308, 5644 ; 8:25, 42:25, 2:155, 39:27) | YouTube (16:9) ; Facebook (vertical) | releases `amthal-candidate`, `amthal-9x16-candidate` | `publication-amthal.md` : « Le film » ; `publication-amthal-9x16.md` |
+| lun. 18 janv. | « معاك 5 ثواني » 6 : مين قال الجملة دي… ولمين؟ (27:22) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 6 » |
 | mar. 19 janv. | « واضرب لهم مثلًا », short 1 : هيخرموا السفينة؟! (Bukhari 2493, 8:25) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 1 » |
 | mer. 20 janv. | « واضرب لهم مثلًا », short 2 : ضاع منه كل حاجة… في الصحرا (Bukhari 6308, 42:25) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 2 » |
 | jeu. 21 janv. | « واضرب لهم مثلًا », short 3 : الهوا هيوقّع مين؟ (Bukhari 5644, 2:155) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 3 » |
@@ -193,6 +196,15 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ven. 29 janv. | « بص تاني » 3 : قلّبت كام ساعة النهارده؟ (103:1-3), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 3 » |
 | sam. 30 janv. | « كلمة من القرآن » 3 : هلوع (70:19-23) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 3 » |
 | dim. 31 janv. | « فاهمينها غلط » 4 : المحتاج بس اللي بيمدّ إيده؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 4 » |
+| lun. 1 févr. | « الصاحب ساحب » 1 : اللي قاعد جنبك: مسك… ولا شرار؟ (Bukhari 5534, 43:67) | Facebook, Instagram, YouTube | release `sahib-candidate` | `publication-sahib.md` : « Short 1 » |
+| mar. 2 févr. | « الصاحب ساحب » 2 : صاحبك… بيحب لك اللي بيحبه لنفسه؟ (Bukhari 13, 59:9) | Facebook, Instagram, YouTube | release `sahib-candidate` | `publication-sahib.md` : « Short 2 » |
+| mer. 3 févr. | « الصاحب ساحب » 3 : بيشجّعك… ولا بينصرك؟ (Bukhari 2444, 9:71) | Facebook, Instagram, YouTube | release `sahib-candidate` | `publication-sahib.md` : « Short 3 » |
+| jeu. 4 févr. | « ذكر وحكايته » 1 : عقرب لدغته بالليل… والرد جملة واحدة (Muslim 2709) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 1 » |
+| ven. 5 févr. | « ذكر وحكايته » 2 : طلب منه يقول حاجة… وهو مش عارف يقول إيه (Tirmidhi 3575) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 2 » |
+| sam. 6 févr. | « ذكر وحكايته » 3 : الأغنيا سبقونا!… (Muslim 595) | Facebook, Instagram, YouTube | release `dhikr-candidate` | `publication-dhikr.md` : « Short 3 » |
+| lun. 8 févr. | Les adhkar à lire, sans voix, 1 : أذكار بعد الصلاة (le ramadan commence vers ce jour) | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 1 » |
+| mar. 9 févr. | Les adhkar à lire, sans voix, 2 : أذكار الصباح | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 2 » |
+| mer. 10 févr. | Les adhkar à lire, sans voix, 3 : أذكار المساء (2:285-286) | Facebook, Instagram, YouTube | release `adhkar-candidate` | `publication-adhkar.md` : « Short 3 » |
 
 **L'abeille le 2 janvier, « الكوتش ولعة » les 9, 15 et 22, à 16:00** (décision du propriétaire, 2026-12-28, question à choix :
 « Les 2, 9, 15 et 22 janvier », la recommandation de la session) : une vidéo d'un style neuf par semaine environ, pour que
@@ -201,11 +213,21 @@ moins sur Instagram à 3 s (28 % contre 67 % pour les sketches) ; celles-là rem
 et 29, « خريطة كلمة » du 25 au 27, « كلمة من القرآن » 2 et 3 les 28 et 30. Aucune semaine n'est vide jusqu'au dimanche
 31 janvier. Facebook, Instagram et YouTube.
 
+**Tout ce qui était validé sans date en a une** (décision du propriétaire, 2026-12-28, deux questions à choix, la recommandation
+de la session chaque fois : « Les 9, du 1er au 10 février » et « Oui, sur Instagram seul »), à 16:00 :
+
+- **« الصاحب ساحب »** du 1er au 3 février, **« ذكر وحكايته »** du 4 au 6 (chacun annonce le suivant : trois jours de suite), puis
+  **les adhkar à lire** du 8 au 10 : le ramadan commence vers le 8 février 2027 (le jour exact dépend de l'annonce). Le
+  dimanche 7 est libre. Facebook, Instagram et YouTube. Le stock finit le mercredi 10 février.
+- **Les quiz « معاك 5 ثواني » 4, 5 et 6 sur Instagram, les lundis 4, 11 et 18 janvier**, où le film n'y va pas. Ils étaient
+  réservés à la page test (« jamais sur la Page », son choix du 2026-11-18, le temps de l'essai ; conclu le 2026-11-29) : elle les
+  a publiés les 18, 19 et 20 novembre, la Page jamais. Chacun annonce le suivant, dans cet ordre.
+
 **« فيه ناس كده » 7 le dimanche 3 janvier, « فاهمينها غلط » les dimanches 10, 17, 24 et 31 janvier, à 16:00** (décision du
 propriétaire à la revue du 2026-12-20, question à choix : « Ép. 7 le 3, Ghalat ensuite », la recommandation de la session) :
 les dimanches de janvier étaient libres ; une vidéo de plus ces jours-là, sans retirer le reel du matin (les sketches du
 matin du 14 au 20 décembre ont fait mieux que les reels, mais le reel est le cœur de la Page) ; Facebook, Instagram et
-YouTube, comme les bonshommes du dimanche. « الصاحب ساحب » reste en réserve. Le dernier jour du stock devient le dimanche
+YouTube, comme les bonshommes du dimanche. « الصاحب ساحب » reste en réserve (daté depuis, plus haut). Le dernier jour du stock devient le dimanche
 31 janvier (le lundi 25 n'a toujours pas de film ; la production d'après le 26 janvier se décide à la revue du 3 janvier,
 son choix).
 

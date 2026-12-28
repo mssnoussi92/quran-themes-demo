@@ -9,11 +9,13 @@ id: quiz
 files: quiz                      # début du nom des vidéos livrées : quiz-short-<n>-<id>.mp4
 title: { ar: "معاك 5 ثواني", en: "You Have 5 Seconds" }       # choisi par le propriétaire le 2026-11-17
 shorts: [sayyara, khatima, qalaha, dabba, sabr, hudhud, safara, umma]
-# Published on another page only (owner's choice, 2026-11-18): the test page on Meta, « معاك 5 ثواني », gets the
-# quizzes 4 to 6, the same days and hours as the quizzes 1 to 3 on the Page's Instagram (23 and 30 November, 28
-# December), signed with its name (`handles` of content/publish.yaml): `--only ma3ak` of tools/trial/videos.py renders
-# them and their covers as <name>-ma3ak.mp4 and <name>-ma3ak-cover.jpg. They never go to the Page itself.
+# Published on another page first (owner's choice, 2026-11-18): the test page on Meta, « معاك 5 ثواني », got the quizzes
+# 4 to 6 on 18, 19 and 20 November, signed with its name (`handles` of content/publish.yaml): `--only ma3ak` of
+# tools/trial/videos.py renders them and their covers as <name>-ma3ak.mp4 and <name>-ma3ak-cover.jpg.
 elsewhere: { ma3ak: [dabba, sabr, hudhud] }
+# That trial is over (29 November): the same three, signed with the Page's name, go to the Page's Instagram on the Mondays
+# of a film, 4, 11 and 18 January (owner's choice, 2026-12-28). A short of `elsewhere` named here is the Page's too.
+page_too: [dabba, sabr, hudhud]
 validated: { by: mssnoussi92, on: 2026-11-18, what: [publish] }      # « je valide les textes », après l'envoi de publication-quiz.md
 handle: "@quran_words_daily"
 publish:
