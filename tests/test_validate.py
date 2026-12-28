@@ -73,6 +73,22 @@ def test_a_companion_describing_the_prophet_is_never_shown_as_his_words(copy):
     refused(copy.validate(), "[hadith.bukhari.1442]: described_by is for a hadith without a saying of the Prophet")
 
 
+def test_a_saying_that_answers_a_question_is_shown_with_its_question(copy):
+    """Bukhari 6465 (« which deeds are loved most by Allah? » « the most constant »): `asked` lets the card start at the
+    question, copied from the text; without it, or with the chain or without the Prophet's words, the excerpt is refused."""
+    registry = copy.load("content/sources/hadith.yaml")
+    src = next(e for e in registry if e["id"] == "hadith.bukhari.6465")
+    kept = src["excerpt_ar"]
+    del src["asked"]
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "[hadith.bukhari.6465]: excerpt_ar is not a passage of the Prophet's words in text_ar")
+    src["asked"] = True
+    for wrong in (kept.split('"')[0].strip(), " ".join(src["text_ar"].replace("\u200f", "").split())):
+        src["excerpt_ar"] = wrong
+        copy.dump("content/sources/hadith.yaml", registry)
+        refused(copy.validate(), "[hadith.bukhari.6465]: asked: excerpt_ar goes from the question")
+
+
 def test_a_collection_outside_the_policy_cannot_be_quoted(copy):
     registry = copy.load("content/sources/hadith.yaml")
     hadith = next(e for e in registry if e["id"].startswith("hadith.bukhari"))

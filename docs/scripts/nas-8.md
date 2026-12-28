@@ -2,7 +2,8 @@
 
 **Sa demande (2026-12-28)** : une vidéo pour le dimanche 7 février, le jour libre, la veille du ramadan (attendu le lundi 8,
 selon l'annonce). Trois idées proposées, sa réponse : « Fait 1 et 3 » ; celle-ci est la première, l'autre est « الكوتش ولعة » 4
-(`coach-4.md`). **État : script à valider.** Aucune voix, aucun dessin avant son mot.
+(`coach-4.md`). **État : script validé par lui le
+2026-12-28** (question à choix : « Je valide le script « رمضان داخل » (Recommandé) ») ; en production.
 
 ## `ramadan` · « رمضان داخل!! » · *Ramadan's Coming!!* (≈ 1:20 : le sketch 39 s, la partie sourcée 41 s)
 

@@ -3234,3 +3234,29 @@
   validated_by: mssnoussi92
   notes: "« ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا » (الكوتش ولعة 3, malh, proposé le 2026-12-28)"
   text_ar: 'والذين يسألون الله تعالى قائلين: ربنا هب لنا مِن أزواجنا وذريَّاتنا ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا، واجعلنا قدوة يُقتدى بنا في الخير.'
+- id: tafsir.muyassar.7.31
+  type: tafsir
+  ref: {edition: muyassar, surah: 7, ayah: 31}
+  url: https://quran.com/7:31/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/7:31
+    edition: Tafsir Muyassar
+    verses: ["7:31"]
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "« وكلوا واشربوا من طيبات ما رزقكم الله، ولا تتجاوزوا حدود الاعتدال في ذلك » (فيه ناس كده 8, ramadan, proposé le 2026-12-28)"
+  text_ar: يا بني آدم كونوا عند أداء كل صلاة على حالة من الزينة المشروعة من ثياب ساترة لعوراتكم ونظافة وطهارة ونحو ذلك، وكلوا واشربوا من طيبات ما رزقكم الله، ولا تتجاوزوا حدود الاعتدال في ذلك. إن الله لا يحب المتجاوزين المسرفين في الطعام والشراب وغير ذلك.
+- id: tafsir.muyassar.15.99
+  type: tafsir
+  ref: {edition: muyassar, surah: 15, ayah: 99}
+  url: https://quran.com/15:99/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/15:99
+    edition: Tafsir Muyassar
+    verses: ["15:99"]
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "« واستمِرَّ في عبادة ربك مدة حياتك حتى يأتيك اليقين، وهو الموت » ; as-Sa'di et Ibn Kathir de même (الكوتش ولعة 4, safha, proposé le 2026-12-28)"
+  text_ar: واستمِرَّ في عبادة ربك مدة حياتك حتى يأتيك اليقين، وهو الموت. وامتثل رسول الله صلى الله عليه وسلم أمر ربه، فلم يزل دائبًا في عبادة الله، حتى أتاه اليقين من ربه.

@@ -102,7 +102,9 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
                     report.error(where, "excerpt_ar is only for a hadith")
                 elif src.get("described_by") and prophet_words(src.get("text_ar") or ""):
                     report.error(where, "described_by is for a hadith without a saying of the Prophet: this one quotes his words")
-                elif tidy(src["excerpt_ar"]) not in tidy(src.get("text_ar") or "" if sid in alone or src.get("described_by") else prophet_words(src.get("text_ar") or "")):
+                elif src.get("asked") and not answers(src):
+                    report.error(where, "asked: excerpt_ar goes from the question put to the Prophet to his words, copied from text_ar, without its chain")
+                elif tidy(src["excerpt_ar"]) not in tidy(src.get("text_ar") or "" if sid in alone or src.get("described_by") or src.get("asked") else prophet_words(src.get("text_ar") or "")):
                     report.error(where, "excerpt_ar is not a passage of the Prophet's words in text_ar")
                 if "excerpt_en" not in src and sid not in alone:
                     report.error(where, "excerpt_ar needs excerpt_en, its English")
@@ -165,6 +167,14 @@ def prophet_words(text_ar: str) -> str:
     """The words a hadith card shows: from the first to the last quotation mark (prepare.ts)."""
     first, last = text_ar.find('"'), text_ar.rfind('"')
     return text_ar[first + 1:last] if 0 <= first < last else ""
+
+
+def answers(src: dict) -> bool:
+    """`asked`: the saying is an answer (« which deeds does Allah love most? », Bukhari 6465), so the card starts at the
+    question: a passage of text_ar that opens before the first quotation mark, after the chain, and holds the words."""
+    text, shown = tidy(src.get("text_ar") or ""), tidy(src["excerpt_ar"])
+    at, first = text.find(shown), text.find('"')
+    return 0 <= at < first < at + len(shown) - 1 and not re.search("حدثن|أخبرن", re.sub("[\u064b-\u0652]", "", shown))
 
 
 def tidy(text: str) -> str:

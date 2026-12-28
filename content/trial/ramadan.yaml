@@ -1,0 +1,133 @@
+# « فيه ناس كده » 8 (docs/scripts/nas-8.md) : « رمضان داخل!! », celui qui prépare le ramadan comme un siège ; Tirmidhi 2380 et 7:31.
+# Demandé par le propriétaire le 2026-12-28 pour le dimanche 7 février, la veille du ramadan. Script validé par lui le même jour
+# (question à choix). La forme des épisodes 2 à 7 : le sketch, une carte de hadith dont le narrateur dit le sens, un verset court
+# récité entier, une phrase de sens, l'appel.
+# - Le hadith est montré en entier ; la phrase du milieu (« بِحَسْبِ ابْنِ آدَمَ… ») n'est pas dite.
+# - Le verset commence par la tenue de la prière ; la réplique de sens (al-Muyassar) ne parle que de sa seconde moitié.
+# - Personne n'est humilié : sous le verset, ses chariots sont devenus une table pour toute la rue. Le sketch ne vise ni les courses
+#   d'une famille ni celui qui invite.
+id: ramadan
+script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « رمضان داخل » »
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", K: "Gemini 3.8 Flash TTS, Alnilam", J: "Gemini 3.8 Flash TTS, Algenib", G: "Gemini 3.8 Flash TTS, Charon", X: "draft, no voice yet" }      # la voix de « المخزّن » : proposée, à son oreille sur la vidéo
+text: 189-trial-ramadan
+speakers:      # les voix des personnages : label -> son texte de voix (une prise) et le personnage dessiné dont la bouche bouge
+  K: { text: 190-trial-ramadan-khazzan, who: khazzan }
+  J: { text: 191-trial-ramadan-jar, who: jar }
+  G: { text: 192-trial-ramadan-hagg, who: hagg }
+pace: { gap: 0.22 }      # un dialogue : les répliques s'enchaînent
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue du pilote ; rien sous le verset
+cover: { scene: train, title: "رمضان داخل!!", tag: "فيه ناس كده · 8", focus: 1000 }
+publish:      # proposés par la session, à valider par lui avec la vidéo
+  title: { ar: "رمضان داخل!!", en: "Ramadan's Coming!!" }
+  part: 8
+  hashtags: ["#رمضان", "#سورة_الأعراف"]
+  hook:      # légende courte de Facebook et Instagram
+    ar: "تلات عربيات، تلاتين كيلو مكرونة… وآخر علبة تمر في المحل! ده شهر صيام… ولا شهر أكل؟"
+    en: "Three trolleys, thirty kilos of pasta… and the last box of dates in the shop! Is it a month of fasting… or of eating?"
+  description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
+    ar: "رمضان داخل… وفيه حد فاكرها حرب: تلات عربيات أكل، وآخر علبة تمر في المحل! بنهزّر، بس النبي ﷺ قال إن أوحش وعاء بيملاه ابن آدم هو بطنه (جامع الترمذي 2380، صححه الألباني). والآية 31 من سورة الأعراف بتقول: كلوا واشربوا… من غير إسراف."
+    en: "Ramadan is coming… and someone thinks it's a war: three trolleys of food, and the last box of dates in the shop! A joke, but the Prophet ﷺ said that no one fills a container worse than his stomach (Jami' at-Tirmidhi 2380, Al-Albani: Sahih). And verse 31 of Surah al-A'raf says: eat and drink… without excess."
+segments:
+  - narration: k1
+    voice: K
+    scene: storm      # Première image : le titre. L'épicerie de la rue, une lanterne de ramadan ; il déboule, une casserole sur la tête, derrière un chariot.
+    sfx: [[wheel, -0.4], [hit, 0.05, -5]]
+    lines:
+      - ar: "رمضان داخل!!… الحقوا السمنة!"
+        en: "Ramadan's coming!!… Save the ghee!"
+  - pause: 2.0
+    scene: sweep      # D'un seul bras, il vide toute une étagère dans le chariot.
+    sfx: [[swish, 0.3], [clatter, 0.75], [clatter, 1.15, -4]]
+  - narration: j1
+    voice: J
+    scene: war        # « الجار », collé au mur pour le laisser passer.
+    lines:
+      - ar: "هو داخل… ولا داخلة حرب؟!"
+        en: "Is it Ramadan coming… or a war?!"
+  - narration: k2
+    voice: K
+    scene: kilo       # Le chariot monte plus haut que lui.
+    sfx: [[thud, "phrase 1", -6]]
+    lines:
+      - ar: "تلاتين كيلو مكرونة… كل يوم كيلو!"
+        en: "Thirty kilos of pasta… one for each day!"
+  - narration: k3
+    voice: K
+    scene: cans       # Un deuxième chariot, accroché au premier.
+    sfx: [[clatter, "phrase 0 +0.5", -4], [click, "phrase 1"]]
+    lines:
+      - ar: "وأربعين علبة صلصة… احتياطي!"
+        en: "And forty cans of tomato paste… as backup!"
+  - narration: j2
+    voice: J
+    scene: dates      # « الجار » montre, sur l'étagère vide, la dernière boîte.
+    lines:
+      - ar: "أنا عايز بس… علبة تمر."
+        en: "I only want… a box of dates."
+  - pause: 1.6
+    scene: snatch     # Il tend la main. Fwip : la boîte n'est plus là.
+    sfx: [[swish, 0.72]]
+  - narration: k4
+    voice: K
+    scene: thirty
+    lines:
+      - ar: "آسف… دي بتاعة يوم تلاتين!"
+        en: "Sorry… that one's for day thirty!"
+  - pause: 2.2
+    scene: train      # Trois chariots en train traversent la rue ; une boîte tombe devant « الحاج ».
+    sfx: [[wheel, 0.1], [clatter, 1.7]]
+  - narration: g1
+    voice: G
+    scene: why        # « الحاج » la ramasse, la regarde.
+    lines:
+      - ar: "كل ده… ليه؟"
+        en: "All this… for what?"
+  - narration: k5
+    voice: K
+    scene: why
+    lines:
+      - ar: "عشان الصيام يا حاج!"
+        en: "For the fasting, Hajj!"
+  - narration: g2
+    voice: G
+    scene: month      # Un temps.
+    lines:
+      - ar: "هو شهر صيام… ولا شهر أكل؟"
+        en: "Is it a month of fasting… or a month of eating?"
+  - pause: 2.6
+    scene: fridge     # Chez lui : il ferme le frigo avec le dos, puis les pieds. Clic. Silence. Tout explose.
+    sfx: [[stretch, 0.15], [stretch, 0.6], [click, 1.05], [hit, 1.75], [clatter, 1.95], [clatter, 2.25, -4]]
+  - narration: k6
+    voice: K
+    scene: bed        # La nuit : la nourriture dort dans son lit ; lui, par terre, sur un sac de riz.
+    lines:
+      - ar: "أهم حاجة… الأكل يكون مرتاح."
+        en: "What matters… is that the food is comfortable."
+  - pause: 1.4
+    scene: snores     # Un sac de pâtes ronfle.
+    sfx: [[snore, 0.1]]
+  - card: hadith.tirmidhi.2380
+    scene: snores
+  - narration: third
+    scene: snores
+    on_card: true          # dit sur la carte du hadith (son choix du 2026-12-04 pour cette série)
+    sources: [hadith.tirmidhi.2380]
+    lines:
+      - ar: "بنهزّر… بس النبي ﷺ قال إن ابن آدم ما بيملاش وعاء أوحش من بطنه… ولو لازم: تلت للأكل… وتلت للشرب… وتلت للنفَس."
+        en: "We're joking… but the Prophet ﷺ said no one fills a container worse than his stomach… and if he must: a third for food… a third for drink… a third for breath."
+  - verse: quran.7.31
+    scene: table      # Au coucher du soleil, ses trois chariots sont devenus une longue table dans la rue ; il tend au voisin la boîte de dattes.
+  - narration: meaning
+    scene: table
+    sources: [tafsir.muyassar.7.31]
+    lines:
+      - ar: "يعني كُل واشرب من الطيبات… بس باعتدال: في الأكل… وفي كل حاجة."
+        en: "Meaning: eat and drink of the good things… but in moderation: in food… and in everything."
+  - narration: close
+    scene: end        # La table, les lanternes, tous nous regardent.
+    sfx: [[clink, 0.3]]
+    lines:
+      - ar: "كل سنة وإنتم طيبين!… وابعتوها للي داخل رمضان… بتلات عربيات."
+        en: "Blessed Ramadan!… And send this to whoever is entering it… with three trolleys."

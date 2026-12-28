@@ -910,6 +910,32 @@
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
+    "7:31": {
+      "file": "007.mp3",
+      "start": 510.59,
+      "end": 527.91,
+      "seconds": 17.32,
+      "words": [
+        [1, 0.0, 1.14],
+        [2, 1.14, 2.44],
+        [3, 2.44, 3.04],
+        [4, 3.04, 4.3],
+        [5, 4.3, 5.3],
+        [6, 5.3, 5.94],
+        [7, 5.94, 6.88],
+        [8, 6.88, 8.64],
+        [9, 8.64, 9.64],
+        [10, 9.64, 10.14],
+        [11, 10.14, 11.98],
+        [12, 11.98, 13.68],
+        [13, 13.68, 14.08],
+        [14, 14.08, 14.98],
+        [15, 14.98, 17.32]
+      ],
+      "heard": "يابني آدم خذوا زينتكم عند كل مسجد وكلوا واشربوا ولا تسرفوا إنه لا يحب المسرفين",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
     "8:25": {
       "file": "008.mp3",
       "start": 407.93,
@@ -1516,6 +1542,22 @@
         [5, 3.64, 5.54]
       ],
       "heard": "وأن عذابي هو العذاب الأليم",
+      "match": 1.0,
+      "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
+    },
+    "15:99": {
+      "file": "015.mp3",
+      "start": 799.87,
+      "end": 807.43,
+      "seconds": 7.56,
+      "words": [
+        [1, 0.0, 0.74],
+        [2, 0.74, 1.58],
+        [3, 1.58, 2.46],
+        [4, 2.46, 3.92],
+        [5, 3.92, 7.56]
+      ],
+      "heard": "واعبد ربك حتى يأتيك اليقين",
       "match": 1.0,
       "method": "mp3quran.net marks snapped to the quietest moment; words by Whisper (large-v3-turbo)"
     },
