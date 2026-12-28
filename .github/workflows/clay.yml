@@ -21,7 +21,8 @@ on:
         description: "Light samples a pixel"
         default: "12"
   push:
-    paths: ["tools/clay/ask.json"]      # from a session's branch, before the workflow is on main: {"clip": …, "shares": …}
+    branches-ignore: [main]      # a merge that carries the last ask must not draw it all again
+    paths: ["tools/clay/ask.json"]      # from a session's branch: {"clip": …, "shares": …}
 
 permissions:
   contents: read
