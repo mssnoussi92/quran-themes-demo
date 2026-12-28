@@ -25,13 +25,13 @@ publish:
 segments:
   - narration: hook
     scene: hook
-    sfx: [[pop, -0.35], [impact, "phrase 1"]]
+    sfx: [[pop, -0.35], [impact, "phrase 1", -5]]
     lines:
       - ar: "كريم سأل مراته مالك؟… قالتله مفيش!"
         en: "Karim asked his wife: what's wrong?… She said: nothing!"
   - narration: coach
     scene: coach
-    sfx: [[cork, "phrase 1", -4], [swish, "phrase 2"]]
+    sfx: [[cork, "phrase 1", -8], [swish, "phrase 2"]]
     lines:
       - ar: "فتح الموبايل يدوّر على حل… طلعله الكوتش وِلعة: خبير «مفيش»!"
         en: "He looked for help on his phone… and got Coach Spark: expert in “nothing”!"
@@ -70,7 +70,7 @@ segments:
     sfx: [[stretch, 0.3], [stretch, 0.75], [split, 1.25]]      # le canapé s'allonge, puis gèle
   - narration: truth
     scene: truth
-    sfx: [[pop, "phrase 1 -0.1"], [pop, "phrase 1 +0.1"], [pop, "phrase 1 +0.3"], [pop, "phrase 2"]]
+    sfx: [[pop, 0.3], [pop, 0.62], [pop, 0.94], [pop, "phrase 2"]]
     lines:
       - ar: "ومنى؟… يومها كان صعب… ومستنياه يسأل مرة كمان."
         en: "And Mona?… She'd had a hard day… and was waiting for him to ask once more."

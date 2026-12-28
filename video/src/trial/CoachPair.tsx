@@ -215,11 +215,12 @@ const TITLE_2 = <SketchTitle x={540} y={420} lines={[{ text: "مراتك قال�
 const LOW: FaceSpec = { eyes: "half", brows: "worried", mouth: "flat", look: [0.8, 0.3] };
 
 const MAFISH: Record<string, Scene> = {
-  hook: { set: "", still: 2.4, back: (_f, _u, t) => <Room t={t} bare />, draw: (_u, t, at, cover) => {
+  hook: { set: "", still: 2.4, back: (_f, _u, t) => <Room t={t} bare />, draw: (u, t, at, cover) => {
+    const wave = cover ? 0 : Math.sin(t * 7) * 12 * (at(1) < 0 ? 1 : 0.2);
     const said = at(1) > -0.05 || cover;
     return (
       <>
-        <Two t={t} him={{ face: said ? { ...FACES.shock, look: [0.8, 0] } : { eyes: "open", brows: "worried", mouth: "flat", look: [0.9, 0] }, pose: ASKS }} her={{ face: { ...LOW, open: said && at(1) < 0.8 && !cover ? 0.3 : 0 }, pose: FOLDED }} />
+        <Push u={u} x={540} y={1100} still={cover}><Two t={t} him={{ face: said ? { ...FACES.shock, look: [0.8, 0] } : { eyes: "open", brows: "worried", mouth: "flat", look: [0.9, 0], open: at(0) > 0.9 && !cover ? 0.25 + 0.25 * Math.sin(t * 13) : 0 }, pose: P([-16, 10], [66 + wave, 60 + wave], [-8, 2], [8, -2], 6 + wave * 0.2, 6) }} her={{ face: { ...LOW, look: u > 0.8 && !said ? [0.95, -0.2] : LOW.look, open: said && at(1) < 0.8 && !cover ? 0.3 : 0 }, pose: FOLDED }} /></Push>
         {said ? <Marks x={330} y={856} r={186} n={4} from={-176} span={62} /> : null}
         <Nothing x={900} y={706} k={cover ? 1 : pop(at(1), 0)} to={[800, 850]} size={72} />
         {cover ? null : TITLE_2}
@@ -309,7 +310,8 @@ const MAFISH: Record<string, Scene> = {
         </>
       );
     }
-    const slide = ease(made, -0.15, 0.3);
+    const slide = ease(made, -0.15, 0.3);      // she comes in with it
+    const plate = ease(u, 0.25, 0.7);
     return (
       <>
         <Thought x={600} y={740} k={pop(u, 0.12)} to={[300, 980]}>{null}</Thought>
@@ -319,7 +321,7 @@ const MAFISH: Record<string, Scene> = {
           <g clipPath="url(#pair-memory)">
             <rect x={200} y={410} width={800} height={640} fill="#ffe9c2" />
             <g transform={`translate(${lerp(560, 0, slide)} 0)`}><Hany x={740} y={1210} s={0.96} half shadow={false} pose={P([-62, -30], [40, -100], [-8, 2], [8, -2])} face={FACES.joy} look={MONA} t={t} /></g>
-            <g transform={`translate(${lerp(1100, 520, slide)} 930) scale(0.86)`}>
+            <g transform={`translate(${lerp(lerp(1100, 610, plate), 520, slide)} 930) scale(0.86)`}>
               {[-70, 0, 70].map((x, i) => <path key={x} d={`M ${x} -168 q ${16 * Math.sin(t * 3 + i)} -30 0 -56 q ${-16 * Math.sin(t * 3 + i)} -26 0 -48`} stroke="#fff" strokeWidth={10} fill="none" strokeLinecap="round" />)}
               <Mahshi t={t} />
             </g>
@@ -360,7 +362,7 @@ const MAFISH: Record<string, Scene> = {
   } },
   // Her side: what the day was, and the one thing she waits for.
   truth: { set: "", still: 2.6, back: (_f, _u, t) => <Room t={t} bare night={0.7} />, draw: (u, t, at) => {
-    const [day, waits] = [at(1), at(2)];
+    const waits = at(2);
     const now = waits > -0.1;
     return (
       <>
@@ -373,7 +375,7 @@ const MAFISH: Record<string, Scene> = {
         ) : (
           <>
             <Thought x={390} y={560} k={pop(u, 0.1)} to={[600, 800]}>{null}</Thought>
-            {[[270, 510, 0], [500, 510, 1], [390, 650, 2]].map(([x, y, i]) => <Pop key={i} x={x} y={y} k={pop(day, -0.1 + i * 0.2)}><g transform={`translate(${x} ${y}) scale(0.92)`}><Day i={i} t={t} /></g></Pop>)}
+            {[[270, 510, 0], [500, 510, 1], [390, 650, 2]].map(([x, y, i]) => <Pop key={i} x={x} y={y} k={pop(u, 0.3 + i * 0.32)}><g transform={`translate(${x} ${y}) scale(0.92)`}><Day i={i} t={t} /></g></Pop>)}
           </>
         )}
       </>
@@ -426,6 +428,8 @@ const MAFISH: Record<string, Scene> = {
 
 // --------------------------------------------------------------------------------------------- « ناقص ملح » (Bukhari 5409, 25:74)
 
+/** A slow push towards what matters, from the first frame. */
+const Push: React.FC<{ u: number; x: number; y: number; k?: number; still?: boolean; children: React.ReactNode }> = ({ u, x, y, k = 0.022, still, children }) => <g transform={still ? undefined : `translate(${x} ${y}) scale(${1 + k * Math.min(4, u)}) translate(${-x} ${-y})`}>{children}</g>;
 /** What is on the plate: her dish, whole. In the plate's own measures. */
 const Dish: React.FC = () => (
   <g>
@@ -443,8 +447,8 @@ const Cellar: React.FC = () => (
 );
 const Water: React.FC = () => <g><path d="M -36 24 L -44 -84 L 44 -84 L 36 24 Q 0 36 -36 24 Z" fill="#eaf7ff" stroke={INK} strokeWidth={9} strokeLinejoin="round" /><path d="M -34 20 L -39 -46 Q 0 -34 39 -46 L 34 20 Q 0 30 -34 20 Z" fill="#8fd3ff" /></g>;
 /** A mountain of salt, h high, on the plate; its shade on the right. */
-const Salt: React.FC<{ h: number }> = ({ h }) => h <= 2 ? null : (() => {
-  const w = Math.min(290, 90 + h * 0.62);
+const Salt: React.FC<{ h: number }> = ({ h }) => h <= 26 ? null : (() => {
+  const w = Math.min(290, 40 + h * 0.9);
   return (
     <g>
       <path d={`M ${-w} 6 Q ${-w * 0.62} ${-h * 0.2} ${-w * 0.34} ${-h * 0.66} Q ${-w * 0.12} ${-h * 1.04} ${w * 0.04} ${-h} Q ${w * 0.2} ${-h * 0.96} ${w * 0.36} ${-h * 0.6} Q ${w * 0.66} ${-h * 0.16} ${w} 6 Q 0 34 ${-w} 6 Z`} fill="#fff" stroke={INK} strokeWidth={11} strokeLinejoin="round" />
@@ -534,9 +538,9 @@ const Tears: React.FC<{ x: number; y: number; t: number; k: number }> = ({ x, y,
 );
 
 const MALH: Record<string, Scene> = {
-  hook: { set: "", still: 3, back: (_f, _u, t) => <Room t={t} bare />, draw: (_u, t, at, cover) => (
+  hook: { set: "", still: 3, back: (_f, _u, t) => <Room t={t} bare />, draw: (u, t, at, cover) => (
     <>
-      <Dinner t={t} him={{ face: { eyes: "half", brows: "one", mouth: "flat", look: [0.3, 0.6] }, pose: P([-30, 60], [58, 96], [0, 0], [0, 0], 0, 4) }} her={{ face: { ...FACES.shock, look: [-0.8, 0] }, pose: P([-120, -110], [120, 110], [0, 0], [0, 0], 0, -2) }} />
+      <Push u={u} x={540} y={1240} still={cover}><Dinner t={t} him={{ face: { eyes: "half", brows: "one", mouth: "flat", look: [0.3, 0.6], open: cover || at(1) > -0.1 ? 0 : 0.35 * Math.abs(Math.sin(t * 8)) }, pose: P([-30, 60], [58, 96 + (cover || at(1) > 0 ? 0 : 14 * Math.sin(t * 8))], [0, 0], [0, 0], 0, 4 + (cover || at(1) > 0 ? 0 : 3 * Math.sin(t * 8))), right: <Spoon r={-30} /> }} her={{ face: { ...FACES.shock, look: [-0.8, 0] }, pose: P([-120, -110], [120, 110], [0, 0], [0, 0], cover ? 0 : 2.5 * Math.sin(t * 9), -2) }} /></Push>
       {at(1) > -0.1 || cover ? <Marks x={320} y={900} r={214} n={5} from={-176} span={76} /> : null}
       {cover ? null : <SketchTitle x={540} y={430} lines={[{ text: "الأكل", size: 120 }, { text: "ناقص ملح؟!", band: true, size: 130 }]} />}
     </>
@@ -609,6 +613,7 @@ const MALH: Record<string, Scene> = {
     }
     return (
       <>
+        {Array.from({ length: 26 }, (_, i) => <rect key={i} x={-9} y={-14} width={18} height={28} rx={4} fill={["#ffd81f", "#ffffff", "#18a999", "#7b3fd0"][i % 4]} stroke={INK} strokeWidth={4} transform={`translate(${rnd(i) * 1080} ${360 + ((rnd(i + 40) + t * (0.16 + 0.1 * rnd(i + 9))) % 1) * 1040}) rotate(${t * 160 * (rnd(i + 5) - 0.5) + i * 40})`} />)}
         <g transform={`translate(560 ${F + 30}) scale(${0.94 * pop(u, u - at(1), 0.35)})`}><ellipse cy={10} rx={390} ry={44} fill="#fff" stroke={INK} strokeWidth={11} /><Cake /></g>
         <Hany x={210} y={F + 40} s={0.8} pose={bite > 0 ? P([-30, 30], [40 + Math.sin(t * 8) * 8, 118], [-8, 2], [8, -2], 0, 4) : P([-50, -60], [40, 60], [-8, 2], [8, -2])} face={bite > 0 ? { eyes: "happy", brows: "none", mouth: "smile", open: 0.4 * Math.abs(Math.sin(t * 9)) } : FACES.joy} look={GROOM} t={t} front={Bow} right={bite > 0 ? <g transform="translate(16 -44)"><CakeSlice s={0.8} /></g> : undefined} />
         <Hany x={870} y={F + 40} s={0.8} pose={P([-40, 100], [40, -100], [-8, 2], [8, -2], 0, bite > 0 ? -6 : 2)} face={bite > 0 ? { eyes: "open", brows: "up", mouth: "smile", look: [-0.9, 0] } : FACES.joy} look={BRIDE} t={t + 2} front={<Dress colour="#ffffff" fold="#cfd4de" wide />} />
@@ -680,7 +685,7 @@ const MALH: Record<string, Scene> = {
       );
     }
     const lift = ease(u, 0.1, 0.5);
-    return <Dinner t={t} him={{ look: greener(0.9), face: { eyes: "happy", brows: "worried", mouth: "wobble" } }} her={{ face: { eyes: "open", brows: "one", mouth: "flat", open: lift > 0.9 ? 0.5 : 0, look: [-0.3, 0.6] }, pose: P([lerp(-20, -58, lift), lerp(20, -150, lift)], [34, -40], [0, 0], [0, 0], 0, 4), left: <Spoon r={30} full={<circle cy={-124} r={20} fill="#fff" stroke={INK} strokeWidth={6} />} /> }} plate={<Plate />} right={<g />} />;
+    return <Dinner t={t} him={{ look: greener(0.9), face: { eyes: "happy", brows: "worried", mouth: "wobble" } }} her={{ face: { eyes: "open", brows: "one", mouth: "flat", open: lift > 0.9 ? 0.5 : 0, look: [-0.3, 0.6] }, pose: P([lerp(-20, -58, lift), lerp(20, -150, lift)], [34, -40], [0, 0], [0, 0], 0, 4), left: <Spoon r={30} full={<circle cy={-124} r={20} fill="#fff" stroke={INK} strokeWidth={6} />} /> }} plate={<Plate>{[-58, -20, 14, 52, 80].map((x, i) => <circle key={x} cx={x} cy={-12 + (i % 2) * 14} r={9} fill="#fff" stroke={INK} strokeWidth={5} />)}</Plate>} right={<g />} />;
   } },
   // The evening of the same table: two glasses of water, and nobody is to blame.
   turn: { set: "", back: (_f, u, t) => <Room t={t} bare night={ease(u, 0, 0.8)} />, draw: (_u, t) => (
