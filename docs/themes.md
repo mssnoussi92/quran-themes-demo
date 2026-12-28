@@ -2253,6 +2253,9 @@ jaune), jamais le script.
 - **Épisode 1, « شاف رسالتك… وما ردّش؟! »** (`seen`, 17:53, al-Muyassar) : script et nom validés le 2026-12-28 ; sa
   correction du même jour : le message de هاني est « عندي مشكلة… ومحتاجلك » (« وحشتني » se lisait comme une histoire
   d'amour). `docs/scripts/coach.md`.
+- **Épisodes 2 et 3, le couple** (sa demande, 2026-12-28 : « un autre vidéo ou 2 comme celui-là, la علاقة بين الأزواج ») :
+  « مراتك قالت «مفيش»؟! » (`mafish`, 30:21) et « الأكل ناقص ملح؟! » (`malh`, Bukhari 5409 et 25:74) ; scripts à valider,
+  `docs/scripts/coach-2-3.md`.
 - **Ce que la série change** : une seule voix (une requête par épisode, contre quatre pour « فيه ناس كده »), le sous-titre
   mot à mot, le sketch avant le verset (42 s) et le retour du sketch après (10 s).
 - **Garde-fous** : le « كوتش » n'est ni à l'écran ni nommé pendant le verset et son sens ; ses conseils sont rapportés

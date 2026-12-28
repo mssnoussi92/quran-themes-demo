@@ -5634,3 +5634,41 @@
   text_ar: وَقُل لِّعِبَادِى يَقُولُوا۟ ٱلَّتِى هِىَ أَحْسَنُ ۚ إِنَّ ٱلشَّيْطَـٰنَ يَنزَغُ بَيْنَهُمْ ۚ إِنَّ ٱلشَّيْطَـٰنَ كَانَ لِلْإِنسَـٰنِ عَدُوًّا مُّبِينًا
   text_en: And tell My servants to say that which is best. Indeed, Satan induces [dissension] among them. Indeed Satan is ever, to mankind, a clear enemy.
   text_fr: Et dis à Mes serviteurs d’exprimer les meilleures paroles, car le Diable (Satan) sème la discorde parmi eux. Le Diable (Satan) est certes, pour l’homme, un ennemi déclaré.
+- id: quran.30.21
+  type: ayah
+  ref: {surah: 30, ayah: 21}
+  url: https://quran.com/30/21
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=30:21
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=30:21
+    translator: Saheeh International
+    surah_ar: الروم
+    surah_en: Ar-Rum
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=30:21
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "Les époux, un signe : affection et miséricorde ; récité entier (الكوتش ولعة 2, mafish, proposé le 2026-12-28)"
+  text_ar: وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
+  text_en: And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.
+  text_fr: Et parmi Ses signes Il a créé de vous, pour vous, des épouses pour que vous viviez en tranquillité avec elles et Il a mis entre vous de l’affection et de la bonté. Il y a en cela des preuves pour des gens qui réfléchissent.
+- id: quran.25.74
+  type: ayah
+  ref: {surah: 25, ayah: 74}
+  url: https://quran.com/25/74
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/quran/verses/uthmani?verse_key=25:74
+    text_en: https://api.quran.com/api/v4/quran/translations/20?verse_key=25:74
+    translator: Saheeh International
+    surah_ar: الفرقان
+    surah_en: Al-Furqan
+    text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=25:74
+    translator_fr: Muhammad Hamidullah
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "La du'a des serviteurs du Tout-Miséricordieux pour leurs époux et leurs enfants ; récité entier (الكوتش ولعة 3, malh, proposé le 2026-12-28)"
+  text_ar: وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
+  text_en: And those who say, "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous."
+  text_fr: 'et ceux qui disent : “Notre Seigneur! Donne-nous, en nos épouses et nos descendants, la joie des yeux, et fais de nous un guide pour les pieux !”'

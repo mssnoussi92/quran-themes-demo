@@ -1,0 +1,90 @@
+# « الكوتش ولعة » 2 (docs/scripts/coach-2-3.md) : elle a dit « مفيش », il a demandé à un « expert » ; 30:21. Demandé par le
+# propriétaire le 2026-12-28 (« un autre vidéo ou 2 comme celui-là, la relation entre époux »). Script à valider.
+# - Le sens repose sur al-Muyassar (« محبة وشفقة ») ; « تحسّوا ببعض… من غير كلام » explique « شفقة » et est de nous.
+# - Le « كوتش » n'est ni à l'écran ni nommé de la réplique d'avant le verset à la fin de son sens.
+# - Ni divorce, ni seconde épouse, ni moquerie de l'un des deux : celui qui se trompe, c'est le conseil.
+id: mafish
+handle: "@quran_words_daily"
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
+text: 187-trial-mafish
+clip: { source: generated, kind: night, seconds: 20, rate: 1, position: "50% 50%", shift: 0, brightness: 1, ground: "#02040b", horizon: 1590, veil: 0.6, landscape: { side: left, horizon: 700, brightness: 1 } }
+ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 90, level: -38 }
+cover: { scene: hook, title: "مراتك قالت «مفيش»؟!", tag: "الكوتش ولعة · 2", focus: 1000 }
+publish:
+  title: { ar: "مراتك قالت «مفيش»؟!", en: "Your wife said “nothing”?!" }
+  part: 2
+  hashtags: ["#الزواج", "#سورة_الروم"]
+  hook:      # légende courte ; proposée par la session, à valider avec la vidéo
+    ar: "مراتك قالت «مفيش»؟ قبل ما تصدّق… شوف كريم عمل إيه."
+    en: "Your wife said “nothing”? Before you believe it… see what Karim did."
+  description:      # YouTube ; proposée par la session, à valider avec la vidéo
+    ar: "كريم سأل مراته مالها، قالتله «مفيش»… فسأل «خبير» على الموبايل بدل ما يسألها مرة كمان. حكاية متخيّلة، والآية من سورة الروم (30:21) عن المودة والرحمة بين الزوجين."
+    en: "Karim asked his wife what was wrong and she said “nothing”… so he asked an “expert” on his phone instead of asking her once more. The story is made up; the verse is from Surah Ar-Rum (30:21), on affection and mercy between spouses."
+segments:
+  - narration: hook
+    scene: hook
+    lines:
+      - ar: "كريم سأل مراته مالك؟… قالتله مفيش!"
+        en: "Karim asked his wife: what's wrong?… She said: nothing!"
+  - narration: coach
+    scene: coach
+    lines:
+      - ar: "فتح الموبايل يدوّر على حل… طلعله الكوتش وِلعة: خبير «مفيش»!"
+        en: "He looked for help on his phone… and got Coach Spark: expert in “nothing”!"
+  - narration: one
+    scene: one
+    lines:
+      - ar: "قاله: مفيش واحدة؟… يبقى مخبية حاجة!"
+        en: "He said: one “nothing”?… She's hiding something!"
+  - narration: two
+    scene: two
+    lines:
+      - ar: "مفيش مرتين؟… يبقى بتحضّر شنطتها!"
+        en: "Two “nothings”?… She's packing her bag!"
+  - narration: smile
+    scene: smile
+    lines:
+      - ar: "مفيش… وابتسمت؟… اجري!"
+        en: "“Nothing”… with a smile?… RUN!"
+  - narration: mahshi
+    scene: mahshi
+    lines:
+      - ar: "وكريم افتكر: امبارح عملتله محشي… كان محشي الوداع!"
+        en: "And Karim remembered: last night she made him mahshi… it was the farewell mahshi!"
+  - narration: advice
+    scene: advice
+    lines:
+      - ar: "الكوتش قاله: اتقل… وما تسألهاش تاني."
+        en: "Coach Spark said: play it cool… and don't ask her again."
+  - pause: 2.2
+    scene: sofa
+  - narration: truth
+    scene: truth
+    lines:
+      - ar: "ومنى؟… يومها كان صعب… ومستنياه يسأل مرة كمان."
+        en: "And Mona?… She'd had a hard day… and was waiting for him to ask once more."
+  - narration: turn
+    scene: turn
+    lines:
+      - ar: "الحكاية دي من خيالنا… بس اسمع ربنا قال إيه عن الجواز."
+        en: "This story is made up… but hear what Allah says about marriage."
+  - verse: quran.30.21
+    scene: warm
+  - narration: meaning
+    scene: warm
+    sources: [tafsir.muyassar.30.21]
+    lines:
+      - ar: "يعني حب… وشفقة: تحسّوا ببعض… من غير كلام."
+        en: "Meaning love… and compassion: feeling for each other… without a word."
+  - narration: again
+    scene: again
+    lines:
+      - ar: "وكريم سأل مرة كمان: «مالك؟»"
+        en: "And Karim asked once more: “What's wrong?”"
+  - pause: 2.4
+    scene: talks
+  - narration: share
+    scene: share
+    lines:
+      - ar: "ابعتها لحد سمع مفيش… وصدّقها."
+        en: "Send this to someone who heard “nothing”… and believed it."

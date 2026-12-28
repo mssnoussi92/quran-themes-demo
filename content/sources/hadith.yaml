@@ -2688,3 +2688,24 @@
   notes: "L'abeille (« أعطى كل شيء خلقه », épisode 1) : montré en carte, son sens dit par le narrateur. Hors des recueils de la politique : exception pour ce seul hadith, décision du propriétaire du 2026-12-27 (content/policy.yaml, hadith.exceptions). Al-Bayhaqi, Shu'ab al-Iman (Zaghlul 5766, ar-Rushd 5382-5383, « عود شجر » au lieu de « عود نخر »), de Abdullah ibn Amr ; Ahmad 6872 en version longue. Étude : docs/scripts/khalq.md."
   excerpt_ar: مَثَلُ المُؤْمِنِ مَثَلُ النَّحْلَةِ إِنْ أَكَلَتْ أَكَلَتْ طَيِّبًا وَإِنْ وَضَعَتْ وَضَعَتْ طَيِّبًا وَإِنْ وَقَعَتْ عَلَى عُودٍ نَخِرٍ لمْ تَكْسِرْهُ
   text_ar: مَثَلُ المُؤْمِنِ مَثَلُ النَّحْلَةِ إِنْ أَكَلَتْ أَكَلَتْ طَيِّبًا وَإِنْ وَضَعَتْ وَضَعَتْ طَيِّبًا وَإِنْ وَقَعَتْ عَلَى عُودٍ نَخِرٍ لمْ تَكْسِرْهُ وَمَثَلُ المُؤْمِنِ مَثَلُ سَبِيكَةِ الذَّهَبِ إِنْ نَفَخْتَ عَلَيْهَا احْمَرَّتْ وَإِنْ وَزِنَتْ لَمْ تَنْقُصْ
+- id: hadith.bukhari.5409
+  type: hadith
+  ref: {collection: bukhari, number: 5409}
+  grade: sahih
+  graded_by: Sahih al-Bukhari
+  url: https://sunnah.com/bukhari:5409
+  origin:
+    api: hadith-api (fawazahmed0)
+    text_ar: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/ara-bukhari/5409.json
+    text_en: https://cdn.jsdelivr.net/gh/fawazahmed0/hadith-api@1/editions/eng-bukhari/5409.json
+    translator: Muhsin Khan
+    book: 70
+    hadith_in_book: 37
+    retrieved: '2026-12-28'
+  described_by: Abu Huraira
+  status: proposed
+  notes: "Il n'a jamais critiqué un plat : la carte montrée, son sens dit par le narrateur (الكوتش ولعة 3, malh, proposé le 2026-12-28) ; aussi Bukhari 3563, Muslim 2064"
+  excerpt_ar: "مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ"
+  excerpt_en: "The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it"
+  text_ar: حَدَّثَنَا مُحَمَّدُ بْنُ كَثِيرٍ، أَخْبَرَنَا سُفْيَانُ، عَنِ الأَعْمَشِ، عَنْ أَبِي حَازِمٍ، عَنْ أَبِي هُرَيْرَةَ، قَالَ مَا عَابَ النَّبِيُّ صلى الله عليه وسلم طَعَامًا قَطُّ، إِنِ اشْتَهَاهُ أَكَلَهُ، وَإِنْ كَرِهَهُ تَرَكَهُ‏.‏
+  text_en: Narrated Abu Huraira:The Prophet (ﷺ) never criticized any food (he was invited to) but he used to eat if he liked the food, and leave it if he disliked it

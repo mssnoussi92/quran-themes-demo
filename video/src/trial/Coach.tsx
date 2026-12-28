@@ -30,14 +30,14 @@ const Sun: React.FC<{ a: string; b: string; t: number; cx?: number; cy?: number 
     </g>
   </g>
 );
-const sun = (a: string, b: string) => (_f: unknown, _u: number, t: number) => <Sun a={a} b={b} t={t} />;
+export const sun = (a: string, b: string) => (_f: unknown, _u: number, t: number) => <Sun a={a} b={b} t={t} />;
 
 /** The floor line of his living room, and the front door in it (`door`: 0 shut, 1 open on the lit stairs). */
-const FLOOR = 1240;
-const DOOR = { x: 716, w: 276, top: 590 };
+export const FLOOR = 1240;
+export const DOOR = { x: 716, w: 276, top: 590 };
 /** His living room in the evening: a night window over the sofa, a lamp that is on, the front door on the right. `night`:
  * the colours calm down (the turn, the verse and its meaning). `shake`: somebody knocks. */
-const Room: React.FC<{ t: number; door?: number; night?: number; shake?: number; bare?: boolean }> = ({ t, door = 0, night = 0, shake = 0, bare }) => {
+export const Room: React.FC<{ t: number; door?: number; night?: number; shake?: number; bare?: boolean }> = ({ t, door = 0, night = 0, shake = 0, bare }) => {
   const { x, w, top } = DOOR;
   const leaf = lerp(w, 50, door);
   return (

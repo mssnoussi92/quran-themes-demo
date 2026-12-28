@@ -23,6 +23,11 @@
           "type": "string",
           "minLength": 1
         },
+        "described_by": {
+          "description": "For a hadith that tells what the Prophet did, not what he said (« ma 'aba n-nabiyyu ta'aman qatt », Bukhari 5409): the Companion whose words these are. The published text has no quotation marks, so excerpt_ar is a passage of the Companion's words in text_ar (validate.py); a script never calls it a saying of the Prophet",
+          "type": "string",
+          "minLength": 1
+        },
         "excerpt_en": {
           "description": "Passage of text_en shown as the English subtitle (copied from it, never typed: validate.py checks it is part of text_en)",
           "type": "string",

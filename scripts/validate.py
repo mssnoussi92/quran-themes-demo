@@ -100,7 +100,9 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
             if "excerpt_ar" in src:
                 if src["type"] != "hadith":
                     report.error(where, "excerpt_ar is only for a hadith")
-                elif tidy(src["excerpt_ar"]) not in tidy(src.get("text_ar") or "" if sid in alone else prophet_words(src.get("text_ar") or "")):
+                elif src.get("described_by") and prophet_words(src.get("text_ar") or ""):
+                    report.error(where, "described_by is for a hadith without a saying of the Prophet: this one quotes his words")
+                elif tidy(src["excerpt_ar"]) not in tidy(src.get("text_ar") or "" if sid in alone or src.get("described_by") else prophet_words(src.get("text_ar") or "")):
                     report.error(where, "excerpt_ar is not a passage of the Prophet's words in text_ar")
                 if "excerpt_en" not in src and sid not in alone:
                     report.error(where, "excerpt_ar needs excerpt_en, its English")

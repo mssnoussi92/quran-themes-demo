@@ -60,6 +60,19 @@ def test_a_tirmidhi_hadith_needs_al_albani_to_accept_it(copy):
     refused(copy.validate(), "grades it 'Daif', outside content/policy.yaml; status must be excluded")
 
 
+def test_a_companion_describing_the_prophet_is_never_shown_as_his_words(copy):
+    """Bukhari 5409 (« he never criticised food ») is Abu Huraira's: `described_by` says so, and only such a hadith has it."""
+    registry = copy.load("content/sources/hadith.yaml")
+    told = next(e for e in registry if e["id"] == "hadith.bukhari.5409")
+    name = told.pop("described_by")
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "[hadith.bukhari.5409]: excerpt_ar is not a passage of the Prophet's words in text_ar")
+    told["described_by"] = name
+    next(e for e in registry if e["id"] == "hadith.bukhari.1442")["described_by"] = name      # this one quotes his words
+    copy.dump("content/sources/hadith.yaml", registry)
+    refused(copy.validate(), "[hadith.bukhari.1442]: described_by is for a hadith without a saying of the Prophet")
+
+
 def test_a_collection_outside_the_policy_cannot_be_quoted(copy):
     registry = copy.load("content/sources/hadith.yaml")
     hadith = next(e for e in registry if e["id"].startswith("hadith.bukhari"))

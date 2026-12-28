@@ -3189,3 +3189,29 @@
   status: proposed
   notes: "« فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة » (الكوتش ولعة, seen, proposé le 2026-12-28)"
   text_ar: وقل لعبادي المؤمنين يقولوا في تخاطبهم وتحاورهم الكلام الحسن الطيب؛ فإنهم إن لم يفعلوا ذلك ألقى الشيطان بينهم العداوة والفساد والخصام. إن الشيطان كان للإنسان عدوًا ظاهر العداوة.
+- id: tafsir.muyassar.30.21
+  type: tafsir
+  ref: {edition: muyassar, surah: 30, ayah: 21}
+  url: https://quran.com/30:21/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/30:21
+    edition: Tafsir Muyassar
+    verses: ["30:21"]
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "« وجعل بين المرأة وزوجها محبة وشفقة » (الكوتش ولعة 2, mafish, proposé le 2026-12-28)"
+  text_ar: ومن آياته الدالة على عظمته وكمال قدرته أن خلق لأجلكم من جنسكم -أيها الرجال- أزواجًا; لتطمئن نفوسكم إليها وتسكن، وجعل بين المرأة وزوجها محبة وشفقة، إن في خلق الله ذلك لآيات دالة على قدرة الله ووحدانيته لقوم يتفكرون، ويتدبرون.
+- id: tafsir.muyassar.25.74
+  type: tafsir
+  ref: {edition: muyassar, surah: 25, ayah: 74}
+  url: https://quran.com/25:74/tafsirs/ar-tafsir-muyassar
+  origin:
+    api: quran.com v4
+    text_ar: https://api.quran.com/api/v4/tafsirs/16/by_ayah/25:74
+    edition: Tafsir Muyassar
+    verses: ["25:74"]
+    retrieved: '2026-12-28'
+  status: proposed
+  notes: "« ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا » (الكوتش ولعة 3, malh, proposé le 2026-12-28)"
+  text_ar: 'والذين يسألون الله تعالى قائلين: ربنا هب لنا مِن أزواجنا وذريَّاتنا ما تَقَرُّ به أعيننا، وفيه أنسنا وسرورنا، واجعلنا قدوة يُقتدى بنا في الخير.'

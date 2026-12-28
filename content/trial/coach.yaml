@@ -5,7 +5,7 @@
 id: coach
 files: coach                     # début du nom des vidéos : coach-short-<n>-<id>.mp4
 title: { ar: "الكوتش ولعة", en: "Coach Spark" }      # le nom anglais : dit avec le nom arabe dans la question du 2026-12-28 ; à valider avec les textes
-shorts: [seen]
+shorts: [seen, mafish, malh]
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]
 publish:
