@@ -1724,7 +1724,7 @@ ses quatorze scènes dans la rue du pilote et dans un décor nouveau (le salon d
 brouillon muet de 1:18 vérifié sur planches. Ce que l'image précise par rapport au script validé est écrit à la fin de
 `docs/scripts/nas-2-5.md` (« notes de production »). Restent ses quatre voix, le rendu et ses validations.
 
-## Série en préparation : « أعطى كل شيء خلقه », une créature et ce que Dieu lui a donné (idée du propriétaire, 2026-12-21)
+## Série en production : « أعطى كل شيء خلقه », une créature et ce que Dieu lui a donné (idée du propriétaire, 2026-12-21)
 
 **Sa demande (2026-12-21)** : deux reels Facebook enregistrés (l'éléphant en pâte à modeler de « سر الخلقة », 86 277
 j'aime ; le mari qui ronfle de « ASAP », 13 211 j'aime) et « Analyse ces 2 styles de vidéo et essaye de l'adapter pour
@@ -1768,6 +1768,9 @@ la légende ; et sa proposition : l'abeille, avec le hadith qui en fait l'image 
   est l'épisode 2 ; « Oui, ce hadith seulement » (al-Bayhaqi, *Sahih al-Jami'* 5846, `hadith.exceptions` de
   `content/policy.yaml` ; « رواه البيهقي · حسّنه الألباني » écrit sur la carte) ; « Je valide le script « نحلة » ». L'essai en
   faux 3D (FLUX) est donc abandonné pour cette série.
+- **Épisode 1, l'abeille (1:12), tout validé par lui le 2026-12-28** (question à choix : « Je valide tout l'abeille » : la vidéo,
+  la voix de la mouche `Zubenelgenubi`, sa dernière réplique dite à voix haute et non chuchotée, la couverture, les textes, le
+  nom anglais « He Gave Everything Its Form », ses trois sources). Au calendrier le samedi 2 janvier à 16 h.
 
 **Un épisode (forme proposée, à écrire avec le skill `write-hook` ; ≈ 1 min)** :
 1. 0 à 3 s : l'animal **sans** ce qu'il a reçu, qui échoue (l'éléphant sans trompe, l'eau en bas, la nourriture en
@@ -2252,10 +2255,11 @@ jaune), jamais le script.
   Un personnage qui revient, un malentendu par épisode.
 - **Épisode 1, « شاف رسالتك… وما ردّش؟! »** (`seen`, 17:53, al-Muyassar) : script et nom validés le 2026-12-28 ; sa
   correction du même jour : le message de هاني est « عندي مشكلة… ومحتاجلك » (« وحشتني » se lisait comme une histoire
-  d'amour). `docs/scripts/coach.md`.
+  d'amour). `docs/scripts/coach.md`. **Tout validé par lui le 2026-12-28** (1:12) ; au calendrier le samedi 9 janvier.
 - **Épisodes 2 et 3, le couple** (sa demande, 2026-12-28 : « un autre vidéo ou 2 comme celui-là, la علاقة بين الأزواج ») :
   « مراتك قالت «مفيش»؟! » (`mafish`, 30:21) et « الأكل ناقص ملح؟! » (`malh`, Bukhari 5409 et 25:74) ; scripts
-  validés par lui le même jour (`docs/scripts/coach-2-3.md`), et la femme dessinée et voilée, son choix sur images.
+  validés par lui le même jour (`docs/scripts/coach-2-3.md`), et la femme dessinée et voilée, son choix sur images. **Tout validé par lui le 2026-12-28**
+  (1:23 et 1:17 : vidéos, voix, couvertures, textes, sources) ; au calendrier les vendredis 15 et 22 janvier.
 - **Ce que la série change** : une seule voix (une requête par épisode, contre quatre pour « فيه ناس كده »), le sous-titre
   mot à mot, le sketch avant le verset (42 s) et le retour du sketch après (10 s).
 - **Garde-fous** : le « كوتش » n'est ni à l'écran ni nommé pendant le verset et son sens ; ses conseils sont rapportés

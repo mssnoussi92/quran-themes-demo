@@ -3,7 +3,8 @@
 # choix du même jour) ; l'éléphant sans sa trompe est l'épisode 2.
 id: khalq
 files: khalq                     # début du nom des vidéos : khalq-short-<n>-<id>.mp4
-title: { ar: "أعطى كل شيء خلقه", en: "He Gave Everything Its Form" }      # le nom arabe : son choix du 2026-12-21 (de 20:50) ; le nom anglais, d'après la traduction du registre : proposé, à valider avec les textes
+validated: { by: mssnoussi92, on: 2026-12-28, what: [title, publish] }      # « Je valide tout l'abeille » : le nom anglais, et ce que les textes de la série ont en commun ; chaque épisode porte sa propre validation
+title: { ar: "أعطى كل شيء خلقه", en: "He Gave Everything Its Form" }      # le nom arabe : son choix du 2026-12-21 (de 20:50) ; le nom anglais, d'après la traduction du registre : validé par lui le 2026-12-28 avec l'épisode 1
 shorts: [nahla]
 handle: "@quran_words_daily"
 platforms: [facebook, instagram, youtube]

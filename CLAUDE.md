@@ -289,8 +289,8 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   inchangé » ; shorts rendus de nouveau), et **ses textes, avec « قصة يوسف: » en tête des titres YouTube des shorts**
   (`youtube_title` ; Facebook et Instagram gardent le titre court). **Tout est donc validé, et au calendrier** (son choix
   du même jour : « Yusuf 11 janv., paraboles 18 janv. ») : Yusuf, le film le lundi 11 janvier et ses shorts du 12 au 14 ;
-  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (15, 16, 22 et
-  23, 25, 26 janvier) : le stock finit le mardi 26 janvier (fiches : `docs/themes.md`) ; sur `main` (PR #120), fichiers
+  les paraboles, le film le lundi 18 et ses shorts du 19 au 21 ; « بص تاني » et « خريطة كلمة » reculent (du 16 au 29
+  janvier depuis le 2026-12-28) : le stock finit le dimanche 31 janvier (fiches : `docs/themes.md`) ; sur `main` (PR #120), fichiers
   publics (`page-yusuf`, `page-yusuf-9x16`, `page-amthal`, `page-amthal-9x16`), sur sa page.
 - **Une série de sketches dialogués, « فيه ناس كده », en production** (sa demande, 2026-12-04 : « une série animée funny
   comme cela, par exemple sur الحسد », d'après un sketch filmé qu'il a envoyé ; `reference/hasad-sketch-analysis.md`) : une
@@ -332,13 +332,17 @@ La session est l'orchestrateur : elle fait le plan, confie ce qui s'y prête, re
   شؤون », un dicton), les animaux d'abord. **Son go le 2026-12-27**, et ses choix : la vraie 3D par Blender, en argile
   (`tools/clay/`, workflow `clay`, 12 images par seconde), l'abeille d'abord (« إنت نحلة ولا دبّانة؟! », `nahla`, 16:68 et
   le hadith de l'abeille), l'éléphant ensuite ; **script validé le même jour** (`docs/scripts/khalq.md`, avec les chiffres
-  d'audience sur lesquels il repose), voix faites, en production (fiche : `docs/themes.md`).
+  d'audience sur lesquels il repose) ; **l'épisode 1 (1:12), tout validé par lui le 2026-12-28** (« Je valide tout l'abeille » : la vidéo, la
+  voix de la mouche, les textes, le nom anglais « He Gave Everything Its Form », ses trois sources) ; **au calendrier le samedi
+  2 janvier** ; fichiers publics `page-khalq` (fiche : `docs/themes.md`).
 - **Une série de satire racontée, « الكوتش ولعة »** (« Coach Spark » ; sa demande d'un autre style et son choix « A · La
   satire racontée », 2026-12-28) : un conteur seul, un « expert » du téléphone qui met le feu à une histoire banale, le mot dit
   en jaune (`video/src/trial/Coach.tsx`, `docs/scripts/coach.md`). **L'épisode 1, « شاف رسالتك… وما ردّش؟! » (`seen`, 17:53,
-  1:12), tout validé par lui le 2026-12-28** (« Je valide tout l'épisode 1 ») ; à placer au calendrier. **Deux épisodes sur le
+  1:12), tout validé par lui le 2026-12-28** (« Je valide tout l'épisode 1 »). **Deux épisodes sur le
   couple** (sa demande, même jour) : « مراتك قالت «مفيش»؟! » (`mafish`, 30:21) et « الأكل ناقص ملح؟! » (`malh`, Bukhari 5409,
-  25:74), **scripts validés le même jour** (`docs/scripts/coach-2-3.md`), voix et dessins en cours (fiche : `docs/themes.md`).
+  25:74), 1:23 et 1:17 (`docs/scripts/coach-2-3.md`), **tout validé par lui le même jour** (« Je valide tout l'épisode 2 », « … 3 »).
+  **Au calendrier les samedi 9, vendredi 15 et vendredi 22 janvier** (son choix : « Les 2, 9, 15 et 22 janvier » ; « بص تاني »,
+  « خريطة كلمة » et « كلمة من القرآن » 2 et 3 remplissent la fin janvier) ; fichiers publics `page-coach` (fiche : `docs/themes.md`).
 - **Un film chaque lundi** (sa décision, 2026-11-21 ; `docs/retention/calendar.md`) : « مخيّر ولا مسيّر؟ » avancé au 7 décembre,
   « تخيّل لو… » le 14 (son choix du 2026-12-03, qui recule les suivants d'une semaine),
   puis trois films faits de séries entières, scripts (répliques propres, ouverture, fin, ajouts) **validés par lui le 2026-11-21** :

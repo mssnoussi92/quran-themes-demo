@@ -191,7 +191,7 @@
         {
           "if": { "properties": { "type": { "const": "hadith" } } },
           "then": {
-            "description": "origin.text_en is asked by validate.py, except of a hadith of content/policy.yaml, hadith.exceptions (no API publishes its translation)",
+            "description": "text_en (of a validated one) and origin.text_en are asked by validate.py, except of a hadith of content/policy.yaml, hadith.exceptions (no API publishes its translation)",
             "required": ["grade", "graded_by"],
             "properties": {
               "id": { "pattern": "^hadith\\.[a-z]+\\.[0-9]+[a-z]?$" },
@@ -258,7 +258,7 @@
           "then": { "required": ["text_ar"] }
         },
         {
-          "if": { "properties": { "status": { "const": "validated" }, "type": { "enum": ["ayah", "hadith", "athar"] } } },
+          "if": { "properties": { "status": { "const": "validated" }, "type": { "enum": ["ayah", "athar"] } } },
           "then": { "required": ["text_en"] }
         }
       ]

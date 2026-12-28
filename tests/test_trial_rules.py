@@ -309,7 +309,15 @@ def test_one_hadith_outside_the_collections_is_allowed_alone_on_the_owner_s_word
     copy.dump(path, entries)
     assert "hadith.jami.5847]: collection 'jami' is outside content/policy.yaml" in validate(copy).stdout
 
-    copy.dump(path, entries[:-1])
+    entries = entries[:-1]
+    assert entry["status"] == "validated" and "text_en" not in entry          # no API publishes its translation: this one alone
+    other = next(e for e in entries if e["id"] == "hadith.bukhari.5409")
+    english = other.pop("text_en")
+    copy.dump(path, entries)
+    assert "hadith.bukhari.5409]: a validated hadith needs text_en" in validate(copy).stdout
+
+    other["text_en"] = english
+    copy.dump(path, entries)
     spec = copy.load("content/trial/nahla.yaml")
     next(s for s in spec["segments"] if "card" in s)["reading"] = sid
     for s in spec["segments"]:

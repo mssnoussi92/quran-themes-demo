@@ -5611,7 +5611,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=16:68
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-27'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "« وأوحى ربك إلى النحل » : l'abeille guidée ; récité entier (أعطى كل شيء خلقه, nahla, proposé le 2026-12-27)"
   text_ar: وَأَوْحَىٰ رَبُّكَ إِلَى ٱلنَّحْلِ أَنِ ٱتَّخِذِى مِنَ ٱلْجِبَالِ بُيُوتًا وَمِنَ ٱلشَّجَرِ وَمِمَّا يَعْرِشُونَ
   text_en: And your Lord inspired to the bee, "Take for yourself among the mountains, houses [i.e., hives], and among the trees and [in] that which they construct.
@@ -5649,7 +5650,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=30:21
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "Les époux, un signe : affection et miséricorde ; récité entier (الكوتش ولعة 2, mafish, proposé le 2026-12-28)"
   text_ar: وَمِنْ ءَايَـٰتِهِۦٓ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَٰجًا لِّتَسْكُنُوٓا۟ إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ۚ إِنَّ فِى ذَٰلِكَ لَـَٔايَـٰتٍ لِّقَوْمٍ يَتَفَكَّرُونَ
   text_en: And of His signs is that He created for you from yourselves mates that you may find tranquility in them; and He placed between you affection and mercy. Indeed in that are signs for a people who give thought.
@@ -5668,7 +5670,8 @@
     text_fr: https://api.quran.com/api/v4/quran/translations/31?verse_key=25:74
     translator_fr: Muhammad Hamidullah
     retrieved: '2026-12-28'
-  status: proposed
+  status: validated
+  validated_by: mssnoussi92
   notes: "La du'a des serviteurs du Tout-Miséricordieux pour leurs époux et leurs enfants ; récité entier (الكوتش ولعة 3, malh, proposé le 2026-12-28)"
   text_ar: وَٱلَّذِينَ يَقُولُونَ رَبَّنَا هَبْ لَنَا مِنْ أَزْوَٰجِنَا وَذُرِّيَّـٰتِنَا قُرَّةَ أَعْيُنٍ وَٱجْعَلْنَا لِلْمُتَّقِينَ إِمَامًا
   text_en: And those who say, "Our Lord, grant us from among our wives and offspring comfort to our eyes and make us a leader [i.e., example] for the righteous."

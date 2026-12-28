@@ -149,46 +149,57 @@ film du jour, Instagram seul, à 18 h (19 h jusqu'au 2026-11-19 ; 13 h à partir
 | ~~ven. 18 déc.~~ | ~~« لاحظت الفرق؟ » 1 : le rizq (6:151 et 17:31)~~ | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 1 » |
 | ~~sam. 19 déc.~~ | ~~« سنريهم آياتنا » 5 : « بيقولوا 365… عدّيتها بنفسي » (annoncé par la fin de `womb`)~~ | les quatre | release `signs-candidate` | `publication-signs.md` : « Short 5 » |
 | ~~dim. 20 déc.~~ | ~~« بس ربنا قال » 7 : دماغك مش بتبطل تفكير؟ (13:28)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 7 » |
-| lun. 21 déc. | « وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
-| lun. 21 déc. | « معاك 5 ثواني » 7 : «سفرة» في سورة عبس؟ (80:15) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 7 » |
-| mar. 22 déc. | « وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12) | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
-| mer. 23 déc. | « وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216) | les quatre | release `hayyin-candidate` | « Short 2 » |
-| jeu. 24 déc. | « وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264) | les quatre | release `hayyin-candidate` | « Short 3 » |
-| ven. 25 déc. | « لاحظت الفرق؟ » 2 : l'adab (18:79 et 18:82) | les quatre | release `farq-candidate` | « Short 2 » |
-| sam. 26 déc. | « كلمة من القرآن » 1 : الكنود (100:1-8) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
-| dim. 27 déc. | « بس ربنا قال » 8 : تعبت ومحدش شايف تعبك؟ (53:39-40) | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 8 » |
+| ~~lun. 21 déc.~~ | ~~« وتحسبونه هيّنًا » : le film (à produire : ses trois shorts, 24:15, Bukhari 6478)~~ | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `hayyin-film-9x16-tiktok.mp4`) | releases `hayyin-candidate`, `hayyin-9x16-candidate` | `publication-hayyin.md` : « Le film » ; `publication-hayyin-9x16.md` |
+| ~~lun. 21 déc.~~ | ~~« معاك 5 ثواني » 7 : «سفرة» في سورة عبس؟ (80:15)~~ | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 7 » |
+| ~~mar. 22 déc.~~ | ~~« وتحسبونه هيّنًا » 1 : «هو فعلاً كده!»… وحسناتك ممكن تروح له (la ghiba, Bukhari 2449, 49:12)~~ | les quatre | release `hayyin-candidate` | `publication-hayyin.md` : « Short 1 » |
+| ~~mer. 23 déc.~~ | ~~« وتحسبونه هيّنًا » 2 : «شوف فلان قال عليك إيه»… القرآن سمّاها (la namima, 68:10-11, Bukhari 216)~~ | les quatre | release `hayyin-candidate` | « Short 2 » |
+| ~~jeu. 24 déc.~~ | ~~« وتحسبونه هيّنًا » 3 : عملتها عشان يتقال… واتقال (le riya', Muslim 1905, 2:264)~~ | les quatre | release `hayyin-candidate` | « Short 3 » |
+| ~~ven. 25 déc.~~ | ~~« لاحظت الفرق؟ » 2 : l'adab (18:79 et 18:82)~~ | les quatre | release `farq-candidate` | « Short 2 » |
+| ~~sam. 26 déc.~~ | ~~« كلمة من القرآن » 1 : الكنود (100:1-8)~~ | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 1 » |
+| ~~dim. 27 déc.~~ | ~~« بس ربنا قال » 8 : تعبت ومحدش شايف تعبك؟ (53:39-40)~~ | Facebook, Instagram, YouTube | release `bonhomme-candidate` | `publication-bonhomme.md` : « Short 8 » |
 | lun. 28 déc. | « سؤال صعب » : le film (à produire : ses trois questions, 13:28 en conclusion) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sual-film-9x16-tiktok.mp4`) | releases `sual-candidate`, `sual-9x16-candidate` | `publication-sual.md` : « Le film » ; `publication-sual-9x16.md` |
 | lun. 28 déc. | « معاك 5 ثواني » 8 : «أمّة» في سورة يوسف؟ (12:45) | Instagram | release `quiz-candidate` | `publication-quiz.md` : « Short 8 » |
 | mar. 29 déc. | « سؤال صعب » 1 : بعيد عن ربنا… وعايش مرتاح؟ (20:124 et 6:44) | les quatre | release `sual-candidate` | `publication-sual.md` : « Short 1 » |
 | mer. 30 déc. | « سؤال صعب » 2 : مؤمن… وحياته صعبة؟ (16:97 et 29:2) | les quatre | release `sual-candidate` | « Short 2 » |
 | jeu. 31 déc. | « سؤال صعب » 3 : ربنا غفور رحيم… أعمل اللي أنا عايزه؟ (15:49 et 15:50) | les quatre | release `sual-candidate` | « Short 3 » |
 | ven. 1 janv. | « لاحظت الفرق؟ » 3 : la justice (4:135 et 5:8) | les quatre | release `farq-candidate` | `publication-farq.md` : « Short 3 » |
-| sam. 2 janv. | « كلمة من القرآن » 2 : نواة التمرة (فتيل، نقير، قطمير) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 2 » |
+| sam. 2 janv. | « أعطى كل شيء خلقه » 1 : إنت نحلة ولا دبّانة؟! (l'abeille en argile, 16:68) | Facebook, Instagram, YouTube | release `khalq-candidate` | `publication-khalq.md` : « Short 1 » |
 | dim. 3 janv. | « فيه ناس كده » 7 : يوم نحس!! (المتشائم) | Facebook, Instagram, YouTube | release `nas-candidate` | `publication-nas.md` : « Short 7 » |
 | lun. 4 janv. | « إزاي أعملها؟ » : le film « سجود السهو » (à produire : ses quatre shorts, la carte qui récapitule, le comment faire) | YouTube (16:9) ; Facebook (vertical) ; TikTok (le film vertical signé `@quran.words.daily`, `sahw-film-9x16-tiktok.mp4`) | releases `sahw-candidate`, `sahw-9x16-candidate` | `publication-sahw.md` : « Le film » ; `publication-sahw-9x16.md` |
 | mar. 5 janv. | « إزاي أعملها؟ » 1 : آية بتقول «ويل» للي بيصلّوا! (107:4-5) | les quatre | release `sahw-candidate` | `publication-sahw.md` : « Short 1 » |
 | mer. 6 janv. | « إزاي أعملها؟ » 2 : صلّى الضهر خمس ركعات! (Bukhari 1226, 18:110) | les quatre | release `sahw-candidate` | « Short 2 » |
 | jeu. 7 janv. | « إزاي أعملها؟ » 3 : قمت من غير ما تقعد للتشهد؟ (le « comment faire », 33:21) | les quatre | release `sahw-candidate` | « Short 3 » |
 | ven. 8 janv. | « إزاي أعملها؟ » 4 : صلّيت تلاتة ولا أربعة؟ (Muslim 571, 114:4-6) | les quatre | release `sahw-candidate` | « Short 4 » |
-| sam. 9 janv. | « كلمة من القرآن » 3 : هلوع (70:19-23) | les quatre | release `kalima-candidate` | « Short 3 » |
+| sam. 9 janv. | « الكوتش ولعة » 1 : شاف رسالتك… وما ردّش؟! (17:53) | Facebook, Instagram, YouTube | release `coach-candidate` | `publication-coach.md` : « Short 1 » |
 | dim. 10 janv. | « فاهمينها غلط » 1 : القوي هو اللي بيكسب الخناقة؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 1 » |
 | lun. 11 janv. | « تلات قمصان » : le film « قصة سيدنا يوسف في 3 قمصان » (12:4, 12:18, 12:26-28, 12:84, 12:93-96, 12:100 ; Bukhari 3390) | YouTube (16:9) ; Facebook (vertical) | releases `yusuf-candidate`, `yusuf-9x16-candidate` | `publication-yusuf.md` : « Le film » ; `publication-yusuf-9x16.md` |
 | mar. 12 janv. | « تلات قمصان », short 1 : قميص عليه دم… ومفيهوش قطع واحد (12:18) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 1 » |
 | mer. 13 janv. | « تلات قمصان », short 2 : قميص مقطوع من ورا… برّأ نبي (12:26-28) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 2 » |
 | jeu. 14 janv. | « تلات قمصان », short 3 : أب شمّ ريحة ابنه… من 8 أيام سفر (12:94-96) | Facebook, Instagram, YouTube | release `yusuf-candidate` | `publication-yusuf.md` : « Short 3 » |
-| ven. 15 janv. | « بص تاني » 1 : كل حاجة ضلمت فجأة؟ (94:5-6), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 1 » |
-| sam. 16 janv. | « بص تاني » 2 : مستني حاجة… ومش بتيجي؟ (42:28), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 2 » |
+| ven. 15 janv. | « الكوتش ولعة » 2 : مراتك قالت «مفيش»؟! (30:21) | Facebook, Instagram, YouTube | release `coach-candidate` | `publication-coach.md` : « Short 2 » |
+| sam. 16 janv. | « بص تاني » 1 : كل حاجة ضلمت فجأة؟ (94:5-6), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 1 » |
 | dim. 17 janv. | « فاهمينها غلط » 2 : اللي يسأل عليّا أسأل عليه؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 2 » |
 | lun. 18 janv. | « واضرب لهم مثلًا » : le film « 3 أمثال ضربها النبي ﷺ… عنك إنت » (Bukhari 2493, 6308, 5644 ; 8:25, 42:25, 2:155, 39:27) | YouTube (16:9) ; Facebook (vertical) | releases `amthal-candidate`, `amthal-9x16-candidate` | `publication-amthal.md` : « Le film » ; `publication-amthal-9x16.md` |
 | mar. 19 janv. | « واضرب لهم مثلًا », short 1 : هيخرموا السفينة؟! (Bukhari 2493, 8:25) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 1 » |
 | mer. 20 janv. | « واضرب لهم مثلًا », short 2 : ضاع منه كل حاجة… في الصحرا (Bukhari 6308, 42:25) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 2 » |
 | jeu. 21 janv. | « واضرب لهم مثلًا », short 3 : الهوا هيوقّع مين؟ (Bukhari 5644, 2:155) | Facebook, Instagram, YouTube | release `amthal-candidate` | `publication-amthal.md` : « Short 3 » |
-| ven. 22 janv. | « بص تاني » 3 : قلّبت كام ساعة النهارده؟ (103:1-3), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 3 » |
-| sam. 23 janv. | « خريطة كلمة » 1 : القلب (132 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 1 » |
+| ven. 22 janv. | « الكوتش ولعة » 3 : الأكل ناقص ملح؟! (Bukhari 5409, 25:74) | Facebook, Instagram, YouTube | release `coach-candidate` | `publication-coach.md` : « Short 3 » |
+| sam. 23 janv. | « بص تاني » 2 : مستني حاجة… ومش بتيجي؟ (42:28), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 2 » |
 | dim. 24 janv. | « فاهمينها غلط » 3 : الصدقة بتقلّل الفلوس؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 3 » |
-| lun. 25 janv. | « خريطة كلمة » 2 : النور (43 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 2 » |
-| mar. 26 janv. | « خريطة كلمة » 3 : الصدر (44 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 3 » |
+| lun. 25 janv. | « خريطة كلمة » 1 : القلب (132 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 1 » |
+| mar. 26 janv. | « خريطة كلمة » 2 : النور (43 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 2 » |
+| mer. 27 janv. | « خريطة كلمة » 3 : الصدر (44 fois) | les quatre | release `map-candidate` | `publication-map.md` : « Short 3 » |
+| jeu. 28 janv. | « كلمة من القرآن » 2 : نواة التمرة (فتيل، نقير، قطمير) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 2 » |
+| ven. 29 janv. | « بص تاني » 3 : قلّبت كام ساعة النهارده؟ (103:1-3), dessin B | les quatre | release `lens-candidate` | `publication-lens.md` : « Short 3 » |
+| sam. 30 janv. | « كلمة من القرآن » 3 : هلوع (70:19-23) | les quatre | release `kalima-candidate` | `publication-kalima.md` : « Short 3 » |
 | dim. 31 janv. | « فاهمينها غلط » 4 : المحتاج بس اللي بيمدّ إيده؟ | Facebook, Instagram, YouTube | release `ghalat-candidate` | `publication-ghalat.md` : « Short 4 » |
+
+**L'abeille le 2 janvier, « الكوتش ولعة » les 9, 15 et 22, à 16:00** (décision du propriétaire, 2026-12-28, question à choix :
+« Les 2, 9, 15 et 22 janvier », la recommandation de la session) : une vidéo d'un style neuf par semaine environ, pour que
+chacun se mesure à part. Elles prennent la place de vidéos sur clip filmé ou à dessin simple, les styles qui retiennent le
+moins sur Instagram à 3 s (28 % contre 67 % pour les sketches) ; celles-là remplissent la fin janvier : « بص تاني » les 16, 23
+et 29, « خريطة كلمة » du 25 au 27, « كلمة من القرآن » 2 et 3 les 28 et 30. Aucune semaine n'est vide jusqu'au dimanche
+31 janvier. Facebook, Instagram et YouTube.
 
 **« فيه ناس كده » 7 le dimanche 3 janvier, « فاهمينها غلط » les dimanches 10, 17, 24 et 31 janvier, à 16:00** (décision du
 propriétaire à la revue du 2026-12-20, question à choix : « Ép. 7 le 3, Ghalat ensuite », la recommandation de la session) :

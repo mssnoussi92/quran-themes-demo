@@ -10,8 +10,9 @@
 #   workflow clay) : `scene` y nomme ses plans, rien n'est dessiné par-dessus que le titre et le voile du verset.
 id: nahla
 script_validated: { by: mssnoussi92, on: 2026-12-27 }      # question à choix du 2026-12-27 : « Je valide le script « نحلة » (Recommandé) »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'abeille » (la vidéo de 1:12, la voix de la mouche et sa dernière réplique dite à voix haute, la couverture, le titre, l'accroche, la description YouTube, le nom anglais « He Gave Everything Its Form », ses trois sources)
 handle: "@quran_words_daily"
-voices: { D: "Gemini 3.8 Flash TTS, Algieba", Z: "Gemini 3.8 Flash TTS, Zubenelgenubi", X: "draft, no voice yet" }      # la voix de la mouche : proposée par la session, jugée par lui sur la vidéo
+voices: { D: "Gemini 3.8 Flash TTS, Algieba", Z: "Gemini 3.8 Flash TTS, Zubenelgenubi", X: "draft, no voice yet" }      # la voix de la mouche : proposée par la session, validée par lui sur la vidéo le 2026-12-28
 text: 184-trial-nahla
 speakers:
   Z: { text: 185-trial-nahla-fly, who: fly }
@@ -21,13 +22,14 @@ pace: { gap: 0.22 }
 clip: { source: clay, clip: nahla, run: 52191583014, rate: 1, position: "50% 50%", shift: 0, brightness: 1, sharp: true, ground: "#e9cf9f", horizon: 960, veil: 0 }      # la vidéo en argile, toute la durée du short
 ambience: { source: bigsoundbank, id: "0659", title: "Wind in a Tree", author: Joseph Sardin, licence: CC0, page: "https://bigsoundbank.com/wind-in-a-tree-s0659.html", from: 10, seconds: 100, level: -38 }      # la rue des sketches ; rien sous le verset
 cover: { scene: street, title: "إنت نحلة ولا دبّانة؟!", tag: "أعطى كل شيء خلقه · 1" }
-publish:      # proposés par la session, à valider par lui avec la vidéo
+publish:      # proposés par la session, validés par lui le 2026-12-28
   title: { ar: "إنت نحلة ولا دبّانة؟!", en: "Are you a bee or a fly?!" }
   part: 1
   hashtags: ["#النحل"]
   hook:
     ar: "نفس الشارع ونفس الورد: واحدة لقت الزبالة، وواحدة عملت عسل. وإنت، بتدوّر على إيه؟"
     en: "Same street, same flowers: one found the garbage, one made honey. And you, what do you look for?"
+    validated: 2026-12-28
   description:      # YouTube ; sans texte de verset ni de hadith tapé à la main
     ar: "نفس الشارع ونفس الورد: الدبّانة لقت الزبالة، والنحلة عملت عسل! بنهزّر، بس النحلة ربنا ذكرها في القرآن (سورة النحل، الآية 68)، والنبي ﷺ شبّه المؤمن بيها: بتاكل طيّب، وبتطلّع طيّب، ولو وقفت على عود ضعيف ما بتكسرهوش (رواه البيهقي، وحسّنه الألباني). الدبّانة اتخلقت كده… إنت بتختار."
     en: "Same street, same flowers: the fly found the garbage, the bee made honey! A joke, but God mentions the bee in the Quran (Surah an-Nahl, verse 68), and the Prophet ﷺ likened the believer to her: she eats what is good, gives what is good, and when she lands on a weak twig she does not break it (al-Bayhaqi, graded hasan by al-Albani). The fly was made that way… you choose."

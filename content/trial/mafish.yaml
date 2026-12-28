@@ -6,6 +6,7 @@
 # - Ni divorce, ni seconde épouse, ni moquerie de l'un des deux : celui qui se trompe, c'est le conseil.
 id: mafish
 script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « مفيش » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 2 » (la vidéo de 1:23, la voix, la couverture, le titre, l'accroche, la description YouTube, ses deux sources)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 187-trial-mafish
@@ -16,10 +17,11 @@ publish:
   title: { ar: "مراتك قالت «مفيش»؟!", en: "Your wife said “nothing”?!" }
   part: 2
   hashtags: ["#الزواج", "#سورة_الروم"]
-  hook:      # légende courte ; proposée par la session, à valider avec la vidéo
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
     ar: "مراتك قالت «مفيش»؟ قبل ما تصدّق… شوف كريم عمل إيه."
     en: "Your wife said “nothing”? Before you believe it… see what Karim did."
-  description:      # YouTube ; proposée par la session, à valider avec la vidéo
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
     ar: "كريم سأل مراته مالها، قالتله «مفيش»… فسأل «خبير» على الموبايل بدل ما يسألها مرة كمان. حكاية متخيّلة، والآية من سورة الروم (30:21) عن المودة والرحمة بين الزوجين."
     en: "Karim asked his wife what was wrong and she said “nothing”… so he asked an “expert” on his phone instead of asking her once more. The story is made up; the verse is from Surah Ar-Rum (30:21), on affection and mercy between spouses."
 segments:

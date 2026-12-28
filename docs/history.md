@@ -2259,3 +2259,19 @@ et un test qui refuse de la montrer comme sa parole. **Deux requêtes de voix** 
 vérifiés à la mesure des voyelles, l'écran ne les vocalisant pas. **Vingt-huit scènes** (`video/src/trial/CoachPair.tsx`) :
 le canapé qui s'allonge et gèle, puis se rapproche pendant le verset ; la montagne de sel. Vu au premier regard : منى debout
 avait un pantalon sous sa robe (corps commun aux bonshommes), `Dress` le couvre.
+
+**Avant l'envoi, le même jour** : les deux débuts bougent dès la première image (une poussée lente, le geste qui demande), plus
+aucune bulle vide, le visage de منى dégagé, les bruitages baissés là où ils saturaient (0,0 dBFS → −1,0). Rendus par le workflow
+`film` (1:23 et 1:17, release brouillon `coach-candidate`).
+
+### 2026-12-28 · L'abeille et les deux épisodes du couple validés ; quatre dates en janvier
+
+**Ses réponses** (quatre questions à choix) : « Je valide tout l'abeille » (la vidéo de 1:12, la voix de la mouche et sa dernière
+réplique, « أنا بحاول أهو… », écrite pour être chuchotée et dite à voix haute, la couverture, les textes, le nom anglais « He Gave
+Everything Its Form », ses trois sources), « Je valide tout l'épisode 2 », « Je valide tout l'épisode 3 », et « Les 2, 9, 15 et
+22 janvier » : l'abeille le 2, « الكوتش ولعة » 1, 2 et 3 les 9, 15 et 22, à la place de shorts sur clip filmé ou à dessin
+simple ; huit changent de date et remplissent la fin janvier (`docs/retention/calendar.md`). Huit sources validées.
+
+**Les yeux doublés** (question à choix, avec les images avant et après) : « Remplacer les deux ». Le quiz 8 et « يوم نحس!! »
+corrigés remplacent les fichiers publics le jour même (`page-files quiz nas` ; seuls leurs fichiers diffèrent des anciens), le
+quiz avant sa publication de 16 h.

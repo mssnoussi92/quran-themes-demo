@@ -145,6 +145,8 @@ def check_registry(report: Report, policy: dict) -> dict[str, dict]:
                     report.error(where, "id does not match ref")
                 if sid not in alone and "text_en" not in (src.get("origin") or {}) and src.get("text_ar"):
                     report.error(where, "a hadith needs its English text and origin.text_en (tools/sources/fetch.py)")
+                if sid not in alone and src["status"] == "validated" and not src.get("text_en"):
+                    report.error(where, "a validated hadith needs text_en, its published English (tools/sources/fetch.py)")
                 if ref["collection"] not in allowed and sid not in alone and src["status"] != "excluded":
                     report.error(where, f"collection '{ref['collection']}' is outside content/policy.yaml; status must be excluded")
                 if src.get("grade") in ("daif", "mawdu") and src["status"] != "excluded":

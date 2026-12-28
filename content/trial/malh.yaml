@@ -7,6 +7,7 @@
 # - Le « كوتش » n'est ni à l'écran ni nommé de la carte à la fin du sens. À la fin, c'est كريم qui cuisine.
 id: malh
 script_validated: { by: mssnoussi92, on: 2026-12-28 }      # question à choix : « Je valide le script « ملح » »
+validated: { by: mssnoussi92, on: 2026-12-28, what: [voice, montage, sound, ambience, cover, publish] }      # question à choix : « Je valide tout l'épisode 3 » (la vidéo de 1:17, la voix, la couverture, le titre, l'accroche, la description YouTube, ses trois sources)
 handle: "@quran_words_daily"
 voices: { D: "Gemini 3.8 Flash TTS, Algieba", X: "draft, no voice yet" }
 text: 188-trial-malh
@@ -17,10 +18,11 @@ publish:
   title: { ar: "الأكل ناقص ملح؟!", en: "“It needs salt”?!" }
   part: 3
   hashtags: ["#الزواج", "#سورة_الفرقان"]
-  hook:      # légende courte ; proposée par la session, à valider avec la vidéo
+  hook:      # légende courte ; proposée par la session, validée par lui le 2026-12-28
     ar: "جوزها قالها الأكل ناقص ملح… فسألت «خبير» على الموبايل. شوفوا عملت إيه."
     en: "Her husband said the food needed salt… so she asked an “expert” on her phone. See what she did."
-  description:      # YouTube ; proposée par la session, à valider avec la vidéo
+    validated: 2026-12-28
+  description:      # YouTube ; proposée par la session, validée par lui le 2026-12-28
     ar: "كريم قال لمراته الأكل ناقص ملح… فسألت «خبير» على الموبايل، ونصحها تحطّ الملح كله! حكاية متخيّلة، والنبي ﷺ عمره ما عاب أكل (صحيح البخاري 5409)، ودعوة لكل بيت من سورة الفرقان (25:74)."
     en: "Karim told his wife the food needed salt… so she asked an “expert” on her phone, who told her to pour in all the salt! The story is made up; the Prophet ﷺ never criticised food (Sahih al-Bukhari 5409), and a prayer for every home from Surah Al-Furqan (25:74)."
 segments:
