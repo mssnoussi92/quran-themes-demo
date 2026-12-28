@@ -15,7 +15,7 @@ conteur seul, des fonds en rayons de soleil, un slogan énorme, un mot en jaune 
   pour les clips filmés de nuit (13 vidéos).
 - Ce qu'on compare : un conteur seul (une voix) contre le dialogue de « فيه ناس كده » (quatre voix).
 
-## Le script · `seen` · « شاف رسالتك… وما ردّش؟! » · *He Saw Your Message… and Didn't Reply?!* (≈ 1:15)
+## Le script · `seen` · « شاف رسالتك… وما ردّش؟! » · *He Saw Your Message… and Didn't Reply?!* (≈ 1:17)
 
 Une voix, une requête : le narrateur (`Algieba`), en conteur. هاني est le héros de « تخيّل لو… » ; سامح et le « كوتش » sont nouveaux.
 
@@ -33,11 +33,11 @@ Une voix, une requête : le narrateur (`Algieba`), en conteur. هاني est le h
 | 0:34 | La porte s'ouvre : سامح, essoufflé, deux sacs de nourriture dans les bras. | « سامح ما ردّش… عشان كان جاي. » · *Sameh didn't reply… because he was on his way.* |
 | 0:37 | Son téléphone sonne. Il lit. Son sourire tombe. | *(sans un mot)* |
 | 0:39 | Les couleurs se calment ; le téléphone de هاني s'éteint. | « الحكاية دي من خيالنا… بس التحذير من القرآن. » · *This story is made up… but the warning is from the Quran.* |
-| 0:44 | **Al-Isra 17:53**, entier, récité par Tawfiq As-Sayegh (13,1 s à 15,6 s selon la coupe). Une fissure s'ouvre au sol entre les deux amis. | *(la récitation)* |
-| 0:59 | هاني fait un pas ; la fissure se referme. Sous la réplique : التفسير الميسر. | « يعني نختار أحسن كلمة… عشان الشيطان ما يدخلش بينّا. » · *It means: choose the best word… so Satan doesn't come between us.* |
-| 1:04 | سامح lève les sacs. | « وسامح اختار أحسن كلمة: «الأكل هيبرد!» » · *And Sameh chose the best word: "The food's getting cold!"* |
-| 1:08 | Ils mangent. Le téléphone se rallume : « ده بيرشيك بالكفتة!! ». هاني le retourne, sans regarder. | *(sans un mot)* |
-| 1:10 | Les deux nous regardent ; un seul morceau de pizza reste, سامح le pousse vers هاني. | « ابعتها لصاحبك اللي بيشوف… وما بيردّش. » · *Send this to the friend who reads… and never replies.* |
+| 0:44 | **Al-Isra 17:53**, entier, récité par Tawfiq As-Sayegh (15,6 s, marques de mp3quran.net). Une fissure s'ouvre au sol entre les deux amis. | *(la récitation)* |
+| 1:00 | هاني fait un pas ; la fissure se referme. Sous la réplique : التفسير الميسر. | « يعني نختار أحسن كلمة… عشان الشيطان ما يدخلش بينّا. » · *It means: choose the best word… so Satan doesn't come between us.* |
+| 1:05 | سامح lève les sacs. | « وسامح اختار أحسن كلمة: «الأكل هيبرد!» » · *And Sameh chose the best word: "The food's getting cold!"* |
+| 1:09 | Ils mangent. Le téléphone se rallume : « ده بيرشيك بالكفتة!! ». هاني le retourne, sans regarder. | *(sans un mot)* |
+| 1:12 | Les deux nous regardent ; un seul morceau de pizza reste, سامح le pousse vers هاني. | « ابعتها لصاحبك اللي بيشوف… وما بيردّش. » · *Send this to the friend who reads… and never replies.* |
 
 ## Sur quoi repose chaque réplique
 
